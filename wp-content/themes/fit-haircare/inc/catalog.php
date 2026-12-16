@@ -48,11 +48,17 @@ function fit_contract_catalog() {
 }
 
 function fit_exact_product_for_sku( $sku ) {
+	static $products = array();
+	$sku = (string) $sku;
+	if ( array_key_exists( $sku, $products ) ) {
+		return $products[ $sku ];
+	}
 	if ( ! function_exists( 'wc_get_product_id_by_sku' ) || ! function_exists( 'wc_get_product' ) ) {
 		return false;
 	}
 	$product_id = wc_get_product_id_by_sku( $sku );
-	return $product_id ? wc_get_product( $product_id ) : false;
+	$products[ $sku ] = $product_id ? wc_get_product( $product_id ) : false;
+	return $products[ $sku ];
 }
 
 function fit_product_parent_for_sku( $sku ) {
@@ -76,6 +82,10 @@ function fit_contract_variant( $group_key, $scent ) {
 }
 
 function fit_catalog_product( $group_key ) {
+	static $products = array();
+	if ( array_key_exists( $group_key, $products ) ) {
+		return $products[ $group_key ];
+	}
 	$groups = fit_contract_catalog();
 	if ( ! isset( $groups[ $group_key ] ) ) {
 		return false;
@@ -83,10 +93,12 @@ function fit_catalog_product( $group_key ) {
 	foreach ( $groups[ $group_key ]['skus'] as $sku ) {
 		$product = fit_product_parent_for_sku( $sku );
 		if ( $product ) {
-			return $product;
+			$products[ $group_key ] = $product;
+			return $products[ $group_key ];
 		}
 	}
-	return false;
+	$products[ $group_key ] = false;
+	return $products[ $group_key ];
 }
 
 function fit_catalog_groups() {

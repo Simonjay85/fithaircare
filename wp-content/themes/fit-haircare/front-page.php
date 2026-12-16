@@ -6,6 +6,7 @@ $fit_groups     = fit_catalog_groups();
 $fit_shampoo    = isset( $fit_groups['shampoo']['product'] ) ? $fit_groups['shampoo']['product'] : false;
 $fit_conditioner= isset( $fit_groups['conditioner']['product'] ) ? $fit_groups['conditioner']['product'] : false;
 $fit_serum      = isset( $fit_groups['serum']['product'] ) ? $fit_groups['serum']['product'] : false;
+$fit_duo        = isset( $fit_groups['duo']['product'] ) ? $fit_groups['duo']['product'] : false;
 $fit_trio       = isset( $fit_groups['trio']['product'] ) ? $fit_groups['trio']['product'] : false;
 $fit_hero_slides = array(
 	array(
@@ -53,7 +54,7 @@ $fit_first_slide = $fit_hero_slides[0];
 			<p class="fit-hero__eyebrow" data-fit-hero-kicker><?php echo esc_html( $fit_first_slide['kicker'] ); ?></p>
 			<h1><span data-fit-hero-title><?php echo esc_html( $fit_first_slide['title'] ); ?></span><br><em data-fit-hero-line><?php echo esc_html( $fit_first_slide['line'] ); ?></em></h1>
 			<p class="fit-hero__description" data-fit-hero-description><?php echo esc_html( $fit_first_slide['body'] ); ?></p>
-			<a class="fit-button fit-button--light" data-fit-hero-link href="<?php echo esc_url( $fit_first_slide['url'] ); ?>"><?php echo esc_html( $fit_first_slide['action'] ); ?> <?php echo fit_icon( 'arrow' ); ?></a>
+			<a class="fit-button fit-button--light" data-fit-hero-link href="<?php echo esc_url( $fit_first_slide['url'] ); ?>"><span data-fit-hero-action><?php echo esc_html( $fit_first_slide['action'] ); ?></span> <?php echo fit_icon( 'arrow' ); ?></a>
 		</div>
 		<div class="fit-hero__controls">
 			<div class="fit-hero__chapters" role="group" aria-label="Chọn nội dung nổi bật">
@@ -151,16 +152,16 @@ $fit_first_slide = $fit_hero_slides[0];
 		</div>
 	</section>
 
-	<?php if ( $fit_trio ) : ?>
+	<?php if ( $fit_duo ) : ?>
 		<section class="fit-combo-banner">
 			<img class="fit-combo-banner__image" src="<?php echo esc_url( fit_asset_url( 'images/blue.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
 			<div class="fit-container fit-combo-banner__content">
 				<p class="fit-eyebrow">BỘ SƯU TẬP FIT HAIRCARE</p>
-				<h2><?php echo esc_html( $fit_trio->get_name() ); ?></h2>
-				<p class="fit-combo-banner__price"><?php echo wp_kses_post( $fit_trio->get_price_html() ); ?></p>
-				<a class="fit-button fit-button--light" href="<?php echo esc_url( get_permalink( $fit_trio->get_id() ) ); ?>">Xem bộ sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
+				<h2><?php echo esc_html( $fit_duo->get_name() ); ?></h2>
+				<p class="fit-combo-banner__price"><?php echo wp_kses_post( $fit_duo->get_price_html() ); ?></p>
+				<a class="fit-button fit-button--light" href="<?php echo esc_url( get_permalink( $fit_duo->get_id() ) ); ?>">Xem bộ gội &amp; xả <?php echo fit_icon( 'arrow' ); ?></a>
 			</div>
-			<div class="fit-combo-banner__product"><?php echo fit_product_media( $fit_trio, 'trio', 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<div class="fit-combo-banner__product"><?php echo fit_product_media( $fit_duo, 'duo', 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</section>
 	<?php endif; ?>
 
@@ -191,6 +192,22 @@ $fit_first_slide = $fit_hero_slides[0];
 				<div class="fit-journal-empty"><p>Nội dung hướng dẫn sẽ được cập nhật tại chuyên mục kiến thức.</p><a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Mở chuyên mục kiến thức <?php echo fit_icon( 'arrow' ); ?></a></div>
 			<?php endif; ?>
 		</div>
+	</section>
+
+	<section class="fit-section fit-faq fit-container" aria-labelledby="fit-faq-title">
+		<h2 id="fit-faq-title">Câu hỏi <em>thường gặp</em></h2>
+		<details>
+			<summary>Chọn Gừng hay Trầm ở đâu? <?php echo fit_icon( 'down' ); ?></summary>
+			<p>Hai lựa chọn hương thuộc dòng Active Shampoo. Mở trang dầu gội để xem từng phiên bản, giá và tình trạng hàng do cửa hàng cập nhật.</p>
+		</details>
+		<details>
+			<summary>Nên chọn sản phẩm riêng hay theo bộ? <?php echo fit_icon( 'down' ); ?></summary>
+			<p>Bạn có thể chọn dầu gội, dầu xả, serum Keep-Thick hoặc xem các bộ sản phẩm. Thông tin giá và lựa chọn phiên bản hiển thị theo sản phẩm trong cửa hàng.</p>
+		</details>
+		<details>
+			<summary>Tôi đặt hàng và thanh toán thế nào? <?php echo fit_icon( 'down' ); ?></summary>
+			<p>Thêm sản phẩm vào giỏ hàng để xem tổng tiền hàng, sau đó tiếp tục đến trang thanh toán của cửa hàng.</p>
+		</details>
 	</section>
 </main>
 <?php get_footer(); ?>

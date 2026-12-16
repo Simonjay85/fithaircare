@@ -14,7 +14,7 @@ function fit_cart_count_markup() {
 	if ( function_exists( 'WC' ) && WC()->cart ) {
 		$count = (int) WC()->cart->get_cart_contents_count();
 	}
-	return '<span class="fit-cart-count" aria-label="' . esc_attr( sprintf( 'Có %d sản phẩm trong giỏ', $count ) ) . '"' . ( $count ? '' : ' hidden' ) . '>' . esc_html( (string) $count ) . '</span>';
+	return '<span class="fit-cart-count" aria-label="' . esc_attr( sprintf( 'Có %d sản phẩm trong giỏ', $count ) ) . '" aria-live="polite" aria-atomic="true"' . ( $count ? '' : ' hidden' ) . '>' . esc_html( (string) $count ) . '</span>';
 }
 
 function fit_cart_content_markup() {

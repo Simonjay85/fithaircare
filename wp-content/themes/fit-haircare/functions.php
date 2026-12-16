@@ -74,21 +74,14 @@ function fit_haircare_assets() {
 	$script_file = FIT_HAIRCARE_DIR . 'assets/js/theme.js';
 	$style_version = file_exists( $style_file ) ? (string) filemtime( $style_file ) : FIT_HAIRCARE_VERSION;
 	$script_version = file_exists( $script_file ) ? (string) filemtime( $script_file ) : FIT_HAIRCARE_VERSION;
+	$script_dependencies = array();
 
 	wp_enqueue_style( 'fit-haircare-base', get_stylesheet_uri(), array(), FIT_HAIRCARE_VERSION );
 	wp_enqueue_style( 'fit-haircare-theme', FIT_HAIRCARE_URI . 'assets/css/theme.css', array( 'fit-haircare-base' ), $style_version );
-	wp_enqueue_script( 'fit-gsap', FIT_HAIRCARE_URI . 'assets/vendor/gsap.min.js', array(), '3.15.1', true );
-	wp_enqueue_script( 'fit-haircare-theme', FIT_HAIRCARE_URI . 'assets/js/theme.js', array( 'fit-gsap' ), $script_version, true );
-	wp_localize_script(
-		'fit-haircare-theme',
-		'FIT_THEME',
-		array(
-			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-			'cartNonce'  => wp_create_nonce( 'fit-cart-update' ),
-			'cartUrl'    => fit_cart_url(),
-			'checkoutUrl'=> fit_checkout_url(),
-		)
-	);
+	if ( is_front_page() ) {
+		wp_enqueue_script( 'fit-gsap', FIT_HAIRCARE_URI . 'assets/vendor/gsap.min.js', array(), '3.15.1', true );
+		$script_dependencies[] = 'fit-gsap';
+	}
 
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		wp_enqueue_script( 'wc-add-to-cart-variation' );
@@ -96,7 +89,21 @@ function fit_haircare_assets() {
 	if ( function_exists( 'WC' ) ) {
 		wp_enqueue_script( 'wc-add-to-cart' );
 		wp_enqueue_script( 'wc-cart-fragments' );
+		$script_dependencies[] = 'wc-add-to-cart';
+		$script_dependencies[] = 'wc-cart-fragments';
 	}
+
+	wp_enqueue_script( 'fit-haircare-theme', FIT_HAIRCARE_URI . 'assets/js/theme.js', $script_dependencies, $script_version, true );
+	wp_localize_script(
+		'fit-haircare-theme',
+		'FIT_THEME',
+		array(
+			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'cartNonce'   => wp_create_nonce( 'fit-cart-update' ),
+			'cartUrl'     => fit_cart_url(),
+			'checkoutUrl' => fit_checkout_url(),
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'fit_haircare_assets' );
 
@@ -136,6 +143,7 @@ function fit_icon( $name ) {
 	$icons = array(
 		'arrow' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7"/></svg>',
 		'bag'   => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>',
+		'down'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>',
 		'close' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 		'minus' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>',
 		'menu'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
