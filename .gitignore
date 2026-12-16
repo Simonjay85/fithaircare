@@ -1,0 +1,11 @@
+wp-config*.php
+*.sql*
+*.zip
+*.log
+.env*
+node_modules/
+.DS_Store
+wp-content/uploads/
+wp-content/cache/
+wp-content/plugins/woocommerce/
+wp-content/plugins/seo-by-rank-math/
