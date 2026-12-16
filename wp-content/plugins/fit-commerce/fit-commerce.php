@@ -23,12 +23,20 @@ require_once FIT_COMMERCE_DIR . 'includes/seed.php';
 require_once FIT_COMMERCE_DIR . 'includes/cli.php';
 
 register_activation_hook( __FILE__, 'fit_commerce_install' );
+add_action( 'plugins_loaded', 'fit_commerce_maybe_install', 1 );
 add_action( 'plugins_loaded', 'fit_commerce_bootstrap', 20 );
 add_action( 'before_woocommerce_init', 'fit_commerce_declare_hpos_compatibility' );
 
 function fit_commerce_declare_hpos_compatibility(): void {
-	if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
-		\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil::declare_compatibility( 'custom_order_tables', FIT_COMMERCE_FILE, true );
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', FIT_COMMERCE_FILE, true );
+	}
+}
+
+/** Run schema upgrades before WooCommerce hooks depend on the operation table. */
+function fit_commerce_maybe_install(): void {
+	if ( get_option( 'fit_commerce_db_version' ) !== FIT_COMMERCE_VERSION ) {
+		fit_commerce_install();
 	}
 }
 
@@ -37,7 +45,6 @@ function fit_commerce_bootstrap(): void {
 		return;
 	}
 
-	fit_commerce_install();
 	fit_commerce_register_hooks();
 	fit_commerce_register_cli();
 }
@@ -50,6 +57,9 @@ function fit_commerce_install(): void {
 	}
 
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	if ( ! function_exists( 'dbDelta' ) ) {
+		return;
+	}
 	$table          = $wpdb->prefix . 'fit_commerce_stock_ops';
 	$charset_collate = $wpdb->get_charset_collate();
 	$sql            = "CREATE TABLE {$table} (

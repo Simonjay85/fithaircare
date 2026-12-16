@@ -29,8 +29,16 @@ function fit_commerce_register_hooks(): void {
 
 function fit_commerce_register_attribute_taxonomy(): void {
 	$taxonomy = function_exists( 'wc_attribute_taxonomy_name' ) ? wc_attribute_taxonomy_name( 'dong' ) : 'pa_dong';
-	if ( ! taxonomy_exists( $taxonomy ) ) {
+	if ( taxonomy_exists( $taxonomy ) || ! function_exists( 'wc_get_attribute_taxonomies' ) ) {
+		return;
+	}
+
+	foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+		if ( 'dong' !== $attribute->attribute_name ) {
+			continue;
+		}
 		register_taxonomy( $taxonomy, array( 'product' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
+		return;
 	}
 }
 
@@ -217,6 +225,100 @@ function fit_commerce_order_bundle_requirements( $order ): array {
 	return fit_commerce_aggregate_requirements( $lines );
 }
 
+/** Return the component quantities still eligible to be restocked for an order. */
+function fit_commerce_remaining_component_stock( array $reduced, array $restocked ): array {
+	$remaining = array();
+	foreach ( $reduced as $sku => $quantity ) {
+		$sku       = (string) $sku;
+		$available = max( 0, (int) $quantity - max( 0, (int) ( $restocked[ $sku ] ?? 0 ) ) );
+		if ( $available > 0 ) {
+			$remaining[ $sku ] = $available;
+		}
+	}
+	ksort( $remaining );
+	return $remaining;
+}
+
+/** Cap this refund's requested stock return to the order's unreturned components. */
+function fit_commerce_cap_component_restock( array $requested, array $remaining ): array {
+	$restock = array();
+	foreach ( $requested as $sku => $quantity ) {
+		$allowed = min( max( 0, (int) $quantity ), max( 0, (int) ( $remaining[ $sku ] ?? 0 ) ) );
+		if ( $allowed > 0 ) {
+			$restock[ (string) $sku ] = $allowed;
+		}
+	}
+	ksort( $restock );
+	return $restock;
+}
+
+/** Read the exact successful component reduction for an order. */
+function fit_commerce_order_reduced_component_requirements( $order ) {
+	global $wpdb;
+	if ( ! is_object( $order ) || ! method_exists( $order, 'get_id' ) ) {
+		return new WP_Error( 'fit_order_missing', 'Không xác định được đơn hàng khi đối chiếu tồn kho.' );
+	}
+	$order_id = (int) $order->get_id();
+	$table    = $wpdb->prefix . 'fit_commerce_stock_ops';
+	$operation = $wpdb->get_row(
+		$wpdb->prepare( "SELECT status, details FROM {$table} WHERE operation_key = %s LIMIT 1", 'order:' . $order_id . ':reduce' ),
+		ARRAY_A
+	);
+	if ( $operation ) {
+		if ( 'complete' !== $operation['status'] ) {
+			return new WP_Error( 'fit_reduce_incomplete', 'Không thể đối chiếu lần trừ tồn thành phần chưa hoàn tất.' );
+		}
+		$deltas = json_decode( (string) $operation['details'], true );
+		if ( ! is_array( $deltas ) ) {
+			return new WP_Error( 'fit_reduce_details', 'Chi tiết lần trừ tồn thành phần không hợp lệ.' );
+		}
+		$requirements = array();
+		foreach ( $deltas as $sku => $delta ) {
+			if ( (int) $delta < 0 ) {
+				$requirements[ (string) $sku ] = abs( (int) $delta );
+			}
+		}
+		return $requirements;
+	}
+
+	if ( 'yes' === $order->get_meta( '_fit_component_stock_reduced', true ) ) {
+		return fit_commerce_order_bundle_requirements( $order );
+	}
+	return array();
+}
+
+/** Sum all successful refund and order-restoration operations for an order. */
+function fit_commerce_order_restocked_component_requirements( int $order_id ) {
+	global $wpdb;
+	$table = $wpdb->prefix . 'fit_commerce_stock_ops';
+	$rows  = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT details FROM {$table} WHERE order_id = %d AND status = %s AND operation_type IN (%s, %s)",
+			$order_id,
+			'complete',
+			'refund-restock',
+			'restore'
+		),
+		ARRAY_A
+	);
+	if ( ! is_array( $rows ) ) {
+		return new WP_Error( 'fit_restock_read', 'Không đọc được nhật ký các lần nhập lại tồn kho.' );
+	}
+	$restocked = array();
+	foreach ( $rows as $row ) {
+		$deltas = json_decode( (string) ( $row['details'] ?? '' ), true );
+		if ( ! is_array( $deltas ) ) {
+			return new WP_Error( 'fit_restock_details', 'Chi tiết một lần nhập lại tồn kho không hợp lệ.' );
+		}
+		foreach ( $deltas as $sku => $delta ) {
+			if ( (int) $delta > 0 ) {
+				$restocked[ (string) $sku ] = ( $restocked[ (string) $sku ] ?? 0 ) + (int) $delta;
+			}
+		}
+	}
+	return $restocked;
+}
+
 function fit_commerce_reduce_bundle_components_before_woo( bool $can_reduce, $order ): bool {
 	if ( ! $can_reduce || ! is_object( $order ) || ! method_exists( $order, 'get_id' ) ) {
 		return $can_reduce;
@@ -263,10 +365,13 @@ function fit_commerce_restore_bundle_components( $order ): void {
 	if ( ! is_object( $order ) || ! method_exists( $order, 'get_id' ) || 'yes' !== $order->get_meta( '_fit_component_stock_reduced', true ) ) {
 		return;
 	}
-	$requirements = fit_commerce_order_bundle_requirements( $order );
-	if ( empty( $requirements ) ) {
+	$reduced = fit_commerce_order_reduced_component_requirements( $order );
+	$restocked = fit_commerce_order_restocked_component_requirements( (int) $order->get_id() );
+	if ( is_wp_error( $reduced ) || is_wp_error( $restocked ) ) {
+		$order->add_order_note( 'Không thể đối chiếu tồn kho đã nhập lại từ các lần hoàn tiền; không tự động khôi phục thêm thành phần combo.' );
 		return;
 	}
+	$requirements = fit_commerce_remaining_component_stock( $reduced, $restocked );
 	$result = fit_commerce_apply_stock_operation(
 		'order:' . $order->get_id() . ':restore',
 		'restore',
@@ -293,6 +398,14 @@ function fit_commerce_restock_refunded_bundle_components( int $refund_id, array 
 	if ( ! $order ) {
 		return;
 	}
+	$reduced = fit_commerce_order_reduced_component_requirements( $order );
+	if ( is_wp_error( $reduced ) ) {
+		$order->add_order_note( 'Không thể đối chiếu tồn kho đã trừ trước khi nhập lại thành phần combo trong lần hoàn này.' );
+		return;
+	}
+	if ( empty( $reduced ) ) {
+		return;
+	}
 
 	$lines = array();
 	foreach ( $args['line_items'] as $order_item_id => $refund_line ) {
@@ -304,7 +417,17 @@ function fit_commerce_restock_refunded_bundle_components( int $refund_id, array 
 			$lines[] = array( 'sku' => $sku, 'qty' => $qty );
 		}
 	}
-	$requirements = fit_commerce_aggregate_requirements( $lines );
+	$requested = fit_commerce_aggregate_requirements( $lines );
+	if ( empty( $requested ) ) {
+		return;
+	}
+	$restocked = fit_commerce_order_restocked_component_requirements( (int) $order->get_id() );
+	if ( is_wp_error( $restocked ) ) {
+		$order->add_order_note( 'Không đọc được lịch sử nhập lại tồn; không nhập thêm tồn kho thành phần cho lần hoàn này.' );
+		return;
+	}
+	$remaining    = fit_commerce_remaining_component_stock( $reduced, $restocked );
+	$requirements = fit_commerce_cap_component_restock( $requested, $remaining );
 	if ( empty( $requirements ) ) {
 		return;
 	}
