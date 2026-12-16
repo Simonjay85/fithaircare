@@ -2355,9 +2355,9 @@ body:not(.fit-home) .fit-site-header,
 		height: 62%;
 	}
 
-	.fit-hero__scene {
+	.fit-hero__scene:first-child {
 		object-fit: cover;
-		object-position: 78% center;
+		object-position: 89% center;
 	}
 
 	.fit-hero__scene:not(:first-child) {
