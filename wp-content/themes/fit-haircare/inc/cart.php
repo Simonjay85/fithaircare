@@ -49,7 +49,24 @@ function fit_ajax_update_cart_item() {
 	if ( ! isset( $items[ $cart_key ] ) ) {
 		wp_send_json_error( array( 'message' => 'Sản phẩm không còn trong giỏ hàng.' ), 404 );
 	}
-	WC()->cart->set_quantity( $cart_key, $quantity, true );
+	if ( $quantity > 0 ) {
+		$product = $items[ $cart_key ]['data'];
+		$maximum = $product->get_max_purchase_quantity();
+		$valid = ( $maximum < 0 || $quantity <= $maximum ) && $product->is_in_stock() && $product->has_enough_stock( $quantity );
+		if ( $valid && function_exists( 'fit_commerce_validate_component_lines' ) ) {
+			$lines = array();
+			foreach ( $items as $key => $item ) {
+				$lines[] = array( 'sku' => $item['data']->get_sku(), 'qty' => $key === $cart_key ? $quantity : (int) $item['quantity'] );
+			}
+			$valid = fit_commerce_validate_component_lines( $lines, false );
+		}
+		if ( ! $valid || ! apply_filters( 'woocommerce_update_cart_validation', true, $cart_key, $items[ $cart_key ], $quantity ) ) {
+			wp_send_json_error( array( 'message' => 'Vui lòng kiểm tra lại số lượng còn hàng của từng sản phẩm.' ), 409 );
+		}
+	}
+	if ( ! WC()->cart->set_quantity( $cart_key, $quantity, true ) ) {
+		wp_send_json_error( array( 'message' => 'Không thể cập nhật giỏ hàng.' ), 409 );
+	}
 	WC()->cart->maybe_set_cart_cookies();
 	wp_send_json_success(
 		array(
