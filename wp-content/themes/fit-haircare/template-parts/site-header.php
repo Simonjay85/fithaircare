@@ -1,0 +1,66 @@
+<?php
+/** Site header and progressive navigation controls. */
+
+$fit_logo = get_theme_mod( 'custom_logo' );
+?>
+<a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>
+<header class="fit-site-header" data-fit-header>
+	<div class="fit-site-header__inner">
+		<details class="fit-mobile-menu">
+			<summary aria-label="Mở menu điều hướng"><?php echo fit_icon( 'menu' ); ?><span class="screen-reader-text">Menu</span></summary>
+			<div class="fit-mobile-menu__panel">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => 'nav',
+						'container_aria_label' => 'Điều hướng chính',
+						'menu_class'     => 'fit-nav__list',
+						'fallback_cb'    => 'fit_primary_nav_fallback',
+					)
+				);
+				?>
+			</div>
+		</details>
+
+		<a class="fit-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="FIT Haircare — Trang chủ">
+			<?php if ( $fit_logo ) : ?>
+				<?php echo wp_get_attachment_image( $fit_logo, 'thumbnail', false, array( 'class' => 'fit-brand__image', 'alt' => 'FIT Haircare' ) ); ?>
+			<?php else : ?>
+				<img class="fit-brand__image" src="<?php echo esc_url( fit_asset_url( 'images/logo.jpg' ) ); ?>" width="54" height="54" alt="FIT Haircare" decoding="async">
+			<?php endif; ?>
+			<span class="fit-brand__name">FIT <span>Haircare</span></span>
+		</a>
+
+		<nav class="fit-desktop-nav" aria-label="Điều hướng chính">
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'menu_class'     => 'fit-nav__list',
+					'fallback_cb'    => 'fit_primary_nav_fallback',
+				)
+			);
+			?>
+		</nav>
+
+		<div class="fit-site-actions">
+			<details class="fit-search-toggle">
+				<summary aria-label="Mở tìm kiếm"><?php echo fit_icon( 'search' ); ?><span class="screen-reader-text">Tìm kiếm</span></summary>
+				<form class="fit-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<label for="fit-site-search">Tìm sản phẩm</label>
+					<div class="fit-search-form__row">
+						<input id="fit-site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Tìm sản phẩm…">
+						<input type="hidden" name="post_type" value="product">
+						<button type="submit" aria-label="Tìm kiếm"><?php echo fit_icon( 'arrow' ); ?></button>
+					</div>
+				</form>
+			</details>
+			<a class="fit-cart-trigger" href="<?php echo esc_url( fit_cart_url() ); ?>" data-fit-open-cart aria-controls="fit-cart-dialog" aria-haspopup="dialog">
+				<?php echo fit_icon( 'bag' ); ?><span class="screen-reader-text">Giỏ hàng</span><?php echo fit_cart_count_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
+		</div>
+	</div>
+</header>
+<?php get_template_part( 'template-parts/cart-drawer' ); ?>
