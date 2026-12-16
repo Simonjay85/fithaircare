@@ -48,7 +48,8 @@ function fit_motohub_connector_install(): void {
 /** Queue a WooCommerce order after checkout, a status change, or a refund. */
 function fit_motohub_connector_queue_order( $order_id, ...$unused ): void {
 	$order = is_object( $order_id ) ? $order_id : wc_get_order( absint( $order_id ) );
-	if ( ! $order ) {
+	// WooCommerce may create the order shell before saving line items.
+	if ( ! $order || ! $order->get_items( 'line_item' ) ) {
 		return;
 	}
 	$result = fit_motohub_connector_enqueue_order( $order );
