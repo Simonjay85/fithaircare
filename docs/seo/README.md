@@ -42,7 +42,7 @@ Kiểm tra này không xác nhận header HTTP `X-Robots-Tag`, `robots.txt`, sit
 
 ## Kiểm tra responsive bằng trình duyệt
 
-Mở từng trang đại diện trong bản local được phép nghiệm thu; kiểm tra tối thiểu trang chủ, sản phẩm, bài viết, danh mục, giỏ hàng và checkout. Dùng DevTools responsive mode lần lượt ở các khung 320×740, 390×844, 768×1024 và 1365×900. Tại mỗi khung, lưu ảnh chụp và ghi URL, kích thước, trình duyệt, commit và kết quả.
+Mở từng trang đại diện trong bản local được phép nghiệm thu; kiểm tra tối thiểu trang chủ, sản phẩm, bài viết, danh mục, giỏ hàng và checkout. Dùng DevTools responsive mode lần lượt ở các khung 320×740, 390×844, 768×1024, 1024×768, 1365×900 và 1440×900. Tại mỗi khung, lưu ảnh chụp và ghi URL, kích thước, trình duyệt, commit và kết quả.
 
 Đạt khi không có tràn ngang ngoài chủ đích, chữ/nút không chồng lấn, nội dung và ảnh không bị cắt, menu/tìm kiếm/giỏ hàng thao tác được, form vẫn đọc và gửi được, và không có lỗi console cản trở thao tác. Kiểm tra thêm khi giảm chuyển động được bật. Viewport meta trong file tĩnh chỉ là một điều kiện cơ bản; nó không thay cho kiểm tra bố cục thật.
 

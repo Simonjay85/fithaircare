@@ -17,6 +17,18 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+def reject_constant(value: str) -> None:
+    raise ValueError(f"Invalid JSON constant {value}")
+
+
+def schema_context(value: object) -> bool:
+    if isinstance(value, list):
+        return any(schema_context(item) for item in value)
+    if isinstance(value, dict):
+        return schema_context(value.get("@vocab"))
+    return isinstance(value, str) and bool(re.fullmatch(r"https?://schema[.]org/?", value, re.I))
+
+
 class SavedPageParser(HTMLParser):
     """Collect SEO-relevant elements without external HTML dependencies."""
 
@@ -208,16 +220,19 @@ def inspect_page(path: Path, spec: dict[str, object]) -> list[str]:
             errors.append(f"{label}: JSON-LD #{number} rỗng.")
             continue
         try:
-            data = json.loads(source)
+            data = json.loads(source, parse_constant=reject_constant)
         except json.JSONDecodeError as exc:
             errors.append(f"{label}: JSON-LD #{number} sai JSON tại dòng {exc.lineno}, cột {exc.colno}.")
+            continue
+        except ValueError:
+            errors.append(f"{label}: JSON-LD #{number} sai JSON do giá trị số không hợp lệ.")
             continue
         script_types: set[str] = set()
         contexts: list[object] = []
         _schema_values(data, script_types, contexts)
         if not script_types:
             errors.append(f"{label}: JSON-LD #{number} không có @type.")
-        if not any("schema.org" in json.dumps(context, ensure_ascii=False).casefold() for context in contexts):
+        if not any(schema_context(context) for context in contexts):
             errors.append(f"{label}: JSON-LD #{number} thiếu @context thuộc schema.org.")
         found_types.update(script_types)
 
@@ -230,8 +245,8 @@ def inspect_page(path: Path, spec: dict[str, object]) -> list[str]:
 
 def load_manifest(path: Path) -> tuple[dict[str, object] | None, str | None]:
     try:
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        manifest = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+    except (OSError, ValueError) as exc:
         return None, f"không đọc được manifest JSON: {exc}"
     if not isinstance(manifest, dict):
         return None, "manifest phải là đối tượng JSON."

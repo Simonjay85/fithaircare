@@ -72,6 +72,22 @@ class SeoVerificationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("không khớp manifest", result.stdout)
 
+    def test_invalid_numeric_literals(self):
+        for literal in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(literal=literal):
+                folder, manifest = self.mutable_fixtures("product.html", lambda html: html.replace('"Fixture product"', literal))
+                result = self.run_check(folder, manifest)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("sai JSON", result.stdout)
+
+    def test_unrelated_context_hosts(self):
+        for url in ("https://schema.org.example.invalid", "https://example.invalid/schema.org", "https://schema.org@invalid.net"):
+            with self.subTest(url=url):
+                folder, manifest = self.mutable_fixtures("product.html", lambda html: html.replace("https://schema.org", url))
+                result = self.run_check(folder, manifest)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("thiếu @context", result.stdout)
+
     def test_malformed_json_ld_fails(self) -> None:
         html_dir, manifest = self.mutable_fixtures(
             "product.html", lambda html: html.replace('"name": "Fixture product"', '"name": ', 1)
