@@ -1,6 +1,7 @@
 # Checklist khắc phục khoảng trống SEO trên preview
 
-Nguồn: `/tmp/fit-run-1129/render.log` (Guest, 9 URL đều `200`, mỗi URL một H1).
+Ngày 17/12/2026, trình duyệt đã đăng nhập quản trị trên bản xem thử. Cả 9 URL trả HTTP 200 và mỗi trang có một H1. Khách chưa đăng nhập chỉ thấy trang chờ.
+
 Rank Math đang active. Preview chủ đích `noindex, nofollow` nên chưa phải lỗi trước launch; chỉ gỡ noindex ở bước mở index cuối mục này.
 
 ## Kết quả đo hiện tại
@@ -47,9 +48,9 @@ Tổng: 9/9 thiếu meta description và JSON-LD; 2/9 thiếu canonical (`/cua-h
 ## 5. Trình tự trước launch
 
 1. Sửa mục 3 (canonical shop/journal), rồi mục 1 và 2; sau đó mục 4 để loại trùng lặp do sửa chữa gây ra.
-2. Render lại cả 9 URL ở vai trò Guest, lưu HTML tại thời điểm đo và tạo manifest với canonical kỳ vọng, `indexable: false` (preview còn noindex) và `schema_types` bắt buộc từng trang.
+2. Ở bản xem thử, kiểm tra riêng trang chờ khi chưa đăng nhập. Đăng nhập để kiểm tra 9 URL, lưu HTML đã loại thông tin phiên trong vùng riêng tư và tạo manifest với canonical kỳ vọng, `indexable: false` (preview còn noindex) và `schema_types` bắt buộc từng trang.
 3. Chạy `python3 tools/qa-seo.py --html-dir <thư mục HTML> --manifest <manifest>`; đạt khi mã thoát `0`. Lưu SHA commit, môi trường, thời điểm, danh sách URL, HTML và output cùng biên bản.
-4. Giữ nguyên `noindex, nofollow` trên preview cho đến cổng launch. Chỉ khi 9/9 đạt mới chuyển sang index, rồi kiểm tra riêng `robots.txt`, sitemap, header `X-Robots-Tag` và redirect (ngoài phạm vi checker HTML).
+4. Giữ nguyên `noindex, nofollow` trên preview cho đến cổng launch. Chỉ mở bán sau duyệt. Khi gỡ trang chờ, đo lại cả 9 URL với khách chưa đăng nhập trước khi cho phép lập chỉ mục, rồi kiểm tra riêng `robots.txt`, sitemap, header `X-Robots-Tag` và redirect (ngoài phạm vi checker HTML).
 
 ## Cổng nghiệm thu (tất cả phải đạt)
 
