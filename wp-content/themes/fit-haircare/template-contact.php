@@ -16,6 +16,7 @@ get_header();
 		<article <?php post_class( 'fit-contact__article' ); ?>>
 			<header class="fit-page-heading fit-contact-hero">
 				<div class="fit-contact-hero__copy">
+					<?php fit_breadcrumbs( array( array( get_the_title(), null ) ) ); ?>
 					<h1><?php the_title(); ?></h1>
 					<p class="fit-contact-hero__lead">Cần tư vấn chọn sản phẩm, hỏi cách dùng hay hỗ trợ một đơn hàng — liên hệ FIT qua một trong các kênh dưới đây.</p>
 

@@ -27,10 +27,12 @@ $fit_is_commerce = ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout(
 		<main id="main-content" class="fit-main fit-edition fit-editorial-page">
 			<div class="fe-progress" aria-hidden="true"></div>
 			<article <?php post_class( 'fit-container' ); ?>>
-				<header class="fit-page-hero">
+				<header class="fit-page-hero<?php echo has_post_thumbnail() ? ' fit-page-hero--media' : ''; ?>">
 					<?php fit_breadcrumbs( array( array( get_the_title(), null ) ) ); ?>
-					<p class="fit-eyebrow">FIT Haircare</p>
 					<h1><?php the_title(); ?></h1>
+					<?php if ( has_post_thumbnail() ) : ?>
+						<figure class="fit-page-hero__media"><?php the_post_thumbnail( 'large' ); ?></figure>
+					<?php endif; ?>
 				</header>
 				<div class="fe-story">
 					<aside class="fe-aside"><nav aria-label="Mục lục"></nav></aside>
