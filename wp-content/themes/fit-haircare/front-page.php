@@ -94,10 +94,10 @@ $fit_faq = array(
 
 	<section class="fit-benefits" aria-label="Vì sao chọn FIT Haircare">
 		<ul class="fit-container fit-benefits__list">
-			<li><?php echo fit_icon( 'globe' ); ?><div><strong>Thương hiệu Anh Quốc</strong><span>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc.</span></div></li>
-			<li><?php echo fit_icon( 'drop' ); ?><div><strong>250 ml mỗi chai</strong><span>Dầu gội, dầu xả và serum cùng dung tích 250 ml.</span></div></li>
-			<li><?php echo fit_icon( 'leaf' ); ?><div><strong>Hai hương Gừng · Trầm</strong><span>Dầu gội và dầu xả đều có hai lựa chọn hương.</span></div></li>
-			<li><?php echo fit_icon( 'chat' ); ?><div><strong>Tư vấn trực tiếp</strong><span>Hỏi FIT qua Zalo hoặc Facebook trước khi chọn.</span></div></li>
+			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 've-fit' ) ); ?>"><strong>Thương hiệu Anh Quốc</strong><span>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
+			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_shop_url() ); ?>"><strong>250 ml mỗi chai</strong><span>Dầu gội, dầu xả và serum cùng dung tích 250 ml.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
+			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><strong>Hai hương Gừng · Trầm</strong><span>Dầu gội và dầu xả đều có hai lựa chọn hương.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
+			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>"><strong>Tư vấn trực tiếp</strong><span>Hỏi FIT qua Zalo hoặc Facebook trước khi chọn.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
 		</ul>
 	</section>
 

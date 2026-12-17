@@ -469,14 +469,28 @@ body:has(.fit-mobile-menu[open]) .fit-buybar { visibility: hidden; pointer-event
 }
 
 /* Benefits */
-.fit-benefits { background: var(--fit-paper); border-bottom: 1px solid var(--fit-line); }
-.fit-benefits__list { list-style: none; margin-block: 0; padding: clamp(24px, 3vw, 36px) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--fit-space-5); }
-.fit-benefits li { display: flex; gap: 14px; align-items: flex-start; }
-.fit-benefits li > svg { font-size: 26px; color: var(--fit-sapphire); margin-top: 2px; }
-.fit-benefits strong { display: block; font-size: var(--fit-fs-sm); font-weight: 600; color: var(--fit-ink); margin-bottom: 2px; }
-.fit-benefits span { display: block; font-size: var(--fit-fs-sm); color: var(--fit-muted); line-height: 1.5; }
-@media (max-width: 960px) { .fit-benefits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .fit-benefits__list { grid-template-columns: 1fr; gap: var(--fit-space-4); } }
+.fit-benefits { background: var(--fit-sapphire-tint); border-bottom: 1px solid var(--fit-line); }
+.fit-benefits__list { list-style: none; margin-block: 0; padding: clamp(26px, 3vw, 38px) 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fit-benefits__list li { padding: 2px clamp(18px, 2vw, 28px); }
+.fit-benefits__list li:first-child { padding-left: 0; }
+.fit-benefits__list li:not(:first-child) { border-left: 1px solid #173a6330; }
+.fit-benefits__item { position: relative; display: block; color: var(--fit-ink); text-decoration: none; }
+.fit-benefits__item:hover { text-decoration: none; }
+.fit-benefits strong { display: block; font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; letter-spacing: -.01em; color: var(--fit-ink); margin-bottom: 6px; transition: color 200ms ease; }
+.fit-benefits span { display: block; font-size: var(--fit-fs-sm); color: var(--fit-muted); line-height: 1.55; max-width: 27ch; }
+.fit-benefits__arrow { position: absolute; top: 3px; right: 0; width: 20px; height: 20px; max-width: none; color: var(--fit-sapphire); opacity: 0; transform: translateX(-4px); transition: opacity 200ms ease, transform 200ms ease; }
+.fit-benefits__item:hover strong { color: var(--fit-sapphire); }
+.fit-benefits__item:hover .fit-benefits__arrow { opacity: 1; transform: translateX(0); }
+@media (max-width: 960px) {
+	.fit-benefits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+	.fit-benefits__list li { padding-left: 0; border-left: 0; }
+	.fit-benefits__list li:nth-child(even) { border-left: 1px solid #173a6330; padding-left: clamp(18px, 2vw, 28px); }
+}
+@media (max-width: 520px) {
+	.fit-benefits__list { grid-template-columns: 1fr; row-gap: 0; }
+	.fit-benefits__list li { padding: 16px 0; border-left: 0 !important; border-top: 1px solid #173a6330; }
+	.fit-benefits__list li:first-child { border-top: 0; padding-top: 0; }
+}
 
 /* --------------------------------------------------------------------------
    Ritual cards (homepage + product page)
