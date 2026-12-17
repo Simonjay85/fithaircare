@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "file": "home.html",
+      "canonical": "https://fithaircare.vn/",
+      "indexable": true,
+      "schema_types": [
+        "WebSite"
+      ]
+    },
+    {
+      "file": "shop.html",
+      "canonical": "https://fithaircare.vn/cua-hang/",
+      "indexable": true,
+      "schema_types": [
+        "CollectionPage"
+      ]
+    },
+    {
+      "file": "journal.html",
+      "canonical": "https://fithaircare.vn/kien-thuc/",
+      "indexable": true,
+      "schema_types": [
+        "Blog"
+      ]
+    },
+    {
+      "file": "shampoo.html",
+      "canonical": "https://fithaircare.vn/san-pham/active-shampoo/",
+      "indexable": true,
+      "schema_types": [
+        "Product"
+      ]
+    },
+    {
+      "file": "conditioner.html",
+      "canonical": "https://fithaircare.vn/san-pham/active-conditioner/",
+      "indexable": true,
+      "schema_types": [
+        "Product"
+      ]
+    },
+    {
+      "file": "serum.html",
+      "canonical": "https://fithaircare.vn/san-pham/keep-thick/",
+      "indexable": true,
+      "schema_types": [
+        "Product"
+      ]
+    },
+    {
+      "file": "duo.html",
+      "canonical": "https://fithaircare.vn/san-pham/duo/",
+      "indexable": true,
+      "schema_types": [
+        "Product"
+      ]
+    },
+    {
+      "file": "trio.html",
+      "canonical": "https://fithaircare.vn/san-pham/trio/",
+      "indexable": true,
+      "schema_types": [
+        "Product"
+      ]
+    },
+    {
+      "file": "article.html",
+      "canonical": "https://fithaircare.vn/co-gi-trong-bo-ba-fit-haircare/",
+      "indexable": true,
+      "schema_types": [
+        "BlogPosting"
+      ]
+    }
+  ]
+}

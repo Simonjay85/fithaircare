@@ -1,0 +1,82 @@
+[
+  {
+    "page": "home",
+    "mode": "desktop",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "home",
+    "mode": "mobile",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "shop",
+    "mode": "desktop",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "shop",
+    "mode": "mobile",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "shampoo",
+    "mode": "desktop",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "shampoo",
+    "mode": "mobile",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "journal",
+    "mode": "desktop",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  },
+  {
+    "page": "journal",
+    "mode": "mobile",
+    "status": 200,
+    "errors": [],
+    "h1": 1,
+    "description": 1,
+    "canonical": 1,
+    "overflow": false
+  }
+]

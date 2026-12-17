@@ -1,0 +1,155 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "title": [
+      "FIT Haircare Việt Nam – Chăm sóc tóc cùng FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 160,
+    "canonical": [
+      "https://fithaircare.vn/"
+    ],
+    "schema_types": [
+      "WebSite"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/cua-hang/",
+    "status": 200,
+    "title": [
+      "Cửa hàng FIT Haircare | Dầu gội, dầu xả, serum và bộ chăm sóc tóc"
+    ],
+    "description": 1,
+    "desc_length": 150,
+    "canonical": [
+      "https://fithaircare.vn/cua-hang/"
+    ],
+    "schema_types": [
+      "CollectionPage"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/kien-thuc/",
+    "status": 200,
+    "title": [
+      "Kiến thức chăm sóc tóc | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 150,
+    "canonical": [
+      "https://fithaircare.vn/kien-thuc/"
+    ],
+    "schema_types": [
+      "Blog"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/san-pham/active-shampoo/",
+    "status": 200,
+    "title": [
+      "Dầu gội Active Shampoo 250 ml Gừng & Trầm | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 149,
+    "canonical": [
+      "https://fithaircare.vn/san-pham/active-shampoo/"
+    ],
+    "schema_types": [
+      "Product"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/san-pham/active-conditioner/",
+    "status": 200,
+    "title": [
+      "Dầu xả Active Conditioner 250 ml Gừng & Trầm | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 149,
+    "canonical": [
+      "https://fithaircare.vn/san-pham/active-conditioner/"
+    ],
+    "schema_types": [
+      "Product"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/san-pham/keep-thick/",
+    "status": 200,
+    "title": [
+      "Serum Keep-Thick 250 ml – Bước 3 chăm sóc tóc | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 146,
+    "canonical": [
+      "https://fithaircare.vn/san-pham/keep-thick/"
+    ],
+    "schema_types": [
+      "Product"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/san-pham/duo/",
+    "status": 200,
+    "title": [
+      "Bộ gội & xả Active 250 ml Gừng hoặc Trầm | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 137,
+    "canonical": [
+      "https://fithaircare.vn/san-pham/duo/"
+    ],
+    "schema_types": [
+      "Product"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/san-pham/trio/",
+    "status": 200,
+    "title": [
+      "Bộ ba FIT Haircare 250 ml: gội, xả & serum | FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 147,
+    "canonical": [
+      "https://fithaircare.vn/san-pham/trio/"
+    ],
+    "schema_types": [
+      "Product"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  },
+  {
+    "path": "/co-gi-trong-bo-ba-fit-haircare/",
+    "status": 200,
+    "title": [
+      "Có gì trong bộ ba FIT Haircare? – FIT Haircare Việt Nam"
+    ],
+    "description": 1,
+    "desc_length": 141,
+    "canonical": [
+      "https://fithaircare.vn/co-gi-trong-bo-ba-fit-haircare/"
+    ],
+    "schema_types": [
+      "BlogPosting"
+    ],
+    "invalid_schema": false,
+    "h1": 1
+  }
+]

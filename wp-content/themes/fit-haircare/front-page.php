@@ -19,9 +19,9 @@ foreach ( $fit_groups as $fit_key => $fit_group ) {
 $fit_hero_slides = array(
 	array(
 		'kicker' => 'BỘ SƯU TẬP FIT HAIRCARE',
-		'title'  => 'Một bộ ba',
-		'line'   => 'chăm sóc tóc',
-		'body'   => 'Dầu gội, dầu xả và serum Keep-Thick trong cùng một quy trình.',
+		'title'  => 'Chăm sóc tóc',
+		'line'   => 'cùng FIT Haircare',
+		'body'   => 'Thương hiệu Anh Quốc với ba bước: dầu gội, dầu xả và serum Keep-Thick. Chọn từng chai hoặc bộ sản phẩm theo thói quen của bạn.',
 		'action' => 'Khám phá bộ ba',
 		'url'    => fit_group_product_url( 'trio' ),
 		'scene'  => 'tide.webp',

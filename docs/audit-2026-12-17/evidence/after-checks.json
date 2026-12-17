@@ -1,0 +1,50 @@
+[
+  {
+    "h1": "Chăm sóc tóc\ncùng FIT Haircare",
+    "overflow": false,
+    "page": "home",
+    "mode": "desktop",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "h1": "Chăm sóc tóc\ncùng FIT Haircare",
+    "overflow": false,
+    "page": "home",
+    "mode": "mobile",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "h1": "Dầu gội Active Shampoo",
+    "overflow": false,
+    "page": "shampoo",
+    "mode": "desktop",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "h1": "Dầu gội Active Shampoo",
+    "overflow": false,
+    "page": "shampoo",
+    "mode": "mobile",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "h1": "Serum Keep-Thick",
+    "overflow": false,
+    "page": "serum",
+    "mode": "desktop",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "h1": "Serum Keep-Thick",
+    "overflow": false,
+    "page": "serum",
+    "mode": "mobile",
+    "status": 200,
+    "errors": []
+  }
+]

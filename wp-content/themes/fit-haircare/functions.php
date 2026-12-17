@@ -17,6 +17,7 @@ require_once FIT_HAIRCARE_DIR . 'inc/catalog.php';
 require_once FIT_HAIRCARE_DIR . 'inc/cart.php';
 require_once FIT_HAIRCARE_DIR . 'inc/template-tags.php';
 require_once FIT_HAIRCARE_DIR . 'inc/woocommerce.php';
+require_once FIT_HAIRCARE_DIR . 'inc/seo-fallback.php';
 
 function fit_haircare_setup() {
 	load_theme_textdomain( 'fit-haircare', FIT_HAIRCARE_DIR . 'languages' );
@@ -172,10 +173,11 @@ function fit_icon( $name ) {
 
 function fit_primary_nav_fallback() {
 	$links = array(
-		'Sản phẩm' => fit_shop_url(),
+		'Cửa hàng' => fit_shop_url(),
 		'Gừng & Trầm' => fit_page_url( 'so-sanh' ),
 		'Kiến thức' => fit_page_url( 'kien-thuc' ),
-		'Về FIT' => fit_page_url( 've-fit' ),
+		'Giới thiệu' => fit_page_url( 've-fit' ),
+		'Liên hệ' => fit_page_url( 'lien-he' ),
 	);
 	$current = untrailingslashit( home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) ) );
 	echo '<ul class="fit-nav__list">';

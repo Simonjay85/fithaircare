@@ -109,8 +109,28 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<details>
 						<summary>Thành phần <?php echo fit_icon( 'plus' ); ?></summary>
-						<p>Đối chiếu danh sách thành phần (Ingredients) trên đúng chai và phiên bản bạn chọn. <a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm</a></p>
+						<p>Để kiểm tra một thành phần cụ thể, hãy đối chiếu danh sách INCI trên đúng chai và phiên bản đang bán hoặc liên hệ FIT trước khi mua. <a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm</a></p>
 					</details>
+<details open>
+<summary>Chọn sản phẩm theo bước chăm sóc tóc <?php echo fit_icon( 'plus' ); ?></summary>
+<?php if ( 'serum' === $key ) : ?>
+<p>Keep-Thick là bước serum riêng, dùng sau dầu gội và dầu xả. Sản phẩm không thay thế hai bước đó. Đọc hướng dẫn trên nhãn để xác định cách thoa, lượng dùng và tần suất.</p>
+<?php elseif ( 'shampoo' === $key ) : ?>
+<p>Active Shampoo là bước làm sạch. Bạn có thể mua riêng chai 250 ml khi cần thay dầu gội, hoặc chọn bộ đôi nếu cần cả dầu xả.</p>
+<?php elseif ( 'conditioner' === $key ) : ?>
+<p>Active Conditioner là bước dưỡng sau khi gội. Đọc hướng dẫn trên nhãn để xác định vị trí thoa và cách xả; chọn hương theo sở thích.</p>
+<?php else : ?>
+<p>Mỗi chai trong bộ có dung tích 250 ml. Chọn bộ nếu bạn dự định dùng tất cả các bước đi kèm; nếu chỉ cần thay một sản phẩm, hãy <a href="<?php echo esc_url( fit_shop_url() ); ?>">xem các chai bán riêng</a>.</p>
+<?php endif; ?>
+</details>
+<details>
+<summary>Hỗ trợ trước khi đặt hàng <?php echo fit_icon( 'plus' ); ?></summary>
+<p>Kiểm tra hương, dung tích và giá trước khi thêm vào giỏ. Nếu cần hỏi về giao hàng, đổi trả hoặc cách dùng, <a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">liên hệ FIT</a>.</p>
+<?php $fit_pdp_policies = fit_policy_links(); ?>
+<?php if ( $fit_pdp_policies ) : ?>
+<ul><?php foreach ( $fit_pdp_policies as $fit_policy_url => $fit_policy_title ) : ?><li><a href="<?php echo esc_url( $fit_policy_url ); ?>"><?php echo esc_html( $fit_policy_title ); ?></a></li><?php endforeach; ?></ul>
+<?php endif; ?>
+</details>
 				</div>
 			</section>
 		</article>
