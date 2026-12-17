@@ -272,6 +272,24 @@ with larger labels. Ritual, shop-card and PDP images use
 crop; QA scripts scroll through the page and await `img.decode()` before
 every screenshot. Evidence: `tests/fit365-home/evidence/v2-*.png`.
 
+Visual round 2 (2026-12-18, on `9f4cd7a` review): the mobile hero gradient
+now lives on the full-bleed cover dim layer (no constrained-container
+rectangle edge), the campaign crop is repositioned (66%) so the model's face
+sits in the lower-right photo zone with the larger bottle grounded on the
+rocks at lower-left, and desktop composition is unchanged. The homepage
+`fit/products` instance now carries `{"limit":3}` so the shelf shows the
+three featured singles (Keep-Thick, shampoo, conditioner) like the
+reference; duo/trio combos remain on the shop archive and in quiz outcomes.
+Quiz scalp illustrations were redrawn as restrained monochrome top views
+(deep-green hair masses with fine texture strokes, sparse strokes for the
+diffuse case). QA note: `img.decode()` in the settle helper is raced against
+an 8s timeout — unbounded decode hangs the capture on this runtime.
+Re-verified sequentially in the foreground on the final code: guest QA,
+candidate QA, editor QA and homepage QA all PASS with 0 failures (quiz
+links now resolve to `/product/duo/`, `/product/keep-thick/`,
+`/product/trio/`). Evidence: `tests/fit365-home/evidence/v3-*.png` plus
+refreshed `guest-*.png`.
+
 ## Actual gaps
 
 - Staging still needs one pass for: custom-logo upload behaviour (parts use
