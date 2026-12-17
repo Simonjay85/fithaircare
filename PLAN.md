@@ -8,6 +8,8 @@ Cửa hàng [FITHaircare.vn](https://fithaircare.vn/) đang chạy trên VPS ở
 
 Tài liệu này cập nhật các quyết định sau bản gốc. Website đã chuyển từ phương án local sang VPS qua aaPanel. Mã nguồn cửa hàng được quản lý tại repo riêng tư này. FITSkincare.vn giữ nguyên. Phần dashboard được phát triển trong dự án MotoHub. Phê duyệt hiện có chỉ áp dụng cho phạm vi xem thử và phát hành có giới hạn.
 
+Giao diện tuân thủ mục 5 của bản gốc: Playfair Display cho tiêu đề, Be Vietnam Pro cho nội dung, tông xanh sapphire đậm – bạc – trắng ngà. Ảnh sản phẩm dùng ảnh riêng từng mã (không cắt từ ảnh ghép), banner combo không dùng nền xanh dương điện. Bản đang chạy trên VPS trước đây lệch với repo; các đợt phát hành sau phải deploy từ mã nguồn trong repo và đối chiếu lại trên live.
+
 ## Việc cần ưu tiên
 
 1. Hai bên xác nhận quyền truy cập, người phụ trách, mốc tiếp quản từng kênh và bảng giá. Lưu chứng từ ở MotoHub.
