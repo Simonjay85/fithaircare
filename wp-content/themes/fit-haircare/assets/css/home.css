@@ -33,6 +33,16 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff; }
 
 .fit-home-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+/* Scoped compatibility with the live header part: the production template
+   part (customised in Site Editor) also carries WooCommerce
+   customer-account/mini-cart blocks, duplicating the theme's own
+   account/cart icon links above and squeezing the nav. The theme links
+   own the cart-drawer contract, so hide the Woo duplicates inside this
+   header only; the blocks remain untouched outside it. */
+.fit-home-header .wp-block-woocommerce-customer-account,
+.fit-home-header .wp-block-woocommerce-mini-cart { display: none !important; }
+.fit-home-header__inner > * { min-width: 0; }
+.fit-home-header .wp-block-navigation { min-width: 0; }
 /* Core search (button-only + icon) expands/collapses itself via the
    Interactivity API (.wp-block-search__searchfield-hidden). Theme CSS only
    sizes the visible input; core handles the hidden state and keyboard. */

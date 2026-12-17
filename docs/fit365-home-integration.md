@@ -308,6 +308,44 @@ containing the theme zip, `SHA256SUMS.txt` and `ROLLBACK.md`; rebuild with
 `git ls-files wp-content/themes/fit-haircare | grep -vE '/tests/|tests/fit365-home'`
 piped to `zip`, then `shasum -a 256` the archive.
 
+## Live compatibility: fit-gutenberg + fit-commerce (post-merge review)
+
+The merged release was rolled back on production after the live homepage
+showed duplicated account/cart icons, a squeezed/wrapped nav and a
+`TypeError` from the fit-gutenberg plugin at
+`/wp-content/plugins/fit-gutenberg/dna/fit-dna.js:2:67`. Baseline
+comparison: fit-gutenberg and fit-dna.js predate this PR; on the baseline
+classic homepage (`7437a5e`) the plugin script finds no `[data-fit-quiz]`
+root and stays idle, so the crash is a candidate-introduced collision, not
+a pre-existing plugin fault. Root causes and scoped theme fixes:
+
+1. Quiz attribute collision (FIXED): fit-dna.js binds every `[data-fit-quiz]`
+   root and expects its own `.fit-dna-quiz-app` markup
+   (`quiz.querySelector('.fit-dna-quiz-app')` → null → throw). The theme
+   quiz root attribute is renamed to `data-fitx-quiz` (render + module JS
+   init selector + browser-test). Plugin kept intact; its DNA quiz still
+   works where used (verified on the plugin homepage template with the
+   `[fit_dna_quiz]` shortcode: 3 steps → result, no page errors).
+2. Duplicate header icons (FIXED): the production header template part
+   (customised in Site Editor; the repo part has no Woo blocks) also
+   carries `woocommerce/customer-account` and `woocommerce/mini-cart`
+   blocks, duplicating the theme's account/cart links and squeezing the
+   nav at mobile widths. Scoped CSS in `home.css` hides those two blocks
+   inside `.fit-home-header` only (theme links own the cart-drawer
+   contract); outside the header they are untouched, and the rule is a
+   no-op if the part is later cleaned in the editor.
+3. Runtime note (no theme change): with fit-commerce active as live, its
+   component-stock validation returns 0 available for products not
+   managing stock, so the disposable seed now enables managed stock
+   (qty 50) on seed products; production catalog stock is managed by
+   fit-commerce itself. Guest drawer qty+/−/remove verified against this
+   validation (409 handled gracefully with a stock notice).
+
+Re-verified with both plugins enabled (production copies mounted into the
+disposable runtime, header part carrying the Woo blocks): guest QA,
+candidate QA, editor QA, homepage QA and quiz-outcomes all PASS with no
+console errors; screenshots `evidence/live-compat-*.png`.
+
 ## Actual gaps
 
 - Staging still needs one pass for: custom-logo upload behaviour (parts use

@@ -26,7 +26,7 @@ $fitx_head_crown = '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="fal
 $fitx_head_all = '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><ellipse cx="60" cy="62" rx="42" ry="47" fill="#EEF3F1" stroke="#002D23" stroke-width="2"/><g stroke="#1E4036" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M34 34q4 8 2 16M52 26q2 9 0 17M72 27q3 8 1 16M88 38q3 7 1 14M27 58q8 3 15 1M40 74q7 4 14 2M64 72q7-1 12-6M78 56q8 1 14-3M50 48q5 3 10 1M44 92q6 3 12 1M70 90q5 1 10-2"/></g><g stroke="#5B7A72" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".8"><path d="M60 38q1 7 0 13M36 52q6 2 11 0M82 74q5 3 10 2"/></g></svg>';
 $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
 ?>
-<section class="fitx fitx-quiz wp-block-fit-hair-quiz" data-fit-quiz aria-labelledby="<?php echo esc_attr( $fitx_uid ); ?>-title">
+<section class="fitx fitx-quiz wp-block-fit-hair-quiz" data-fitx-quiz aria-labelledby="<?php echo esc_attr( $fitx_uid ); ?>-title">
 	<div class="fitx-quiz__grid">
 		<div class="fitx-quiz__aside">
 			<div class="fitx-quiz__aside-copy">
