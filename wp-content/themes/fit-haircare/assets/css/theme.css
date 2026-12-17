@@ -934,8 +934,8 @@ p.stars a:hover ~ a::before, p.stars.selected a.active ~ a::before { color: var(
 .woocommerce-cart .fit-commerce-page__body > .woocommerce > .return-to-shop { grid-column: 1 / -1; }
 .woocommerce-cart-form { min-width: 0; }
 .woocommerce-cart table.cart th.product-remove, .woocommerce-cart table.cart td.product-remove { width: 36px; padding-inline: 0; }
-.woocommerce-cart table.cart th.product-thumbnail, .woocommerce-cart table.cart td.product-thumbnail { width: 96px; }
-.woocommerce-cart table.cart td.product-thumbnail a { display: block; width: 80px; aspect-ratio: 1; border-radius: var(--fit-radius-sm); overflow: hidden; background: var(--fit-frame); }
+.woocommerce-cart table.cart th.product-thumbnail, .woocommerce-cart table.cart td.product-thumbnail { width: 72px; }
+.woocommerce-cart table.cart td.product-thumbnail a { display: block; width: 60px; aspect-ratio: 1; border-radius: var(--fit-radius-sm); overflow: hidden; background: var(--fit-frame); }
 .woocommerce-cart table.cart td.product-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
 .woocommerce-cart table.cart td.product-name a { font-family: var(--fit-display); font-size: 1.15rem; color: var(--fit-ink); text-decoration: none; }
 .woocommerce-cart table.cart td.product-name a:hover { color: var(--fit-sapphire); }
@@ -950,7 +950,7 @@ p.stars a:hover ~ a::before, p.stars.selected a.active ~ a::before { color: var(
 .woocommerce a.remove:hover { background: #f6e7e5; color: var(--fit-danger) !important; }
 .woocommerce-cart table.cart td.actions { padding: var(--fit-space-5) 0 0; border-bottom: 0; }
 .woocommerce-cart table.cart td.actions::after { content: ""; display: table; clear: both; }
-.woocommerce-cart table.cart td.product-name { min-width: 160px; }
+.woocommerce-cart table.cart td.product-name { min-width: 120px; }
 .woocommerce-cart table.cart td.actions .coupon { display: flex; gap: 8px; width: min(100%, 440px); float: left; }
 .woocommerce-cart table.cart td.actions .coupon .input-text { flex: 1; width: auto; min-width: 0; min-height: 44px; margin: 0; }
 .woocommerce-cart table.cart td.actions .coupon .button { min-height: 44px; }
@@ -1019,8 +1019,11 @@ form.woocommerce-checkout #order_review { grid-column: 2; grid-row: 2; }
 .woocommerce-MyAccount-navigation .is-active a { background: var(--fit-sapphire); border-color: var(--fit-sapphire); color: #fff; }
 .woocommerce-account .woocommerce-MyAccount-navigation, .woocommerce-account .woocommerce-MyAccount-content { float: none; width: 100%; }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
 	.woocommerce-cart .fit-commerce-page__body > .woocommerce { grid-template-columns: 1fr; gap: var(--fit-space-6); }
+	.cart_totals { position: static; }
+}
+@media (max-width: 960px) {
 	form.woocommerce-checkout { grid-template-columns: 1fr; }
 	form.woocommerce-checkout #customer_details, form.woocommerce-checkout #order_review_heading, form.woocommerce-checkout #order_review { grid-column: 1; grid-row: auto; }
 	form.woocommerce-checkout #order_review_heading { margin-top: var(--fit-space-6); }
