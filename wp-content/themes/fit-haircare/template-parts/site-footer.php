@@ -32,6 +32,5 @@
 	</div>
 	<div class="fit-container fit-site-footer__bottom">
 		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> FIT Haircare Việt Nam</p>
-		<a href="<?php echo esc_url( fit_page_url( 'chinh-sach-bao-mat' ) ); ?>">Chính sách bảo mật</a>
 	</div>
 </footer>
