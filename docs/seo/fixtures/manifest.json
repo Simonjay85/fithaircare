@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "file": "home.html",
+      "canonical": "https://fithaircare.example/",
+      "indexable": true,
+      "schema_types": ["Organization", "WebSite"]
+    },
+    {
+      "file": "product.html",
+      "canonical": "https://fithaircare.example/san-pham/fixture-product/",
+      "indexable": true,
+      "schema_types": ["Product"]
+    },
+    {
+      "file": "cart.html",
+      "canonical": "https://fithaircare.example/gio-hang/",
+      "indexable": false,
+      "schema_types": []
+    }
+  ]
+}
