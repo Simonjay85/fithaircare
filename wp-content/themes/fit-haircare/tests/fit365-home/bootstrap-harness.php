@@ -40,9 +40,9 @@ fit_harness_check( 'theme copy created', 0 === $cp_code, implode( ' ', $cp_out )
 
 if ( $with_stubs ) {
 	$stubs = array(
-		'fit-interactions' => array( 'fit/hair-quiz', 'fit/ritual', 'fit/faq' ),
-		'fit-pages'        => array(),
-		'fit-shop'         => array( 'fit/products' ),
+		'inc/fit-interactions' => array( 'fit/hair-quiz', 'fit/ritual', 'fit/faq' ),
+		'fit-pages'            => array(),
+		'fit-shop'             => array( 'fit/products' ),
 	);
 	foreach ( $stubs as $module => $blocks ) {
 		$dir = $copy . '/' . $module;

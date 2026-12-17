@@ -20,17 +20,25 @@ require_once FIT_HAIRCARE_DIR . 'inc/woocommerce.php';
 require_once FIT_HAIRCARE_DIR . 'inc/seo-fallback.php';
 
 /**
- * Optional sibling modules (fit365 workstreams). Each module ships its own
- * theme-relative bootstrap.php; missing modules are skipped silently so the
- * classic templates keep working before integration.
+ * Optional sibling modules (fit365 workstreams). Actual loader paths:
+ * - fit-interactions ships inside the theme at inc/fit-interactions/ (commit 48b81d7).
+ * - fit-pages ships at the theme root fit-pages/ (inner-page templates/patterns).
+ * - fit-shop ships at the theme root fit-shop/ (fit/products block + commerce).
+ * Missing modules are skipped silently so classic templates keep working.
  */
-foreach ( array( 'fit-interactions', 'fit-pages', 'fit-shop' ) as $fit_module ) {
-	$fit_bootstrap = FIT_HAIRCARE_DIR . $fit_module . '/bootstrap.php';
+foreach (
+	array(
+		'inc/fit-interactions/bootstrap.php',
+		'fit-pages/bootstrap.php',
+		'fit-shop/bootstrap.php',
+	) as $fit_module_bootstrap
+) {
+	$fit_bootstrap = FIT_HAIRCARE_DIR . $fit_module_bootstrap;
 	if ( file_exists( $fit_bootstrap ) ) {
 		require_once $fit_bootstrap;
 	}
 }
-unset( $fit_module, $fit_bootstrap );
+unset( $fit_module_bootstrap, $fit_bootstrap );
 
 function fit_haircare_setup() {
 	load_theme_textdomain( 'fit-haircare', FIT_HAIRCARE_DIR . 'languages' );
@@ -286,6 +294,69 @@ function fit_haircare_register_pattern_category() {
 	}
 }
 add_action( 'init', 'fit_haircare_register_pattern_category' );
+
+/**
+ * Register homepage patterns explicitly so template pattern references
+ * (fit-haircare/home-hero, fit-haircare/home-follicle) always resolve.
+ * Pattern files return their block markup string (URLs via theme files).
+ */
+function fit_haircare_register_home_patterns() {
+	if ( ! function_exists( 'register_block_pattern' ) ) {
+		return;
+	}
+	$patterns = array(
+		'fit-haircare/home-hero'     => array(
+			'title'       => 'FIT — Hero trang chủ',
+			'description' => 'Hero toàn chiều rộng cho trang chủ — ảnh chiến dịch, tiêu đề và CTA tới liệu trình.',
+			'file'        => 'patterns/fit-home-hero.php',
+		),
+		'fit-haircare/home-follicle' => array(
+			'title'       => 'FIT — Hiểu về nang tóc',
+			'description' => 'Khối kiến thức nang tóc nền băng sáng, nằm giữa trắc nghiệm và quy trình.',
+			'file'        => 'patterns/fit-home-follicle.php',
+		),
+	);
+	foreach ( $patterns as $slug => $pattern ) {
+		$content = include FIT_HAIRCARE_DIR . $pattern['file'];
+		if ( ! is_string( $content ) || '' === $content ) {
+			continue;
+		}
+		register_block_pattern(
+			$slug,
+			array(
+				'title'       => $pattern['title'],
+				'description' => $pattern['description'],
+				'content'     => $content,
+				'categories'  => array( 'fit-home' ),
+				'blockTypes'  => array( 'core/post-content' ),
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_haircare_register_home_patterns' );
+
+/**
+ * Block bindings source for shared contact details (single source of truth:
+ * fit_contact_details() in inc/template-tags.php). Used by parts/footer.html
+ * so phone/Zalo/social values never duplicate as literals that can drift.
+ */
+function fit_haircare_register_contact_bindings() {
+	if ( ! function_exists( 'register_block_bindings_source' ) ) {
+		return;
+	}
+	register_block_bindings_source(
+		'fit/contact-details',
+		array(
+			'label'             => 'Liên hệ FIT',
+			'get_value_callback' => function ( $source_args ) {
+				$key      = isset( $source_args['key'] ) ? (string) $source_args['key'] : '';
+				$contacts = fit_contact_details();
+				return isset( $contacts[ $key ] ) ? $contacts[ $key ] : '';
+			},
+		)
+	);
+}
+add_action( 'init', 'fit_haircare_register_contact_bindings' );
 
 /** Back-to-top button shown after scrolling (behaviour in assets/js/theme.js). */
 function fit_back_to_top_button() {

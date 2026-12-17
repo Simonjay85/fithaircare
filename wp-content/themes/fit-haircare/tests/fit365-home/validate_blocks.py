@@ -81,9 +81,14 @@ check("no hardcoded VND prices in lead files", not offenders, ", ".join(offender
 
 # Guarded module requires in functions.php
 functions = (THEME / "functions.php").read_text(encoding="utf-8")
-for module in ["fit-interactions", "fit-pages", "fit-shop"]:
-    needle = f"'{module}'" in functions and "bootstrap.php" in functions and "file_exists" in functions
-    check(f"guarded require: {module}/bootstrap.php", needle)
+for module_path in ["inc/fit-interactions/bootstrap.php", "fit-pages/bootstrap.php", "fit-shop/bootstrap.php"]:
+    needle = f"'{module_path}'" in functions and "file_exists" in functions
+    check(f"guarded require: {module_path}", needle)
+check("patterns registered explicitly", "register_block_pattern(" in functions and "fit-haircare/home-hero" in functions)
+check("contact bindings source registered", "register_block_bindings_source" in functions and "fit/contact-details" in functions)
+header_part = (THEME / "parts/header.html").read_text(encoding="utf-8")
+check("header cart contract (data-fit-open-cart + count)", 'data-fit-open-cart' in header_part and 'fit-cart-count' in header_part)
+check("footer contacts bound dynamically", 'fit/contact-details' in (THEME / "parts/footer.html").read_text(encoding="utf-8"))
 check("home.css enqueued on front page", "fit-haircare-home" in functions and "assets/css/home.css" in functions)
 check("pattern category registered", "register_block_pattern_category" in functions and "'fit-home'" in functions)
 check("classic header account link", "fit_account_url()" in (THEME / "template-parts/site-header.php").read_text(encoding="utf-8"))

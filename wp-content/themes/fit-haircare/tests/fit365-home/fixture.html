@@ -61,13 +61,13 @@
       </ul>
     </nav>
     <div class="fit-home-actions">
-      <form class="wp-block-search" role="search" method="get" action="/" style="display:flex; align-items:stretch">
+      <form class="wp-block-search fit-home-search" role="search" method="get" action="/" style="display:flex; align-items:stretch; width:190px">
         <label class="wp-block-search__label" for="fixture-search">Tìm kiếm</label>
         <input id="fixture-search" class="wp-block-search__input" type="search" name="s" placeholder="Dầu gội, dầu xả, serum…">
         <button class="wp-block-search__button" type="submit">Tìm</button>
       </form>
-      <p class="fit-home-account"><a href="/tai-khoan/" aria-label="Tài khoản của bạn">Tài khoản</a></p>
-      <p class="fit-home-cart"><a href="/gio-hang/" aria-label="Giỏ hàng">Giỏ hàng</a></p>
+      <p class="fit-home-account"><a href="/tai-khoan/" aria-label="Tài khoản của bạn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="screen-reader-text">Tài khoản</span></a></p>
+      <p class="fit-home-cart"><a href="/gio-hang/" data-fit-open-cart aria-controls="fit-cart-dialog" aria-haspopup="dialog" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="fit-cart-count" aria-label="Có 0 sản phẩm trong giỏ" aria-live="polite" aria-atomic="true" hidden>0</span><span class="screen-reader-text">Giỏ hàng</span></a></p>
     </div>
   </div>
 </header>
@@ -211,6 +211,8 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   toggle.addEventListener('click', function () { setOpen(!list.classList.contains('is-open')); });
+  // Core search expand/collapse is handled by WP Interactivity API in real WP;
+  // the static fixture keeps the input visible, so no toggle emulation needed.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && list.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
   });
