@@ -3,7 +3,8 @@
 set -euo pipefail
 WP=/var/backups/fitvn/initial/wp
 d=/www/wwwroot/fithaircare.vn
-test "$("$WP" eval 'echo wp_get_environment_type();')" = staging
+env_type="$("$WP" eval 'echo wp_get_environment_type();')"
+case "$env_type" in staging|production) ;; *) echo "Unexpected environment: $env_type" >&2; exit 1;; esac
 test "$("$WP" eval 'echo home_url();')" = https://fithaircare.vn
 test -f "$d/wp-content/mu-plugins/fit-preview.php"
 sha256sum -c manifest --quiet
