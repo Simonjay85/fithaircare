@@ -44,6 +44,9 @@ while ( have_posts() ) :
 	$variable = $product->is_type( 'variable' );
 	$saving   = fit_product_saving_text( $product );
 	$in_stock = $product->is_in_stock();
+	$detail   = fit_product_detail_data( $key );
+	$ship     = fit_shipping_summary();
+	$short_desc = $product->get_short_description() ?: ( $detail['short'] ?: $product->get_description() );
 	?>
 	<div class="fit-container">
 		<?php fit_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( fit_product_category_label( $product, $key ), null ) ) ); ?>
@@ -68,7 +71,7 @@ while ( have_posts() ) :
 					<?php echo wp_kses_post( $product->get_price_html() ); ?>
 					<?php if ( $saving ) : ?><span class="fit-badge"><?php echo esc_html( $saving ); ?></span><?php endif; ?>
 				</div>
-				<div class="fe-desc"><?php echo wp_kses_post( wpautop( $product->get_short_description() ?: $product->get_description() ) ); ?></div>
+				<div class="fe-desc"><?php echo wp_kses_post( wpautop( $short_desc ) ); ?></div>
 
 				<?php if ( $variable ) : ?>
 					<div class="fe-choices" hidden>
@@ -86,20 +89,21 @@ while ( have_posts() ) :
 
 				<ul class="fe-assurance">
 					<li><?php echo fit_icon( 'drop' ); ?><span><?php echo esc_html( count( $keys ) > 1 ? count( $keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml' ); ?></span></li>
-					<li><?php echo fit_icon( 'globe' ); ?><span>Thương hiệu FIT đến từ Anh Quốc</span></li>
+					<li><?php echo fit_icon( 'globe' ); ?><span>Sản xuất tại Vương quốc Anh</span></li>
 					<li><?php echo fit_icon( 'chat' ); ?><span>Tư vấn: <a href="<?php echo esc_url( $fit_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_contact['phone'] ); ?></a> (Zalo)</span></li>
+					<li><?php echo fit_icon( 'box' ); ?><span>Giao hàng toàn quốc · Phí ship <?php echo esc_html( wp_strip_all_tags( wc_price( $ship['fee'] ) ) ); ?>, miễn phí đơn từ <?php echo esc_html( wp_strip_all_tags( wc_price( $ship['free_over'] ) ) ); ?></span></li>
 				</ul>
+				<p class="fe-importer">Nhập khẩu &amp; phân phối độc quyền tại Việt Nam bởi <strong>Công ty Genstone Beauty</strong>.</p>
 
 				<div class="fit-accordion fe-details">
 					<details open>
 						<summary><?php echo count( $keys ) > 1 ? 'Các sản phẩm trong bộ' : 'Dung tích và cách dùng'; ?> <?php echo fit_icon( 'plus' ); ?></summary>
-						<?php if ( count( $keys ) > 1 ) : ?>
+						<?php foreach ( $detail['usage'] as $usage_group ) : ?>
+							<p><strong><?php echo esc_html( $usage_group['title'] ); ?> · 250 ml</strong></p>
 							<ol class="fe-steps">
-								<?php foreach ( $keys as $part ) : ?><li><strong><?php echo esc_html( $steps[ $part ]['name'] ); ?> · 250 ml</strong> <?php echo esc_html( $steps[ $part ]['text'] ); ?></li><?php endforeach; ?>
+								<?php foreach ( $usage_group['steps'] as $usage_step ) : ?><li><?php echo esc_html( $usage_step ); ?></li><?php endforeach; ?>
 							</ol>
-						<?php else : ?>
-							<?php foreach ( $keys as $part ) : ?><p><?php echo esc_html( $steps[ $part ]['name'] ); ?> · 250 ml — <?php echo esc_html( $steps[ $part ]['text'] ); ?></p><?php endforeach; ?>
-						<?php endif; ?>
+						<?php endforeach; ?>
 					</details>
 					<?php if ( $variable ) : ?>
 						<details>
@@ -109,7 +113,11 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<details>
 						<summary>Thành phần <?php echo fit_icon( 'plus' ); ?></summary>
-						<p>Để kiểm tra một thành phần cụ thể, hãy đối chiếu danh sách INCI trên đúng chai và phiên bản đang bán hoặc liên hệ FIT trước khi mua. <a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm</a></p>
+						<?php foreach ( $detail['inci'] as $inci_group ) : ?>
+							<?php if ( count( $detail['inci'] ) > 1 ) : ?><p><strong><?php echo esc_html( $inci_group['title'] ); ?></strong></p><?php endif; ?>
+							<p class="fe-inci"><?php echo esc_html( $inci_group['text'] ); ?></p>
+						<?php endforeach; ?>
+						<p>Dòng hương tương ứng (Gừng hoặc Trầm) trên nhãn chai sẽ thay phần hương trong danh sách trên. Để kiểm tra một thành phần cụ thể, hãy đối chiếu INCI trên đúng chai bạn nhận hoặc liên hệ FIT trước khi mua. <a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm</a></p>
 					</details>
 <details open>
 <summary>Chọn sản phẩm theo bước chăm sóc tóc <?php echo fit_icon( 'plus' ); ?></summary>
@@ -123,6 +131,17 @@ while ( have_posts() ) :
 <p>Mỗi chai trong bộ có dung tích 250 ml. Chọn bộ nếu bạn dự định dùng tất cả các bước đi kèm; nếu chỉ cần thay một sản phẩm, hãy <a href="<?php echo esc_url( fit_shop_url() ); ?>">xem các chai bán riêng</a>.</p>
 <?php endif; ?>
 </details>
+					<details>
+						<summary>Câu hỏi thường gặp <?php echo fit_icon( 'plus' ); ?></summary>
+						<p><?php echo esc_html( $detail['faq'] ); ?></p>
+						<?php if ( 'shampoo' === $key || 'conditioner' === $key ) : ?>
+							<p>Mua cả bộ đôi tiết kiệm hơn mua lẻ hai chai: <a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Active Shampoo + Active Conditioner</a>. Bộ ba gồm thêm serum Keep-Thick: <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a>.</p>
+						<?php elseif ( 'serum' === $key ) : ?>
+							<p>Serum là bước thứ ba sau dầu gội và dầu xả. <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a> gồm đủ 3 bước với giá tiết kiệm hơn mua lẻ từng chai.</p>
+						<?php elseif ( 'duo' === $key ) : ?>
+							<p>Muốn bổ sung serum da đầu sau bước gội xả? <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a> gồm thêm Keep-Thick với giá tiết kiệm hơn mua lẻ từng chai.</p>
+						<?php endif; ?>
+					</details>
 <details>
 <summary>Hỗ trợ trước khi đặt hàng <?php echo fit_icon( 'plus' ); ?></summary>
 <p>Kiểm tra hương, dung tích và giá trước khi thêm vào giỏ. Nếu cần hỏi về giao hàng, đổi trả hoặc cách dùng, <a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">liên hệ FIT</a>.</p>
@@ -141,6 +160,88 @@ while ( have_posts() ) :
 			<?php woocommerce_output_product_data_tabs(); ?>
 		</div>
 	</section>
+
+	<section class="fit-section fit-section--tint fe-science" aria-labelledby="fit-science-title">
+		<div class="fit-container">
+			<header class="fit-section-heading fit-section-heading--split">
+				<div>
+					<p class="fit-eyebrow">Khoa học đằng sau sản phẩm</p>
+					<h2 id="fit-science-title">Công nghệ <em>OXY-FIT-10</em></h2>
+				</div>
+			</header>
+			<p class="fe-science__lead">Mọi sản phẩm FIT đều chứa OXY-FIT-10 — hệ thống cung cấp oxy độc quyền của hãng, hỗ trợ tăng sản sinh ATP (năng lượng tế bào), cải thiện độ ẩm cho da đầu và thúc đẩy sản sinh collagen. Đây là nền tảng của toàn bộ dòng sản phẩm chăm sóc tóc và da đầu FIT.</p>
+			<?php foreach ( $detail['blocks'] as $block ) : ?>
+			<div class="fe-science__block">
+				<h3><?php echo esc_html( $block['title'] ); ?></h3>
+				<p><?php echo esc_html( $block['text'] ); ?></p>
+				<?php if ( ! empty( $block['stats'] ) ) : ?>
+				<div class="fe-stats">
+					<?php foreach ( $block['stats'] as $stat ) : ?>
+					<div class="fe-stat"><span class="fe-stat__value"><?php echo esc_html( $stat[0] ); ?></span><span class="fe-stat__label"><?php echo esc_html( $stat[1] ); ?></span></div>
+					<?php endforeach; ?>
+				</div>
+				<?php endif; ?>
+				<?php if ( ! empty( $block['source'] ) ) : ?><p class="fe-science__source"><?php echo esc_html( $block['source'] ); ?></p><?php endif; ?>
+			</div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+
+	<section class="fit-section fe-actives" aria-labelledby="fit-actives-title">
+		<div class="fit-container">
+			<header class="fit-section-heading fit-section-heading--split">
+				<div>
+					<p class="fit-eyebrow">Thành phần nổi bật</p>
+					<h2 id="fit-actives-title">Hoạt chất <em>chính</em></h2>
+				</div>
+				<a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
+			</header>
+			<?php foreach ( $detail['actives'] as $actives_group ) : ?>
+			<div class="fe-actives__group">
+				<?php if ( count( $detail['actives'] ) > 1 ) : ?><h3><?php echo esc_html( $actives_group['title'] ); ?></h3><?php endif; ?>
+				<dl class="fe-active-list">
+					<?php foreach ( $actives_group['items'] as $active ) : ?>
+					<div class="fe-active-row"><dt><?php echo esc_html( $active[0] ); ?></dt><dd><?php echo esc_html( $active[1] ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			</div>
+			<?php endforeach; ?>
+			<p class="fe-actives__note">Danh sách INCI đầy đủ của từng chai nằm ở mục “Thành phần” trong phần mua hàng phía trên. Sản phẩm FIT không chứa chất bảo quản mạnh, paraben hay SLS.</p>
+		</div>
+	</section>
+
+	<?php if ( $variable ) : ?>
+	<section class="fit-section fit-section--tint fe-scentband" aria-labelledby="fit-scent-title">
+		<div class="fit-container">
+			<header class="fit-section-heading fit-section-heading--split">
+				<div>
+					<p class="fit-eyebrow">Gừng · Trầm</p>
+					<h2 id="fit-scent-title">Chọn <em>hương</em> cho mình</h2>
+				</div>
+				<a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai hương <?php echo fit_icon( 'arrow' ); ?></a>
+			</header>
+			<div class="fe-scent-grid">
+				<?php
+				$fit_scent_cards = array(
+					'ginger'  => array( 'Gừng · Ginger', 'Hương gừng cay nhẹ, tươi ấm và sống động.', 'aroma-ginger.webp' ),
+					'oudwood' => array( 'Trầm · Oudwood', 'Hương gỗ trầm ấm, trầm lắng và sang trọng.', 'aroma-oudwood.webp' ),
+				);
+				foreach ( $fit_scent_cards as $fit_scent_slug => $fit_scent ) :
+					?>
+				<article class="fe-scent-card" data-fit-scent-card="<?php echo esc_attr( $fit_scent_slug ); ?>">
+					<img src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_scent[2] ) ); ?>" alt="<?php echo esc_attr( $fit_scent[0] ); ?>" loading="lazy" decoding="async">
+					<div class="fe-scent-card__body">
+						<h3><?php echo esc_html( $fit_scent[0] ); ?></h3>
+						<p><?php echo esc_html( $fit_scent[1] ); ?></p>
+						<button type="button" class="fit-button fit-button--outline" data-fit-scent-pick="<?php echo esc_attr( $fit_scent_slug ); ?>" aria-pressed="false">Chọn hương <?php echo esc_html( 'ginger' === $fit_scent_slug ? 'Gừng' : 'Trầm' ); ?></button>
+					</div>
+				</article>
+				<?php endforeach; ?>
+			</div>
+			<p class="fe-scentband__note">Cả hai hương đều có dầu gội và dầu xả 250 ml với cùng công thức chăm sóc. Hương chỉ khác ở tinh dầu tạo mùi: bản Gừng dùng chiết xuất gừng, bản Trầm dùng tinh dầu trầm hương (Oud).</p>
+		</div>
+	</section>
+	<?php endif; ?>
 
 	<section class="fit-section fit-section--tint fe-ritual" aria-labelledby="fit-ritual-title">
 		<div class="fit-container">

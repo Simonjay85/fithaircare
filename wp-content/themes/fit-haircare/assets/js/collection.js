@@ -246,6 +246,49 @@ jQuery( function ( $ ) {
 		}
 	}
 
+	/* Scent band cards: pick a scent, then jump back to the buy box. */
+	var scentChoices = root ? root.querySelector( '.fe-choices' ) : null;
+	var scentCards = root ? root.querySelectorAll( '[data-fit-scent-card]' ) : [];
+	var cartArea = root ? root.querySelector( '[data-fit-cart-area]' ) : null;
+	if ( scentChoices && scentCards.length ) {
+		function syncScentCards() {
+			Array.prototype.forEach.call( scentCards, function ( card ) {
+				var value = card.getAttribute( 'data-fit-scent-card' );
+				var sw = scentChoices.querySelector( '.fe-swatch--' + value );
+				var pressed = !! sw && sw.getAttribute( 'aria-pressed' ) === 'true';
+				card.classList.toggle( 'is-selected', pressed );
+				var pickBtn = card.querySelector( '[data-fit-scent-pick]' );
+				if ( pickBtn ) {
+					var name = 'ginger' === value ? 'Gừng' : 'Trầm';
+					pickBtn.setAttribute( 'aria-pressed', pressed ? 'true' : 'false' );
+					pickBtn.disabled = ! sw || sw.disabled;
+					pickBtn.textContent = ( pressed ? 'Đã chọn hương ' : 'Chọn hương ' ) + name;
+				}
+			} );
+		}
+		Array.prototype.forEach.call( scentCards, function ( card ) {
+			var pickBtn = card.querySelector( '[data-fit-scent-pick]' );
+			if ( ! pickBtn ) {
+				return;
+			}
+			pickBtn.addEventListener( 'click', function () {
+				var sw = scentChoices.querySelector( '.fe-swatch--' + pickBtn.getAttribute( 'data-fit-scent-pick' ) );
+				if ( sw && ! sw.disabled && sw.getAttribute( 'aria-pressed' ) !== 'true' ) {
+					sw.click();
+				}
+				if ( cartArea ) {
+					cartArea.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+				}
+			} );
+		} );
+		if ( form ) {
+			$( form ).on( 'change found_variation reset_data woocommerce_update_variation_values', function () {
+				window.setTimeout( syncScentCards, 0 );
+			} );
+		}
+		syncScentCards();
+	}
+
 	/* Article / page table of contents and reading progress. */
 	var article = document.querySelector( '.fit-edition .fe-text' );
 	if ( article ) {

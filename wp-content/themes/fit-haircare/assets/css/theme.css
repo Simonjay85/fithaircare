@@ -816,6 +816,47 @@ p.stock.out-of-stock, p.stock.available-on-backorder { color: var(--fit-muted); 
 .fe-upsell { padding-top: var(--fit-section); padding-bottom: var(--fit-section); }
 .fe-upsell .fit-product-card--wide .fit-product-card__media { min-height: 340px; }
 
+/* PDP science, actives and scent band */
+.fe-importer { margin: calc(var(--fit-space-5) * -1) 0 var(--fit-space-6); font-size: var(--fit-fs-sm); color: var(--fit-muted); }
+.fe-inci { font-size: var(--fit-fs-sm); line-height: 1.65; color: var(--fit-muted); word-break: break-word; }
+.fe-science__lead { max-width: 780px; font-size: var(--fit-fs-md); line-height: 1.75; color: var(--fit-text); }
+.fe-science__block { margin-top: var(--fit-space-6); padding-top: var(--fit-space-5); border-top: 1px solid var(--fit-line-strong); max-width: 880px; }
+.fe-science__block h3 { font-size: var(--fit-fs-h3); margin-bottom: var(--fit-space-3); }
+.fe-science__block p { line-height: 1.75; color: var(--fit-text); }
+.fe-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--fit-space-5) 0; border-top: 1.5px solid var(--fit-sapphire); border-bottom: 1px solid var(--fit-line-strong); background: var(--fit-paper); }
+.fe-stats:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fe-stat { padding: 20px 22px; display: grid; gap: 4px; align-content: start; }
+.fe-stat + .fe-stat { border-left: 1px solid var(--fit-line); }
+.fe-stat__value { font-family: var(--fit-display); font-weight: 600; font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem); line-height: 1.1; color: var(--fit-sapphire); }
+.fe-stat__label { font-size: var(--fit-fs-sm); color: var(--fit-muted); line-height: 1.5; }
+.fe-science__source { font-size: var(--fit-fs-xs); color: var(--fit-subtle); line-height: 1.6; }
+.fe-actives__group { max-width: 880px; margin-bottom: var(--fit-space-6); }
+.fe-actives__group h3 { font-size: var(--fit-fs-h3); margin-bottom: var(--fit-space-4); }
+.fe-active-list { margin: 0; }
+.fe-active-row { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 36px; padding: 14px 0; border-bottom: 1px solid var(--fit-line); }
+.fe-active-row:first-child { border-top: 1px solid var(--fit-line); }
+.fe-active-row dt { font-weight: 600; color: var(--fit-ink); }
+.fe-active-row dd { margin: 0; color: var(--fit-muted); line-height: 1.6; }
+.fe-actives__note, .fe-scentband__note { max-width: 780px; font-size: var(--fit-fs-sm); color: var(--fit-muted); line-height: 1.7; }
+.fe-scentband__note { margin-top: var(--fit-space-4); }
+.fe-scent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fit-space-4); }
+.fe-scent-card { background: var(--fit-paper); border: 1px solid var(--fit-line-strong); border-radius: var(--fit-radius-lg); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.fe-scent-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--fit-frame); }
+.fe-scent-card__body { padding: var(--fit-space-5); display: grid; gap: 10px; align-content: start; }
+.fe-scent-card__body h3 { font-size: var(--fit-fs-h3); }
+.fe-scent-card__body p { margin: 0; color: var(--fit-muted); line-height: 1.65; }
+.fe-scent-card__body .fit-button { justify-self: start; }
+.fe-scent-card.is-selected { border-color: var(--fit-sapphire); box-shadow: inset 0 0 0 1.5px var(--fit-sapphire); }
+.fe-scent-card .fit-button[aria-pressed="true"] { background: var(--fit-sapphire); border-color: var(--fit-sapphire); color: #fff; }
+.fe-scent-card .fit-button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 700px) {
+	.fe-stats { grid-template-columns: 1fr; }
+	.fe-stats:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+	.fe-stat + .fe-stat { border-left: 0; border-top: 1px solid var(--fit-line); }
+	.fe-active-row { grid-template-columns: 1fr; gap: 2px; }
+	.fe-scent-grid { grid-template-columns: 1fr; }
+}
+
 /* Reviews inside accordion */
 #reviews h2.woocommerce-Reviews-title { font-size: 1.3rem; }
 #reviews .woocommerce-noreviews { margin-bottom: var(--fit-space-4); }
