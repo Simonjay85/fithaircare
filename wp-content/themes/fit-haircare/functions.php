@@ -243,3 +243,9 @@ function fit_journal_photo($story, $eager=false){
     $photo = $photo ?: ['textures',''];
     return sprintf('<img src="%s" alt="%s" loading="%s" decoding="async">',esc_url(fit_asset_url('images/journal-'.$photo[0].'.webp')),esc_attr($photo[1]),$loading);
 }
+
+/** Back-to-top button shown after scrolling (behaviour in assets/js/theme.js). */
+function fit_back_to_top_button() {
+	echo '<button type="button" class="fit-back-to-top" data-fit-back-to-top aria-label="' . esc_attr__( 'Lên đầu trang', 'fit-haircare' ) . '" title="' . esc_attr__( 'Lên đầu trang', 'fit-haircare' ) . '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_footer', 'fit_back_to_top_button' );

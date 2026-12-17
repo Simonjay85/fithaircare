@@ -231,14 +231,18 @@ $fit_faq = array(
 
 	<section class="fit-cta" aria-labelledby="fit-cta-title">
 		<div class="fit-container fit-cta__inner">
-			<div>
+			<div class="fit-cta__copy">
 				<p class="fit-eyebrow fit-eyebrow--light">Tư vấn chọn sản phẩm</p>
 				<h2 id="fit-cta-title">Chưa chắc nên chọn <em>Gừng hay Trầm?</em></h2>
-				<p>Gọi hoặc nhắn Zalo <?php echo esc_html( $fit_contact['phone'] ); ?> — FIT giúp bạn chọn đúng món đang cần thay.</p>
+				<p>Gọi hoặc nhắn Zalo <a class="fit-cta__phone" href="<?php echo esc_url( $fit_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_contact['phone'] ); ?></a> — FIT giúp bạn chọn đúng món đang cần thay.</p>
+				<ul class="fit-cta__scents">
+					<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><span class="fit-cta__dot fit-cta__dot--ginger" aria-hidden="true"></span><span><strong>Gừng · Ginger</strong><small>Cay ấm, tươi mới cho buổi sáng</small></span></a></li>
+					<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><span class="fit-cta__dot fit-cta__dot--oud" aria-hidden="true"></span><span><strong>Trầm · Oudwood</strong><small>Gỗ trầm lắng, thư thái</small></span></a></li>
+				</ul>
 			</div>
 			<div class="fit-cta__actions">
 				<a class="fit-button fit-button--light" href="<?php echo esc_url( $fit_contact['zalo'] ); ?>" target="_blank" rel="noopener"><?php echo fit_icon( 'chat' ); ?> Nhắn Zalo</a>
-				<a class="fit-button fit-button--ghost-light" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Hướng dẫn chọn sản phẩm</a>
+				<a class="fit-button fit-button--ghost-light" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Hướng dẫn chọn sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
 			</div>
 		</div>
 	</section>

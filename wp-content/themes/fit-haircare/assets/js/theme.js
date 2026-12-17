@@ -386,12 +386,28 @@
 		} );
 	}
 
+	function initBackToTop() {
+		var button = document.querySelector( '[data-fit-back-to-top]' );
+		if ( ! button ) {
+			return;
+		}
+		function update() {
+			button.classList.toggle( 'is-visible', window.scrollY > 600 );
+		}
+		window.addEventListener( 'scroll', update, { passive: true } );
+		update();
+		button.addEventListener( 'click', function () {
+			window.scrollTo( { top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' } );
+		} );
+	}
+
 	function init() {
 		initHeader();
 		initHero();
 		initFilters();
 		initCart();
 		initEntrance();
+		initBackToTop();
 	}
 
 	if ( document.readyState === 'loading' ) {

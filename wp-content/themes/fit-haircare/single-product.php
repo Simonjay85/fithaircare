@@ -107,26 +107,20 @@ while ( have_posts() ) :
 							<p>Gừng (Ginger) có sắc hương cay ấm. Trầm (Oudwood) mang hương gỗ trầm lắng.<?php echo count( $keys ) > 1 ? ' Dầu gội và dầu xả trong bộ cùng một hương.' : ''; ?></p>
 						</details>
 					<?php endif; ?>
-					<?php if ( $product->get_short_description() && $product->get_description() ) : ?>
-						<details>
-							<summary>Chi tiết sản phẩm <?php echo fit_icon( 'plus' ); ?></summary>
-							<div class="fit-prose"><?php the_content(); ?></div>
-						</details>
-					<?php endif; ?>
 					<details>
 						<summary>Thành phần <?php echo fit_icon( 'plus' ); ?></summary>
 						<p>Đối chiếu danh sách thành phần (Ingredients) trên đúng chai và phiên bản bạn chọn. <a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm</a></p>
 					</details>
-					<?php if ( comments_open() || get_comments_number() ) : ?>
-						<details>
-							<summary>Đánh giá sản phẩm (<?php echo absint( $product->get_review_count() ); ?>) <?php echo fit_icon( 'plus' ); ?></summary>
-							<?php comments_template(); ?>
-						</details>
-					<?php endif; ?>
 				</div>
 			</section>
 		</article>
 	</div>
+
+	<section class="fit-section fe-product-tabs" aria-label="Thông tin sản phẩm">
+		<div class="fit-container">
+			<?php woocommerce_template_single_tabs(); ?>
+		</div>
+	</section>
 
 	<section class="fit-section fit-section--tint fe-ritual" aria-labelledby="fit-ritual-title">
 		<div class="fit-container">

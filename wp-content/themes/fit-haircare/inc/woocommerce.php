@@ -85,3 +85,15 @@ function fit_variation_script_data() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'fit_variation_script_data', 120 );
+
+/** Product tab labels matching the storefront wording. */
+function fit_product_tab_titles( $tabs ) {
+	if ( isset( $tabs['description'] ) ) {
+		$tabs['description']['title'] = __( 'Thông tin sản phẩm', 'fit-haircare' );
+	}
+	if ( isset( $tabs['additional_information'] ) ) {
+		$tabs['additional_information']['title'] = __( 'Thông tin thêm', 'fit-haircare' );
+	}
+	return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'fit_product_tab_titles' );
