@@ -33,8 +33,8 @@ jQuery( function ( $ ) {
 				} );
 				return b;
 			}
-			box.insertBefore( make( 'down', 'Giảm số lượng', 'M5 12h14' ), input );
-			box.appendChild( make( 'up', 'Tăng số lượng', 'M12 5v14M5 12h14' ) );
+			input.insertAdjacentElement( 'beforebegin', make( 'down', 'Giảm số lượng', 'M5 12h14' ) );
+			input.insertAdjacentElement( 'afterend', make( 'up', 'Tăng số lượng', 'M12 5v14M5 12h14' ) );
 		} );
 	}
 	initSteppers( document );

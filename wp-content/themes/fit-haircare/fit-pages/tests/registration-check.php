@@ -39,8 +39,10 @@ $repo_root = dirname( __FILE__, 6 );
 $candidates = array(
 	getenv( 'FIT_INTERACTIONS_DIR' ) ? getenv( 'FIT_INTERACTIONS_DIR' ) : '',
 	isset( $argv[1] ) ? $argv[1] : '',
-	dirname( $repo_root ) . '/fit365-interactive/wp-content/themes/fit-haircare/inc/fit-interactions',
+	// Integrated tree first: functions.php (required below) already loads the
+	// in-tree copy via the lead loader, so prefer the identical path here.
 	$repo_root . '/wp-content/themes/fit-haircare/inc/fit-interactions',
+	dirname( $repo_root ) . '/fit365-interactive/wp-content/themes/fit-haircare/inc/fit-interactions',
 );
 $interactions_dir = '';
 foreach ( $candidates as $cand ) {
@@ -67,6 +69,8 @@ function trailingslashit( $s ) { return rtrim( (string) $s, '/' ) . '/'; }
 function untrailingslashit( $s ) { return rtrim( (string) $s, '/' ); }
 function get_template_directory() { return $GLOBALS['rc_theme_dir']; }
 function get_template_directory_uri() { return 'http://127.0.0.1:8931'; }
+function get_theme_file_uri( $file = '' ) { return 'http://127.0.0.1:8931/wp-content/themes/fit-haircare/' . ltrim( (string) $file, '/' ); }
+function get_stylesheet() { return 'fit-haircare'; }
 function home_url( $path = '' ) { return 'http://127.0.0.1:8931' . ( $path ? '/' . ltrim( (string) $path, '/' ) : '/' ); }
 function admin_url( $p = '' ) { return home_url( '/wp-admin/' . $p ); }
 function add_action( $hook, $cb, $prio = 10, $args = 1 ) { $GLOBALS['rc_hooks'][ $hook ][ $prio ][] = $cb; return true; }
@@ -162,8 +166,20 @@ foreach ( array( 'fit/hair-quiz', 'fit/ritual', 'fit/faq', 'fit/faq-item' ) as $
 	rc_check( null !== $reg, $name . ' registered once' );
 	rc_check( null !== $reg && false !== strpos( (string) $reg['file'], 'fit-interactions/blocks/' ), $name . ' owned by interactive module', isset( $reg['file'] ) ? (string) $reg['file'] : 'missing' );
 }
-rc_check( 4 === count( $GLOBALS['rc_blocks'] ), 'exactly 4 fit/* blocks, no pages duplicates', implode( ',', array_keys( $GLOBALS['rc_blocks'] ) ) );
-rc_check( 12 === count( $GLOBALS['rc_patterns'] ), '12 fit-pages patterns registered', (string) count( $GLOBALS['rc_patterns'] ) );
+// Integrated tree: shop module (fit-shop/bootstrap.php, loaded via the lead
+// loader in functions.php) registers fit/products exactly once alongside the
+// four interactive blocks. Pages itself must register none of them.
+$fit_blocks = array_keys( $GLOBALS['rc_blocks'] );
+sort( $fit_blocks );
+rc_check(
+	array( 'fit/faq', 'fit/faq-item', 'fit/hair-quiz', 'fit/products', 'fit/ritual' ) === $fit_blocks,
+	'interactive 4 + shop products registered exactly once, no pages duplicates',
+	implode( ',', $fit_blocks )
+);
+$pages_patterns = array_filter( array_keys( $GLOBALS['rc_patterns'] ), function ( $slug ) {
+	return 0 === strpos( $slug, 'fit-pages/' );
+} );
+rc_check( 12 === count( $pages_patterns ), '12 fit-pages patterns registered', (string) count( $pages_patterns ) . ' of ' . count( $GLOBALS['rc_patterns'] ) . ' total patterns (incl. lead homepage patterns)' );
 rc_check( 9 === count( $GLOBALS['rc_tpls'] ), '9 fit-pages block templates registered', (string) count( $GLOBALS['rc_tpls'] ) );
 
 /* Render FAQ with the exact children markup pages inserts. */

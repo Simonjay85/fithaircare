@@ -117,6 +117,12 @@ function fit_pages_template_key() {
 	if ( fit_pages_is_commerce_context() ) {
 		return '';
 	}
+	// The front page belongs to the active theme (block front-page.html or
+	// classic front-page.php) in BOTH front modes. is_home() is also true
+	// for a posts front page, so front-page delegation must win first.
+	if ( is_front_page() ) {
+		return '';
+	}
 	if ( is_404() ) {
 		return '404';
 	}
@@ -392,8 +398,10 @@ function fit_pages_register_block_templates() {
 		if ( ! file_exists( $file ) ) {
 			continue;
 		}
+		// WP core expects "{stylesheet}//{slug}" template IDs.
+		$template_id = get_stylesheet() . '//' . $slug;
 		register_block_template(
-			$slug,
+			$template_id,
 			array(
 				'title'       => $title,
 				'description' => 'Mẫu trang nội dung FIT Pages (không gồm cửa hàng).',

@@ -48,7 +48,7 @@ $fit_contact = fit_contact_details();
 		<nav class="fit-desktop-nav" aria-label="Điều hướng chính">
 			<ul class="fit-nav__list">
 				<li class="fit-nav__item--mega" data-fit-mega>
-					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || is_product() ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-haspopup="true">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
+					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || ( function_exists( 'is_product' ) && is_product() ) ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-haspopup="true">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
 					<div class="fit-mega">
 						<div class="fit-mega__col">
 							<p class="fit-mega__title">Danh mục sản phẩm</p>

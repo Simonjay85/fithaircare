@@ -2,7 +2,7 @@
 /**
  * Title: FIT — Hiểu về nang tóc
  * Slug: fit-haircare/home-follicle
- * Description: Khối kiến thức nang tóc nền băng sáng, nằm giữa trắc nghiệm và quy trình.
+ * Description: Khối kiến thức nang tóc nền băng sáng, ảnh tràn viền trái, nằm giữa trắc nghiệm và quy trình.
  * Categories: fit-home
  * Block Types: core/post-content
  *
@@ -14,22 +14,19 @@ $fit_home_knowledge    = function_exists( 'fit_page_url' ) ? esc_url( fit_page_u
 
 return sprintf(
 	<<<'HTML'
-<!-- wp:group {"align":"full","backgroundColor":"fit-ice","className":"fit-home-follicle","layout":{"type":"constrained"}} -->
+<!-- wp:group {"align":"full","backgroundColor":"fit-ice","className":"fit-home-follicle","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull fit-home-follicle has-fit-ice-background-color has-background">
-<!-- wp:columns {"verticalAlignment":"center","className":"fit-home-follicle__columns"} -->
-<div class="wp-block-columns are-vertically-aligned-center fit-home-follicle__columns">
-<!-- wp:column {"width":"50%%"} -->
-<div class="wp-block-column" style="flex-basis:50%%">
+<!-- wp:columns {"className":"fit-home-follicle__columns"} -->
+<div class="wp-block-columns fit-home-follicle__columns">
+<!-- wp:column {"width":"50%%","className":"fit-home-follicle__media-col"} -->
+<div class="wp-block-column fit-home-follicle__media-col" style="flex-basis:50%%">
 <!-- wp:image {"className":"fit-home-follicle__media"} -->
 <figure class="wp-block-image fit-home-follicle__media"><img src="%1$s" alt="Minh họa nang tóc dưới da đầu" loading="lazy"/></figure>
 <!-- /wp:image -->
-<!-- wp:paragraph {"className":"fit-home-note","fontSize":"fit-sm"} -->
-<p class="wp-block-paragraph fit-home-note has-fit-sm-font-size">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"50%%"} -->
-<div class="wp-block-column" style="flex-basis:50%%">
+<!-- wp:column {"width":"50%%","className":"fit-home-follicle__copy"} -->
+<div class="wp-block-column fit-home-follicle__copy" style="flex-basis:50%%">
 <!-- wp:paragraph {"className":"fh-eyebrow fh-eyebrow--green"} -->
 <p class="fh-eyebrow fh-eyebrow--green">FIT Haircare</p>
 <!-- /wp:paragraph -->
@@ -44,6 +41,9 @@ return sprintf(
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="%2$s">Đọc bài viết</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
+<!-- wp:paragraph {"className":"fit-home-note","fontSize":"fit-sm"} -->
+<p class="wp-block-paragraph fit-home-note has-fit-sm-font-size">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>

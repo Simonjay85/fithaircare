@@ -5,6 +5,11 @@
  * Module styles (quiz/ritual/products/faq) are owned by their bootstrap files.
  */
 
+/* Front page only (this sheet enqueues on the front page): template parts
+   and pattern sections stack flush — modules own their internal spacing. */
+.wp-site-blocks { gap: 0; }
+body .wp-site-blocks > * + * { margin-top: 0; }
+
 .fit-home-header .fit-home-header__inner {
 	display: grid !important;
 	grid-template-columns: auto 1fr auto;
@@ -73,7 +78,7 @@
 /* Hero pattern */
 .fit-home-hero { border-radius: 0; }
 .fit-home-hero .wp-block-cover__inner-container { width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1240px)); }
-.fit-home-hero__columns { padding-block: clamp(48px, 7vw, 96px) clamp(28px, 3vw, 44px); }
+.fit-home-hero__columns { padding-block: clamp(48px, 7vw, 96px) clamp(10px, 1.2vw, 18px); }
 .fit-home-hero .fh-eyebrow { color: #cfe8e2; }
 .fit-home-hero .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #00bfc5); height: 3px; width: 34px; }
 .fit-home-hero h1 { color: #fff; max-width: 16ch; }
@@ -83,19 +88,26 @@
 .fit-home-hero .is-style-outline .wp-block-button__link:hover { border-color: #fff; }
 .fit-home-hero__columns { align-items: stretch; }
 .fit-home-hero .wp-block-column:last-child { display: flex; align-items: flex-end; justify-content: flex-start; }
-.fit-home-hero__pack { margin: 0; text-align: center; margin-left: -56px; }
-.fit-home-hero__pack img { mix-blend-mode: screen; max-width: 360px; height: auto; }
+.fit-home-hero__pack { margin: 0 0 -44px -56px; text-align: center; }
+.fit-home-hero__pack img { mix-blend-mode: screen; max-width: 400px; height: auto; }
 .fit-home-hero .wp-block-cover__image-background { object-position: 68% center; }
 
-/* Follicle pattern */
+/* Follicle pattern — full-bleed split: image flush left, ice copy right */
 .fit-home-follicle { border-radius: 0; }
-.fit-home-follicle__columns { padding-block: clamp(40px, 6vw, 80px); }
-.fit-home-follicle__media img { border-radius: 0; display: block; width: 100%; }
-.fit-home-note { color: #43584f; margin-top: 10px; }
+.fit-home-follicle__columns { gap: 0; align-items: stretch; margin: 0; }
+.fit-home-follicle__media-col { margin: 0; }
+.fit-home-follicle__media { margin: 0; height: 100%; }
+.fit-home-follicle__media img { border-radius: 0; display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: left center; }
+.fit-home-follicle__copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 88px) clamp(20px, 4vw, 64px); }
+.fit-home-note { color: #43584f; margin-top: 24px; }
 .fit-home-follicle .wp-block-button__link { border-radius: 0; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Shells around the fit/* dynamic blocks (anchors for hero/nav links) */
 .fit-home-section { scroll-margin-top: calc(var(--fit-header-h, 76px) + 16px); }
+.fit-home-section--quiz,
+.fit-home-section--ritual,
+.fit-home-section--products,
+.fit-home-section--faq { background: #fff; }
 
 /* Footer part */
 .fit-home-footer__grid {
@@ -130,7 +142,7 @@
 	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 110px; }
 	.fit-home-hero__pack img { max-width: 260px; }
 	.fit-home-hero .wp-block-column:last-child { align-items: center; justify-content: center; }
-	.fit-home-hero__pack { margin-left: 0; }
+	.fit-home-hero__pack { margin-left: 0; margin-bottom: 0; }
 }
 
 @media (max-width: 960px) {
@@ -149,6 +161,8 @@
 	.fit-home-hero .wp-block-cover__image-background { object-position: 72% center; }
 	.fit-home-hero__columns { padding-block: 56px 64px; }
 	.fit-home-hero__pack img { max-width: 220px; }
+	.fit-home-follicle__media img { min-height: 240px; }
+	.fit-home-follicle__copy { padding: 36px 20px 44px; }
 	.fit-home-hero h1 { max-width: 18ch; }
 }
 

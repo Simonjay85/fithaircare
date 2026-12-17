@@ -142,6 +142,7 @@ function get_post_meta( $id, $key = '', $single = false ) { return $single ? '' 
 function get_page_by_path( $path ) { return null; }
 function get_site_url() { return 'https://fixture.invalid'; }
 function site_url( $p = '' ) { return 'https://fixture.invalid' . $p; }
+function get_stylesheet() { return 'fit-haircare'; }
 function get_stylesheet_directory() { global $copy; return $copy; }
 function get_stylesheet_directory_uri() { return 'https://fixture.invalid/wp-content/themes/fit-haircare'; }
 function plugin_dir_path( $f ) { return rtrim( dirname( $f ), '/' ) . '/'; }

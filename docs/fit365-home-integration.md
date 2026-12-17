@@ -15,7 +15,7 @@ At handoff, local `main`, `origin/main` and this branch all pointed at that comm
 | Follicle feature | Pattern `fit-haircare/home-follicle` (`patterns/fit-home-follicle.php`) | Lead |
 | `/#quy-trinh` ritual | Dynamic block `fit/ritual` in template group shell | fit-interactions module |
 | Product shelf | Dynamic block `fit/products` in template group shell | fit-shop module |
-| FAQ | Dynamic block `fit/faq` in template group shell | Module TBD — see assumption below |
+| FAQ | Dynamic block `fit/faq` in template group shell | fit-interactions module |
 | Footer (all block pages) | `parts/footer.html` | Lead |
 | All other routes | Existing classic PHP templates (`front-page.php` fallback, `single-product.php`, …) | Unchanged |
 
@@ -31,8 +31,8 @@ work regardless of each module's own attributes.
 - `inc/fit-interactions/bootstrap.php` — committed `48b81d7` in
   fit365-interactive; registers `fit/hair-quiz`, `fit/ritual`, `fit/faq`
   (+ `fit/faq-item` inner block).
-- `fit-pages/bootstrap.php` — theme-root module in fit365-pages (inner-page
-  templates/patterns; not yet committed at time of writing).
+- `fit-pages/bootstrap.php` — theme-root module from fit365-pages
+  `d7c33eb`, integrated in-tree (inner-page templates/patterns).
 - `fit-shop/bootstrap.php` — theme-root module in fit365-shop; registers
   `fit/products`. Note: shop commit `5dc334d` shipped this as a separate
   `fit-shop` theme, and the sibling worktree has the move into
@@ -77,17 +77,20 @@ editor styles, pattern category, `fit_account_url()`, `user` icon),
   `#C9A45C` already used by the classic gold CTA.
 - Hero CTA wording "Tìm liệu trình" follows the reference and the live
   homepage; Brand DNA suggests "Tìm quy trình phù hợp". One-word editor fix.
-- `parts/footer.html` hardcodes contact URLs also defined in
-  `fit_contact_details()` (classic PHP). If the phone/Zalo/social URLs
-  change, update both or replace the part links with menu assignments.
+- `parts/footer.html` contacts are bound dynamically to
+  `fit_contact_details()` via the `fit/contact-details` block-bindings
+  source (verified by filtering the source in the isolated runtime);
+  no duplicated hardcoded URLs remain in the part.
 - Footer product column links to `/cua-hang/?danh-muc=…` routes, not Woo
   permalinks (permalink slugs are data-driven). Editor can point them at
   real products once SKUs are confirmed.
 - Block parts use root-relative URLs (`/`, `/cua-hang/`, …). A subdirectory
   install must rewrite them; patterns use `get_theme_file_uri()` and are safe.
-- Header search is the core search block (always-visible compact form), not
-  an icon toggle; account/cart are text links, not Woo
-  customer-account/mini-cart blocks. Shop/interactive modules may upgrade.
+- Header actions match the reference: compact icon-only search (core search
+  block, button-only; expands via the core Interactivity API), account and
+  cart SVG icon links with the shared `data-fit-open-cart` drawer contract.
+  A single-result search redirects to the product page (module/core
+  behaviour); documented, not a defect.
 
 ## Tests (all must pass before merge)
 
@@ -167,37 +170,67 @@ in the test runtime to simulate editor-owned page content); responsive
 checks pass at 360/390/768/1440. Evidence:
 `tests/fit365-home/evidence/wp-candidate-*.png`. Note: the Playground
 auto-login shares one admin user, so the Woo cart persists across QA runs —
-assert increments, not absolute counts. Store currency in the disposable
-runtime defaults to USD; production VND config is out of scope here.
+assert increments, not absolute counts. The disposable seed now uses VND
+(seed v3); production currency/config stays out of scope for this branch.
 
-Module defects found (not modified — owners notified via this map):
+Integration fixes applied on this branch (lead-owned assembly):
 
 1. fit-shop (FIXED upstream in `8f93ea5`): `FIT_SHOP_URI` previously always
    resolved to a sibling theme folder (`themes/fit-shop/`), so CSS/JS 301ed
    to HTML when loaded as a module. The integrated tree already contains
    the fix (URI derived relative to the active template directory); no
    site-storage workaround is needed anymore.
-2. fit-pages: `fit_pages_template_key()` returns `home` for `is_home()`
-   without an `! is_front_page()` guard, so with `show_on_front=posts` its
-   `template_include` filter replaces the block front page with the classic
-   journal home (evidence: `wp-pages-hijack-posts-front.png`). Workaround
-   used in verification: static front page. Fix belongs in fit-pages.
-3. fit-pages: block templates registered as `fit-pages/home` etc. without
-   the `{stylesheet}//` prefix WP expects — repeated PHP notices in
-   debug.log (352 during the test session). Non-fatal.
-4. Pre-existing classic theme: `template-parts/site-header.php` calls
-   `is_product()` unguarded — fatal when WooCommerce is inactive. The block
-   homepage does not load that file; production runs WooCommerce.
-5. Without Woo catalog data (fit-commerce plugin/products), quiz result and
-   products blocks fall back to `/shop/` links and an empty-state message.
-   Expected degradation; verify product-specific links once the catalog
-   plugin is present.
-6. fit-pages combined-load test (`tests/registration-check.php`) assumes the
-   modules live in separate worktrees and fatals with a function redeclare
-   on the integrated tree (it includes both copies of fit-interactions).
-   Production single-load is unaffected (guarded loader + module guards);
-   the test itself needs updating for the integrated layout. Lead harness
-   (`bootstrap-harness.php`, both modes) passes on the integrated tree.
+2. fit-pages front-page priority (FIXED here): `fit_pages_template_key()`
+   returned `home` for `is_home()` without an `! is_front_page()` guard, so
+   with `show_on_front=posts` its `template_include` filter replaced the
+   block front page with the classic journal home. Guard added; verified in
+   real WP in both front modes (posts mode still serves the block homepage).
+   The upstream fit365-pages branch still has the defect.
+3. fit-pages template IDs (FIXED here): block templates were registered as
+   `fit-pages/home` etc. without the `{stylesheet}//` prefix WP expects
+   (352 PHP notices in an earlier debug.log). IDs now use
+   `get_stylesheet() . '//' . $slug`; no such notices in the current log.
+4. Classic header Woo guard (FIXED here): `template-parts/site-header.php`
+   called `is_product()` unguarded — fatal when WooCommerce is inactive.
+   Now wrapped in `function_exists( 'is_product' )`.
+5. Without Woo catalog data, quiz result and products blocks fall back to
+   `/shop/` links and an empty-state message. With the seeded disposable
+   catalog, the serum quiz outcome links to the real product
+   (`/product/fit-keep-thick/`); duo/trio outcomes still fall back to
+   `/shop/` because no combo products exist in the catalog yet — production
+   must create the combo products (SKUs `FIT-DUO-*`, `FIT-TRIO-*`) or remap
+   those outcomes. Expected degradation, not a silent break.
+6. fit-pages combined-load test (FIXED here): `tests/registration-check.php`
+   now loads the integrated in-tree modules first (no sibling paths), stubs
+   `get_theme_file_uri()`/`get_stylesheet()`, and expects the integrated
+   block set (interactions 4 + shop `fit/products`, 12 pages patterns).
+   Result: PASS. Lead harness (`bootstrap-harness.php`, both modes) also
+   passes on the integrated tree.
+7. Lead `assets/js/collection.js` stepper crash (FIXED here):
+   `box.insertBefore(btn, input)` threw `NotFoundError` whenever the qty
+   input was not a direct child of `.quantity` (cart drawer/table markup),
+   aborting stepper init and logging a page error on cart flows. Replaced
+   with `insertAdjacentElement('beforebegin'/'afterend')`, which is safe at
+   any nesting depth. Candidate QA console check now passes.
+
+Logged-out guest verification (2026-12-18, seed v3 — VND, vi_VN, Keep-Thick /
+Ginger / Oudwood variable products with distinct local images, coming-soon
+off): fresh guest context (no admin bar) — block homepage in both front
+modes, no coming-soon banner, no white gap below the header, quiz untouched
+at step 1, ritual defaults to Dưỡng, three real product cards with VND prices
+and distinct loaded images, shop prices in VND, PDP scent switch updates
+variation + image (AJAX), add-to-cart increments the badge by 1, cart drawer
+opens and qty+/qty−/remove each move the badge exactly once with a single
+`fit:cart-updated` event, checkout loads as guest and empty submit shows
+validation errors with no order placed, tracking form renders once, no
+horizontal overflow at 360/390/768/1440, no console errors. Evidence:
+`tests/fit365-home/evidence/guest-*.png`. Disposable-runtime gaps (not theme
+defects, fix in production config): WooCommerce UI strings remain partly
+English until vi_VN packs load, checkout country/state default to US, and no
+payment gateway is enabled in the seed ("no payment methods available"
+notice) — production needs vi_VN, VN defaults and COD/bank transfer enabled.
+Store currency in the disposable seed is VND with test-only prices; never
+ship seed data.
 
 ## Actual gaps
 
