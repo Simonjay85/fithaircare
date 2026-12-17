@@ -1,0 +1,166 @@
+/*
+ * FIT Haircare — block homepage (front-page.html) regions.
+ * Only the lead-owned regions live here: header/footer parts, hero pattern,
+ * follicle pattern and the section shells around the fit/* dynamic blocks.
+ * Module styles (quiz/ritual/products/faq) are owned by their bootstrap files.
+ */
+
+.fit-home-header .fit-home-header__inner {
+	display: grid !important;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: var(--fit-space-6, 32px);
+	min-height: var(--fit-header-h, 76px);
+	width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1240px));
+	margin-inline: auto;
+}
+
+.fit-home-brand { display: flex; align-items: center; gap: 12px; }
+.fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
+.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.fit-home-brand .fit-brand__name span { color: #93b3a9; font-weight: 500; }
+.fit-home-brand img { display: block; }
+
+.fit-home-nav a { color: #e7f0ed; }
+.fit-home-nav .wp-block-navigation-item__content { color: #e7f0ed; text-decoration: none; padding: 10px 4px; display: inline-flex; align-items: center; min-height: 44px; }
+.fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--fit-gold, #c9a45c); text-decoration-thickness: 2px; }
+.fit-home-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff; }
+
+.fit-home-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.fit-home-actions .wp-block-search { width: 190px; }
+.fit-home-actions .wp-block-search__inside-wrapper { display: flex; align-items: stretch; gap: 0; }
+.fit-home-actions .wp-block-search__input { flex: 1 1 auto; min-width: 0; }
+.fit-home-actions .wp-block-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fit-home-actions .wp-block-search__input {
+	background: rgba(255, 255, 255, .08);
+	border: 1px solid rgba(255, 255, 255, .35);
+	border-radius: 0;
+	color: #fff;
+	min-height: 44px;
+	padding: 8px 12px;
+}
+.fit-home-actions .wp-block-search__input::placeholder { color: #bcd8cf; }
+.fit-home-actions .wp-block-search__button {
+	background: rgba(255, 255, 255, .12);
+	border: 1px solid rgba(255, 255, 255, .35);
+	border-radius: 0;
+	color: #fff;
+	min-height: 44px;
+	min-width: 44px;
+	padding: 8px 12px;
+}
+.fit-home-account, .fit-home-cart { margin: 0; }
+.fit-home-account a, .fit-home-cart a {
+	display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px;
+	color: #e7f0ed; text-decoration: none; font-weight: 500; white-space: nowrap;
+}
+.fit-home-account a:hover, .fit-home-cart a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+
+/* Hero pattern */
+.fit-home-hero { border-radius: 0; }
+.fit-home-hero .wp-block-cover__inner-container { width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1240px)); }
+.fit-home-hero__columns { padding-block: clamp(48px, 7vw, 96px); }
+.fit-home-hero .fh-eyebrow { color: #cfe8e2; }
+.fit-home-hero .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #00bfc5); height: 3px; width: 34px; }
+.fit-home-hero h1 { color: #fff; max-width: 16ch; }
+.fit-home-hero__lead { color: #d7e6e1; max-width: 42ch; line-height: 1.6; }
+.fit-home-hero .wp-block-button__link { border-radius: 0; min-height: 50px; display: inline-flex; align-items: center; }
+.fit-home-hero .is-style-outline .wp-block-button__link { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.fit-home-hero .is-style-outline .wp-block-button__link:hover { border-color: #fff; }
+.fit-home-hero .wp-block-column:last-child { display: flex; align-items: flex-end; justify-content: center; }
+.fit-home-hero__pack { margin: 0; text-align: center; align-self: flex-end; }
+.fit-home-hero__pack img { mix-blend-mode: screen; max-width: 360px; height: auto; }
+.fit-home-hero .wp-block-cover__image-background { object-position: 68% center; }
+
+/* Follicle pattern */
+.fit-home-follicle { border-radius: 0; }
+.fit-home-follicle__columns { padding-block: clamp(40px, 6vw, 80px); }
+.fit-home-follicle__media img { border-radius: 0; display: block; width: 100%; }
+.fit-home-note { color: #43584f; margin-top: 10px; }
+.fit-home-follicle .wp-block-button__link { border-radius: 0; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Shells around the fit/* dynamic blocks (anchors for hero/nav links) */
+.fit-home-section { scroll-margin-top: calc(var(--fit-header-h, 76px) + 16px); }
+
+/* Footer part */
+.fit-home-footer__grid {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+	gap: var(--fit-space-7, 48px);
+	padding-block: clamp(48px, 6vw, 80px) var(--fit-space-7, 48px);
+}
+.fit-home-footer__brand .fit-brand__name { margin: 8px 0 0; font-weight: 700; font-size: 1.05rem; }
+.fit-home-footer__brand .fit-brand__name a { color: #fff; text-decoration: none; }
+.fit-home-footer__brand .fit-brand__name span { color: #93b3a9; font-weight: 500; }
+.fit-home-footer__brand p { color: var(--fit-on-dark-muted, #c9d2de); max-width: 34ch; line-height: 1.6; }
+.fit-home-footer__brand .wp-block-button__link { border-radius: 0; min-height: 44px; display: inline-flex; align-items: center; }
+.fit-home-social { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin-top: 16px; padding: 0; }
+.fit-home-social li { margin: 0; }
+.fit-home-footer__col h2 { font-size: var(--fit-fs-sm, .875rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 var(--fit-space-4, 16px); }
+.fit-home-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fit-home-footer a { color: var(--fit-on-dark, #f6f3ec); text-decoration: none; }
+.fit-home-footer a:hover { color: #fff; text-decoration: underline; }
+.fit-home-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding-block: var(--fit-space-5, 24px); color: var(--fit-on-dark-muted, #c9d2de); font-size: var(--fit-fs-sm, .875rem); }
+
+@media (max-width: 1100px) {
+	.fit-home-actions .wp-block-search { width: 150px; }
+}
+
+@media (max-width: 1000px) {
+	.fit-home-actions .wp-block-search { width: 120px; }
+	.fit-home-hero__pack img { max-width: 260px; }
+	.fit-home-hero .wp-block-column:last-child { align-items: center; }
+}
+
+@media (max-width: 960px) {
+	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fit-home-footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+	.fit-home-header .fit-home-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; width: calc(100% - 24px); }
+	.fit-home-brand .fit-brand__name { display: none; }
+	.fit-home-actions { gap: 2px; }
+	.fit-home-actions .wp-block-search { width: 96px; }
+	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
+	.fit-home-hero__pack { margin-inline: auto; }
+	.fit-home-account a, .fit-home-cart a { padding: 8px 4px; font-size: .875rem; }
+	.fit-home-hero .wp-block-cover__image-background { object-position: 72% center; }
+	.fit-home-hero__columns { padding-block: 56px 64px; }
+	.fit-home-hero__pack img { max-width: 220px; }
+	.fit-home-hero h1 { max-width: 18ch; }
+}
+
+@media (max-width: 520px) {
+	.fit-home-footer__grid { grid-template-columns: 1fr; gap: var(--fit-space-6, 32px); }
+	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
+}
+
+/* Visible keyboard focus on lead-owned homepage regions */
+.fit-home-header a:focus-visible,
+.fit-home-header button:focus-visible,
+.fit-home-header input:focus-visible,
+.fit-home-hero a:focus-visible,
+.fit-home-hero button:focus-visible,
+.fit-home-follicle a:focus-visible,
+.fit-home-follicle button:focus-visible,
+.fit-home-footer a:focus-visible,
+.fit-home-footer button:focus-visible {
+	outline: 3px solid #00bfc5;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.fit-home-header *,
+	.fit-home-hero *,
+	.fit-home-follicle *,
+	.fit-home-footer * {
+		animation: none !important;
+		transition: none !important;
+	}
+}

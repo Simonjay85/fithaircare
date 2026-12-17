@@ -90,6 +90,9 @@ $fit_contact = fit_contact_details();
 					</div>
 				</form>
 			</details>
+			<a class="fit-account-trigger" href="<?php echo esc_url( fit_account_url() ); ?>" aria-label="Tài khoản của bạn">
+				<?php echo fit_icon( 'user' ); ?><span class="screen-reader-text">Tài khoản</span>
+			</a>
 			<a class="fit-cart-trigger" href="<?php echo esc_url( fit_cart_url() ); ?>" data-fit-open-cart aria-controls="fit-cart-dialog" aria-haspopup="dialog">
 				<?php echo fit_icon( 'bag' ); ?><span class="screen-reader-text">Giỏ hàng</span><?php echo fit_cart_count_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>

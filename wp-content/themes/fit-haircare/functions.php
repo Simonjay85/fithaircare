@@ -19,6 +19,19 @@ require_once FIT_HAIRCARE_DIR . 'inc/template-tags.php';
 require_once FIT_HAIRCARE_DIR . 'inc/woocommerce.php';
 require_once FIT_HAIRCARE_DIR . 'inc/seo-fallback.php';
 
+/**
+ * Optional sibling modules (fit365 workstreams). Each module ships its own
+ * theme-relative bootstrap.php; missing modules are skipped silently so the
+ * classic templates keep working before integration.
+ */
+foreach ( array( 'fit-interactions', 'fit-pages', 'fit-shop' ) as $fit_module ) {
+	$fit_bootstrap = FIT_HAIRCARE_DIR . $fit_module . '/bootstrap.php';
+	if ( file_exists( $fit_bootstrap ) ) {
+		require_once $fit_bootstrap;
+	}
+}
+unset( $fit_module, $fit_bootstrap );
+
 function fit_haircare_setup() {
 	load_theme_textdomain( 'fit-haircare', FIT_HAIRCARE_DIR . 'languages' );
 	add_theme_support( 'title-tag' );
@@ -27,7 +40,7 @@ function fit_haircare_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/theme.css' );
+	add_editor_style( array( 'assets/css/theme.css', 'assets/css/home.css' ) );
 	add_theme_support(
 		'html5',
 		array(
@@ -84,6 +97,9 @@ function fit_haircare_assets() {
 	if ( is_front_page() ) {
 		wp_enqueue_script( 'fit-gsap', FIT_HAIRCARE_URI . 'assets/vendor/gsap.min.js', array(), '3.15.1', true );
 		$script_dependencies[] = 'fit-gsap';
+		$home_style_file    = FIT_HAIRCARE_DIR . 'assets/css/home.css';
+		$home_style_version = file_exists( $home_style_file ) ? (string) filemtime( $home_style_file ) : FIT_HAIRCARE_VERSION;
+		wp_enqueue_style( 'fit-haircare-home', FIT_HAIRCARE_URI . 'assets/css/home.css', array( 'fit-haircare-theme' ), $home_style_version );
 	}
 
 	if ( function_exists( 'is_product' ) && is_product() ) {
@@ -122,6 +138,16 @@ function fit_shop_url() {
 		}
 	}
 	return fit_page_url( 'cua-hang' );
+}
+
+function fit_account_url() {
+	if ( function_exists( 'wc_get_page_permalink' ) ) {
+		$url = wc_get_page_permalink( 'myaccount' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return fit_page_url( 'tai-khoan' );
 }
 
 function fit_cart_url() {
@@ -167,6 +193,7 @@ function fit_icon( $name ) {
 		'facebook' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg>',
 		'instagram' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>',
 		'zoom'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+		'user'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
 	);
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
 }
@@ -245,6 +272,20 @@ function fit_journal_photo($story, $eager=false){
     $photo = $photo ?: ['textures',''];
     return sprintf('<img src="%s" alt="%s" loading="%s" decoding="async">',esc_url(fit_asset_url('images/journal-'.$photo[0].'.webp')),esc_attr($photo[1]),$loading);
 }
+
+/** Pattern category for the editable homepage homepage patterns. */
+function fit_haircare_register_pattern_category() {
+	if ( function_exists( 'register_block_pattern_category' ) ) {
+		register_block_pattern_category(
+			'fit-home',
+			array(
+				'label'       => 'FIT — Trang chủ',
+				'description' => 'Các khối trang chủ FIT sửa được trong trình soạn thảo Gutenberg.',
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_haircare_register_pattern_category' );
 
 /** Back-to-top button shown after scrolling (behaviour in assets/js/theme.js). */
 function fit_back_to_top_button() {
