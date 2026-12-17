@@ -174,7 +174,7 @@ function fit_icon( $name ) {
 function fit_primary_nav_fallback() {
 	$links = array(
 		'Cửa hàng' => fit_shop_url(),
-		'Gừng & Trầm' => fit_page_url( 'so-sanh' ),
+		'Liệu trình' => home_url( '/#lieu-trinh' ),
 		'Kiến thức' => fit_page_url( 'kien-thuc' ),
 		'Giới thiệu' => fit_page_url( 've-fit' ),
 		'Liên hệ' => fit_page_url( 'lien-he' ),

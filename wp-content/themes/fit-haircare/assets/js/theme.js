@@ -420,6 +420,141 @@
 		} );
 	}
 
+	function initQuiz() {
+		var quiz = document.querySelector( '[data-fh-quiz]' );
+		if ( ! quiz ) {
+			return;
+		}
+		var section = document.getElementById( 'lieu-trinh' );
+		var next = section.querySelector( '[data-fh-quiz-next]' );
+		var back = section.querySelector( '[data-fh-quiz-back]' );
+		var label = section.querySelector( '[data-fh-step-label]' );
+		var segs = Array.prototype.slice.call( section.querySelectorAll( '.fh-quiz__progress span' ) );
+		var steps = Array.prototype.slice.call( quiz.querySelectorAll( '[data-fh-step]' ) );
+		var result = quiz.querySelector( '[data-fh-result]' );
+		var note = quiz.querySelector( '[data-fh-result-note]' );
+		var idx = 0;
+		var showingResult = false;
+		function valueOf( name ) {
+			var checked = quiz.querySelector( 'input[name="' + name + '"]:checked' );
+			return checked ? checked.value : '';
+		}
+		function sync() {
+			if ( showingResult ) {
+				return;
+			}
+			next.disabled = ! valueOf( [ 'fh-loc', 'fh-sev', 'fh-scalp' ][ idx ] );
+			label.textContent = 'Bước ' + ( idx + 1 ) + '/3';
+			segs.forEach( function ( seg, j ) {
+				seg.classList.toggle( 'is-on', j <= idx );
+			} );
+			back.hidden = idx === 0;
+			back.textContent = 'Quay lại';
+			next.innerHTML = ( idx === 2 ? 'Xem lộ trình phù hợp' : 'Tiếp tục' ) + ' <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+		}
+		function showStep( i ) {
+			steps.forEach( function ( step, j ) {
+				step.hidden = j !== i;
+			} );
+			result.hidden = true;
+			showingResult = false;
+			next.hidden = false;
+			idx = i;
+			sync();
+			var first = steps[ i ].querySelector( 'input[type="radio"]' );
+			if ( first ) {
+				first.focus( { preventScroll: true } );
+			}
+		}
+		function showResult() {
+			var loc = valueOf( 'fh-loc' );
+			var sev = valueOf( 'fh-sev' );
+			var scalp = valueOf( 'fh-scalp' );
+			var score = ( 'forehead' === loc ? 1 : 2 ) + ( 'mild' === sev ? 0 : ( 'noticeable' === sev ? 1 : 2 ) );
+			var key = score >= 3 ? 'trio' : ( score <= 1 ? 'duo' : 'serum' );
+			var locText = {
+				forehead: 'Tóc thưa chủ yếu ở hai bên trán',
+				crown: 'Tóc thưa tập trung ở đỉnh đầu',
+				all: 'Tóc thưa toàn đầu'
+			}[ loc ] || '';
+			var scalpText = {
+				oily: 'da đầu dầu',
+				dry: 'da đầu khô dễ ngứa',
+				normal: 'da đầu bình thường'
+			}[ scalp ] || '';
+			if ( note ) {
+				note.textContent = locText + ( scalpText ? ' · ' + scalpText : '' ) + '.';
+			}
+			steps.forEach( function ( step ) {
+				step.hidden = true;
+			} );
+			result.hidden = false;
+			Array.prototype.forEach.call( result.querySelectorAll( '[data-fh-result-for]' ), function ( variant ) {
+				variant.hidden = variant.getAttribute( 'data-fh-result-for' ) !== key;
+			} );
+			showingResult = true;
+			next.hidden = true;
+			next.disabled = true;
+			back.hidden = false;
+			back.textContent = 'Làm lại từ đầu';
+			label.textContent = 'Kết quả của bạn';
+			segs.forEach( function ( seg ) {
+				seg.classList.add( 'is-on' );
+			} );
+			var heading = result.querySelector( 'h3' );
+			if ( heading ) {
+				heading.setAttribute( 'tabindex', '-1' );
+				heading.focus( { preventScroll: true } );
+			}
+		}
+		quiz.addEventListener( 'submit', function ( e ) {
+			e.preventDefault();
+		} );
+		quiz.addEventListener( 'change', sync );
+		next.addEventListener( 'click', function () {
+			if ( showingResult ) {
+				return;
+			}
+			if ( idx < 2 ) {
+				showStep( idx + 1 );
+			} else {
+				showResult();
+			}
+		} );
+		back.addEventListener( 'click', function () {
+			if ( showingResult ) {
+				quiz.reset();
+				showStep( 0 );
+			} else if ( idx > 0 ) {
+				showStep( idx - 1 );
+			}
+		} );
+		sync();
+	}
+
+	function initHomeTabs() {
+		var wrap = document.querySelector( '[data-fh-steps]' );
+		if ( ! wrap ) {
+			return;
+		}
+		var tabs = Array.prototype.slice.call( wrap.querySelectorAll( '[data-fh-tab]' ) );
+		function select( tab ) {
+			tabs.forEach( function ( t ) {
+				var on = t === tab;
+				t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				var panel = document.getElementById( t.getAttribute( 'aria-controls' ) );
+				if ( panel ) {
+					panel.hidden = ! on;
+				}
+			} );
+		}
+		tabs.forEach( function ( tab ) {
+			tab.addEventListener( 'click', function () {
+				select( tab );
+			} );
+		} );
+	}
+
 	function initBackToTop() {
 		var button = document.querySelector( '[data-fit-back-to-top]' );
 		if ( ! button ) {
@@ -441,6 +576,8 @@
 		initFilters();
 		initCart();
 		initEntrance();
+		initQuiz();
+		initHomeTabs();
 		initBackToTop();
 	}
 

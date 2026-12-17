@@ -2,222 +2,218 @@
 /** FIT Haircare storefront homepage. */
 
 get_header();
-$fit_groups  = fit_catalog_groups();
 $fit_contact = fit_contact_details();
-$fit_singles = array();
-$fit_combos  = array();
-foreach ( $fit_groups as $fit_key => $fit_group ) {
-	if ( empty( $fit_group['product'] ) ) {
-		continue;
-	}
-	if ( 'combo' === $fit_group['filter'] ) {
-		$fit_combos[ $fit_key ] = $fit_group['product'];
-	} else {
-		$fit_singles[ $fit_key ] = $fit_group['product'];
-	}
-}
-$fit_hero_slides = array(
-	array(
-		'kicker' => 'BỘ SƯU TẬP FIT HAIRCARE',
-		'title'  => 'Chăm sóc tóc',
-		'line'   => 'cùng FIT Haircare',
-		'body'   => 'Thương hiệu Anh Quốc với ba bước: dầu gội, dầu xả và serum Keep-Thick. Chọn từng chai hoặc bộ sản phẩm theo thói quen của bạn.',
-		'action' => 'Khám phá bộ ba',
-		'url'    => fit_group_product_url( 'trio' ),
-		'scene'  => 'tide.webp',
-		'tab'    => 'Bộ ba',
-	),
-	array(
-		'kicker' => 'ACTIVE SHAMPOO',
-		'title'  => 'Hương Gừng',
-		'line'   => 'tươi ấm',
-		'body'   => 'Khám phá lựa chọn Gừng của dòng Active Shampoo.',
-		'action' => 'Chọn Gừng',
-		'url'    => fit_group_product_url( 'shampoo', 'ginger' ),
-		'scene'  => 'duet-ginger.webp',
-		'tab'    => 'Gừng',
-	),
-	array(
-		'kicker' => 'ACTIVE SHAMPOO',
-		'title'  => 'Hương Trầm',
-		'line'   => 'ấm sâu',
-		'body'   => 'Khám phá lựa chọn Trầm của dòng Active Shampoo.',
-		'action' => 'Chọn Trầm',
-		'url'    => fit_group_product_url( 'shampoo', 'oudwood' ),
-		'scene'  => 'duet-oudwood.webp',
-		'tab'    => 'Trầm',
-	),
+$fit_steps   = fit_ritual_steps();
+$fit_serum   = fit_catalog_product( 'serum' );
+$fit_variant_ginger  = fit_contract_variant( 'shampoo', 'ginger' );
+$fit_variant_oudwood = fit_contract_variant( 'shampoo', 'oudwood' );
+$fit_quiz_products = array(
+	'trio'  => fit_catalog_product( 'trio' ),
+	'duo'   => fit_catalog_product( 'duo' ),
+	'serum' => $fit_serum,
 );
-$fit_first_slide = $fit_hero_slides[0];
 $fit_faq = array(
-	array( 'Chọn Gừng hay Trầm ở đâu?', 'Hai lựa chọn hương thuộc dòng Active Shampoo. Mở trang dầu gội để xem từng phiên bản, giá và tình trạng hàng do cửa hàng cập nhật.' ),
-	array( 'Nên chọn sản phẩm riêng hay theo bộ?', 'Bạn có thể chọn dầu gội, dầu xả, serum Keep-Thick hoặc xem các bộ sản phẩm. Thông tin giá và lựa chọn phiên bản hiển thị theo sản phẩm trong cửa hàng.' ),
-	array( 'Bộ đôi và bộ ba gồm những gì?', 'Bộ đôi có gội và xả. Bộ ba thêm serum Keep-Thick. Chỉ chọn theo bộ khi bạn thực sự định dùng các món đi kèm.' ),
-	array( '250 ml là dung tích của cả bộ?', 'Không. 250 ml là dung tích từng chai, không phải cả bộ. Đối chiếu quy cách trên trang sản phẩm và trên nhãn khi đặt mua.' ),
-	array( 'Tôi đặt hàng và thanh toán thế nào?', 'Thêm sản phẩm vào giỏ hàng để xem tổng tiền hàng, sau đó tiếp tục đến trang thanh toán của cửa hàng.' ),
+	array( 'Keep-Thick dùng khi nào?', 'Serum Keep-Thick dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.' ),
+	array( 'Dùng cho tóc dầu được không?', 'Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Keep-Thick thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.' ),
+	array( 'Nên kết hợp những sản phẩm nào?', 'Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Keep-Thick để chăm sóc da đầu. Bạn có thể bổ sung đúng bước còn thiếu, hoặc chọn bộ ba để dùng đủ ba bước với giá tiết kiệm hơn mua lẻ.' ),
+);
+$fit_step_panels = array(
+	'shampoo'     => 'Làm sạch nhẹ nhàng mỗi ngày với caffeine, Seveov™ maca và OXY-FIT-10. Massage lên tóc ướt, xả sạch và lặp lại.',
+	'conditioner' => 'Giúp tóc mềm mượt, chắc khỏe và dày hơn. Massage lên tóc ẩm sau khi gội, để 1–3 phút rồi xả sạch.',
+	'serum'       => 'Serum chuyên sâu cho tóc thưa và dễ gãy rụng, hỗ trợ sợi tóc chắc khỏe và dày hơn. Massage nhẹ nhàng lên da đầu, dùng sáng và tối.',
 );
 ?>
-<main id="main-content" class="fit-main fit-main--home">
-	<section class="fit-hero" aria-label="Bộ sưu tập FIT Haircare" data-fit-hero>
-		<div class="fit-hero__scenes" aria-hidden="true">
-			<?php foreach ( $fit_hero_slides as $fit_index => $fit_slide ) : ?>
-				<img class="fit-hero__scene<?php echo 0 === $fit_index ? ' is-active' : ''; ?>" data-fit-hero-scene src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_slide['scene'] ) ); ?>" alt="" <?php echo 0 === $fit_index ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
+<main id="main-content" class="fit-main fit-main--home fh-home">
+	<section class="fh-hero" aria-label="FIT Haircare cho tóc thưa ở nam giới">
+		<div class="fit-container fh-hero__inner">
+			<div class="fh-hero__copy">
+				<p class="fh-eyebrow">FIT Haircare</p>
+				<h1>Chăm sóc tóc thưa ở nam giới</h1>
+				<p class="fh-hero__lead">Khám phá serum FIT Keep-Thick và quy trình chăm sóc ba bước.</p>
+				<div class="fh-hero__actions">
+					<a class="fh-button fh-button--gold" href="#lieu-trinh">Tìm liệu trình <?php echo fit_icon( 'arrow' ); ?></a>
+					<a class="fh-button fh-button--ghost" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm</a>
+				</div>
+			</div>
+			<div class="fh-hero__visual">
+				<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Keep-Thick 250 ml" fetchpriority="high" decoding="async">
+			</div>
+		</div>
+	</section>
+
+	<section class="fh-quiz" id="lieu-trinh" aria-labelledby="fh-quiz-title">
+		<div class="fit-container fh-quiz__grid">
+			<div class="fh-quiz__side">
+				<img class="fh-quiz__photo" src="<?php echo esc_url( fit_asset_url( 'images/quiz-hairline.webp' ) ); ?>" alt="Người đàn ông soi gương kiểm tra chân tóc" loading="lazy" decoding="async">
+				<h2 id="fh-quiz-title">Tìm liệu trình phù hợp</h2>
+				<div class="fh-quiz__progress" aria-hidden="true">
+					<span class="is-on"></span><span></span><span></span>
+				</div>
+				<p class="fh-quiz__step-label" data-fh-step-label>Bước 1/3</p>
+				<button type="button" class="fh-button fh-button--green fh-button--full" data-fh-quiz-next disabled>Tiếp tục <?php echo fit_icon( 'arrow' ); ?></button>
+				<button type="button" class="fh-quiz__back" data-fh-quiz-back hidden>Làm lại</button>
+				<p class="fh-quiz__note">Chỉ cần 3 câu hỏi ngắn về tình trạng tóc và da đầu của bạn.</p>
+			</div>
+
+			<form class="fh-quiz__panel" data-fh-quiz novalidate>
+				<fieldset class="fh-quiz__step" data-fh-step="1">
+					<legend>Bạn thấy tóc thưa ở đâu?</legend>
+					<div class="fh-quiz__options fh-quiz__options--heads">
+						<label class="fh-opt">
+							<input type="radio" name="fh-loc" value="forehead">
+							<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="#E9C09A"/><circle cx="50" cy="50" r="40" fill="#2B2320"/><ellipse cx="50" cy="85" rx="29" ry="15" fill="#E9C09A"/><ellipse cx="25" cy="74" rx="13" ry="11" fill="#E9C09A"/><ellipse cx="75" cy="74" rx="13" ry="11" fill="#E9C09A"/></svg>
+							<span>Hai bên trán</span>
+						</label>
+						<label class="fh-opt">
+							<input type="radio" name="fh-loc" value="crown">
+							<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="#E9C09A"/><circle cx="50" cy="50" r="40" fill="#2B2320"/><circle cx="50" cy="35" r="12" fill="#E9C09A"/></svg>
+							<span>Đỉnh đầu</span>
+						</label>
+						<label class="fh-opt">
+							<input type="radio" name="fh-loc" value="all">
+							<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="#E9C09A"/><circle cx="50" cy="50" r="40" fill="#2B2320" opacity=".2"/><g stroke="#2B2320" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".85"><path d="M32 26q5 9 0 18"/><path d="M50 18q5 10 0 20"/><path d="M68 26q5 9 0 18"/><path d="M26 52q8 4 16 2"/><path d="M58 52q8 2 16-2"/><path d="M42 68q6 6 14 5"/></g></svg>
+							<span>Toàn đầu</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="fh-quiz__step" data-fh-step="2" hidden>
+					<legend>Mức độ rụng của bạn thế nào?</legend>
+					<div class="fh-quiz__options">
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-sev" value="mild"><span>Rụng ít, chủ yếu thấy khi gội đầu</span></label>
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-sev" value="noticeable"><span>Rụng nhiều, thấy tóc trên lược và gối</span></label>
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-sev" value="visible"><span>Tóc mỏng dần, bắt đầu thấy rõ da đầu</span></label>
+					</div>
+				</fieldset>
+
+				<fieldset class="fh-quiz__step" data-fh-step="3" hidden>
+					<legend>Da đầu của bạn thuộc loại nào?</legend>
+					<div class="fh-quiz__options">
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-scalp" value="oily"><span>Da đầu dầu, tóc bết nhanh</span></label>
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-scalp" value="dry"><span>Da đầu khô, dễ ngứa</span></label>
+						<label class="fh-opt fh-opt--text"><input type="radio" name="fh-scalp" value="normal"><span>Bình thường</span></label>
+					</div>
+				</fieldset>
+
+				<div class="fh-quiz__result" data-fh-result hidden>
+					<p class="fh-eyebrow fh-eyebrow--green">Lộ trình gợi ý cho bạn</p>
+					<p class="fh-quiz__result-note" data-fh-result-note></p>
+					<div class="fh-quiz__result-variant" data-fh-result-for="trio" hidden>
+						<h3>Bộ ba chăm sóc tóc FIT</h3>
+						<p>Đủ ba bước gội, xả và serum cho lộ trình chăm sóc da đầu đầy đủ nhất.</p>
+						<?php if ( $fit_quiz_products['trio'] ) : ?><p class="fh-quiz__result-price fit-price"><?php echo wp_kses_post( $fit_quiz_products['trio']->get_price_html() ); ?></p><?php endif; ?>
+						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Xem Bộ ba <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
+					<div class="fh-quiz__result-variant" data-fh-result-for="serum" hidden>
+						<h3>Serum FIT Keep-Thick</h3>
+						<p>Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả.</p>
+						<?php if ( $fit_quiz_products['serum'] ) : ?><p class="fh-quiz__result-price fit-price"><?php echo wp_kses_post( $fit_quiz_products['serum']->get_price_html() ); ?></p><?php endif; ?>
+						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Keep-Thick <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
+					<div class="fh-quiz__result-variant" data-fh-result-for="duo" hidden>
+						<h3>Bộ đôi Active Gội + Xả</h3>
+						<p>Bắt đầu nhẹ nhàng với bước làm sạch và dưỡng thân tóc dùng hằng ngày.</p>
+						<?php if ( $fit_quiz_products['duo'] ) : ?><p class="fh-quiz__result-price fit-price"><?php echo wp_kses_post( $fit_quiz_products['duo']->get_price_html() ); ?></p><?php endif; ?>
+						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Xem Bộ đôi <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+
+	<section class="fh-article" aria-labelledby="fh-article-title">
+		<div class="fit-container">
+			<div class="fh-article__grid">
+				<div class="fh-article__media">
+					<img src="<?php echo esc_url( fit_asset_url( 'images/follicle.webp' ) ); ?>" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async">
+				</div>
+				<div class="fh-article__copy">
+					<p class="fh-eyebrow fh-eyebrow--green">FIT Haircare</p>
+					<h2 id="fh-article-title">Hiểu về nang tóc</h2>
+					<p>Tìm hiểu chu kỳ phát triển của tóc và cách chăm sóc da đầu đúng cách mỗi ngày.</p>
+					<a class="fh-textlink" href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Đọc bài viết <?php echo fit_icon( 'arrow' ); ?></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="fh-steps" id="quy-trinh" aria-labelledby="fh-steps-title" data-fh-steps>
+		<div class="fit-container">
+			<h2 id="fh-steps-title">Ba bước chăm sóc tóc</h2>
+			<div class="fh-steps__tabs" role="tablist" aria-label="Ba bước chăm sóc tóc">
+				<button type="button" role="tab" id="fh-tab-shampoo" aria-controls="fh-step-shampoo" aria-selected="false" data-fh-tab="shampoo"><span>01</span> Gội</button>
+				<button type="button" role="tab" id="fh-tab-conditioner" aria-controls="fh-step-conditioner" aria-selected="false" data-fh-tab="conditioner"><span>02</span> Xả</button>
+				<button type="button" role="tab" id="fh-tab-serum" aria-controls="fh-step-serum" aria-selected="true" data-fh-tab="serum"><span>03</span> Dưỡng</button>
+			</div>
+			<?php foreach ( $fit_steps as $fit_step_key => $fit_step ) : ?>
+			<div role="tabpanel" id="fh-step-<?php echo esc_attr( $fit_step_key ); ?>" aria-labelledby="fh-tab-<?php echo esc_attr( $fit_step_key ); ?>" data-fh-panel="<?php echo esc_attr( $fit_step_key ); ?>"<?php echo 'serum' === $fit_step_key ? '' : ' hidden'; ?>>
+				<div class="fh-steps__grid">
+					<div class="fh-steps__media"><img src="<?php echo esc_url( fit_asset_url( 'images/ritual-' . $fit_step_key . '.webp' ) ); ?>" alt="" loading="lazy" decoding="async"></div>
+					<div class="fh-steps__copy">
+						<p class="fh-eyebrow fh-eyebrow--green">FIT Haircare</p>
+						<h3><?php echo esc_html( $fit_step['name'] ); ?></h3>
+						<p><?php echo esc_html( $fit_step_panels[ $fit_step_key ] ); ?></p>
+						<a class="fh-watch" href="<?php echo esc_url( fit_group_product_url( $fit_step_key ) ); ?>"><span class="fh-watch__icon"><?php echo fit_icon( 'play' ); ?></span> Xem hướng dẫn</a>
+					</div>
+				</div>
+			</div>
 			<?php endforeach; ?>
 		</div>
-		<div class="fit-hero__veil" aria-hidden="true"></div>
-		<div class="fit-container fit-hero__inner">
-			<div class="fit-hero__content" data-fit-hero-content>
-				<p class="fit-eyebrow fit-eyebrow--light" data-fit-hero-kicker><?php echo esc_html( $fit_first_slide['kicker'] ); ?></p>
-				<h1><span data-fit-hero-title><?php echo esc_html( $fit_first_slide['title'] ); ?></span> <em data-fit-hero-line><?php echo esc_html( $fit_first_slide['line'] ); ?></em></h1>
-				<p class="fit-hero__description" data-fit-hero-description><?php echo esc_html( $fit_first_slide['body'] ); ?></p>
-				<div class="fit-hero__actions">
-					<a class="fit-button fit-button--light" data-fit-hero-link href="<?php echo esc_url( $fit_first_slide['url'] ); ?>"><span data-fit-hero-action><?php echo esc_html( $fit_first_slide['action'] ); ?></span> <?php echo fit_icon( 'arrow' ); ?></a>
-					<a class="fit-button fit-button--ghost-light" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng</a>
-				</div>
-			</div>
-			<div class="fit-hero__controls">
-				<div class="fit-hero__chapters" role="group" aria-label="Chọn nội dung nổi bật">
-					<?php foreach ( $fit_hero_slides as $fit_index => $fit_slide ) : ?>
-						<button type="button" class="fit-hero__chapter<?php echo 0 === $fit_index ? ' is-active' : ''; ?>" data-fit-hero-tab data-index="<?php echo esc_attr( (string) $fit_index ); ?>" data-kicker="<?php echo esc_attr( $fit_slide['kicker'] ); ?>" data-title="<?php echo esc_attr( $fit_slide['title'] ); ?>" data-line="<?php echo esc_attr( $fit_slide['line'] ); ?>" data-description="<?php echo esc_attr( $fit_slide['body'] ); ?>" data-action="<?php echo esc_attr( $fit_slide['action'] ); ?>" data-url="<?php echo esc_url( $fit_slide['url'] ); ?>" aria-pressed="<?php echo 0 === $fit_index ? 'true' : 'false'; ?>">
-							<span>0<?php echo esc_html( (string) ( $fit_index + 1 ) ); ?></span><?php echo esc_html( $fit_slide['tab'] ); ?><i data-fit-hero-progress></i>
-						</button>
-					<?php endforeach; ?>
-				</div>
-				<div class="fit-hero__arrows">
-					<button type="button" data-fit-hero-prev aria-label="Nội dung trước"><?php echo fit_icon( 'prev' ); ?></button>
-					<button type="button" data-fit-hero-toggle aria-label="Tạm dừng trình chiếu" aria-pressed="false"><?php echo fit_icon( 'pause' ); ?></button>
-					<button type="button" data-fit-hero-next aria-label="Nội dung tiếp theo"><?php echo fit_icon( 'next' ); ?></button>
-				</div>
-			</div>
-		</div>
 	</section>
 
-	<section class="fit-benefits" aria-label="Vì sao chọn FIT Haircare">
-		<ul class="fit-container fit-benefits__list">
-			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 've-fit' ) ); ?>"><strong>Thương hiệu Anh Quốc</strong><span>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
-			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_shop_url() ); ?>"><strong>250 ml mỗi chai</strong><span>Dầu gội, dầu xả và serum cùng dung tích 250 ml.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
-			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><strong>Hai hương Gừng · Trầm</strong><span>Dầu gội và dầu xả đều có hai lựa chọn hương.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
-			<li><a class="fit-benefits__item" href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>"><strong>Tư vấn trực tiếp</strong><span>Hỏi FIT qua Zalo hoặc Facebook trước khi chọn.</span><span class="fit-benefits__arrow" aria-hidden="true"><?php echo fit_icon( 'arrow' ); ?></span></a></li>
-		</ul>
-	</section>
-
-	<section class="fit-section fit-ritual" id="quy-trinh" aria-labelledby="fit-ritual-title">
+	<section class="fh-products" aria-labelledby="fh-products-title">
 		<div class="fit-container">
-			<header class="fit-section-heading fit-section-heading--split">
-				<div>
-					<p class="fit-eyebrow">Nghi thức chăm sóc tóc</p>
-					<h2 id="fit-ritual-title">Ba bước, <em>một bộ FIT</em></h2>
-				</div>
-				<p>Chọn từng sản phẩm hoặc bắt đầu với bộ sản phẩm phù hợp.</p>
+			<header class="fh-products__head">
+				<h2 id="fh-products-title">Sản phẩm FIT</h2>
+				<a class="fh-textlink" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
 			</header>
-			<?php fit_ritual_cards( 'h3' ); ?>
-		</div>
-	</section>
+			<div class="fh-products__grid">
+				<article class="fh-card">
+					<a class="fh-card__media" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>" tabindex="-1" aria-hidden="true">
+						<img src="<?php echo esc_url( fit_asset_url( 'images/card-serum.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
+					</a>
+					<div class="fh-card__body">
+						<h3><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Keep-Thick</a></h3>
+						<p class="fh-card__meta">250 ml</p>
+						<?php if ( $fit_serum ) : ?><p class="fh-card__price fit-price"><?php echo wp_kses_post( $fit_serum->get_price_html() ); ?></p><?php endif; ?>
+						<?php if ( $fit_serum && $fit_serum->is_purchasable() && $fit_serum->is_in_stock() ) : ?>
+							<a href="<?php echo esc_url( $fit_serum->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo esc_attr( (string) $fit_serum->get_id() ); ?>" data-product_sku="<?php echo esc_attr( $fit_serum->get_sku() ); ?>" class="fh-button fh-button--green fh-button--full ajax_add_to_cart product_type_simple" rel="nofollow" aria-label="Thêm FIT Keep-Thick vào giỏ hàng">Thêm vào giỏ <span aria-hidden="true">+</span></a>
+						<?php else : ?>
+							<a class="fh-button fh-button--green fh-button--full" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
+						<?php endif; ?>
+					</div>
+				</article>
 
-	<section class="fit-section fit-section--tint fit-compare" id="so-sanh" aria-labelledby="fit-compare-title">
-		<div class="fit-container">
-			<header class="fit-section-heading fit-section-heading--center">
-				<p class="fit-eyebrow">Active Shampoo</p>
-				<h2 id="fit-compare-title">Gừng <em>hay</em> Trầm?</h2>
-				<p>Hai lựa chọn hương trong dòng Active Shampoo.</p>
-			</header>
-			<div class="fit-compare-grid">
 				<?php
-				$fit_scent_copy = array(
-					'ginger'  => array( 'Gừng', 'Ginger', 'aroma-ginger.webp', 'Hương gừng cay nhẹ. Phù hợp nếu bạn thích một mùi hương tươi ấm cho buổi sáng.', 'Dầu gội Active Shampoo hương Gừng bên củ gừng tươi' ),
-					'oudwood' => array( 'Trầm', 'Oudwood', 'aroma-oudwood.webp', 'Hương gỗ trầm ấm. Cả hai dòng đều có dầu gội và dầu xả 250 ml.', 'Dầu gội Active Shampoo hương Trầm bên gỗ trầm' ),
+				$fit_home_cards = array(
+					array( 'ginger', 'Active Shampoo Ginger', 'card-shampoo-ginger.webp', $fit_variant_ginger ),
+					array( 'oudwood', 'Active Shampoo Oudwood', 'card-shampoo-oudwood.webp', $fit_variant_oudwood ),
 				);
-				foreach ( $fit_scent_copy as $fit_scent => $fit_copy ) :
-					$fit_variant = fit_contract_variant( 'shampoo', $fit_scent );
-					$fit_link    = fit_group_product_url( 'shampoo', $fit_scent );
+				foreach ( $fit_home_cards as $fit_home_card ) :
+					$fit_card_url = fit_group_product_url( 'shampoo', $fit_home_card[0] );
 					?>
-					<article class="fit-compare-card fit-compare-card--<?php echo esc_attr( $fit_scent ); ?>">
-						<a class="fit-compare-card__media" href="<?php echo esc_url( $fit_link ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_copy[2] ) ); ?>" alt="" loading="lazy" decoding="async"></a>
-						<div class="fit-compare-card__copy">
-							<p class="fit-eyebrow"><?php echo esc_html( $fit_copy[1] ); ?></p>
-							<h3><a href="<?php echo esc_url( $fit_link ); ?>"><?php echo esc_html( $fit_copy[0] ); ?></a></h3>
-							<p><?php echo esc_html( $fit_copy[3] ); ?></p>
-							<div class="fit-compare-card__foot">
-								<?php if ( $fit_variant && $fit_variant->get_price_html() ) : ?><span class="fit-price"><?php echo wp_kses_post( $fit_variant->get_price_html() ); ?></span><?php endif; ?>
-								<a class="fit-button fit-button--outline fit-button--sm" href="<?php echo esc_url( $fit_link ); ?>">Chọn <?php echo esc_html( $fit_copy[0] ); ?> <?php echo fit_icon( 'arrow' ); ?></a>
-							</div>
-						</div>
-					</article>
+				<article class="fh-card">
+					<a class="fh-card__media" href="<?php echo esc_url( $fit_card_url ); ?>" tabindex="-1" aria-hidden="true">
+						<img src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_home_card[2] ) ); ?>" alt="" loading="lazy" decoding="async">
+					</a>
+					<div class="fh-card__body">
+						<h3><a href="<?php echo esc_url( $fit_card_url ); ?>"><?php echo esc_html( $fit_home_card[1] ); ?></a></h3>
+						<p class="fh-card__meta">250 ml</p>
+						<?php if ( $fit_home_card[3] && $fit_home_card[3]->get_price_html() ) : ?><p class="fh-card__price fit-price"><?php echo wp_kses_post( $fit_home_card[3]->get_price_html() ); ?></p><?php endif; ?>
+						<a class="fh-button fh-button--green fh-button--full" href="<?php echo esc_url( $fit_card_url ); ?>">Chọn hương này <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
+				</article>
 				<?php endforeach; ?>
 			</div>
-			<p class="fit-section-more"><a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh chi tiết hai hương <?php echo fit_icon( 'arrow' ); ?></a></p>
 		</div>
 	</section>
 
-	<section class="fit-section fit-shop-preview" id="san-pham" aria-labelledby="fit-shop-title">
-		<div class="fit-container">
-			<header class="fit-section-heading fit-section-heading--split">
-				<div>
-					<p class="fit-eyebrow">Bộ sưu tập</p>
-					<h2 id="fit-shop-title">Sản phẩm <em>FIT Haircare</em></h2>
-				</div>
-				<a class="fit-text-link" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
-			</header>
-			<?php if ( $fit_singles || $fit_combos ) : ?>
-				<?php if ( $fit_singles ) : ?>
-					<div class="fit-product-grid" data-fit-product-grid>
-						<?php foreach ( $fit_singles as $fit_key => $fit_item ) : ?>
-							<?php get_template_part( 'template-parts/product-card', null, array( 'product' => $fit_item, 'group' => $fit_key ) ); ?>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-				<?php if ( $fit_combos ) : ?>
-					<div class="fit-combos" id="bo-san-pham">
-						<h3 class="fit-subheading">Bộ sản phẩm <span>Gội, xả và serum trong cùng một bộ</span></h3>
-						<div class="fit-product-grid fit-product-grid--wide">
-							<?php foreach ( $fit_combos as $fit_key => $fit_item ) : ?>
-								<?php get_template_part( 'template-parts/product-card', null, array( 'product' => $fit_item, 'group' => $fit_key, 'layout' => 'wide' ) ); ?>
-							<?php endforeach; ?>
-						</div>
-					</div>
-				<?php endif; ?>
-			<?php else : ?>
-				<div class="fit-empty-state"><h3>Sản phẩm FIT Haircare</h3><p>Danh mục sẽ hiển thị sau khi sản phẩm được thiết lập trong WooCommerce.</p></div>
-			<?php endif; ?>
-		</div>
-	</section>
-
-	<section class="fit-section fit-section--ink fit-ingredients" aria-labelledby="fit-ingredients-title">
-		<div class="fit-container fit-ingredients__inner">
-			<div class="fit-ingredients__media"><img src="<?php echo esc_url( fit_asset_url( 'images/ritual-shampoo.webp' ) ); ?>" alt="Dầu gội FIT Active Shampoo giữa làn nước" loading="lazy" decoding="async"></div>
-			<div class="fit-ingredients__copy">
-				<p class="fit-eyebrow fit-eyebrow--light">Thành phần &amp; cách dùng</p>
-				<h2 id="fit-ingredients-title">Trong chai <em>Active Shampoo Ginger</em></h2>
-				<p>Trong công thức Active Shampoo Ginger, FIT giới thiệu gừng, caffeine, panthenol (vitamin B5) và chiết xuất rễ maca.</p>
-				<ul class="fit-ingredient-list">
-					<li>Gừng</li><li>Caffeine</li><li>Panthenol (vitamin B5)</li><li>Chiết xuất rễ maca</li>
-				</ul>
-				<ol class="fit-howto">
-					<?php foreach ( fit_ritual_steps() as $fit_step ) : ?>
-						<li><strong><?php echo esc_html( $fit_step['name'] ); ?></strong> <?php echo esc_html( $fit_step['text'] ); ?></li>
-					<?php endforeach; ?>
-				</ol>
-				<p class="fit-ingredients__note">Khi mua sản phẩm, hãy đối chiếu danh sách thành phần trên đúng chai bạn chọn.</p>
-				<a class="fit-button fit-button--light" href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Cách đọc nhãn sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
+	<section class="fh-faq" aria-labelledby="fh-faq-title">
+		<div class="fit-container fh-faq__grid">
+			<div class="fh-faq__intro">
+				<h2 id="fh-faq-title">Câu hỏi thường gặp</h2>
+				<p>Chưa thấy câu trả lời bạn cần? <a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">Liên hệ FIT</a> — đội ngũ sẽ giúp bạn đối chiếu sản phẩm và cách dùng.</p>
 			</div>
-		</div>
-	</section>
-
-	<?php
-	$fit_stories = get_posts( array( 'numberposts' => 3, 'post_status' => 'publish' ) );
-	if ( $fit_stories ) :
-		?>
-		<div id="kien-thuc"><?php get_template_part( 'template-parts/journal', null, array( 'posts' => $fit_stories ) ); ?></div>
-	<?php endif; ?>
-
-	<section class="fit-section fit-faq" aria-labelledby="fit-faq-title">
-		<div class="fit-container fit-faq__inner">
-			<header class="fit-faq__intro">
-				<p class="fit-eyebrow">Hỗ trợ</p>
-				<h2 id="fit-faq-title">Câu hỏi <em>thường gặp</em></h2>
-				<p>Chưa thấy câu trả lời bạn cần? Nhắn FIT, đội ngũ sẽ giúp bạn đối chiếu sản phẩm, phiên bản và dung tích.</p>
-				<a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">Liên hệ FIT <?php echo fit_icon( 'arrow' ); ?></a>
-			</header>
 			<div class="fit-accordion">
 				<?php foreach ( $fit_faq as $fit_qa ) : ?>
 					<details>
@@ -228,23 +224,6 @@ $fit_faq = array(
 			</div>
 		</div>
 	</section>
-
-	<section class="fit-cta" aria-labelledby="fit-cta-title">
-		<div class="fit-container fit-cta__inner">
-			<div class="fit-cta__copy">
-				<p class="fit-eyebrow fit-eyebrow--light">Tư vấn chọn sản phẩm</p>
-				<h2 id="fit-cta-title">Chưa chắc nên chọn <em>Gừng hay Trầm?</em></h2>
-				<p>Gọi hoặc nhắn Zalo <a class="fit-cta__phone" href="<?php echo esc_url( $fit_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_contact['phone'] ); ?></a> — FIT giúp bạn chọn đúng món đang cần thay.</p>
-				<ul class="fit-cta__scents">
-					<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><span class="fit-cta__dot fit-cta__dot--ginger" aria-hidden="true"></span><span><strong>Gừng · Ginger</strong><small>Cay ấm, tươi mới cho buổi sáng</small></span></a></li>
-					<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>"><span class="fit-cta__dot fit-cta__dot--oud" aria-hidden="true"></span><span><strong>Trầm · Oudwood</strong><small>Gỗ trầm lắng, thư thái</small></span></a></li>
-				</ul>
-			</div>
-			<div class="fit-cta__actions">
-				<a class="fit-button fit-button--light" href="<?php echo esc_url( $fit_contact['zalo'] ); ?>" target="_blank" rel="noopener"><?php echo fit_icon( 'chat' ); ?> Nhắn Zalo</a>
-				<a class="fit-button fit-button--ghost-light" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Hướng dẫn chọn sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
-			</div>
-		</div>
-	</section>
 </main>
 <?php get_footer(); ?>
+
