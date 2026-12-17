@@ -50,11 +50,26 @@ function untrailingslashit( $s ) {
 	return rtrim( $s, '/' );
 }
 function get_template_directory() {
-	return dirname( __DIR__ );
+	// Active theme is fit-haircare; the shop module lives inside it.
+	return dirname( __DIR__, 2 );
 }
 function get_template_directory_uri() {
-	return 'https://fixture.test/wp-content/themes/fit-shop';
+	return 'https://fixture.test/wp-content/themes/fit-haircare';
 }
+function wp_get_attachment_image_url( $id, $size = '' ) {
+	return $GLOBALS['__attachments'][ (int) $id ] ?? false;
+}
+function wp_json_encode( $data ) {
+	return json_encode( $data, JSON_UNESCAPED_UNICODE );
+}
+$GLOBALS['__route_flags'] = array();
+function is_product() { return ! empty( $GLOBALS['__route_flags']['product'] ); }
+function is_shop() { return ! empty( $GLOBALS['__route_flags']['shop'] ); }
+function is_product_category() { return ! empty( $GLOBALS['__route_flags']['product_category'] ); }
+function is_product_tag() { return ! empty( $GLOBALS['__route_flags']['product_tag'] ); }
+function is_cart() { return ! empty( $GLOBALS['__route_flags']['cart'] ); }
+function is_checkout() { return ! empty( $GLOBALS['__route_flags']['checkout'] ); }
+function is_account_page() { return ! empty( $GLOBALS['__route_flags']['account'] ); }
 function get_stylesheet_uri() {
 	return get_template_directory_uri() . '/style.css';
 }
@@ -153,7 +168,7 @@ function register_nav_menus( $m ) {}
 function is_admin() { return false; }
 
 /* --- WooCommerce stubs mirroring the seeded contract catalog --- */
-require_once dirname( __DIR__, 3 ) . '/plugins/fit-commerce/includes/catalog.php';
+require_once dirname( __DIR__, 4 ) . '/plugins/fit-commerce/includes/catalog.php';
 
 class Fit_Test_Product {
 	private $id;
@@ -166,12 +181,27 @@ class Fit_Test_Product {
 	private $stock;
 	private $parent;
 	private $short;
-	public function __construct( $id, $sku, $name, $type, $regular, $sale, $in_stock, $stock = 10, $parent = 0, $short = '' ) {
+	private $image_id = 0;
+	private $available_variations = array();
+	public function __construct( $id, $sku, $name, $type, $regular, $sale, $in_stock, $stock = 10, $parent = 0, $short = '', $image_id = 0 ) {
 		$this->id = $id; $this->sku = $sku; $this->name = $name; $this->type = $type;
 		$this->regular = $regular; $this->sale = $sale;
 		$this->price = $sale > 0 ? $sale : $regular;
 		$this->stock = $in_stock ? $stock : 0;
 		$this->parent = $parent; $this->short = $short ?: $name . ' — mô tả ngắn từ WooCommerce.';
+		$this->image_id = (int) $image_id;
+		if ( $image_id ) {
+			$GLOBALS['__attachments'][ (int) $image_id ] = 'https://fixture.test/media/fixture-' . $sku . '.webp';
+		}
+	}
+	public function set_available_variations( $variations ) {
+		$this->available_variations = $variations;
+	}
+	public function get_available_variations() {
+		return $this->available_variations;
+	}
+	public function get_gallery_image_ids() {
+		return array();
 	}
 	public function get_id() { return $this->id; }
 	public function get_sku() { return $this->sku; }
@@ -195,8 +225,12 @@ class Fit_Test_Product {
 	public function get_permalink( $item = null ) { return 'https://fixture.test/san-pham/' . $this->id . '/'; }
 	public function get_short_description() { return $this->short; }
 	public function get_description() { return $this->short; }
-	public function get_image_id() { return 0; }
-	public function get_image( $size = '', $attrs = array() ) { return '<img alt="">'; }
+	public function get_image_id() { return $this->image_id; }
+	public function get_image( $size = '', $attrs = array() ) {
+		$url = $GLOBALS['__attachments'][ $this->image_id ] ?? '';
+		$class = isset( $attrs['class'] ) ? ' class="' . $attrs['class'] . '"' : '';
+		return $url ? '<img src="' . $url . '" alt=""' . $class . '>' : '<img alt=""' . $class . '>';
+	}
 	public function get_price_html() {
 		if ( $this->is_on_sale() ) {
 			return '<del>' . wc_price( $this->regular ) . '</del> <ins>' . wc_price( $this->sale ) . '</ins>';
@@ -218,19 +252,36 @@ function fit_test_add_product( $product ) {
 	$GLOBALS['__by_sku'][ $product->get_sku() ] = $product->get_id();
 }
 // Parent IDs: serum 101, shampoo 102, conditioner 103, duo 104, trio 105.
-fit_test_add_product( new Fit_Test_Product( 101, 'FIT-KT-250', 'Serum Keep-Thick', 'simple', 1500000, 0, true, 10 ) );
-fit_test_add_product( new Fit_Test_Product( 201, 'FIT-SH-GIN-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, true, 5, 102 ) );
-fit_test_add_product( new Fit_Test_Product( 202, 'FIT-SH-OUD-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, false, 0, 102 ) );
-fit_test_add_product( new Fit_Test_Product( 203, 'FIT-CO-GIN-250', 'Dầu xả Active Conditioner', 'variation', 625000, 0, true, 3, 103 ) );
+fit_test_add_product( new Fit_Test_Product( 101, 'FIT-KT-250', 'Serum Keep-Thick', 'simple', 1500000, 0, true, 10, 0, '', 9101 ) );
+fit_test_add_product( new Fit_Test_Product( 201, 'FIT-SH-GIN-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, true, 5, 102, '', 9102 ) );
+fit_test_add_product( new Fit_Test_Product( 202, 'FIT-SH-OUD-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, false, 0, 102, '', 9103 ) );
+fit_test_add_product( new Fit_Test_Product( 203, 'FIT-CO-GIN-250', 'Dầu xả Active Conditioner', 'variation', 625000, 0, true, 3, 103, '', 9104 ) );
 fit_test_add_product( new Fit_Test_Product( 204, 'FIT-CO-OUD-250', 'Dầu xả Active Conditioner', 'variation', 625000, 0, false, 0, 103 ) );
-fit_test_add_product( new Fit_Test_Product( 102, 'FIT-SH-250', 'Dầu gội Active Shampoo', 'variable', 535000, 0, true ) );
-fit_test_add_product( new Fit_Test_Product( 103, 'FIT-CO-250', 'Dầu xả Active Conditioner', 'variable', 625000, 0, true ) );
-fit_test_add_product( new Fit_Test_Product( 205, 'FIT-DUO-GIN', 'Bộ gội & xả Active Shampoo + Active Conditioner', 'variation', 1160000, 1100000, true, 3, 104 ) );
+fit_test_add_product( new Fit_Test_Product( 102, 'FIT-SH-250', 'Dầu gội Active Shampoo', 'variable', 535000, 0, true, 10, 0, '', 9202 ) );
+fit_test_add_product( new Fit_Test_Product( 103, 'FIT-CO-250', 'Dầu xả Active Conditioner', 'variable', 625000, 0, true, 10, 0, '', 9203 ) );
+fit_test_add_product( new Fit_Test_Product( 205, 'FIT-DUO-GIN', 'Bộ gội & xả Active Shampoo + Active Conditioner', 'variation', 1160000, 1100000, true, 3, 104, '', 9105 ) );
 fit_test_add_product( new Fit_Test_Product( 206, 'FIT-DUO-OUD', 'Bộ gội & xả Active Shampoo + Active Conditioner', 'variation', 1160000, 1100000, false, 0, 104 ) );
-fit_test_add_product( new Fit_Test_Product( 104, 'FIT-DUO', 'Bộ gội & xả Active Shampoo + Active Conditioner', 'variable', 1160000, 1100000, true ) );
-fit_test_add_product( new Fit_Test_Product( 207, 'FIT-TRIO-GIN', 'Bộ ba chăm sóc tóc FIT', 'variation', 2660000, 2400000, true, 3, 105 ) );
+fit_test_add_product( new Fit_Test_Product( 104, 'FIT-DUO', 'Bộ gội & xả Active Shampoo + Active Conditioner', 'variable', 1160000, 1100000, true, 10, 0, '', 9204 ) );
+fit_test_add_product( new Fit_Test_Product( 207, 'FIT-TRIO-GIN', 'Bộ ba chăm sóc tóc FIT', 'variation', 2660000, 2400000, true, 3, 105, '', 9106 ) );
 fit_test_add_product( new Fit_Test_Product( 208, 'FIT-TRIO-OUD', 'Bộ ba chăm sóc tóc FIT', 'variation', 2660000, 2400000, false, 0, 105 ) );
-fit_test_add_product( new Fit_Test_Product( 105, 'FIT-TRIO', 'Bộ ba chăm sóc tóc FIT', 'variable', 2660000, 2400000, true ) );
+fit_test_add_product( new Fit_Test_Product( 105, 'FIT-TRIO', 'Bộ ba chăm sóc tóc FIT', 'variable', 2660000, 2400000, true, 10, 0, '', 9205 ) );
+
+wc_get_product( 102 )->set_available_variations( array(
+	array( 'variation_id' => 201, 'attributes' => array( 'attribute_pa_dong' => 'ginger' ) ),
+	array( 'variation_id' => 202, 'attributes' => array( 'attribute_pa_dong' => 'oudwood' ) ),
+) );
+wc_get_product( 103 )->set_available_variations( array(
+	array( 'variation_id' => 203, 'attributes' => array( 'attribute_pa_dong' => 'ginger' ) ),
+	array( 'variation_id' => 204, 'attributes' => array( 'attribute_pa_dong' => 'oudwood' ) ),
+) );
+wc_get_product( 104 )->set_available_variations( array(
+	array( 'variation_id' => 205, 'attributes' => array( 'attribute_pa_dong' => 'ginger' ) ),
+	array( 'variation_id' => 206, 'attributes' => array( 'attribute_pa_dong' => 'oudwood' ) ),
+) );
+wc_get_product( 105 )->set_available_variations( array(
+	array( 'variation_id' => 207, 'attributes' => array( 'attribute_pa_dong' => 'ginger' ) ),
+	array( 'variation_id' => 208, 'attributes' => array( 'attribute_pa_dong' => 'oudwood' ) ),
+) );
 
 function wc_get_product_id_by_sku( $sku ) {
 	return $GLOBALS['__by_sku'][ $sku ] ?? 0;
@@ -374,5 +425,47 @@ assert_same( 'serum', fit_shop_product_filter_key( wc_get_product( 101 ) ), 'Kee
 assert_same( 'combo', fit_shop_product_filter_key( wc_get_product( 105 ) ), 'trio filter key is combo' );
 $cat_url = fit_shop_category_url( 'serum' );
 assert_true( false !== strpos( $cat_url, 'danh-muc=serum' ), 'category URL carries ?danh-muc=serum' );
+
+/* --- Module placement inside the active fit-haircare theme --- */
+assert_true( false !== strpos( FIT_SHOP_DIR, '/fit-haircare/fit-shop/' ), 'module dir resolves inside fit-haircare/fit-shop' );
+assert_same( 'https://fixture.test/wp-content/themes/fit-haircare/fit-shop/', FIT_SHOP_URI, 'asset URI resolves against the active theme' );
+
+$GLOBALS['__route_flags'] = array( 'shop' => true );
+assert_same( FIT_SHOP_DIR . 'templates/archive-product.php', fit_shop_template_include( '/theme/archive-product.php' ), 'template_include maps shop to module archive template' );
+$GLOBALS['__route_flags'] = array( 'product' => true );
+assert_same( FIT_SHOP_DIR . 'templates/single-product.php', fit_shop_template_include( '/theme/single-product.php' ), 'template_include maps product detail to module template' );
+$GLOBALS['__route_flags'] = array( 'cart' => true );
+assert_same( FIT_SHOP_DIR . 'templates/cart.php', fit_shop_template_include( '/theme/page.php' ), 'template_include maps cart to module template' );
+$GLOBALS['__route_flags'] = array( 'checkout' => true );
+assert_same( FIT_SHOP_DIR . 'templates/checkout.php', fit_shop_template_include( '/theme/page.php' ), 'template_include maps checkout to module template' );
+$GLOBALS['__route_flags'] = array( 'account' => true );
+assert_same( FIT_SHOP_DIR . 'templates/account.php', fit_shop_template_include( '/theme/page.php' ), 'template_include maps account to module template' );
+$GLOBALS['__route_flags'] = array();
+assert_same( '/theme/page.php', fit_shop_template_include( '/theme/page.php' ), 'generic pages keep the active theme template' );
+assert_same( FIT_SHOP_DIR . 'template-parts/product-card.php', apply_filters( 'get_template_part', '/theme/template-parts/product-card.php', 'template-parts/product-card', '', array() ), 'product-card part resolves to the module location' );
+assert_same( '/theme/template-parts/post-card.php', apply_filters( 'get_template_part', '/theme/template-parts/post-card.php', 'template-parts/post-card', '', array() ), 'other template parts keep active-theme resolution' );
+
+/* --- Woo-owned media: grid + variation images, plate only as fallback --- */
+$ginger_media = fit_shop_product_media( wc_get_product( 201 ) );
+assert_true( false !== strpos( $ginger_media, 'fixture-FIT-SH-GIN-250.webp' ), 'variation card uses its own WooCommerce image' );
+assert_true( false !== strpos( $ginger_media, 'fs-product-media__image' ), 'variation card media is the WooCommerce image element' );
+$kt_media = fit_shop_product_media( wc_get_product( 101 ) );
+assert_true( false !== strpos( $kt_media, 'fixture-FIT-KT-250.webp' ), 'Keep-Thick card uses its WooCommerce image' );
+$no_image_media = fit_shop_product_media( wc_get_product( 204 ) );
+assert_true( false !== strpos( $no_image_media, 'product-conditioner.webp' ), 'variation without Woo image falls back to group plate' );
+assert_same( '', fit_shop_product_image_url( wc_get_product( 204 ) ), 'product without image yields empty URL (no invented media)' );
+$variation_urls = fit_shop_variation_image_urls( wc_get_product( 102 ) );
+assert_same(
+	array(
+		'ginger'  => 'https://fixture.test/media/fixture-FIT-SH-GIN-250.webp',
+		'oudwood' => 'https://fixture.test/media/fixture-FIT-SH-OUD-250.webp',
+	),
+	$variation_urls,
+	'scent switch map reads each variation image from WooCommerce data'
+);
+$thumb = fit_shop_product_thumb( wc_get_product( 201 ) );
+assert_true( false !== strpos( $thumb, 'fixture-FIT-SH-GIN-250.webp' ), 'cart thumb uses the variation WooCommerce image' );
+$thumb_fallback = fit_shop_product_thumb( wc_get_product( 204 ) );
+assert_true( false !== strpos( $thumb_fallback, 'product-conditioner.webp' ), 'cart thumb falls back to plate only without Woo image' );
 
 echo "DONE fit-shop standalone tests\n";

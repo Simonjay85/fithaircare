@@ -48,7 +48,9 @@ if ( ! function_exists( 'fit_shop_cart_fragments' ) ) {
 		$fragments['.fit-cart-count']   = fit_shop_cart_count_markup();
 		return $fragments;
 	}
-	add_filter( 'woocommerce_add_to_cart_fragments', 'fit_shop_cart_fragments' );
+	if ( ! function_exists( 'fit_cart_fragments' ) ) {
+		add_filter( 'woocommerce_add_to_cart_fragments', 'fit_shop_cart_fragments' );
+	}
 }
 
 if ( ! function_exists( 'fit_ajax_update_cart_item' ) && ! function_exists( 'fit_shop_ajax_update_cart_item' ) ) {

@@ -26,14 +26,18 @@ if ( ! function_exists( 'fit_shop_availability_text' ) ) {
 		}
 		return 'Còn hàng';
 	}
-	add_filter( 'woocommerce_get_availability_text', 'fit_shop_availability_text', 20, 2 );
+	if ( ! function_exists( 'fit_availability_text' ) ) {
+		add_filter( 'woocommerce_get_availability_text', 'fit_shop_availability_text', 20, 2 );
+	}
 }
 
 if ( ! function_exists( 'fit_shop_shipping_package_name' ) ) {
 	function fit_shop_shipping_package_name( $name, $index ) {
 		return $index > 0 ? sprintf( 'Giao hàng %d', $index + 1 ) : 'Giao hàng';
 	}
-	add_filter( 'woocommerce_shipping_package_name', 'fit_shop_shipping_package_name', 20, 2 );
+	if ( ! function_exists( 'fit_shipping_package_name' ) ) {
+		add_filter( 'woocommerce_shipping_package_name', 'fit_shop_shipping_package_name', 20, 2 );
+	}
 }
 
 if ( ! function_exists( 'fit_shop_cart_item_thumbnail' ) ) {
@@ -44,7 +48,9 @@ if ( ! function_exists( 'fit_shop_cart_item_thumbnail' ) ) {
 		$plate = fit_shop_product_thumb( $cart_item['data'] );
 		return $plate ? $plate : $thumbnail;
 	}
-	add_filter( 'woocommerce_cart_item_thumbnail', 'fit_shop_cart_item_thumbnail', 20, 2 );
+	if ( ! function_exists( 'fit_cart_item_thumbnail' ) ) {
+		add_filter( 'woocommerce_cart_item_thumbnail', 'fit_shop_cart_item_thumbnail', 20, 2 );
+	}
 }
 
 if ( ! function_exists( 'fit_shop_woocommerce_styles' ) ) {
@@ -53,7 +59,9 @@ if ( ! function_exists( 'fit_shop_woocommerce_styles' ) ) {
 		unset( $styles['woocommerce-general'] );
 		return $styles;
 	}
-	add_filter( 'woocommerce_enqueue_styles', 'fit_shop_woocommerce_styles' );
+	if ( ! function_exists( 'fit_woocommerce_styles' ) ) {
+		add_filter( 'woocommerce_enqueue_styles', 'fit_shop_woocommerce_styles' );
+	}
 }
 
 if ( ! function_exists( 'fit_shop_product_tab_titles' ) ) {
@@ -66,7 +74,9 @@ if ( ! function_exists( 'fit_shop_product_tab_titles' ) ) {
 		}
 		return $tabs;
 	}
-	add_filter( 'woocommerce_product_tabs', 'fit_shop_product_tab_titles' );
+	if ( ! function_exists( 'fit_product_tab_titles' ) ) {
+		add_filter( 'woocommerce_product_tabs', 'fit_shop_product_tab_titles' );
+	}
 }
 
 if ( ! function_exists( 'fit_shop_proceed_to_checkout_label' ) ) {

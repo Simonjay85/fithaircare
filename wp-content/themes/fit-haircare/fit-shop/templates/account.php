@@ -1,12 +1,17 @@
 <?php
 /**
- * My-account route (/tai-khoan/) with all endpoints (orders, downloads,
- * addresses, payment methods, edit account, lost password). Renders the
- * page content; falls back to [woocommerce_my_account].
+ * My-account route template (selected via template_include for
+ * is_account_page(), including orders/downloads/addresses/payment
+ * methods/edit-account/lost-password endpoints). Reuses the active
+ * theme's shared header/footer. Renders the page content; falls back
+ * to [woocommerce_my_account].
  *
  * @package Fit_Shop
  */
+
+get_header();
 ?>
+<?php while ( have_posts() ) : the_post(); ?>
 <main id="main-content" class="fs-main fs-commerce-page">
 	<div class="fs-container">
 		<header class="fs-page-head fs-page-head--compact">
@@ -26,3 +31,5 @@
 		</article>
 	</div>
 </main>
+<?php endwhile; ?>
+<?php get_footer(); ?>

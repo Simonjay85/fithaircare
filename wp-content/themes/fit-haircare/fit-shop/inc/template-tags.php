@@ -111,47 +111,6 @@ if ( ! function_exists( 'fit_shop_icon' ) ) {
 	}
 }
 
-if ( ! function_exists( 'fit_shop_primary_nav_fallback' ) ) {
-	function fit_shop_primary_nav_fallback() {
-		$links = array(
-			'Cửa hàng' => fit_shop_url(),
-			'Serum Keep-Thick' => fit_shop_group_product_url( 'serum' ),
-			'Dầu gội'  => fit_shop_category_url( 'dau-goi' ),
-			'Dầu xả'   => fit_shop_category_url( 'dau-xa' ),
-			'Combo'    => fit_shop_category_url( 'combo' ),
-			'Kiến thức' => fit_shop_page_url( 'kien-thuc' ),
-			'Về FIT'   => fit_shop_page_url( 've-fit' ),
-			'Liên hệ'  => fit_shop_page_url( 'lien-he' ),
-		);
-		$current = untrailingslashit( home_url( $GLOBALS['wp']->request ?? '' ) );
-		echo '<ul class="fs-nav__list">';
-		foreach ( $links as $label => $url ) {
-			$is_current = untrailingslashit( $url ) === $current;
-			echo '<li' . ( $is_current ? ' class="current-menu-item"' : '' ) . '><a href="' . esc_url( $url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
-		}
-		echo '</ul>';
-	}
-}
-
-if ( ! function_exists( 'fit_shop_footer_nav_fallback' ) ) {
-	function fit_shop_footer_nav_fallback() {
-		$links = array(
-			'Tất cả sản phẩm' => fit_shop_url(),
-			'Serum Keep-Thick' => fit_shop_group_product_url( 'serum' ),
-			'Giỏ hàng' => fit_shop_cart_url(),
-			'Tài khoản' => fit_shop_account_url(),
-			'Liên hệ' => fit_shop_page_url( 'lien-he' ),
-			'Thành phần' => fit_shop_page_url( 'thanh-phan' ),
-			'Tra cứu đơn hàng' => fit_shop_page_url( 'tra-cuu-don-hang' ),
-		);
-		echo '<ul class="fs-footer-nav">';
-		foreach ( $links as $label => $url ) {
-			echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
-		}
-		echo '</ul>';
-	}
-}
-
 if ( ! function_exists( 'fit_shop_body_classes' ) ) {
 	function fit_shop_body_classes( $classes ) {
 		$classes[] = 'fit-shop-site';

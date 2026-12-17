@@ -1,12 +1,17 @@
 <?php
 /**
- * Cart route (/gio-hang/). Renders the page's WooCommerce cart block or
- * shortcode content; falls back to [woocommerce_cart] when the page has
- * no content yet. All totals, coupons and stock checks stay in WooCommerce.
+ * Cart route template (selected via template_include for is_cart()).
+ * Reuses the active theme's shared header/footer. Renders the page's
+ * WooCommerce cart block/shortcode content; falls back to
+ * [woocommerce_cart] when the page has no content yet. All totals,
+ * coupons and stock checks stay in WooCommerce.
  *
  * @package Fit_Shop
  */
+
+get_header();
 ?>
+<?php while ( have_posts() ) : the_post(); ?>
 <main id="main-content" class="fs-main fs-commerce-page">
 	<div class="fs-container">
 		<header class="fs-page-head fs-page-head--compact">
@@ -26,3 +31,5 @@
 		</article>
 	</div>
 </main>
+<?php endwhile; ?>
+<?php get_footer(); ?>

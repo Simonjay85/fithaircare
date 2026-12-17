@@ -29,11 +29,36 @@ while ( have_posts() ) :
 		continue;
 	}
 
+	// WooCommerce-owned media first: featured image, gallery and each
+	// variation's own image. Theme plates are fallback only, used when
+	// WooCommerce has no image for this product/variation. Attachment
+	// assignments are never changed here.
+	$fit_shop_main_url       = fit_shop_product_image_url( $product, 'large' );
+	$fit_shop_variation_urls = fit_shop_variation_image_urls( $product );
+	$fit_shop_gallery_urls   = array();
+	if ( $fit_shop_main_url ) {
+		$fit_shop_gallery_urls[] = $fit_shop_main_url;
+	}
+	if ( method_exists( $product, 'get_gallery_image_ids' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+		foreach ( (array) $product->get_gallery_image_ids() as $fit_shop_attachment_id ) {
+			$fit_shop_gallery_url = wp_get_attachment_image_url( $fit_shop_attachment_id, 'woocommerce_thumbnail' );
+			if ( $fit_shop_gallery_url && ! in_array( $fit_shop_gallery_url, $fit_shop_gallery_urls, true ) ) {
+				$fit_shop_gallery_urls[] = $fit_shop_gallery_url;
+			}
+		}
+	}
+	foreach ( $fit_shop_variation_urls as $fit_shop_variation_url ) {
+		if ( $fit_shop_variation_url && ! in_array( $fit_shop_variation_url, $fit_shop_gallery_urls, true ) ) {
+			$fit_shop_gallery_urls[] = $fit_shop_variation_url;
+		}
+	}
 	$fit_shop_slides = array();
-	foreach ( array( false, true ) as $fit_shop_lifestyle ) {
-		$fit_shop_frame = fit_shop_plate_src( $fit_shop_key, $fit_shop_lifestyle );
-		if ( $fit_shop_frame && ! in_array( $fit_shop_frame[0], $fit_shop_slides, true ) ) {
-			$fit_shop_slides[] = $fit_shop_frame[0];
+	if ( ! $fit_shop_gallery_urls ) {
+		foreach ( array( false, true ) as $fit_shop_lifestyle ) {
+			$fit_shop_frame = fit_shop_plate_src( $fit_shop_key, $fit_shop_lifestyle );
+			if ( $fit_shop_frame && ! in_array( $fit_shop_frame[0], $fit_shop_slides, true ) ) {
+				$fit_shop_slides[] = $fit_shop_frame[0];
+			}
 		}
 	}
 	$fit_shop_variable = $product->is_type( 'variable' );
@@ -56,10 +81,20 @@ while ( have_posts() ) :
 		<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'fs-pdp', $product ); ?>>
 			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
 				<button type="button" class="fs-pdp__photo" data-fit-shop-zoom aria-label="Phóng to ảnh">
-					<?php echo fit_shop_plate( $fit_shop_key, false, true, 'fs-plate fs-pdp__photo-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php if ( $fit_shop_main_url ) : ?>
+						<img class="fs-plate fs-pdp__photo-img" src="<?php echo esc_url( $fit_shop_main_url ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="eager" decoding="async" fetchpriority="high">
+					<?php else : ?>
+						<?php echo fit_shop_plate( $fit_shop_key, false, true, 'fs-plate fs-pdp__photo-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
 					<span class="fs-pdp__zoom" aria-hidden="true"><?php echo fit_shop_icon( 'zoom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</button>
-				<?php if ( count( $fit_shop_slides ) > 1 ) : ?>
+				<?php if ( count( $fit_shop_gallery_urls ) > 1 ) : ?>
+					<div class="fs-pdp__thumbs">
+						<?php foreach ( $fit_shop_gallery_urls as $fit_shop_i => $fit_shop_gallery_url ) : ?>
+							<button type="button" data-fit-shop-thumb="<?php echo esc_url( $fit_shop_gallery_url ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( $fit_shop_gallery_url ); ?>" alt="" loading="lazy" decoding="async"></button>
+						<?php endforeach; ?>
+					</div>
+				<?php elseif ( count( $fit_shop_slides ) > 1 ) : ?>
 					<div class="fs-pdp__thumbs">
 						<?php foreach ( $fit_shop_slides as $fit_shop_i => $fit_shop_src ) : ?>
 							<button type="button" data-fit-shop-thumb="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" alt="" loading="lazy" decoding="async"></button>
@@ -86,7 +121,7 @@ while ( have_posts() ) :
 				<?php if ( $fit_shop_variable ) : ?>
 					<div class="fs-pdp__choices">
 						<p class="fs-pdp__choices-head"><span>Chọn hương</span></p>
-						<div class="fs-scent-options" role="radiogroup" aria-label="Chọn hương" data-fit-shop-scent-options></div>
+						<div class="fs-scent-options" role="radiogroup" aria-label="Chọn hương" data-fit-shop-scent-options data-fit-shop-variation-images="<?php echo esc_attr( wp_json_encode( $fit_shop_variation_urls ) ); ?>"></div>
 						<p class="fs-pdp__scent-note" data-fit-shop-scent-note role="status" aria-live="polite"></p>
 					</div>
 				<?php endif; ?>

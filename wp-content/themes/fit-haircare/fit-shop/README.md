@@ -1,133 +1,133 @@
-# FIT Shop — theme thương mại FIT Haircare Việt Nam
+# FIT Shop — module thương mại trong theme fit-haircare
 
-Theme/danh mục thương mại (commerce-only) cho cửa hàng FIT Haircare: catalog,
-chi tiết sản phẩm, giỏ hàng, thanh toán, tài khoản và block Gutenberg
-`fit/products`. Giá, tồn kho, SKU và trạng thái giỏ luôn lấy từ WooCommerce
-và plugin `fit-commerce` — không có giá hay số tồn nào hard-code (các nhóm SKU
-trong `inc/catalog.php` chỉ là khóa tra cứu theo contract 9 SKU hiện hành).
+Module thương mại của cửa hàng FIT Haircare Việt Nam, nằm tại
+`wp-content/themes/fit-haircare/fit-shop/` — **không phải theme riêng**, không
+có file kích hoạt riêng. Theme lead `fit-haircare/functions.php` tự nạp
+`fit-shop/bootstrap.php` khi file tồn tại (cơ chế guarded require dùng chung
+cho các module fit365). Mọi URL/asset được phân giải theo theme đang active
+(`get_template_directory_uri()` + `fit-shop/`), template được chọn bằng filter
+`template_include`, header/footer dùng chung của lead.
 
-Thiết kế theo reference “Men’s Scalp Ritual”: xanh đậm `#002D23`, cyan
-`#00BFC5`, ice blue `#E2F4FF`, CTA vàng ấm, font Be Vietnam Pro (OFL,
-self-hosted kèm giấy phép), viền vuông (`border-radius: 0`), ảnh thật
+Giá, tồn kho, SKU, ảnh sản phẩm và trạng thái giỏ luôn lấy từ WooCommerce và
+plugin `fit-commerce`. Ảnh trên lưới và trang chi tiết là ảnh WooCommerce của
+đúng sản phẩm/biến thể đó (kể cả khi đổi hương); ảnh chụp nhóm của theme chỉ là
+fallback khi WooCommerce chưa có ảnh cho sản phẩm/biến thể — module không gán
+hay đổi attachment nào.
+
+Thiết kế: xanh đậm `#002D23`, cyan `#00BFC5`, ice blue `#E2F4FF`, CTA vàng ấm,
+Be Vietnam Pro (OFL, kèm giấy phép), viền vuông (`border-radius: 0`), ảnh thật
 full-bleed. Thứ tự mặc định: **Serum Keep-Thick đứng đầu**, rồi dầu gội, dầu xả,
 các bộ combo.
 
 ## Cấu trúc
 
 ```
-fit-shop/
-  style.css            Khai báo theme (bắt buộc)
-  functions.php        Nạp bootstrap.php (điểm vào của WordPress)
-  bootstrap.php        Loader tự chứa, nạp một lần — lead theme có thể
-                       require trực tiếp file này (an toàn khi nạp hai lần)
-  theme.json           Palette/font cho Gutenberg editor
+fit-haircare/fit-shop/
+  bootstrap.php          Loader module (guard FIT_SHOP_BOOTSTRAPPED)
   inc/
-    catalog.php        Nhóm sản phẩm theo contract, media, giá tiết kiệm,
-                       hương, phí ship từ WC zones, URL cửa hàng/giỏ/thanh toán
-    template-tags.php  Liên hệ, breadcrumb, icon, nav fallback, chính sách
-    cart.php           Fragments + AJAX cập nhật giỏ (contract cũ)
-    woocommerce.php    Hiển thị tồn kho, styles, nút thanh toán, tabs,
-                       lọc ?danh-muc= phía server
-    block-products.php Đăng ký block fit/products + resolve sản phẩm
-  blocks/products/
-    block.json         Thuộc tính block (sửa được trong editor)
-    render.php         Render phía server (dữ liệu thật)
-    index.js           InspectorControls + ServerSideRender (không cần build)
-  template-parts/
-    product-card.php, cart-drawer*.php, site-header.php, site-footer.php
-    commerce/cart|checkout|account.php
-  archive-product.php  Cửa hàng + danh mục + tag sản phẩm
-  single-product.php   Chi tiết sản phẩm (hương, gallery, tabs, gợi ý kết hợp)
-  page.php             Điều hướng cart / checkout / account / tra cứu đơn
-  search.php  index.php  404.php  header.php  footer.php
-  assets/css/shop.css, assets/js/shop.js, assets/fonts/, assets/images/
-  tests/test-shop-order.php  Kiểm tra độc lập không cần WP/DB
+    catalog.php          Contract 9 SKU, media Woo-first, giá tiết kiệm suy
+                         từ giá thật, hương, phí ship từ WC zones, URL shop/
+                         giỏ/thanh toán (ủy quyền hàm fit_* của lead khi có)
+    template-tags.php    Liên hệ, breadcrumb, icon, chính sách đã phát hành
+    cart.php             Fragments + AJAX giỏ — chỉ đăng ký khi lead chưa có
+    woocommerce.php      Tồn kho/chữ, styles, nút thanh toán, tabs, lọc
+                         ?danh-muc= — từng hook đều nhường lead khi đã đăng ký
+    block-products.php   Block fit/products (đăng ký + resolve)
+    templates.php        template_include cho route thương mại +
+                         get_template_part cho product-card
+  blocks/products/       block.json, render.php (server), index.js (editor)
+  templates/             archive-product, single-product, cart, checkout,
+                         account (đều dùng get_header()/get_footer() chung)
+  template-parts/        product-card.php, cart-drawer-content.php
+  assets/css/shop.css    assets/js/shop.js    assets/fonts/    assets/images/
+  tests/test-shop-order.php
 ```
 
 ## Tích hợp cho lead
 
-Hai cách nạp, chọn một:
+Không cần thao tác: lead đã nạp module bằng guarded require trong
+`functions.php`. Rollback = xóa thư mục `fit-shop/` (hoặc bỏ require); theme
+giữ nguyên hành vi cũ vì mọi đăng ký đều qua filter có guard và template
+selection có kiểm tra `file_exists`.
 
-1. **Kích hoạt `fit-shop` làm theme chính** — `functions.php` tự nạp
-   `bootstrap.php`.
-2. **Load dạng module vào theme lead**: từ `functions.php` của lead thêm
-   `require_once __DIR__ . '/../fit-shop/bootstrap.php';` (đường dẫn tương đối
-   theo cấu trúc repo). Loader có guard `FIT_SHOP_BOOTSTRAPPED`, hằng số
-   `FIT_SHOP_DIR/FIT_SHOP_URI` luôn trỏ đúng thư mục `fit-shop/` dù theme nào
-   đang active, handle enqueue là `fit-shop-*` nên không đụng handle của lead.
+Chống đăng ký trùng với lead (`fit-haircare` 7437a5e/e847920):
 
-Coordination với header (không sở hữu header):
+- Hàm trùng tên (`fit_shop_url`) được guard `function_exists` — bản của lead
+  (khai báo trong `functions.php`, được hoist) thắng; các hàm URL giỏ hàng/
+  thanh toán/tài khoản của module ủy quyền sang `fit_cart_url()`,
+  `fit_checkout_url()`, `fit_account_url()` khi lead đã nạp.
+- Filter hiển thị tồn kho, tên gói ship, thumbnail giỏ, enqueue styles WC,
+  tiêu đề tab và nút “Tiến hành thanh toán” chỉ đăng ký khi hàm lead tương ứng
+  chưa tồn tại. Fragments và AJAX `fit_update_cart_item` cũng vậy.
+- Không đăng ký lại theme support, menu hay palette (thuộc lead/`theme.json`);
+  module chỉ thêm `fit-shop/assets/css/shop.css` vào editor styles.
+- Enqueue dùng handle `fit-shop-*` và phụ thuộc handle gốc của lead
+  (`fit-haircare-base`) khi đã đăng ký; các handle WooCommerce dùng chung tên
+  nên WordPress chỉ tải một lần.
 
-- Trigger giỏ: `[data-fit-open-cart]`; drawer `#fit-cart-dialog` /
-  `#fit-cart-content`; badge `.fit-cart-count` — giữ nguyên selector cũ.
-- AJAX: action `fit_update_cart_item`, nonce key `fit-cart-update` (đã khai
-  báo trong `FIT_SHOP` localize). Nếu lead theme fit-haircare đã đăng ký
-  endpoint này, module tự im lặng (`inc/cart.php` kiểm tra
-  `function_exists('fit_ajax_update_cart_item')`).
-- Sau mỗi lần đổi giỏ thành công, `shop.js` dispatch sự kiện
-  `fit:cart-updated` trên `document` với `detail = { markup, count }` —
-  header của lead nghe sự kiện này để cập nhật badge/UI của mình.
-- `site-header.php` trong theme này chỉ là bản dự phòng để theme chạy độc lập;
-  khi lead dùng header riêng, giữ các hook trên là đủ. Drawer markup của
-  theme dùng nút `[data-fit-shop-cart-change]`; drawer của lead dùng
-  `[data-fit-cart-change]` do `theme.js` cũ xử lý — hai đường cùng gọi một
-  endpoint.
+Coordination với header chung (header/footer thuộc lead, giữ nguyên):
+
+- Trigger giỏ `[data-fit-open-cart]`, drawer `#fit-cart-dialog` /
+  `#fit-cart-content`, badge `.fit-cart-count`, nút
+  `[data-fit-shop-cart-change]` (module) và `[data-fit-cart-change]` (lead).
+  `shop.js` xử lý nút lead chỉ khi `theme.js` của lead không chạy (không có
+  `window.FIT_THEME`) để tránh xử lý hai lần; AJAX dùng chung một endpoint.
+- Sau mỗi lần đổi giỏ, module dispatch `fit:cart-updated` trên `document`
+  (`detail = { markup, count }`) để header cập nhật badge/UI của mình.
+- Card sản phẩm dùng chung: templates của lead và của fit-pages gọi
+  `get_template_part('template-parts/product-card', ...)`; filter
+  `get_template_part` (và filter riêng theo slug) chuyển đúng part này tới
+  `fit-shop/template-parts/product-card.php`. Mọi part khác giữ nguyên
+  phân giải của theme đang active.
 
 Block `fit/products` trong Gutenberg: chèn block “Sản phẩm FIT”, sửa trong
 Inspector — tiêu đề, nguồn (Nổi bật Keep-Thick đầu tiên / Toàn bộ danh mục /
 Theo danh mục / Chọn thủ công), slug danh mục, thứ tự (Keep-Thick đầu tiên,
-giá tăng/giảm, tên A–Z), số cột 1–4, số sản phẩm, hiện mô tả/nhãn/liên kết
-xem tất cả. Block là dynamic (server-render), preview trong editor dùng
-ServerSideRender nên hiển thị đúng giá/tồn kho thật.
+giá tăng/giảm, tên A–Z), số cột, số sản phẩm, hiện mô tả/nhãn/liên kết. Block
+là dynamic (server-render + ServerSideRender trong editor) nên luôn hiện giá,
+tồn kho và ảnh WooCommerce thật.
 
-## Độ phủ route thương mại
+## Route → template đã chọn (kiểm chứng kết hợp với fit-pages d7c33eb)
 
-| Route | Template | Ghi chú |
+| Route | Template được chọn | Sở hữu |
 |---|---|---|
-| Cửa hàng (`is_shop`) | `archive-product.php` | Serum đầu tiên; lọc `?danh-muc=serum\|dau-goi\|dau-xa\|combo` phía server; sắp xếp + đếm kết quả của WC |
-| Danh mục sản phẩm (`is_product_category`) | `archive-product.php` | Hero + mô tả danh mục từ WC |
-| Tag sản phẩm | `archive-product.php` | Dùng chung archive |
-| Chi tiết (`is_product`) | `single-product.php` | Hương (radio đồng bộ select WC), gallery, zoom, tabs, gợi ý kết hợp, buybar mobile. Sản phẩm ngoài contract rơi về template gốc của WC |
-| Giỏ hàng (`is_cart`) | `page.php` → `commerce/cart.php` | Nội dung block/shortcode của trang; trống thì `[woocommerce_cart]` |
-| Thanh toán (`is_checkout`) | `page.php` → `commerce/checkout.php` | Kèm endpoint order-pay và order-received (WC xử lý trong shortcode/block); trống thì `[woocommerce_checkout]` |
-| Tài khoản (`is_account_page`) | `page.php` → `commerce/account.php` | Mọi endpoint (đơn, tải xuống, địa chỉ, thanh toán, sửa tài khoản, quên mật khẩu) do WC xử lý; trống thì `[woocommerce_my_account]` |
-| Tra cứu đơn | `page.php` (nhánh `woocommerce_order_tracking`) | Layout commerce |
-| Tìm kiếm sản phẩm (`?post_type=product`) | `search.php` | Lưới thẻ sản phẩm + ordering của WC |
-| Drawer giỏ + AJAX | `cart-drawer.php`, `inc/cart.php` | Thêm/sửa/xóa qua `fit_update_cart_item`; validate tồn kho WC + tồn kho thành phần combo của fit-commerce |
-| 404 | `404.php` | Liên kết khôi phục tới cửa hàng |
-
-checkout validation, thuế, phí ship, voucher và tạo đơn đều do WooCommerce
-xử lý như hiện hành — theme chỉ định dạng và không tạo đơn/thanh toán nào.
+| Cửa hàng, danh mục (`product_cat`), tag (`product_tag`) | `fit-shop/templates/archive-product.php` | Shop (filter @20; pages nhường context commerce) |
+| Chi tiết sản phẩm | `fit-shop/templates/single-product.php` | Shop; sản phẩm ngoài contract rơi về template gốc của WooCommerce |
+| Giỏ hàng (`is_cart`) | `fit-shop/templates/cart.php` | Shop; nội dung trang hoặc `[woocommerce_cart]` |
+| Thanh toán (`is_checkout`, gồm order-pay/order-received) | `fit-shop/templates/checkout.php` | Shop; nội dung trang hoặc `[woocommerce_checkout]` |
+| Tài khoản (`is_account_page` + endpoints) | `fit-shop/templates/account.php` | Shop; nội dung trang hoặc `[woocommerce_my_account]` |
+| Tra cứu đơn `/tra-cuu-don-hang/` | `fit-pages/templates/fit-pages-page.php` | Pages: `template_include` @9 chọn key `page`, shop @20 không can thiệp (không phải cart/checkout/account). Form là output `[woocommerce_order_tracking]` trong nội dung trang, render đúng một lần — đã kiểm chứng ở bản kết hợp disposable |
+| Tìm kiếm (`is_search`, kể cả `post_type=product`) | `fit-pages/templates/fit-pages-search.php` | Pages giữ chrome/form; thẻ sản phẩm qua `get_template_part` được chuyển tới `fit-shop/template-parts/product-card.php` |
+| 404, trang nội dung, archives bài viết | Template fit-pages / lead | Không thuộc module này |
 
 ## Kiểm thử (fixture cục bộ, không đơn thật)
 
-- `php wp-content/themes/fit-shop/tests/test-shop-order.php` — 29 kiểm tra:
-  thứ tự Keep-Thick đầu tiên, resolve block (featured/manual), giá tiết kiệm
-  suy từ giá thật, render block, AJAX giỏ (đổi số lượng trong tồn, vượt tồn
-  → 409, sai nonce → 403, key sai định dạng → 400, xóa khi số lượng = 0),
-  khóa lọc danh mục.
-- `sh tools/qa-commerce-offline.sh` — bộ kiểm tra offline sẵn có của
-  fit-commerce vẫn đạt.
-- `php -l` toàn bộ PHP, `node --check` cho JS, parse `block.json`/`theme.json`.
-- Editor: nạp `blocks/products/index.js` với stub `wp.*` — đăng ký
-  `fit/products`, đủ thuộc tính so với `block.json`, `save()` trả `null`
-  (dynamic), edit hiện ServerSideRender và checkbox chọn tay.
-- Render thật bằng template thật trên fixture cô lập (stub WooCommerce dùng
-  catalog của fit-commerce): chụp 360/390/768/1440px cho catalog, chi tiết,
-  giỏ, thanh toán, tài khoản, block, 404 — không tràn ngang, không lỗi JS.
-  Tương tác đã chạy: mở drawer bằng Enter, Esc đóng, cập nhật số lượng qua
-  AJAX (thay markup + badge + sự kiện `fit:cart-updated`), lỗi 409 hiện trạng
-  thái, chọn hương bằng chạm và phím mũi tên (đồng bộ select WC), stepper số
-  lượng, buybar mobile, thanh toán trống → validation `required` chặn, điền
-  đủ → hợp lệ, `prefers-reduced-motion` tắt chuyển động.
+- `php wp-content/themes/fit-haircare/fit-shop/tests/test-shop-order.php` —
+  45 kiểm tra: vị trí module trong theme active, phân giải URI, chọn template
+  từng route thương mại + giữ nguyên route generic, product-card part trỏ về
+  module, thứ tự Keep-Thick đầu tiên, resolve block, ảnh Woo của từng biến thể
+  (distinct) + fallback plate khi biến thể không có ảnh, AJAX giỏ (đổi số
+  lượng, vượt tồn → 409, sai nonce → 403, xóa khi = 0).
+- Bản kết hợp disposable (lead `e847920` + shop + pages `d7c33eb`, không merge
+  vào repo này): chọn template tra cứu đơn/tìm kiếm như bảng trên, render tra
+  cứu đơn có đúng một form `woocommerce-order-tracking`, tìm kiếm sản phẩm
+  render card của module với ảnh Woo thật và heading `h2`, route shop/checkout
+  vẫn về module; harness `tests/fit365-home/bootstrap-harness.php` của lead và
+  `validate_blocks.py` vẫn đạt khi module hiện diện. Script kết hợp:
+  `/tmp/fit-combined-check.php` (57 PASS gồm 45 của shop).
+- Trình duyệt trên fixture cô lập (template thật + header/footer thật của lead,
+  stub Woo dùng catalog fit-commerce, ảnh attachment distinct cho từng biến
+  thể): chụp 360/390/768/1440px — không tràn ngang, không lỗi JS; mở drawer
+  bằng Enter, Esc đóng, cập nhật số lượng AJAX (markup/badge/sự kiện
+  `fit:cart-updated`), lỗi 409 hiện trạng thái, đổi hương bằng chạm + phím mũi
+  tên và ảnh chính đổi theo ảnh Woo của biến thể đã chọn, stepper số lượng,
+  buybar mobile, validation `required` khi thanh toán trống, reduced-motion.
+  Ảnh chụp: `/tmp/fit-shop-fixture/shots/`.
+- Chưa kiểm chứng được trong fixture này (không có WordPress/WooCommerce thật
+  trên máy này — đã kiểm tra: không có `wp` CLI hay bản cài WP): render với
+  WooCommerce thật và đặt đơn COD/chuyển khoản đầu-cuối. Khi lên staging, chạy
+  thêm `tools/qa-checkout.php` và `tools/staging-order-test.php` của repo.
 
-Chưa kiểm chứng được trong fixture này (cần môi trường WordPress thật của
-lead): render với WooCommerce thật (trang giỏ/thanh toán dùng block hay
-shortcode, plugin khác), luồng đặt đơn COD/chuyển khoản đầu-cuối — khi lên
-staging chạy thêm `tools/qa-checkout.php` và `tools/staging-order-test.php`
-đã có trong repo.
-
-Tài sản: font Be Vietnam Pro (bản OFL kèm trong `assets/fonts/`, giữ nguyên
-giấy phép) và ảnh sản phẩm sao từ `fit-haircare/assets/images/` trong repo —
-không dùng ảnh mockup phẳng hay ảnh tạo mới.
-
+Tài sản: font Be Vietnam Pro (OFL kèm giấy phép trong `assets/fonts/`) và ảnh
+sản phẩm sao từ `fit-haircare/assets/images/` trong repo. Không dùng ảnh
+mockup phẳng, giá giả hay khẳng định chưa được hỗ trợ.

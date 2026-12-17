@@ -1,13 +1,18 @@
 <?php
 /**
- * Checkout route (/thanh-toan/) including order-pay and order-received
- * endpoints. Renders the WooCommerce checkout block/shortcode content;
- * falls back to [woocommerce_checkout]. Validation, payment methods
- * (COD, bank transfer) and order creation stay in WooCommerce.
+ * Checkout route template (selected via template_include for
+ * is_checkout(), which also covers order-pay and order-received
+ * endpoints). Reuses the active theme's shared header/footer. Renders
+ * the WooCommerce checkout block/shortcode content; falls back to
+ * [woocommerce_checkout]. Validation, payment methods (COD, bank
+ * transfer) and order creation stay in WooCommerce.
  *
  * @package Fit_Shop
  */
+
+get_header();
 ?>
+<?php while ( have_posts() ) : the_post(); ?>
 <main id="main-content" class="fs-main fs-commerce-page">
 	<div class="fs-container">
 		<header class="fs-page-head fs-page-head--compact">
@@ -27,3 +32,5 @@
 		</article>
 	</div>
 </main>
+<?php endwhile; ?>
+<?php get_footer(); ?>

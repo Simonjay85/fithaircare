@@ -96,7 +96,7 @@ $fit_shop_filters  = array(
 						<h2 class="fs-subheading" id="fit-shop-group-singles">Từng sản phẩm <span>Serum, dầu gội và dầu xả 250 ml</span></h2>
 						<div class="fs-product-grid">
 							<?php foreach ( $fit_shop_singles as $fit_shop_item ) : ?>
-								<?php get_template_part( 'template-parts/product-card', null, array( 'product' => $fit_shop_item ) ); ?>
+								<?php $args = array( 'product' => $fit_shop_item ); include FIT_SHOP_DIR . 'template-parts/product-card.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- template-part convention. ?>
 							<?php endforeach; ?>
 						</div>
 					</section>
@@ -106,7 +106,7 @@ $fit_shop_filters  = array(
 						<h2 class="fs-subheading" id="fit-shop-group-combos">Bộ sản phẩm <span>Gội, xả và serum trong cùng một bộ</span></h2>
 						<div class="fs-product-grid fs-product-grid--stack">
 							<?php foreach ( $fit_shop_combos as $fit_shop_item ) : ?>
-								<?php get_template_part( 'template-parts/product-card', null, array( 'product' => $fit_shop_item, 'layout' => 'wide' ) ); ?>
+								<?php $args = array( 'product' => $fit_shop_item, 'layout' => 'wide' ); include FIT_SHOP_DIR . 'template-parts/product-card.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- template-part convention. ?>
 							<?php endforeach; ?>
 						</div>
 					</section>

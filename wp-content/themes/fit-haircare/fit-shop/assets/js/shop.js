@@ -77,7 +77,12 @@
 				closeDialog();
 				return;
 			}
-			var changeButton = event.target.closest('[data-fit-shop-cart-change]');
+			// Own drawer buttons, plus the lead header drawer's legacy
+			// [data-fit-cart-change] buttons when the lead theme.js (which
+			// owns them, localized as FIT_THEME) is not running — this
+			// avoids handling the same click twice.
+			var changeSelector = window.FIT_THEME ? '[data-fit-shop-cart-change]' : '[data-fit-shop-cart-change], [data-fit-cart-change]';
+			var changeButton = event.target.closest(changeSelector);
 			if (changeButton && dialog.contains(changeButton)) {
 				event.preventDefault();
 				updateCartItem(changeButton);
@@ -85,7 +90,7 @@
 		});
 
 		function setStatus(message) {
-			var statuses = document.querySelectorAll('[data-fit-shop-cart-status]');
+			var statuses = document.querySelectorAll('[data-fit-shop-cart-status], [data-fit-cart-status]');
 			statuses.forEach(function (status) {
 				status.textContent = message || '';
 				status.hidden = !message;
@@ -189,12 +194,34 @@
 		var group = document.querySelector('[data-fit-shop-scent-options]');
 		var note = document.querySelector('[data-fit-shop-scent-note]');
 		var stockNote = document.querySelector('[data-fit-shop-stock-note]');
+		var photoImg = document.querySelector('.fs-pdp__photo-img');
+		// Per-variation WooCommerce image URLs rendered server-side from
+		// the variation objects (never hardcoded client-side).
+		var variationImages = {};
+		if (group && group.getAttribute('data-fit-shop-variation-images')) {
+			try {
+				variationImages = JSON.parse(group.getAttribute('data-fit-shop-variation-images')) || {};
+			} catch (error) {
+				variationImages = {};
+			}
+		}
+		function showVariationImage(value) {
+			if (!photoImg || !value) { return; }
+			var url = variationImages[value] || '';
+			if (url && photoImg.getAttribute('src') !== url) {
+				photoImg.src = url;
+			}
+			document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
+				thumb.setAttribute('aria-pressed', url && thumb.getAttribute('data-fit-shop-thumb') === url ? 'true' : 'false');
+			});
+		}
 
 		if (form && group) {
 			var select = form.querySelector('select[name^="attribute_"]');
 			if (select) {
 				var syncButtons = function () {
 					var current = select.value || '';
+					showVariationImage(current);
 					group.querySelectorAll('.fs-scent-option').forEach(function (button) {
 						var active = button.getAttribute('data-value') === current;
 						button.setAttribute('aria-checked', active ? 'true' : 'false');
@@ -251,6 +278,11 @@
 				if (window.jQuery) {
 					window.jQuery(form).on('found_variation', function (event, variation) {
 						if (note) { note.textContent = ''; }
+						// Swap the gallery to this variation's own WooCommerce image.
+						if (photoImg && variation && variation.image) {
+							var variationSrc = variation.image.gallery_thumbnail_src || variation.image.src || variation.image.full_src || '';
+							if (variationSrc) { photoImg.src = variationSrc; }
+						}
 						if (stockNote) {
 							if (variation && variation.is_in_stock) {
 								stockNote.hidden = true;
@@ -269,7 +301,6 @@
 		}
 
 		// Gallery thumbs + zoom.
-		var photoImg = document.querySelector('.fs-pdp__photo-img');
 		document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
 			thumb.addEventListener('click', function () {
 				document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });

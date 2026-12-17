@@ -230,14 +230,31 @@ if ( ! function_exists( 'fit_shop_plate' ) ) {
 	}
 }
 
-if ( ! function_exists( 'fit_shop_product_media' ) ) {
-	/** Card/PDP/cart media: group photography first, then the real WC image. */
-	function fit_shop_product_media( $product, $group_key = '', $size = 'woocommerce_thumbnail' ) {
-		$group_key = $group_key ?: fit_shop_product_group_key( $product );
-		$plate     = fit_shop_plate( $group_key );
-		if ( $plate ) {
-			return $plate;
+if ( ! function_exists( 'fit_shop_product_image_url' ) ) {
+	/**
+	 * Real WooCommerce image URL for a product/variation (attachment data
+	 * owned by WooCommerce/media library). Returns '' when the product has
+	 * no image — callers must not invent or reassign image attachments.
+	 */
+	function fit_shop_product_image_url( $product, $size = 'large' ) {
+		if ( ! $product || ! method_exists( $product, 'get_image_id' ) || ! $product->get_image_id() ) {
+			return '';
 		}
+		if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
+			return '';
+		}
+		return (string) wp_get_attachment_image_url( $product->get_image_id(), $size );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_media' ) ) {
+	/**
+	 * Card/PDP/cart media: the product's own WooCommerce image first
+	 * (for a variation, that variation's image) — never reassigned.
+	 * Group photography from the theme is only a fallback when WooCommerce
+	 * has no image for that exact product/variation.
+	 */
+	function fit_shop_product_media( $product, $group_key = '', $size = 'woocommerce_thumbnail' ) {
 		if ( $product && method_exists( $product, 'get_image_id' ) && $product->get_image_id() ) {
 			return $product->get_image(
 				$size,
@@ -248,21 +265,63 @@ if ( ! function_exists( 'fit_shop_product_media' ) ) {
 				)
 			);
 		}
+		// Fallback only: no WooCommerce image for this exact product/variation.
+		$group_key = $group_key ?: fit_shop_product_group_key( $product );
+		$plate     = fit_shop_plate( $group_key );
+		if ( $plate ) {
+			return $plate;
+		}
 		$alt = $product && method_exists( $product, 'get_name' ) ? $product->get_name() : 'Sản phẩm FIT Haircare';
 		return '<span class="fs-product-media__fallback" role="img" aria-label="' . esc_attr( $alt ) . '"></span>';
 	}
 }
 
 if ( ! function_exists( 'fit_shop_product_thumb' ) ) {
+	/** Cart media: the line item's own WooCommerce image first, plate fallback only. */
 	function fit_shop_product_thumb( $product ) {
 		if ( ! $product ) {
 			return '';
+		}
+		if ( method_exists( $product, 'get_image_id' ) && $product->get_image_id() ) {
+			return $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
 		}
 		$key = fit_shop_product_group_key( $product );
 		if ( $key ) {
 			return fit_shop_plate( $key );
 		}
 		return $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_variation_image_urls' ) ) {
+	/**
+	 * Map of attribute value => WooCommerce image URL for a variable
+	 * product's variations ('' when a variation has no image of its own).
+	 * Read live from variation objects; attachments are never reassigned.
+	 *
+	 * @return array<string,string>
+	 */
+	function fit_shop_variation_image_urls( $product ) {
+		$urls = array();
+		if ( ! $product || ! $product->is_type( 'variable' ) || ! method_exists( $product, 'get_available_variations' ) ) {
+			return $urls;
+		}
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			return $urls;
+		}
+		foreach ( (array) $product->get_available_variations() as $variation_data ) {
+			$variation_id = isset( $variation_data['variation_id'] ) ? (int) $variation_data['variation_id'] : 0;
+			$attributes   = isset( $variation_data['attributes'] ) && is_array( $variation_data['attributes'] ) ? $variation_data['attributes'] : array();
+			if ( ! $variation_id || ! $attributes ) {
+				continue;
+			}
+			$variation = wc_get_product( $variation_id );
+			$url       = $variation ? fit_shop_product_image_url( $variation ) : '';
+			foreach ( $attributes as $value ) {
+				$urls[ (string) $value ] = $url;
+			}
+		}
+		return $urls;
 	}
 }
 
@@ -375,7 +434,11 @@ if ( ! function_exists( 'fit_shop_url' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_cart_url' ) ) {
+	/** Delegates to the lead theme's fit_cart_url() when it is loaded. */
 	function fit_shop_cart_url() {
+		if ( function_exists( 'fit_cart_url' ) ) {
+			return fit_cart_url();
+		}
 		if ( function_exists( 'wc_get_cart_url' ) ) {
 			return wc_get_cart_url();
 		}
@@ -384,7 +447,11 @@ if ( ! function_exists( 'fit_shop_cart_url' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_checkout_url' ) ) {
+	/** Delegates to the lead theme's fit_checkout_url() when it is loaded. */
 	function fit_shop_checkout_url() {
+		if ( function_exists( 'fit_checkout_url' ) ) {
+			return fit_checkout_url();
+		}
 		if ( function_exists( 'wc_get_checkout_url' ) ) {
 			return wc_get_checkout_url();
 		}
@@ -393,7 +460,11 @@ if ( ! function_exists( 'fit_shop_checkout_url' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_account_url' ) ) {
+	/** Delegates to the lead theme's fit_account_url() when it is loaded. */
 	function fit_shop_account_url() {
+		if ( function_exists( 'fit_account_url' ) ) {
+			return fit_account_url();
+		}
 		if ( function_exists( 'wc_get_page_id' ) ) {
 			$page_id = wc_get_page_id( 'myaccount' );
 			if ( $page_id && $page_id > 0 ) {
