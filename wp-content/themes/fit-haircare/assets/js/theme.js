@@ -225,6 +225,35 @@
 		}
 		updateHeader();
 		window.addEventListener( 'scroll', updateHeader, { passive: true } );
+		var megaItems = header.querySelectorAll( '[data-fit-mega]' );
+		function closeMega( item ) {
+			item.classList.remove( 'is-open' );
+			var t = item.querySelector( '.fit-nav__mega-trigger' );
+			if ( t ) t.setAttribute( 'aria-expanded', 'false' );
+		}
+		megaItems.forEach( function (item) {
+			var trigger = item.querySelector( '.fit-nav__mega-trigger' );
+			if ( ! trigger ) return;
+			trigger.addEventListener( 'click', function () {
+				var willOpen = ! item.classList.contains( 'is-open' );
+				megaItems.forEach( closeMega );
+				if ( willOpen ) {
+					item.classList.add( 'is-open' );
+					trigger.setAttribute( 'aria-expanded', 'true' );
+				}
+			} );
+			item.addEventListener( 'keydown', function (event) {
+				if ( event.key === 'Escape' ) {
+					closeMega( item );
+					trigger.focus();
+				}
+			} );
+		} );
+		document.addEventListener( 'click', function (event) {
+			megaItems.forEach( function (item) {
+				if ( ! item.contains( event.target ) ) closeMega( item );
+			} );
+		} );
 		header.querySelectorAll( '.fit-mobile-menu a' ).forEach( function (link) {
 			link.addEventListener( 'click', function () {
 				var menu = link.closest( '.fit-mobile-menu' );
@@ -257,6 +286,11 @@
 					card.classList.toggle( 'is-filtered-out', ! matches );
 				} );
 			} );
+			var wanted = new URLSearchParams( window.location.search ).get( 'danh-muc' );
+			if ( wanted ) {
+				var wantedBtn = filterGroup.querySelector( '[data-fit-filter="' + wanted + '"]' );
+				if ( wantedBtn ) wantedBtn.click();
+			}
 		} );
 	}
 
