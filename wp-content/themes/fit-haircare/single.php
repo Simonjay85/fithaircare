@@ -16,17 +16,19 @@ while ( have_posts() ) :
 	?>
 	<div class="fe-progress" aria-hidden="true"></div>
 	<article <?php post_class( 'fit-container' ); ?>>
-		<header class="fit-article__header">
-			<?php fit_breadcrumbs( array( array( 'Kiến thức', $journal ), array( get_the_title(), null ) ) ); ?>
-			<p class="fj-meta">
-				<?php if ( $categories ) : ?><a href="<?php echo esc_url( get_category_link( $categories[0] ) ); ?>"><?php echo esc_html( $categories[0]->name ); ?></a><?php endif; ?>
-				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?></time>
-				<span><?php echo esc_html( $minutes ); ?> phút đọc</span>
-			</p>
-			<h1><?php the_title(); ?></h1>
-			<?php if ( has_excerpt() ) : ?><p class="fit-article__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+		<header class="fit-article__hero">
+			<div class="fit-article__intro">
+				<?php fit_breadcrumbs( array( array( 'Kiến thức', $journal ), array( get_the_title(), null ) ) ); ?>
+				<p class="fj-meta">
+					<?php if ( $categories ) : ?><a href="<?php echo esc_url( get_category_link( $categories[0] ) ); ?>"><?php echo esc_html( $categories[0]->name ); ?></a><?php endif; ?>
+					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y' ) ); ?></time>
+					<span><?php echo esc_html( $minutes ); ?> phút đọc</span>
+				</p>
+				<h1><?php the_title(); ?></h1>
+				<?php if ( has_excerpt() ) : ?><p class="fit-article__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+			</div>
+			<figure class="fit-article__cover"><?php echo fit_journal_photo( get_post(), true ); // phpcs:ignore ?></figure>
 		</header>
-		<figure class="fit-article__cover"><?php echo fit_journal_photo( get_post(), true ); // phpcs:ignore ?></figure>
 		<div class="fe-story">
 			<aside class="fe-aside">
 				<nav aria-label="Mục lục"></nav>
