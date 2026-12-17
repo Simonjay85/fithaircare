@@ -1,0 +1,197 @@
+<?php
+/**
+ * Single product detail. Contract products (the nine FIT SKUs) get the
+ * FIT Shop layout; any other product falls back to WooCommerce's own
+ * single-product template inside the shop container.
+ * Price, stock, variations and add-to-cart always come from WooCommerce.
+ *
+ * @package Fit_Shop
+ */
+
+defined( 'ABSPATH' ) || exit;
+get_header();
+$fit_shop_contact = fit_shop_contact_details();
+?>
+<main id="main-content" class="fs-main fs-product-page">
+<?php
+while ( have_posts() ) :
+	the_post();
+	global $product;
+	if ( post_password_required() ) {
+		echo '<div class="fs-container fs-section">' . get_the_password_form() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		continue;
+	}
+	$fit_shop_key = fit_shop_product_group_key( $product );
+	if ( ! $fit_shop_key ) {
+		echo '<div class="fs-container fs-section">';
+		wc_get_template_part( 'content', 'single-product' );
+		echo '</div>';
+		continue;
+	}
+
+	$fit_shop_slides = array();
+	foreach ( array( false, true ) as $fit_shop_lifestyle ) {
+		$fit_shop_frame = fit_shop_plate_src( $fit_shop_key, $fit_shop_lifestyle );
+		if ( $fit_shop_frame && ! in_array( $fit_shop_frame[0], $fit_shop_slides, true ) ) {
+			$fit_shop_slides[] = $fit_shop_frame[0];
+		}
+	}
+	$fit_shop_variable = $product->is_type( 'variable' );
+	$fit_shop_saving   = fit_shop_product_saving_text( $product );
+	$fit_shop_in_stock = $product->is_in_stock();
+	$fit_shop_ship     = fit_shop_shipping_summary();
+	$fit_shop_short    = $product->get_short_description() ?: $product->get_description();
+	$fit_shop_parts    = array(
+		'serum'       => array( 'serum' ),
+		'shampoo'     => array( 'shampoo' ),
+		'conditioner' => array( 'conditioner' ),
+		'duo'         => array( 'shampoo', 'conditioner' ),
+		'trio'        => array( 'shampoo', 'conditioner', 'serum' ),
+	);
+	$fit_shop_part_keys = isset( $fit_shop_parts[ $fit_shop_key ] ) ? $fit_shop_parts[ $fit_shop_key ] : array( $fit_shop_key );
+	?>
+	<div class="fs-container">
+		<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( fit_shop_product_category_label( $product, $fit_shop_key ), fit_shop_category_url( fit_shop_product_filter_key( $product, $fit_shop_key ) ) ) ) ); ?>
+		<?php do_action( 'woocommerce_before_single_product' ); ?>
+		<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'fs-pdp', $product ); ?>>
+			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
+				<button type="button" class="fs-pdp__photo" data-fit-shop-zoom aria-label="Phóng to ảnh">
+					<?php echo fit_shop_plate( $fit_shop_key, false, true, 'fs-plate fs-pdp__photo-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="fs-pdp__zoom" aria-hidden="true"><?php echo fit_shop_icon( 'zoom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				</button>
+				<?php if ( count( $fit_shop_slides ) > 1 ) : ?>
+					<div class="fs-pdp__thumbs">
+						<?php foreach ( $fit_shop_slides as $fit_shop_i => $fit_shop_src ) : ?>
+							<button type="button" data-fit-shop-thumb="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" alt="" loading="lazy" decoding="async"></button>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+				<dialog class="fs-pdp__zoom-dialog" data-fit-shop-zoom-dialog aria-label="Ảnh phóng to">
+					<button type="button" data-fit-shop-zoom-close aria-label="Đóng"><?php echo fit_shop_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+					<img src="" alt="" data-fit-shop-zoom-img>
+				</dialog>
+			</section>
+
+			<section class="fs-pdp__info">
+				<p class="fs-pdp__meta"><?php echo esc_html( fit_shop_product_category_label( $product, $fit_shop_key ) . ' · ' . fit_shop_group_volume( $fit_shop_key ) ); ?></p>
+				<h1 class="product_title"><?php the_title(); ?></h1>
+				<div class="fs-pdp__price fs-price">
+					<?php echo wp_kses_post( $product->get_price_html() ); ?>
+					<?php if ( $fit_shop_saving ) : ?><span class="fs-badge"><?php echo esc_html( $fit_shop_saving ); ?></span><?php endif; ?>
+				</div>
+				<?php if ( $fit_shop_short ) : ?>
+					<div class="fs-pdp__desc"><?php echo wp_kses_post( wpautop( $fit_shop_short ) ); ?></div>
+				<?php endif; ?>
+
+				<?php if ( $fit_shop_variable ) : ?>
+					<div class="fs-pdp__choices">
+						<p class="fs-pdp__choices-head"><span>Chọn hương</span></p>
+						<div class="fs-scent-options" role="radiogroup" aria-label="Chọn hương" data-fit-shop-scent-options></div>
+						<p class="fs-pdp__scent-note" data-fit-shop-scent-note role="status" aria-live="polite"></p>
+					</div>
+				<?php endif; ?>
+
+				<div class="fs-pdp__cart" data-fit-shop-cart-area>
+					<?php woocommerce_template_single_add_to_cart(); ?>
+					<p class="fs-stock-note" data-fit-shop-stock-note role="status" aria-live="polite"<?php echo $fit_shop_in_stock ? ' hidden' : ''; ?>>
+						<?php if ( ! $fit_shop_in_stock ) : ?>Sản phẩm đang tạm hết hàng. <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn FIT qua Zalo</a> để được báo khi có hàng.<?php endif; ?>
+					</p>
+				</div>
+
+				<ul class="fs-pdp__assurance">
+					<li><?php echo fit_shop_icon( 'drop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( count( $fit_shop_part_keys ) > 1 ? count( $fit_shop_part_keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml' ); ?></span></li>
+					<li><?php echo fit_shop_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Giao hàng toàn quốc · Phí ship <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['fee'] ) ) ); ?>, miễn phí đơn từ <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['free_over'] ) ) ); ?></span></li>
+					<li><?php echo fit_shop_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Tư vấn: <a href="<?php echo esc_url( $fit_shop_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a> (Zalo)</span></li>
+				</ul>
+				<p class="fs-pdp__importer">Nhập khẩu &amp; phân phối độc quyền tại Việt Nam bởi <strong>Công ty Genstone Beauty</strong>.</p>
+
+				<div class="fs-accordion">
+					<details open>
+						<summary>Cách dùng <?php echo fit_shop_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+						<?php if ( in_array( 'serum', $fit_shop_part_keys, true ) ) : ?>
+							<p><strong>Serum Keep-Thick · 250 ml</strong></p>
+							<ol>
+								<li>Xoay nắp để mở/khóa.</li>
+								<li>Massage nhẹ nhàng lên da đầu.</li>
+								<li>Dùng sáng và tối.</li>
+							</ol>
+						<?php endif; ?>
+						<?php if ( in_array( 'shampoo', $fit_shop_part_keys, true ) ) : ?>
+							<p><strong>Active Shampoo · 250 ml</strong></p>
+							<ol>
+								<li>Xoay nắp để mở/khóa.</li>
+								<li>Massage lên tóc ướt. Xả sạch và lặp lại.</li>
+							</ol>
+						<?php endif; ?>
+						<?php if ( in_array( 'conditioner', $fit_shop_part_keys, true ) ) : ?>
+							<p><strong>Active Conditioner · 250 ml</strong></p>
+							<ol>
+								<li>Xoay nắp để mở/khóa.</li>
+								<li>Massage lên tóc ẩm. Để 1–3 phút. Xả sạch.</li>
+							</ol>
+						<?php endif; ?>
+						<p>Đọc hướng dẫn trên nhãn chai để xác định cách thoa, lượng dùng và tần suất chính xác cho từng sản phẩm.</p>
+					</details>
+					<?php if ( $fit_shop_variable ) : ?>
+						<details>
+							<summary>Gừng hay Trầm? <?php echo fit_shop_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+							<p>Gừng (Ginger) có sắc hương cay ấm. Trầm (Oudwood) mang hương gỗ trầm lắng.<?php echo count( $fit_shop_part_keys ) > 1 ? ' Dầu gội và dầu xả trong bộ cùng một hương.' : ''; ?> Hai hương dùng cùng công thức chăm sóc; hương chỉ khác ở tinh dầu tạo mùi.</p>
+						</details>
+					<?php endif; ?>
+					<details>
+						<summary>Hỗ trợ trước khi đặt hàng <?php echo fit_shop_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+						<p>Kiểm tra hương, dung tích và giá trước khi thêm vào giỏ. Nếu cần hỏi về giao hàng, đổi trả hoặc cách dùng, <a href="<?php echo esc_url( fit_shop_page_url( 'lien-he' ) ); ?>">liên hệ FIT</a>.</p>
+						<?php $fit_shop_policies = fit_shop_policy_links(); ?>
+						<?php if ( $fit_shop_policies ) : ?>
+							<ul><?php foreach ( $fit_shop_policies as $fit_shop_policy_url => $fit_shop_policy_title ) : ?><li><a href="<?php echo esc_url( $fit_shop_policy_url ); ?>"><?php echo esc_html( $fit_shop_policy_title ); ?></a></li><?php endforeach; ?></ul>
+						<?php endif; ?>
+					</details>
+				</div>
+			</section>
+		</article>
+	</div>
+
+	<section class="fs-section fs-pdp__tabs" aria-label="Thông tin sản phẩm">
+		<div class="fs-container">
+			<?php woocommerce_output_product_data_tabs(); ?>
+		</div>
+	</section>
+
+	<?php
+	$fit_shop_related_ids = array();
+	foreach ( fit_shop_catalog_groups() as $fit_shop_group_key => $fit_shop_group ) {
+		if ( $fit_shop_group_key !== $fit_shop_key && ! empty( $fit_shop_group['product'] ) ) {
+			$fit_shop_related_ids[] = (int) $fit_shop_group['product']->get_id();
+		}
+	}
+	if ( $fit_shop_related_ids ) {
+		?>
+		<section class="fs-section fs-pdp__related" aria-label="Sản phẩm kết hợp">
+			<div class="fs-container">
+				<?php
+				echo fit_shop_render_products_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					array(
+						'heading'         => 'Có thể kết hợp',
+						'source'          => 'manual',
+						'products'        => array_slice( $fit_shop_related_ids, 0, 3 ),
+						'columns'         => 3,
+						'limit'           => 3,
+						'showViewAll'     => false,
+						'showDescription' => false,
+					)
+				);
+				?>
+			</div>
+		</section>
+		<?php
+	}
+	?>
+
+	<div class="fs-buybar" data-fit-shop-buybar hidden>
+		<div class="fs-buybar__info"><strong><?php the_title(); ?></strong><span class="fs-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
+		<button type="button" class="fs-button fs-buybar__action" data-fit-shop-buybar-action<?php echo $fit_shop_in_stock ? '' : ' disabled'; ?>><?php echo $fit_shop_in_stock ? ( $fit_shop_variable ? 'Chọn hương' : 'Thêm vào giỏ' ) : 'Tạm hết hàng'; ?></button>
+	</div>
+	<?php do_action( 'woocommerce_after_single_product' ); ?>
+<?php endwhile; ?>
+</main>
+<?php get_footer(); ?>

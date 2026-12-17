@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fit/products",
+  "title": "Sản phẩm FIT",
+  "category": "widgets",
+  "description": "Danh sách sản phẩm FIT từ WooCommerce. Mặc định Serum Keep-Thick đứng đầu, sau đó dầu gội, dầu xả và các bộ. Giá, tồn kho và liên kết luôn lấy từ dữ liệu thật.",
+  "keywords": ["fit", "sản phẩm", "woocommerce", "keep-thick", "cửa hàng"],
+  "textdomain": "fit-shop",
+  "icon": "products",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Sản phẩm FIT"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["featured", "catalog", "category", "manual"],
+      "default": "featured"
+    },
+    "category": {
+      "type": "string",
+      "default": ""
+    },
+    "products": {
+      "type": "array",
+      "items": { "type": "number" },
+      "default": []
+    },
+    "columns": {
+      "type": "number",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "limit": {
+      "type": "number",
+      "default": 6,
+      "minimum": 1,
+      "maximum": 24
+    },
+    "order": {
+      "type": "string",
+      "enum": ["keepThickFirst", "priceAsc", "priceDesc", "titleAsc"],
+      "default": "keepThickFirst"
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "showBadges": {
+      "type": "boolean",
+      "default": true
+    },
+    "showViewAll": {
+      "type": "boolean",
+      "default": true
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false,
+    "anchor": true,
+    "className": true
+  },
+  "editorScript": "fit-shop-products-block",
+  "style": "fit-shop-theme"
+}

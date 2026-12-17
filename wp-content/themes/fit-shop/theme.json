@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "palette": [
+        { "slug": "fit-green", "name": "Xanh đậm FIT", "color": "#002D23" },
+        { "slug": "fit-cyan", "name": "Cyan FIT", "color": "#00BFC5" },
+        { "slug": "fit-ice", "name": "Ice blue", "color": "#E2F4FF" },
+        { "slug": "fit-gold", "name": "Vàng nhấn", "color": "#C9A45C" },
+        { "slug": "fit-paper", "name": "Giấy trắng", "color": "#FFFFFF" },
+        { "slug": "fit-ink", "name": "Mực xanh đen", "color": "#0E2420" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "slug": "fit-sans",
+          "name": "Be Vietnam Pro"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Nhỏ", "size": "0.875rem" },
+        { "slug": "base", "name": "Cơ bản", "size": "1rem" },
+        { "slug": "large", "name": "Lớn", "size": "1.25rem" },
+        { "slug": "x-large", "name": "Rất lớn", "size": "2rem" }
+      ]
+    },
+    "layout": {
+      "contentSize": "1240px",
+      "wideSize": "1440px"
+    },
+    "spacing": {
+      "spacingSizes": [
+        { "slug": "xs", "name": "Xs", "size": "8px" },
+        { "slug": "sm", "name": "Sm", "size": "16px" },
+        { "slug": "md", "name": "Md", "size": "24px" },
+        { "slug": "lg", "name": "Lg", "size": "40px" },
+        { "slug": "xl", "name": "Xl", "size": "64px" }
+      ]
+    },
+    "border": {
+      "radius": true
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--fit-sans)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.55"
+    },
+    "color": {
+      "text": "#22332E",
+      "background": "#FFFFFF"
+    },
+    "elements": {
+      "button": {
+        "border": { "radius": "0" },
+        "typography": { "fontWeight": "600" }
+      },
+      "link": {
+        "color": { "text": "#006B70" }
+      }
+    }
+  },
+  "customTemplates": [
+    { "name": "archive-product", "title": "Cửa hàng / Danh mục sản phẩm" },
+    { "name": "single-product", "title": "Chi tiết sản phẩm" }
+  ],
+  "templateParts": [
+    { "name": "site-header", "title": "Header", "area": "header" },
+    { "name": "site-footer", "title": "Footer", "area": "footer" }
+  ]
+}
