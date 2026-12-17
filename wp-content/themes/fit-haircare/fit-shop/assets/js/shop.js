@@ -1,0 +1,359 @@
+/**
+ * FIT Shop storefront behaviour.
+ *
+ * Preserves the live storefront event contract so the shared header works
+ * with either theme active:
+ *  - triggers: [data-fit-open-cart], close: [data-fit-close-dialog]
+ *  - quantity buttons: [data-fit-shop-cart-change] (and legacy
+ *    [data-fit-cart-change] when this theme owns the drawer markup)
+ *  - AJAX: action=fit_update_cart_item, nonce key `nonce`
+ *  - after every successful change: document CustomEvent `fit:cart-updated`
+ *    with detail { markup, count }; WooCommerce's own `added_to_cart`
+ *    jQuery event also opens the drawer.
+ * No tracking, no order creation, no payment calls happen here.
+ */
+(function () {
+	'use strict';
+
+	var config = window.FIT_SHOP || {};
+	var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var ICON_MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>';
+	var ICON_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
+
+	function onReady(fn) {
+		if (document.readyState !== 'loading') {
+			fn();
+		} else {
+			document.addEventListener('DOMContentLoaded', fn);
+		}
+	}
+
+	/* ---------- Header: close detail panels on navigation ---------- */
+	function initHeader() {
+		document.querySelectorAll('.fs-mobile-menu a, .fs-search-toggle a').forEach(function (link) {
+			link.addEventListener('click', function () {
+				var details = link.closest('details');
+				if (details) { details.open = false; }
+			});
+		});
+		document.addEventListener('keydown', function (event) {
+			if (event.key !== 'Escape') { return; }
+			document.querySelectorAll('details.fs-mobile-menu[open], details.fs-search-toggle[open]').forEach(function (details) {
+				details.open = false;
+				var summary = details.querySelector('summary');
+				if (summary) { summary.focus(); }
+			});
+		});
+	}
+
+	/* ---------- Cart drawer + AJAX quantity updates ---------- */
+	function initCart() {
+		var dialog = document.querySelector('[data-fit-cart-dialog]');
+		if (!dialog) { return; }
+
+		function openDialog() {
+			if (typeof dialog.showModal === 'function' && !dialog.open) {
+				dialog.showModal();
+			}
+		}
+		function closeDialog() {
+			if (dialog.open) { dialog.close(); }
+		}
+
+		document.addEventListener('click', function (event) {
+			var trigger = event.target.closest('[data-fit-open-cart]');
+			if (trigger) {
+				if (typeof dialog.showModal === 'function') {
+					event.preventDefault();
+					openDialog();
+				}
+				return;
+			}
+			if (event.target.closest('[data-fit-close-dialog]')) {
+				closeDialog();
+				return;
+			}
+			if (event.target === dialog) {
+				closeDialog();
+				return;
+			}
+			// Own drawer buttons, plus the lead header drawer's legacy
+			// [data-fit-cart-change] buttons when the lead theme.js (which
+			// owns them, localized as FIT_THEME) is not running — this
+			// avoids handling the same click twice.
+			var changeSelector = window.FIT_THEME ? '[data-fit-shop-cart-change]' : '[data-fit-shop-cart-change], [data-fit-cart-change]';
+			var changeButton = event.target.closest(changeSelector);
+			if (changeButton && dialog.contains(changeButton)) {
+				event.preventDefault();
+				updateCartItem(changeButton);
+			}
+		});
+
+		function setStatus(message) {
+			var statuses = document.querySelectorAll('[data-fit-shop-cart-status], [data-fit-cart-status]');
+			statuses.forEach(function (status) {
+				status.textContent = message || '';
+				status.hidden = !message;
+			});
+		}
+
+		function updateCartItem(button) {
+			if (!config.ajaxUrl) { return; }
+			setStatus('');
+			button.disabled = true;
+			var body = new URLSearchParams();
+			body.set('action', 'fit_update_cart_item');
+			body.set('nonce', config.cartNonce || '');
+			body.set('cart_key', button.getAttribute('data-cart-key') || '');
+			body.set('quantity', button.getAttribute('data-quantity') || '0');
+			window.fetch(config.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'Accept': 'application/json' },
+				body: body.toString(),
+			}).then(function (response) {
+				return response.json().then(function (payload) {
+					if (!response.ok || !payload.success) {
+						throw new Error((payload.data && payload.data.message) || 'Không thể cập nhật giỏ hàng. Vui lòng thử lại.');
+					}
+					return payload.data;
+				});
+			}).then(function (payload) {
+				var content = document.querySelector('#fit-cart-content');
+				if (content && payload.markup) {
+					var wrapper = document.createElement('div');
+					wrapper.innerHTML = payload.markup;
+					var fresh = wrapper.querySelector('#fit-cart-content');
+					if (fresh) { content.replaceWith(fresh); }
+				}
+				if (payload.count) {
+					document.querySelectorAll('.fit-cart-count').forEach(function (badge) {
+						var holder = document.createElement('div');
+						holder.innerHTML = payload.count;
+						var freshBadge = holder.querySelector('.fit-cart-count');
+						if (freshBadge) { badge.replaceWith(freshBadge); }
+					});
+				}
+				document.dispatchEvent(new CustomEvent('fit:cart-updated', { detail: payload }));
+			}).catch(function (error) {
+				setStatus(error.message);
+			}).finally(function () {
+				button.disabled = false;
+			});
+		}
+
+		if (window.jQuery) {
+			window.jQuery(document.body).on('added_to_cart.fitShop', function () {
+				openDialog();
+			});
+		}
+		// Note: badges are replaced above from the AJAX payload. The
+		// dispatched `fit:cart-updated` event lets the lead header (owned
+		// by another module) refresh its own badge/UI without this file
+		// owning header markup.
+	}
+
+	/* ---------- Quantity steppers for native WC forms ---------- */
+	function enhanceSteppers(scope) {
+		(scope || document).querySelectorAll('form.cart .quantity input.qty, .woocommerce-cart-form input.qty').forEach(function (input) {
+			if (input.dataset.fitShopStepper) { return; }
+			input.dataset.fitShopStepper = '1';
+			var wrap = document.createElement('span');
+			wrap.className = 'fs-qty-stepper';
+			var minus = document.createElement('button');
+			minus.type = 'button';
+			minus.setAttribute('aria-label', 'Giảm số lượng');
+			minus.innerHTML = ICON_MINUS;
+			var plus = document.createElement('button');
+			plus.type = 'button';
+			plus.setAttribute('aria-label', 'Tăng số lượng');
+			plus.innerHTML = ICON_PLUS;
+			input.parentNode.insertBefore(wrap, input);
+			wrap.appendChild(minus);
+			wrap.appendChild(input);
+			wrap.appendChild(plus);
+			function step(delta) {
+				var min = parseInt(input.min, 10) || 0;
+				var max = parseInt(input.max, 10) || 9999;
+				var next = (parseInt(input.value, 10) || 0) + delta;
+				if (next < min) { next = min; }
+				if (next > max) { next = max; }
+				input.value = String(next);
+				input.dispatchEvent(new Event('input', { bubbles: true }));
+				input.dispatchEvent(new Event('change', { bubbles: true }));
+			}
+			minus.addEventListener('click', function () { step(-1); });
+			plus.addEventListener('click', function () { step(1); });
+		});
+	}
+
+	/* ---------- PDP: scent picker, gallery, buybar ---------- */
+	function initProduct() {
+		var labels = (window.FIT_SHOP_PRODUCT && window.FIT_SHOP_PRODUCT.labels) || {};
+		var form = document.querySelector('form.cart.variations_form, form.cart');
+		var group = document.querySelector('[data-fit-shop-scent-options]');
+		var note = document.querySelector('[data-fit-shop-scent-note]');
+		var stockNote = document.querySelector('[data-fit-shop-stock-note]');
+		var photoImg = document.querySelector('.fs-pdp__photo-img');
+		// Per-variation WooCommerce image URLs rendered server-side from
+		// the variation objects (never hardcoded client-side).
+		var variationImages = {};
+		if (group && group.getAttribute('data-fit-shop-variation-images')) {
+			try {
+				variationImages = JSON.parse(group.getAttribute('data-fit-shop-variation-images')) || {};
+			} catch (error) {
+				variationImages = {};
+			}
+		}
+		function showVariationImage(value) {
+			if (!photoImg || !value) { return; }
+			var url = variationImages[value] || '';
+			if (url && photoImg.getAttribute('src') !== url) {
+				photoImg.src = url;
+			}
+			document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
+				thumb.setAttribute('aria-pressed', url && thumb.getAttribute('data-fit-shop-thumb') === url ? 'true' : 'false');
+			});
+		}
+
+		if (form && group) {
+			var select = form.querySelector('select[name^="attribute_"]');
+			if (select) {
+				var syncButtons = function () {
+					var current = select.value || '';
+					showVariationImage(current);
+					group.querySelectorAll('.fs-scent-option').forEach(function (button) {
+						var active = button.getAttribute('data-value') === current;
+						button.setAttribute('aria-checked', active ? 'true' : 'false');
+						button.tabIndex = active || (!current && button === group.querySelector('.fs-scent-option:not([disabled])')) ? 0 : -1;
+					});
+				};
+
+				Array.prototype.forEach.call(select.options, function (option) {
+					if (!option.value) { return; }
+					var button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'fs-scent-option';
+					button.setAttribute('role', 'radio');
+					button.setAttribute('aria-checked', 'false');
+					button.setAttribute('data-value', option.value);
+					button.textContent = labels[option.value] || option.textContent.trim();
+					if (option.disabled) { button.disabled = true; }
+					button.addEventListener('click', function () {
+						if (button.disabled) { return; }
+						select.value = option.value;
+						select.dispatchEvent(new Event('change', { bubbles: true }));
+						syncButtons();
+						if (note) { note.textContent = ''; }
+					});
+					group.appendChild(button);
+				});
+
+				if (group.children.length) {
+					form.classList.add('is-enhanced');
+					// Pre-select from ?attribute_pa_dong= or URL variation_id.
+					var params = new URLSearchParams(window.location.search);
+					var preset = params.get(select.name) || params.get('attribute_pa_dong');
+					if (preset && select.querySelector('option[value="' + preset + '"]')) {
+						select.value = preset;
+						select.dispatchEvent(new Event('change', { bubbles: true }));
+					}
+					syncButtons();
+					select.addEventListener('change', syncButtons);
+				}
+
+				// Arrow-key navigation within the radiogroup.
+				group.addEventListener('keydown', function (event) {
+					if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') { return; }
+					var buttons = Array.prototype.filter.call(group.querySelectorAll('.fs-scent-option'), function (b) { return !b.disabled; });
+					var index = buttons.indexOf(document.activeElement);
+					if (index === -1) { return; }
+					event.preventDefault();
+					var nextIndex = (index + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+					buttons[nextIndex].focus();
+					buttons[nextIndex].click();
+				});
+
+				// WooCommerce variation events keep stock/price notes truthful.
+				if (window.jQuery) {
+					window.jQuery(form).on('found_variation', function (event, variation) {
+						if (note) { note.textContent = ''; }
+						// Swap the gallery to this variation's own WooCommerce image.
+						if (photoImg && variation && variation.image) {
+							var variationSrc = variation.image.gallery_thumbnail_src || variation.image.src || variation.image.full_src || '';
+							if (variationSrc) { photoImg.src = variationSrc; }
+						}
+						if (stockNote) {
+							if (variation && variation.is_in_stock) {
+								stockNote.hidden = true;
+								stockNote.textContent = '';
+							} else {
+								stockNote.hidden = false;
+								stockNote.textContent = (window.FIT_SHOP_PRODUCT && window.FIT_SHOP_PRODUCT.scentSoldOut) || 'Hương này đang tạm hết hàng.';
+							}
+						}
+					});
+					window.jQuery(form).on('reset_data', function () {
+						syncButtons();
+					});
+				}
+			}
+		}
+
+		// Gallery thumbs + zoom.
+		document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
+			thumb.addEventListener('click', function () {
+				document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });
+				thumb.setAttribute('aria-pressed', 'true');
+				if (photoImg) { photoImg.src = thumb.getAttribute('data-fit-shop-thumb'); }
+			});
+		});
+		var zoomDialog = document.querySelector('[data-fit-shop-zoom-dialog]');
+		var zoomButton = document.querySelector('[data-fit-shop-zoom]');
+		var zoomImg = document.querySelector('[data-fit-shop-zoom-img]');
+		if (zoomDialog && zoomButton && zoomImg) {
+			zoomButton.addEventListener('click', function () {
+				zoomImg.src = photoImg ? photoImg.src : '';
+				zoomImg.alt = photoImg ? photoImg.alt : '';
+				if (typeof zoomDialog.showModal === 'function' && !zoomDialog.open) { zoomDialog.showModal(); }
+			});
+			var zoomClose = zoomDialog.querySelector('[data-fit-shop-zoom-close]');
+			if (zoomClose) { zoomClose.addEventListener('click', function () { zoomDialog.close(); }); }
+			zoomDialog.addEventListener('click', function (event) { if (event.target === zoomDialog) { zoomDialog.close(); } });
+		}
+
+		// Mobile buybar: appears after the main cart area scrolls away.
+		var buybar = document.querySelector('[data-fit-shop-buybar]');
+		var cartArea = document.querySelector('[data-fit-shop-cart-area]');
+		var buybarAction = document.querySelector('[data-fit-shop-buybar-action]');
+		if (buybar && cartArea && 'IntersectionObserver' in window) {
+			var observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					buybar.hidden = entry.isIntersecting;
+				});
+			}, { rootMargin: '-80px 0px 0px 0px' });
+			observer.observe(cartArea);
+		}
+		if (buybarAction && form) {
+			buybarAction.addEventListener('click', function () {
+				var submit = form.querySelector('.single_add_to_cart_button');
+				var selectEl = form.querySelector('select[name^="attribute_"]');
+				if (selectEl && !selectEl.value && window.FIT_SHOP_PRODUCT) {
+					if (note) { note.textContent = window.FIT_SHOP_PRODUCT.chooseScent; }
+					var target = document.querySelector('[data-fit-shop-scent-options] .fs-scent-option:not([disabled])');
+					if (target) { target.focus(); }
+					window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+					return;
+				}
+				if (submit) { submit.click(); }
+			});
+		}
+	}
+
+	onReady(function () {
+		initHeader();
+		initCart();
+		initProduct();
+		enhanceSteppers(document);
+	});
+})();

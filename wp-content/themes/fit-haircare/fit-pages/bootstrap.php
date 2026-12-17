@@ -1,0 +1,413 @@
+<?php
+/**
+ * FIT Pages — non-commerce inner pages module.
+ *
+ * Self-contained bootstrap for the fit-pages/ module. The site lead loads it
+ * with a single require from the theme functions.php (see README.md in this
+ * folder for the exact integration line and rollback steps). Loading this
+ * file replaces ONLY non-shop templates (article, archives, journal listing,
+ * search, 404 and editorial pages) with the fit-pages/ PHP templates and
+ * registers the fit-pages/* Gutenberg patterns plus fit-pages block
+ * templates. Front page, header/footer and every shop/commerce template are
+ * delegated back to their existing files untouched.
+ *
+ * URLs, post content, forms and SEO meta are never written by this module:
+ * templates render the same the_content()/the_title() sources and the same
+ * GET search / order-tracking / comment forms as the templates they replace.
+ *
+ * Kill switch: define FIT_PAGES_DISABLE before this file loads, or filter
+ * 'fit_pages_enabled' to false. Rollback without editing code: remove the
+ * require line added by the lead.
+ *
+ * @package Fit_Haircare
+ * @subpackage Fit_Pages
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! defined( 'FIT_PAGES_DIR' ) ) {
+	define( 'FIT_PAGES_DIR', trailingslashit( __DIR__ ) );
+}
+if ( ! defined( 'FIT_PAGES_URI' ) ) {
+	define( 'FIT_PAGES_URI', trailingslashit( get_template_directory_uri() ) . 'fit-pages/' );
+}
+if ( ! defined( 'FIT_PAGES_VERSION' ) ) {
+	define( 'FIT_PAGES_VERSION', '1.0.0' );
+}
+
+/**
+ * Whether the fit-pages templates are active.
+ */
+function fit_pages_enabled() {
+	if ( defined( 'FIT_PAGES_DISABLE' ) && FIT_PAGES_DISABLE ) {
+		return false;
+	}
+	return (bool) apply_filters( 'fit_pages_enabled', true );
+}
+
+/**
+ * Page slugs that use the generic FIT Pages editorial template when the
+ * module is loaded. Slugs keep their existing URLs; only the template that
+ * renders them changes. Legal slugs are drafts in tools/setup.php — the
+ * template renders whatever the editor published, it invents no policy copy.
+ */
+function fit_pages_generic_slugs() {
+	return array(
+		've-fit',
+		'so-sanh',
+		'chon-san-pham',
+		'tra-cuu-don-hang',
+		'lieu-trinh',
+		'giao-hang',
+		'chinh-sach-thanh-toan',
+		'chinh-sach-bao-mat',
+		'bao-mat',
+		'doi-tra',
+		'dieu-khoan',
+	);
+}
+
+/**
+ * Legal/policy slugs subset of fit_pages_generic_slugs().
+ */
+function fit_pages_legal_slugs() {
+	return array( 'giao-hang', 'chinh-sach-thanh-toan', 'chinh-sach-bao-mat', 'bao-mat', 'doi-tra', 'dieu-khoan' );
+}
+
+/**
+ * True for WooCommerce shop/commerce contexts owned by the shop module.
+ * The fit-pages module must never take over these templates.
+ */
+function fit_pages_is_commerce_context() {
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return true;
+	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		return true;
+	}
+	if ( function_exists( 'is_post_type_archive' ) && is_post_type_archive( 'product' ) ) {
+		return true;
+	}
+	if ( function_exists( 'is_tax' ) && ( is_tax( 'product_cat' ) || is_tax( 'product_tag' ) ) ) {
+		return true;
+	}
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		return true;
+	}
+	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
+		return true;
+	}
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * Resolve which fit-pages template (if any) serves the current request.
+ * Returns a short template key or '' when the request stays on the
+ * theme's existing template hierarchy.
+ */
+function fit_pages_template_key() {
+	if ( ! fit_pages_enabled() ) {
+		return '';
+	}
+	if ( fit_pages_is_commerce_context() ) {
+		return '';
+	}
+	// The front page belongs to the active theme (block front-page.html or
+	// classic front-page.php) in BOTH front modes. is_home() is also true
+	// for a posts front page, so front-page delegation must win first.
+	if ( is_front_page() ) {
+		return '';
+	}
+	if ( is_404() ) {
+		return '404';
+	}
+	if ( is_search() ) {
+		return 'search';
+	}
+	if ( is_home() ) {
+		return 'home';
+	}
+	if ( is_singular( 'post' ) ) {
+		return 'article';
+	}
+	if ( is_page() ) {
+		$slug     = (string) get_post_field( 'post_name', get_queried_object_id() );
+		$template = (string) get_post_meta( get_queried_object_id(), '_wp_page_template', true );
+		if ( 'lien-he' === $slug || 'fit-pages/templates/fit-pages-contact.php' === $template ) {
+			return 'contact';
+		}
+		if ( 'thanh-phan' === $slug || 'fit-pages/templates/fit-pages-ingredients.php' === $template ) {
+			return 'ingredients';
+		}
+		if ( 'lieu-trinh' === $slug || 'fit-pages/templates/fit-pages-ritual.php' === $template ) {
+			return 'ritual';
+		}
+		if ( 'fit-pages/templates/fit-pages-page.php' === $template || in_array( $slug, fit_pages_generic_slugs(), true ) ) {
+			return 'page';
+		}
+		return '';
+	}
+	if ( is_archive() ) {
+		return 'archive';
+	}
+	return '';
+}
+
+/**
+ * Whether fit-pages assets/styles apply to the current request.
+ */
+function fit_pages_is_context() {
+	return '' !== fit_pages_template_key();
+}
+
+/**
+ * Absolute path for a fit-pages PHP template key.
+ */
+function fit_pages_template_path( $key ) {
+	$map = array(
+		'404'         => 'fit-pages-404.php',
+		'search'      => 'fit-pages-search.php',
+		'home'        => 'fit-pages-home.php',
+		'article'     => 'fit-pages-article.php',
+		'archive'     => 'fit-pages-archive.php',
+		'page'        => 'fit-pages-page.php',
+		'contact'     => 'fit-pages-contact.php',
+		'ingredients' => 'fit-pages-ingredients.php',
+		'ritual'      => 'fit-pages-ritual.php',
+	);
+	if ( ! isset( $map[ $key ] ) ) {
+		return '';
+	}
+	return FIT_PAGES_DIR . 'templates/' . $map[ $key ];
+}
+
+/**
+ * Swap the resolved template in for non-commerce requests only.
+ */
+function fit_pages_template_include( $template ) {
+	$key = fit_pages_template_key();
+	if ( '' === $key ) {
+		return $template;
+	}
+	$path = fit_pages_template_path( $key );
+	return file_exists( $path ) ? $path : $template;
+}
+add_filter( 'template_include', 'fit_pages_template_include', 9 );
+
+/**
+ * Advertise the selectable page templates in the editor. Files live under
+ * fit-pages/templates/, outside the folders WordPress scans by default, so
+ * they are merged here instead of relying on Template Name discovery.
+ */
+function fit_pages_page_templates( $templates ) {
+	$templates['fit-pages/templates/fit-pages-page.php']        = 'FIT Pages — Trang nội dung';
+	$templates['fit-pages/templates/fit-pages-contact.php']     = 'FIT Pages — Liên hệ';
+	$templates['fit-pages/templates/fit-pages-ingredients.php'] = 'FIT Pages — Thành phần';
+	$templates['fit-pages/templates/fit-pages-ritual.php']      = 'FIT Pages — Liệu trình';
+	return $templates;
+}
+add_filter( 'theme_page_templates', 'fit_pages_page_templates' );
+
+/**
+ * Scope class so fit-pages.css can never restyle the front page, header,
+ * footer or shop templates owned by the other modules.
+ */
+function fit_pages_body_class( $classes ) {
+	if ( fit_pages_is_context() ) {
+		$classes[] = 'fit-pages';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'fit_pages_body_class' );
+
+/**
+ * Front-end assets, enqueued only on fit-pages contexts.
+ */
+function fit_pages_assets() {
+	if ( ! fit_pages_is_context() ) {
+		return;
+	}
+	$css      = FIT_PAGES_DIR . 'assets/css/fit-pages.css';
+	$js       = FIT_PAGES_DIR . 'assets/js/fit-pages.js';
+	$css_ver  = file_exists( $css ) ? (string) filemtime( $css ) : FIT_PAGES_VERSION;
+	$js_ver   = file_exists( $js ) ? (string) filemtime( $js ) : FIT_PAGES_VERSION;
+	$deps_css = function_exists( 'wp_style_is' ) ? array( 'fit-haircare-theme' ) : array();
+	wp_enqueue_style( 'fit-pages', FIT_PAGES_URI . 'assets/css/fit-pages.css', $deps_css, $css_ver );
+	wp_enqueue_script( 'fit-pages', FIT_PAGES_URI . 'assets/js/fit-pages.js', array( 'fit-haircare-theme' ), $js_ver, true );
+}
+add_action( 'wp_enqueue_scripts', 'fit_pages_assets', 20 );
+
+/**
+ * Block-editor canvas styles for the fit-pages patterns.
+ */
+function fit_pages_editor_assets() {
+	$css = FIT_PAGES_DIR . 'assets/css/fit-pages-editor.css';
+	if ( ! file_exists( $css ) ) {
+		return;
+	}
+	wp_enqueue_style( 'fit-pages-editor', FIT_PAGES_URI . 'assets/css/fit-pages-editor.css', array(), (string) filemtime( $css ) );
+}
+add_action( 'enqueue_block_editor_assets', 'fit_pages_editor_assets' );
+
+/**
+ * Merge the FIT Pages palette into the editor palette without dropping the
+ * four colours the base theme already declares in functions.php.
+ */
+function fit_pages_editor_palette() {
+	$existing = get_theme_support( 'editor-color-palette' );
+	$palette  = array();
+	if ( is_array( $existing ) && isset( $existing[0] ) && is_array( $existing[0] ) ) {
+		$palette = $existing[0];
+	}
+	$slugs = wp_list_pluck( $palette, 'slug' );
+	$extra = array(
+		array( 'name' => 'Xanh FIT Pages', 'slug' => 'fit-pages-green', 'color' => '#002D23' ),
+		array( 'name' => 'Cyan FIT Pages', 'slug' => 'fit-pages-cyan', 'color' => '#00BFC5' ),
+		array( 'name' => 'Băng FIT Pages', 'slug' => 'fit-pages-ice', 'color' => '#E2F4FF' ),
+		array( 'name' => 'Vàng ấm FIT Pages', 'slug' => 'fit-pages-gold', 'color' => '#C9A45C' ),
+	);
+	foreach ( $extra as $item ) {
+		if ( ! in_array( $item['slug'], $slugs, true ) ) {
+			$palette[] = $item;
+		}
+	}
+	add_theme_support( 'editor-color-palette', $palette );
+}
+add_action( 'after_setup_theme', 'fit_pages_editor_palette', 20 );
+
+/**
+ * True when a post's saved content already contains a block, so templates
+ * never insert the same interactive block twice (duplicate quiz ids would
+ * break the single-instance quiz script in assets/js/theme.js).
+ */
+function fit_pages_content_has_block( $post_id, $block_name ) {
+	$content = (string) get_post_field( 'post_content', $post_id );
+	return false !== strpos( $content, '<!-- wp:' . $block_name );
+}
+
+/**
+ * Post IDs of published posts for a related-posts query, shared by the
+ * article template. Mirrors the original single.php query exactly.
+ */
+function fit_pages_related_posts_query() {
+	return new WP_Query(
+		array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'post__not_in'        => array( get_the_ID() ),
+			'posts_per_page'      => 3,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+}
+/* --------------------------------------------------------------------------
+ * fit/hair-quiz, fit/ritual, fit/faq and fit/faq-item are owned and
+ * registered by the interactive module (inc/fit-interactions/bootstrap.php,
+ * loaded by the lead). This module NEVER registers them: templates and
+ * patterns only insert the blocks, and fit/faq always carries editable
+ * fit/faq-item children (see fit_pages_faq_block_markup()). Test-only
+ * fallback renders live in tests/fixture.php and are never registered in
+ * production.
+ * -------------------------------------------------------------------------- */
+
+/**
+ * Block markup for the shared FAQ (three editable fit/faq-item children).
+ * Question/answer copy mirrors the homepage FAQ section in front-page.php.
+ */
+function fit_pages_faq_block_markup() {
+	$items = array(
+		array( 'Keep-Thick dùng khi nào?', 'Serum Keep-Thick dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.' ),
+		array( 'Dùng cho tóc dầu được không?', 'Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Keep-Thick thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.' ),
+		array( 'Nên kết hợp những sản phẩm nào?', 'Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Keep-Thick để chăm sóc da đầu. Bạn có thể bổ sung đúng bước còn thiếu, hoặc chọn bộ ba để dùng đủ ba bước với giá tiết kiệm hơn mua lẻ.' ),
+	);
+	$markup = '<!-- wp:fit/faq {"heading":"Câu hỏi thường gặp","intro":"Chưa thấy câu trả lời bạn cần? Đội ngũ FIT sẽ giúp bạn đối chiếu sản phẩm và cách dùng.","contactLabel":"Liên hệ FIT","contactUrl":"/lien-he/"} -->';
+	foreach ( $items as $item ) {
+		$markup .= '<!-- wp:fit/faq-item {"question":' . wp_json_encode( $item[0], JSON_UNESCAPED_UNICODE ) . '} -->'
+			. '<!-- wp:paragraph --><p>' . esc_html( $item[1] ) . '</p><!-- /wp:paragraph -->'
+			. '<!-- /wp:fit/faq-item -->';
+	}
+	$markup .= '<!-- /wp:fit/faq -->';
+	return $markup;
+}
+
+/**
+ * Register Gutenberg patterns from fit-pages/patterns/*.php.
+ */
+function fit_pages_register_patterns() {
+	if ( ! function_exists( 'register_block_pattern' ) || ! function_exists( 'register_block_pattern_category' ) ) {
+		return;
+	}
+	register_block_pattern_category(
+		'fit-pages',
+		array(
+			'label'       => 'FIT Pages — Trang nội dung',
+			'description' => 'Khối dựng trang nội dung FIT Haircare: hero, liệu trình, thành phần, liên hệ và trợ giúp.',
+		)
+	);
+	$files = glob( FIT_PAGES_DIR . 'patterns/*.php' );
+	if ( ! is_array( $files ) ) {
+		return;
+	}
+	sort( $files );
+	foreach ( $files as $file ) {
+		$pattern = include $file;
+		if ( ! is_array( $pattern ) || empty( $pattern['slug'] ) || empty( $pattern['content'] ) ) {
+			continue;
+		}
+		register_block_pattern(
+			(string) $pattern['slug'],
+			array(
+				'title'       => isset( $pattern['title'] ) ? (string) $pattern['title'] : (string) $pattern['slug'],
+				'description' => isset( $pattern['description'] ) ? (string) $pattern['description'] : '',
+				'categories'  => array( 'fit-pages' ),
+				'content'     => (string) $pattern['content'],
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_pages_register_patterns', 21 );
+
+/**
+ * Register Gutenberg block templates for the future block-theme migration.
+ * In the current classic theme these are inert editor artefacts; the PHP
+ * templates above are what actually serve requests today.
+ */
+function fit_pages_register_block_templates() {
+	if ( ! function_exists( 'register_block_template' ) ) {
+		return;
+	}
+	$map = array(
+		'fit-pages/article'     => 'FIT Pages — Bài viết',
+		'fit-pages/archive'     => 'FIT Pages — Lưu trữ kiến thức',
+		'fit-pages/home'        => 'FIT Pages — Kiến thức chăm sóc tóc',
+		'fit-pages/search'      => 'FIT Pages — Tìm kiếm',
+		'fit-pages/not-found'   => 'FIT Pages — Không tìm thấy trang',
+		'fit-pages/page'        => 'FIT Pages — Trang nội dung',
+		'fit-pages/contact'     => 'FIT Pages — Liên hệ',
+		'fit-pages/ingredients' => 'FIT Pages — Thành phần',
+		'fit-pages/ritual'      => 'FIT Pages — Liệu trình',
+	);
+	foreach ( $map as $slug => $title ) {
+		$file = FIT_PAGES_DIR . 'block-templates/' . str_replace( 'fit-pages/', 'fit-pages-', $slug ) . '.html';
+		if ( ! file_exists( $file ) ) {
+			continue;
+		}
+		// WP core expects "{stylesheet}//{slug}" template IDs.
+		$template_id = get_stylesheet() . '//' . $slug;
+		register_block_template(
+			$template_id,
+			array(
+				'title'       => $title,
+				'description' => 'Mẫu trang nội dung FIT Pages (không gồm cửa hàng).',
+				'content'     => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_pages_register_block_templates', 22 );

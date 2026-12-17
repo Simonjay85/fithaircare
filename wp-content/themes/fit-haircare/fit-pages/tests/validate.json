@@ -1,0 +1,68 @@
+{
+    "block_types": [],
+    "patterns": {
+        "fit-pages\/contact-channels": {
+            "title": "FIT Pages: Kênh liên hệ",
+            "balance_ok": true
+        },
+        "fit-pages\/faq": {
+            "title": "FIT Pages: Câu hỏi thường gặp",
+            "balance_ok": true
+        },
+        "fit-pages\/follicle-teaser": {
+            "title": "FIT Pages: Hiểu về nang tóc",
+            "balance_ok": true
+        },
+        "fit-pages\/help-band": {
+            "title": "FIT Pages: Cần tư vấn chọn sản phẩm",
+            "balance_ok": true
+        },
+        "fit-pages\/hero-fullbleed": {
+            "title": "FIT Pages: Hero toàn chiều rộng",
+            "balance_ok": true
+        },
+        "fit-pages\/ingredients": {
+            "title": "FIT Pages: Cách đọc nhãn thành phần",
+            "balance_ok": true
+        },
+        "fit-pages\/legal-note": {
+            "title": "FIT Pages: Ghi chú trang chính sách",
+            "balance_ok": true
+        },
+        "fit-pages\/post-grid": {
+            "title": "FIT Pages: Lưới bài viết Kiến thức",
+            "balance_ok": true
+        },
+        "fit-pages\/quiz": {
+            "title": "FIT Pages: Tìm liệu trình (quiz)",
+            "balance_ok": true
+        },
+        "fit-pages\/ritual": {
+            "title": "FIT Pages: Ba bước chăm sóc tóc",
+            "balance_ok": true
+        },
+        "fit-pages\/scent-compare": {
+            "title": "FIT Pages: So sánh Gừng và Trầm",
+            "balance_ok": true
+        },
+        "fit-pages\/search-form": {
+            "title": "FIT Pages: Ô tìm kiếm",
+            "balance_ok": true
+        }
+    },
+    "pattern_categories": [
+        "fit-pages"
+    ],
+    "block_templates": [
+        "fit-pages\/article",
+        "fit-pages\/archive",
+        "fit-pages\/home",
+        "fit-pages\/search",
+        "fit-pages\/not-found",
+        "fit-pages\/page",
+        "fit-pages\/contact",
+        "fit-pages\/ingredients",
+        "fit-pages\/ritual"
+    ],
+    "errors": []
+}

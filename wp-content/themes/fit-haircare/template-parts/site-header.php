@@ -48,7 +48,7 @@ $fit_contact = fit_contact_details();
 		<nav class="fit-desktop-nav" aria-label="Điều hướng chính">
 			<ul class="fit-nav__list">
 				<li class="fit-nav__item--mega" data-fit-mega>
-					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || is_product() ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-haspopup="true">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
+					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || ( function_exists( 'is_product' ) && is_product() ) ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-haspopup="true">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
 					<div class="fit-mega">
 						<div class="fit-mega__col">
 							<p class="fit-mega__title">Danh mục sản phẩm</p>
@@ -90,6 +90,9 @@ $fit_contact = fit_contact_details();
 					</div>
 				</form>
 			</details>
+			<a class="fit-account-trigger" href="<?php echo esc_url( fit_account_url() ); ?>" aria-label="Tài khoản của bạn">
+				<?php echo fit_icon( 'user' ); ?><span class="screen-reader-text">Tài khoản</span>
+			</a>
 			<a class="fit-cart-trigger" href="<?php echo esc_url( fit_cart_url() ); ?>" data-fit-open-cart aria-controls="fit-cart-dialog" aria-haspopup="dialog">
 				<?php echo fit_icon( 'bag' ); ?><span class="screen-reader-text">Giỏ hàng</span><?php echo fit_cart_count_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>

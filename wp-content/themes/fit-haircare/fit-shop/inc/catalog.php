@@ -1,0 +1,497 @@
+<?php
+/**
+ * FIT Shop catalog helpers — WooCommerce is the only source of truth for
+ * names, prices, stock and SKUs. The groups below mirror the fit-commerce
+ * catalog contract (_lookup keys only_) and define the storefront order:
+ * Serum Keep-Thick first, then shampoo, conditioner, then combos.
+ *
+ * @package Fit_Shop
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
+	/**
+	 * Contract groups keyed by storefront role, in display order.
+	 * Keep-Thick (serum) is always first.
+	 */
+	function fit_shop_contract_catalog() {
+		return array(
+			'serum' => array(
+				'skus'   => array( 'FIT-KT-250' ),
+				'label'  => 'Serum',
+				'filter' => 'serum',
+				'image'  => 'product-serum.webp',
+				'alt'    => 'Serum Keep-Thick FIT',
+				'volume' => '250 ml',
+			),
+			'shampoo' => array(
+				'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
+				'label'  => 'Dầu gội',
+				'filter' => 'dau-goi',
+				'image'  => 'product-shampoo.webp',
+				'alt'    => 'Dầu gội Active Shampoo',
+				'volume' => '250 ml',
+			),
+			'conditioner' => array(
+				'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
+				'label'  => 'Dầu xả',
+				'filter' => 'dau-xa',
+				'image'  => 'product-conditioner.webp',
+				'alt'    => 'Dầu xả Active Conditioner',
+				'volume' => '250 ml',
+			),
+			'duo' => array(
+				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
+				'label'  => 'Combo',
+				'filter' => 'combo',
+				'image'  => 'combo-duo.webp',
+				'alt'    => 'Bộ gội và xả FIT',
+				'volume' => '2 × 250 ml',
+			),
+			'trio' => array(
+				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
+				'label'  => 'Combo',
+				'filter' => 'combo',
+				'image'  => '17.webp',
+				'alt'    => 'Bộ ba chăm sóc tóc FIT',
+				'volume' => '3 × 250 ml',
+			),
+		);
+	}
+}
+
+if ( ! function_exists( 'fit_shop_exact_product_for_sku' ) ) {
+	function fit_shop_exact_product_for_sku( $sku ) {
+		static $products = array();
+		$sku = (string) $sku;
+		if ( array_key_exists( $sku, $products ) ) {
+			return $products[ $sku ];
+		}
+		if ( ! function_exists( 'wc_get_product_id_by_sku' ) || ! function_exists( 'wc_get_product' ) ) {
+			return false;
+		}
+		$product_id = wc_get_product_id_by_sku( $sku );
+		$products[ $sku ] = $product_id ? wc_get_product( $product_id ) : false;
+		return $products[ $sku ];
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_parent_for_sku' ) ) {
+	function fit_shop_product_parent_for_sku( $sku ) {
+		$product = fit_shop_exact_product_for_sku( $sku );
+		if ( ! $product ) {
+			return false;
+		}
+		if ( $product->is_type( 'variation' ) ) {
+			$product = wc_get_product( $product->get_parent_id() );
+		}
+		return $product ?: false;
+	}
+}
+
+if ( ! function_exists( 'fit_shop_catalog_product' ) ) {
+	function fit_shop_catalog_product( $group_key ) {
+		static $products = array();
+		if ( array_key_exists( $group_key, $products ) ) {
+			return $products[ $group_key ];
+		}
+		$groups = fit_shop_contract_catalog();
+		if ( ! isset( $groups[ $group_key ] ) ) {
+			return false;
+		}
+		foreach ( $groups[ $group_key ]['skus'] as $sku ) {
+			$product = fit_shop_product_parent_for_sku( $sku );
+			if ( $product ) {
+				$products[ $group_key ] = $product;
+				return $products[ $group_key ];
+			}
+		}
+		$products[ $group_key ] = false;
+		return $products[ $group_key ];
+	}
+}
+
+if ( ! function_exists( 'fit_shop_catalog_groups' ) ) {
+	/** Contract groups with resolved products, Keep-Thick first. */
+	function fit_shop_catalog_groups() {
+		$groups = fit_shop_contract_catalog();
+		foreach ( $groups as $key => $group ) {
+			$groups[ $key ]['product'] = fit_shop_catalog_product( $key );
+		}
+		return $groups;
+	}
+}
+
+if ( ! function_exists( 'fit_shop_ordered_catalog_products' ) ) {
+	/**
+	 * Resolved contract products in storefront order: serum first,
+	 * then shampoo, conditioner, duo, trio. Missing products are omitted.
+	 *
+	 * @param int $limit Max products to return (0 = all).
+	 * @return array<int,object> WooCommerce product objects.
+	 */
+	function fit_shop_ordered_catalog_products( $limit = 0 ) {
+		$products = array();
+		foreach ( fit_shop_catalog_groups() as $group ) {
+			if ( ! empty( $group['product'] ) ) {
+				$products[] = $group['product'];
+			}
+		}
+		if ( $limit > 0 ) {
+			$products = array_slice( $products, 0, $limit );
+		}
+		return $products;
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_group_key' ) ) {
+	function fit_shop_product_group_key( $product ) {
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			return '';
+		}
+		$product_id = (int) $product->get_id();
+		foreach ( fit_shop_contract_catalog() as $key => $group ) {
+			$group_product = fit_shop_catalog_product( $key );
+			if ( $group_product && (int) $group_product->get_id() === $product_id ) {
+				return $key;
+			}
+			if ( $product->is_type( 'variation' ) && $group_product && (int) $product->get_parent_id() === (int) $group_product->get_id() ) {
+				return $key;
+			}
+		}
+		return '';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_filter_key' ) ) {
+	function fit_shop_product_filter_key( $product, $group_key = '' ) {
+		if ( ! $group_key ) {
+			$group_key = fit_shop_product_group_key( $product );
+		}
+		$groups = fit_shop_contract_catalog();
+		if ( $group_key && isset( $groups[ $group_key ]['filter'] ) ) {
+			return $groups[ $group_key ]['filter'];
+		}
+		if ( is_object( $product ) && method_exists( $product, 'get_id' ) ) {
+			$terms = get_the_terms( $product->get_id(), 'product_cat' );
+			if ( is_array( $terms ) ) {
+				$slugs = wp_list_pluck( $terms, 'slug' );
+				foreach ( array( 'dau-goi', 'dau-xa', 'serum', 'combo' ) as $slug ) {
+					if ( in_array( $slug, $slugs, true ) ) {
+						return $slug;
+					}
+				}
+			}
+		}
+		return 'khac';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_asset_url' ) ) {
+	function fit_shop_asset_url( $path ) {
+		return FIT_SHOP_URI . 'assets/' . ltrim( (string) $path, '/' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_plate_src' ) ) {
+	/** Per-group photography: [studio image, ritual image, alt]. */
+	function fit_shop_plate_src( $key, $lifestyle = false ) {
+		$frames = array(
+			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Keep-Thick FIT' ),
+			'shampoo'     => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
+			'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
+			'duo'         => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),
+			'trio'        => array( '17.webp', '17.webp', 'Bộ ba chăm sóc tóc FIT' ),
+		);
+		if ( ! isset( $frames[ $key ] ) ) {
+			return false;
+		}
+		$frame = $frames[ $key ];
+		return array( $lifestyle ? $frame[1] : $frame[0], $frame[2] );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_plate' ) ) {
+	function fit_shop_plate( $key, $lifestyle = false, $eager = false, $class = 'fs-plate' ) {
+		$frame = fit_shop_plate_src( $key, $lifestyle );
+		if ( ! $frame ) {
+			return '';
+		}
+		return sprintf(
+			'<img class="%s" src="%s" alt="%s" loading="%s" decoding="async">',
+			esc_attr( $class ),
+			esc_url( fit_shop_asset_url( 'images/' . $frame[0] ) ),
+			esc_attr( $frame[1] ),
+			$eager ? 'eager' : 'lazy'
+		);
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_image_url' ) ) {
+	/**
+	 * Real WooCommerce image URL for a product/variation (attachment data
+	 * owned by WooCommerce/media library). Returns '' when the product has
+	 * no image — callers must not invent or reassign image attachments.
+	 */
+	function fit_shop_product_image_url( $product, $size = 'large' ) {
+		if ( ! $product || ! method_exists( $product, 'get_image_id' ) || ! $product->get_image_id() ) {
+			return '';
+		}
+		if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
+			return '';
+		}
+		return (string) wp_get_attachment_image_url( $product->get_image_id(), $size );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_media' ) ) {
+	/**
+	 * Card/PDP/cart media: the product's own WooCommerce image first
+	 * (for a variation, that variation's image) — never reassigned.
+	 * Group photography from the theme is only a fallback when WooCommerce
+	 * has no image for that exact product/variation.
+	 */
+	function fit_shop_product_media( $product, $group_key = '', $size = 'woocommerce_thumbnail' ) {
+		if ( $product && method_exists( $product, 'get_image_id' ) && $product->get_image_id() ) {
+			return $product->get_image(
+				$size,
+				array(
+					'class'    => 'fs-product-media__image',
+					'loading'  => 'lazy',
+					'decoding' => 'async',
+				)
+			);
+		}
+		// Fallback only: no WooCommerce image for this exact product/variation.
+		$group_key = $group_key ?: fit_shop_product_group_key( $product );
+		$plate     = fit_shop_plate( $group_key );
+		if ( $plate ) {
+			return $plate;
+		}
+		$alt = $product && method_exists( $product, 'get_name' ) ? $product->get_name() : 'Sản phẩm FIT Haircare';
+		return '<span class="fs-product-media__fallback" role="img" aria-label="' . esc_attr( $alt ) . '"></span>';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_thumb' ) ) {
+	/** Cart media: the line item's own WooCommerce image first, plate fallback only. */
+	function fit_shop_product_thumb( $product ) {
+		if ( ! $product ) {
+			return '';
+		}
+		if ( method_exists( $product, 'get_image_id' ) && $product->get_image_id() ) {
+			return $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
+		}
+		$key = fit_shop_product_group_key( $product );
+		if ( $key ) {
+			return fit_shop_plate( $key );
+		}
+		return $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_variation_image_urls' ) ) {
+	/**
+	 * Map of attribute value => WooCommerce image URL for a variable
+	 * product's variations ('' when a variation has no image of its own).
+	 * Read live from variation objects; attachments are never reassigned.
+	 *
+	 * @return array<string,string>
+	 */
+	function fit_shop_variation_image_urls( $product ) {
+		$urls = array();
+		if ( ! $product || ! $product->is_type( 'variable' ) || ! method_exists( $product, 'get_available_variations' ) ) {
+			return $urls;
+		}
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			return $urls;
+		}
+		foreach ( (array) $product->get_available_variations() as $variation_data ) {
+			$variation_id = isset( $variation_data['variation_id'] ) ? (int) $variation_data['variation_id'] : 0;
+			$attributes   = isset( $variation_data['attributes'] ) && is_array( $variation_data['attributes'] ) ? $variation_data['attributes'] : array();
+			if ( ! $variation_id || ! $attributes ) {
+				continue;
+			}
+			$variation = wc_get_product( $variation_id );
+			$url       = $variation ? fit_shop_product_image_url( $variation ) : '';
+			foreach ( $attributes as $value ) {
+				$urls[ (string) $value ] = $url;
+			}
+		}
+		return $urls;
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_category_label' ) ) {
+	function fit_shop_product_category_label( $product, $group_key = '' ) {
+		$groups = fit_shop_contract_catalog();
+		$group_key = $group_key ?: fit_shop_product_group_key( $product );
+		if ( $group_key && isset( $groups[ $group_key ]['label'] ) ) {
+			return $groups[ $group_key ]['label'];
+		}
+		if ( $product && method_exists( $product, 'get_id' ) ) {
+			$terms = get_the_terms( $product->get_id(), 'product_cat' );
+			if ( is_array( $terms ) && ! empty( $terms ) ) {
+				return $terms[0]->name;
+			}
+		}
+		return 'FIT Haircare';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_group_volume' ) ) {
+	function fit_shop_group_volume( $group_key ) {
+		$groups = fit_shop_contract_catalog();
+		return isset( $groups[ $group_key ]['volume'] ) ? $groups[ $group_key ]['volume'] : '250 ml';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_saving_text' ) ) {
+	/** Savings derived from the product's own regular/sale prices in WooCommerce. */
+	function fit_shop_product_saving_text( $product ) {
+		if ( ! $product || ! $product->is_on_sale() ) {
+			return '';
+		}
+		if ( $product->is_type( 'variable' ) ) {
+			$regular = (float) $product->get_variation_regular_price( 'min', true );
+			$sale    = (float) $product->get_variation_sale_price( 'min', true );
+		} else {
+			$regular = (float) wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) );
+			$sale    = (float) wc_get_price_to_display( $product, array( 'price' => $product->get_sale_price() ) );
+		}
+		if ( $regular <= 0 || $sale <= 0 || $sale >= $regular ) {
+			return '';
+		}
+		return 'Tiết kiệm ' . wp_strip_all_tags( wc_price( $regular - $sale ) );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_scents' ) ) {
+	/** Scent names offered by a variable product, read from its attributes. */
+	function fit_shop_product_scents( $product ) {
+		if ( ! $product || ! $product->is_type( 'variable' ) ) {
+			return '';
+		}
+		$names = array();
+		foreach ( $product->get_variation_attributes() as $attribute => $values ) {
+			foreach ( (array) $values as $value ) {
+				$term  = taxonomy_exists( $attribute ) ? get_term_by( 'slug', $value, $attribute ) : false;
+				$label = $term ? $term->name : $value;
+				$label = trim( preg_replace( '/\s*·.*$/u', '', (string) $label ) );
+				if ( $label ) {
+					$names[] = $label;
+				}
+			}
+		}
+		return implode( ' · ', array_unique( $names ) );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_shipping_summary' ) ) {
+	/** Flat shipping fee and free-shipping threshold read from WooCommerce shipping zones. */
+	function fit_shop_shipping_summary() {
+		$fee       = 30000;
+		$free_over = 1000000;
+		if ( class_exists( 'WC_Shipping_Zones' ) ) {
+			foreach ( (array) WC_Shipping_Zones::get_zones() as $zone ) {
+				$methods = isset( $zone['shipping_methods'] ) ? (array) $zone['shipping_methods'] : array();
+				foreach ( $methods as $method ) {
+					if ( ! is_object( $method ) ) {
+						continue;
+					}
+					if ( 'flat_rate' === $method->id && isset( $method->cost ) && (float) $method->cost > 0 ) {
+						$fee = (float) $method->cost;
+					}
+					if ( 'free_shipping' === $method->id && isset( $method->min_amount ) && (float) $method->min_amount > 0 ) {
+						$free_over = (float) $method->min_amount;
+					}
+				}
+			}
+		}
+		return array( 'fee' => $fee, 'free_over' => $free_over );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_page_url' ) ) {
+	function fit_shop_page_url( $slug ) {
+		return home_url( '/' . trim( (string) $slug, '/' ) . '/' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_url' ) ) {
+	function fit_shop_url() {
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			$page_id = wc_get_page_id( 'shop' );
+			if ( $page_id && $page_id > 0 ) {
+				return get_permalink( $page_id );
+			}
+		}
+		return fit_shop_page_url( 'cua-hang' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_cart_url' ) ) {
+	/** Delegates to the lead theme's fit_cart_url() when it is loaded. */
+	function fit_shop_cart_url() {
+		if ( function_exists( 'fit_cart_url' ) ) {
+			return fit_cart_url();
+		}
+		if ( function_exists( 'wc_get_cart_url' ) ) {
+			return wc_get_cart_url();
+		}
+		return fit_shop_page_url( 'gio-hang' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_checkout_url' ) ) {
+	/** Delegates to the lead theme's fit_checkout_url() when it is loaded. */
+	function fit_shop_checkout_url() {
+		if ( function_exists( 'fit_checkout_url' ) ) {
+			return fit_checkout_url();
+		}
+		if ( function_exists( 'wc_get_checkout_url' ) ) {
+			return wc_get_checkout_url();
+		}
+		return fit_shop_page_url( 'thanh-toan' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_account_url' ) ) {
+	/** Delegates to the lead theme's fit_account_url() when it is loaded. */
+	function fit_shop_account_url() {
+		if ( function_exists( 'fit_account_url' ) ) {
+			return fit_account_url();
+		}
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			$page_id = wc_get_page_id( 'myaccount' );
+			if ( $page_id && $page_id > 0 ) {
+				return get_permalink( $page_id );
+			}
+		}
+		return fit_shop_page_url( 'tai-khoan' );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_category_url' ) ) {
+	/** Shop URL pre-filtered to a contract filter key (?danh-muc=slug). */
+	function fit_shop_category_url( $filter ) {
+		return add_query_arg( 'danh-muc', sanitize_title( $filter ), fit_shop_url() );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_group_product_url' ) ) {
+	function fit_shop_group_product_url( $group_key, $scent = '' ) {
+		$product = fit_shop_catalog_product( $group_key );
+		if ( ! $product ) {
+			return fit_shop_url();
+		}
+		$url = get_permalink( $product->get_id() );
+		if ( $scent && $product->is_type( 'variable' ) ) {
+			$url = add_query_arg( 'attribute_pa_dong', sanitize_title( $scent ), $url );
+		}
+		return $url;
+	}
+}

@@ -1,6 +1,18 @@
 <?php
 /** Product card used by the homepage, archives and search. Pass 'layout' => 'wide' for combo cards. */
 
+// FIT Shop module override: when the shop module is present, its card
+// (WooCommerce-owned media first, fit_shop_* helpers) renders instead.
+// WP core get_template_part() loads this root file via locate_template()
+// and offers no filter to swap it (only by-value do_action hooks), so the
+// delegation has to happen here. Remove this block to fall back to the
+// legacy card below.
+$fit_shop_card_file = get_template_directory() . '/fit-shop/template-parts/product-card.php';
+if ( file_exists( $fit_shop_card_file ) ) {
+	include $fit_shop_card_file;
+	return;
+}
+
 $fit_product = isset( $args['product'] ) ? $args['product'] : ( isset( $product ) ? $product : false );
 $fit_group   = isset( $args['group'] ) ? $args['group'] : '';
 $fit_layout  = isset( $args['layout'] ) ? $args['layout'] : '';
