@@ -17,20 +17,56 @@
 }
 
 @font-face {
-	font-family: "Playfair Display";
+	font-family: "Be Vietnam Pro";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 500;
 	font-display: swap;
-	src: url("../fonts/playfair-display-latin-400.woff2") format("woff2");
+	src: url("../fonts/be-vietnam-pro-latin-500.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-	font-family: "Playfair Display";
+	font-family: "Be Vietnam Pro";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 500;
 	font-display: swap;
-	src: url("../fonts/playfair-display-vietnamese-400.woff2") format("woff2");
+	src: url("../fonts/be-vietnam-pro-vietnamese-500.woff2") format("woff2");
+	unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+	font-family: "Be Vietnam Pro";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/be-vietnam-pro-latin-600.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Be Vietnam Pro";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/be-vietnam-pro-vietnamese-600.woff2") format("woff2");
+	unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+	font-family: "Be Vietnam Pro";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/be-vietnam-pro-latin-700.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Be Vietnam Pro";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/be-vietnam-pro-vietnamese-700.woff2") format("woff2");
 	unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
@@ -43,7 +79,7 @@
 	--fit-paper: #fffefa;
 	--fit-line: #dce1e5;
 	--fit-earth: #815c3a;
-	--fit-display: "Playfair Display", Georgia, serif;
+	--fit-display: var(--fit-body);
 	--fit-body: "Be Vietnam Pro", Arial, sans-serif;
 }
 
@@ -578,7 +614,7 @@ body:not(.fit-home) .fit-site-header,
 .fit-hero h1 {
 	max-width: 780px;
 	margin: 20px 0 22px;
-	font: 400 clamp(62px, 6.35vw, 124px)/1.06 var(--fit-display);
+	font: 500 clamp(62px, 6.35vw, 124px)/1.06 var(--fit-display);
 	letter-spacing: -.055em;
 }
 
@@ -696,7 +732,7 @@ body:not(.fit-home) .fit-site-header,
 .fit-page-heading h1,
 .fit-article__header h1,
 .fit-not-found h1 {
-	font: 400 clamp(38px, 4.25vw, 80px)/1.18 var(--fit-display);
+	font: 500 clamp(38px, 4.25vw, 80px)/1.18 var(--fit-display);
 	letter-spacing: -.05em;
 }
 
@@ -766,7 +802,7 @@ body:not(.fit-home) .fit-site-header,
 	justify-content: space-between;
 	gap: 16px;
 	padding: 18px 0 0;
-	font: 400 clamp(24px, 2.15vw, 42px)/1.25 var(--fit-display);
+	font: 500 clamp(24px, 2.15vw, 42px)/1.25 var(--fit-display);
 	letter-spacing: -.03em;
 }
 
@@ -862,7 +898,7 @@ body:not(.fit-home) .fit-site-header,
 }
 
 .fit-compare-card h3 {
-	font: 400 clamp(34px, 4vw, 72px)/1.1 var(--fit-display);
+	font: 500 clamp(34px, 4vw, 72px)/1.1 var(--fit-display);
 	text-shadow: 0 2px 14px #180c03a0;
 }
 
@@ -889,7 +925,7 @@ body:not(.fit-home) .fit-site-header,
 }
 
 .fit-compare__link .fit-text-link {
-	font: 400 clamp(19px, 2vw, 28px) var(--fit-display);
+	font: 500 clamp(19px, 2vw, 28px) var(--fit-display);
 }
 
 .fit-shop-preview {
@@ -1096,7 +1132,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-empty-catalog h3 {
 	margin: 5px 0;
-	font: 400 28px/1.3 var(--fit-display);
+	font: 500 28px/1.3 var(--fit-display);
 }
 
 .fit-empty-catalog p:last-child,
@@ -1145,7 +1181,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-combo-banner h2 {
 	max-width: 620px;
-	font: 400 clamp(38px, 5vw, 88px)/1.1 var(--fit-display);
+	font: 500 clamp(38px, 5vw, 88px)/1.1 var(--fit-display);
 	letter-spacing: -.04em;
 }
 
@@ -1229,7 +1265,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-post-card h2 {
 	margin-bottom: 8px;
-	font: 400 clamp(22px, 2vw, 31px)/1.25 var(--fit-display);
+	font: 500 clamp(22px, 2vw, 31px)/1.25 var(--fit-display);
 }
 
 .fit-post-card__copy > p:not(.fit-post-card__meta) {
@@ -1252,7 +1288,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-faq h2 {
 	margin-bottom: 28px;
-	font: 400 clamp(34px, 3.5vw, 64px)/1.15 var(--fit-display);
+	font: 500 clamp(34px, 3.5vw, 64px)/1.15 var(--fit-display);
 }
 
 .fit-faq details {
@@ -1432,7 +1468,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-cart-empty h3 {
 	margin-bottom: 8px;
-	font: 400 34px/1.2 var(--fit-display);
+	font: 500 34px/1.2 var(--fit-display);
 }
 
 .fit-cart-empty > p:not(.fit-eyebrow) {
@@ -1660,7 +1696,7 @@ body:not(.fit-home) .fit-site-header,
 	padding: 9px 0 9px 24px;
 	border-left: 2px solid var(--fit-blue);
 	color: #536a79;
-	font: 400 22px/1.5 var(--fit-display);
+	font: 500 22px/1.5 var(--fit-display);
 }
 
 .fit-entry-content figure img {
@@ -1714,7 +1750,7 @@ body:not(.fit-home) .fit-site-header,
 .fit-comments h2,
 .fit-comments h3 {
 	margin-bottom: 16px;
-	font: 400 28px var(--fit-display);
+	font: 500 28px var(--fit-display);
 }
 
 .fit-comments form p {
@@ -1911,7 +1947,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-single-product .product_title {
 	margin: 0 0 12px;
-	font: 400 clamp(38px, 4.5vw, 72px)/1.12 var(--fit-display);
+	font: 500 clamp(38px, 4.5vw, 72px)/1.12 var(--fit-display);
 	letter-spacing: -.045em;
 }
 
@@ -2042,7 +2078,7 @@ body:not(.fit-home) .fit-site-header,
 
 .fit-single-product .related.products > h2 {
 	margin-bottom: 24px;
-	font: 400 36px var(--fit-display);
+	font: 500 36px var(--fit-display);
 }
 
 .woocommerce-message,
@@ -2104,7 +2140,7 @@ body:not(.fit-home) .fit-site-header,
 .woocommerce-checkout h3,
 .woocommerce-MyAccount-content h2 {
 	margin-bottom: 18px;
-	font: 400 28px var(--fit-display);
+	font: 500 28px var(--fit-display);
 }
 
 .woocommerce form .form-row {
