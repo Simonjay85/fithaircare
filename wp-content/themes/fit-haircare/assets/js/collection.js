@@ -1,4 +1,4 @@
-(() => {
+jQuery(function(){
  const root=document.querySelector('.fit-edition');
  if (!root) return;
  const photo=root.querySelector('.fe-photo'),zoom=root.querySelector('dialog');
@@ -57,4 +57,4 @@
    catch{window.prompt('Sao chép liên kết',location.href);}
   };
  }
-})();
+});

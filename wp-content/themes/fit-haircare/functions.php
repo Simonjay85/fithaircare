@@ -203,6 +203,6 @@ add_action('wp_enqueue_scripts', function(){
         $rel = "assets/$ext/collection.$ext";
         $version = filemtime(FIT_HAIRCARE_DIR.$rel);
         if ($ext === 'css') wp_enqueue_style('fit-collection', FIT_HAIRCARE_URI.$rel, ['fit-haircare-theme'], $version);
-        elseif (is_singular(['product','post'])) wp_enqueue_script('fit-collection', FIT_HAIRCARE_URI.$rel, ['jquery'], $version, true);
+        elseif (is_singular(['product','post'])) wp_enqueue_script('fit-collection', FIT_HAIRCARE_URI.$rel, (is_singular('product') ? ['jquery','wc-add-to-cart-variation'] : ['jquery']), $version, true);
     }
 }, 100);

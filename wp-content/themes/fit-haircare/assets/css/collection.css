@@ -102,3 +102,8 @@ body.blog .fit-post-grid>.fit-post-card:first-child h2{font-size:clamp(30px,2.8v
 .fe-text{font-size:16px}
 .fe-grid p{margin:8px 0 0}
 }
+.woocommerce .fit-edition img.fit-plate,.woocommerce .fit-product-card img.fit-plate{height:100%;width:100%;object-fit:cover}
+.woocommerce .fe-info table.variations[hidden]{display:none!important}
+.fe-lead img,.fit-post-card__image img{object-position:80% center}
+.fe-lead img[src*="aroma"],.fit-post-card__image img[src*="aroma"]{object-position:center}
+@media(min-width:851px){body.blog .fit-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

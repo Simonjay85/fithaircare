@@ -22,6 +22,6 @@ $minutes=max(1,ceil(count(preg_split('/\s+/u',wp_strip_all_tags(get_the_content(
 <?php if(comments_open()||get_comments_number())comments_template();?>
 </article>
 <a class="fe-banner" href="<?=esc_url(fit_shop_url())?>"><img src="<?=esc_url(fit_asset_url('images/tide.webp'))?>" alt="" loading="lazy"><div><small>FIT HAIRCARE</small><h2>Khám phá bộ sưu tập ↗</h2></div></a>
-<?php $more=new WP_Query(['post_type'=>'post','post_status'=>'publish','post__not_in'=>[get_the_ID()],'posts_per_page'=>3,'ignore_sticky_posts'=>true,'no_found_rows'=>true]);
-if($more->have_posts()):?><section class="fe-read"><h2>Đọc tiếp</h2><div class="fit-post-grid"><?php while($more->have_posts()):$more->the_post();get_template_part('template-parts/post-card');endwhile;wp_reset_postdata();?></div></section><?php endif;endwhile;?>
+<?php $fit_related_query=new WP_Query(['post_type'=>'post','post_status'=>'publish','post__not_in'=>[get_the_ID()],'posts_per_page'=>3,'ignore_sticky_posts'=>true,'no_found_rows'=>true]);
+if($fit_related_query->have_posts()):?><section class="fe-read"><h2>Đọc tiếp</h2><div class="fit-post-grid"><?php while($fit_related_query->have_posts()):$fit_related_query->the_post();get_template_part('template-parts/post-card');endwhile;wp_reset_postdata();?></div></section><?php endif;endwhile;?>
 </main><?php get_footer(); ?>
