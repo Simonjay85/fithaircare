@@ -161,7 +161,23 @@ function fit_product_filter_key( $product, $group_key = '' ) {
 	return 'khac';
 }
 
+function fit_plate( $key, $studio = false, $eager = false ) {
+    $frames = array(
+        'shampoo' => array('ritual','range','0%', 'Active Shampoo'),
+        'conditioner' => array('ritual','range','50%', 'Active Conditioner'),
+        'serum' => array('ritual','range','100%', 'Keep-Thick'),
+        'duo' => array('blue','15','85%', 'Bộ gội và xả FIT'),
+        'trio' => array('tide','17','93%', 'Bộ ba FIT'),
+        'ice' => array('ice','ice','97%', 'Bộ ba chăm sóc tóc FIT'),
+    );
+    if (!isset($frames[$key])) return '';
+    $f = $frames[$key];
+    return sprintf('<img class="fit-plate" src="%s" alt="%s" style="object-position:%s center" loading="%s" decoding="async">',esc_url(fit_asset_url('images/'.$f[$studio ? 1 : 0].'.webp')),esc_attr($f[3]),esc_attr($f[2]),$eager?'eager':'lazy');
+}
+
 function fit_product_media( $product, $group_key = '', $size = 'woocommerce_thumbnail' ) {
+    $plate = fit_plate($group_key ?: fit_product_group_key($product), $size !== 'large');
+    if ($plate) return $plate;
 	if ( $product && method_exists( $product, 'get_image_id' ) && $product->get_image_id() ) {
 		return $product->get_image(
 			$size,
