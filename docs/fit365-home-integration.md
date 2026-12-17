@@ -147,14 +147,36 @@ Footer contacts are bound dynamically to `fit_contact_details()` via the
 filtering phone/Zalo/socials in the isolated runtime: button `url`/`text`
 and navigation-link `url` bindings all followed the filter).
 
+Candidate assembly (2026-12-18): cherry-picked into this branch without
+conflicts — interactions `48b81d7`, pages `d7c33eb`, shop `5dc334d` →
+`d92bc53` (move) → `8f93ea5` (theme adaptation, incl. correct module-relative
+`FIT_SHOP_URI`) → `5b871f3` (dead `get_template_part` filter removed) →
+`8148466` (root `template-parts/product-card.php` delegation shim, +12 lines,
+no conflict with lead files). Verified end-to-end in Playground with seeded
+WooCommerce products (SKUs `FIT-KT-250`, `FIT-SH-GIN-250`, `FIT-SH-OUD-250`;
+test prices/currency are disposable-runtime data): home products block
+renders Woo prices/images and AJAX add-to-cart increments the badge by
+exactly 1; `/shop/` and product search render the shop card once per product
+(`.fs-product-card`, no legacy duplicates) through the delegation shim —
+WP core `get_template_part()` has no path filter, so delegation in the root
+part file is the working mechanism; cart drawer opens from the header
+trigger and quantity changes fire `fit:cart-updated` exactly once with the
+badge incrementing once; order-tracking page renders the Woo tracking form
+exactly once and handles unknown orders gracefully (content seeded via REST
+in the test runtime to simulate editor-owned page content); responsive
+checks pass at 360/390/768/1440. Evidence:
+`tests/fit365-home/evidence/wp-candidate-*.png`. Note: the Playground
+auto-login shares one admin user, so the Woo cart persists across QA runs —
+assert increments, not absolute counts. Store currency in the disposable
+runtime defaults to USD; production VND config is out of scope here.
+
 Module defects found (not modified — owners notified via this map):
 
-1. fit-shop: `FIT_SHOP_URI` always resolves to a sibling theme folder
-   (`themes/fit-shop/`). Loaded as a module inside `fit-haircare/fit-shop/`
-   its CSS/JS URLs 301 to HTML (browser SyntaxError, unstyled block).
-   Test workaround only: copy the module into the Playground site's
-   `themes/fit-shop/`. Fix: derive the URI from `FIT_SHOP_DIR` relative to
-   the active template directory.
+1. fit-shop (FIXED upstream in `8f93ea5`): `FIT_SHOP_URI` previously always
+   resolved to a sibling theme folder (`themes/fit-shop/`), so CSS/JS 301ed
+   to HTML when loaded as a module. The integrated tree already contains
+   the fix (URI derived relative to the active template directory); no
+   site-storage workaround is needed anymore.
 2. fit-pages: `fit_pages_template_key()` returns `home` for `is_home()`
    without an `! is_front_page()` guard, so with `show_on_front=posts` its
    `template_include` filter replaces the block front page with the classic
@@ -170,6 +192,12 @@ Module defects found (not modified — owners notified via this map):
    products blocks fall back to `/shop/` links and an empty-state message.
    Expected degradation; verify product-specific links once the catalog
    plugin is present.
+6. fit-pages combined-load test (`tests/registration-check.php`) assumes the
+   modules live in separate worktrees and fatals with a function redeclare
+   on the integrated tree (it includes both copies of fit-interactions).
+   Production single-load is unaffected (guarded loader + module guards);
+   the test itself needs updating for the integrated layout. Lead harness
+   (`bootstrap-harness.php`, both modes) passes on the integrated tree.
 
 ## Actual gaps
 
