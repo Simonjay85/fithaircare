@@ -348,7 +348,10 @@
 	}
 
 	function init() {
-		toArray(document.querySelectorAll('[data-fit-quiz]')).forEach(initQuiz);
+		/* Root attribute is data-fitx-quiz (not data-fit-quiz): the
+		   fit-gutenberg plugin's fit-dna.js binds [data-fit-quiz] roots
+		   expecting its own .fit-dna-quiz-app markup and throws on ours. */
+		toArray(document.querySelectorAll('[data-fitx-quiz]')).forEach(initQuiz);
 		toArray(document.querySelectorAll('[data-fit-ritual]')).forEach(initRitual);
 		toArray(document.querySelectorAll('[data-fit-faq]')).forEach(initFaq);
 	}

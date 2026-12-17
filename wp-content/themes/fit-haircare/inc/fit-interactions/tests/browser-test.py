@@ -74,7 +74,7 @@ def select_radio_index(page, index):
 
 def quiz_state(page):
     return page.evaluate(
-        """() => { const root = document.querySelector('[data-fit-quiz]');
+        """() => { const root = document.querySelector('[data-fitx-quiz]');
           const step = root.querySelector('[data-fit-quiz-step]:not([hidden])');
           const result = root.querySelector('[data-fit-quiz-result]');
           const next = root.querySelector('[data-fit-quiz-next]');
@@ -250,7 +250,7 @@ def main():
             check("branch trio: CTA links to real trio product", "/san-pham/bo-ba-cham-soc-toc-fit/" in href, href)
             focus_h3 = page.evaluate("() => document.activeElement && document.activeElement.tagName")
             check("result moves focus to outcome heading", focus_h3 == "H3", str(focus_h3))
-            page.locator("[data-fit-quiz]").screenshot(path=str(SHOTS / "quiz-result-1440.png"))
+            page.locator("[data-fitx-quiz]").screenshot(path=str(SHOTS / "quiz-result-1440.png"))
             check("overflow@1440px at result", overflow_ok(page))
 
             # Branch B (duo): forehead + mild + normal.
@@ -312,7 +312,7 @@ def main():
             page = ctx.new_page()
             page.on("request", lambda r: requests_log.append(r.url))
             page.goto(URL, wait_until="networkidle")
-            page.locator("[data-fit-quiz]").scroll_into_view_if_needed()
+            page.locator("[data-fitx-quiz]").scroll_into_view_if_needed()
             page.locator('.fitx-opt:has(input[value="all"])').tap()
             check("touch tap selects 'Toàn đầu'", quiz_state(page)["checked"].get("loc") == "all")
             page.locator("[data-fit-quiz-next]").tap()
@@ -326,7 +326,7 @@ def main():
             st = quiz_state(page)
             check("touch branch all+mild+normal -> serum", st["outcomes"] == {"duo": False, "serum": True, "trio": False}, str(st["outcomes"]))
             check("overflow@390px at result", overflow_ok(page))
-            page.locator("[data-fit-quiz]").screenshot(path=str(SHOTS / "quiz-result-390.png"))
+            page.locator("[data-fitx-quiz]").screenshot(path=str(SHOTS / "quiz-result-390.png"))
 
             page.locator("[data-fit-ritual-tab='shampoo']").scroll_into_view_if_needed()
             page.locator("[data-fit-ritual-tab='shampoo']").tap()
