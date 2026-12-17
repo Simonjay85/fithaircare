@@ -11,7 +11,6 @@
 
 $fit_home_hero_bg   = esc_url( get_theme_file_uri( 'assets/images/hero-campaign.webp' ) );
 $fit_home_hero_pack = esc_url( get_theme_file_uri( 'assets/images/hero-serum-black.webp' ) );
-$fit_home_shop_url  = function_exists( 'fit_shop_url' ) ? esc_url( fit_shop_url() ) : '/cua-hang/';
 
 return sprintf(
 	<<<'HTML'
@@ -33,16 +32,14 @@ return sprintf(
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"fit-gold","textColor":"fit-ink","className":"fit-home-hero__cta"} -->
 <div class="wp-block-button fit-home-hero__cta has-text-color has-background has-fit-ink-color has-fit-gold-background-color"><a class="wp-block-button__link has-fit-ink-color has-fit-gold-background-color has-text-color has-background wp-element-button" href="#lieu-trinh">Tìm liệu trình</a></div>
-<!-- /wp:button --><!-- wp:button {"className":"is-style-outline fit-home-hero__cta-ghost"} -->
-<div class="wp-block-button is-style-outline fit-home-hero__cta-ghost"><a class="wp-block-button__link wp-element-button" href="%3$s">Xem tất cả sản phẩm</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"width":"45%%"} -->
 <div class="wp-block-column" style="flex-basis:45%%">
-<!-- wp:image {"width":"360px","className":"fit-home-hero__pack"} -->
-<figure class="wp-block-image is-resized fit-home-hero__pack"><img src="%2$s" alt="Serum FIT Keep-Thick 250 ml" style="width:360px;height:auto"/></figure>
+<!-- wp:image {"width":"460px","className":"fit-home-hero__pack"} -->
+<figure class="wp-block-image is-resized fit-home-hero__pack"><img src="%2$s" alt="Serum FIT Keep-Thick 250 ml" style="width:460px;height:auto"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
@@ -53,6 +50,5 @@ return sprintf(
 HTML
 	,
 	$fit_home_hero_bg,
-	$fit_home_hero_pack,
-	$fit_home_shop_url
+	$fit_home_hero_pack
 );

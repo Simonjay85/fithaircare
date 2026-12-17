@@ -88,8 +88,8 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-hero .is-style-outline .wp-block-button__link:hover { border-color: #fff; }
 .fit-home-hero__columns { align-items: stretch; }
 .fit-home-hero .wp-block-column:last-child { display: flex; align-items: flex-end; justify-content: flex-start; }
-.fit-home-hero__pack { margin: 0 0 -44px -56px; text-align: center; }
-.fit-home-hero__pack img { mix-blend-mode: screen; max-width: 400px; height: auto; }
+.fit-home-hero__pack { margin: 0 0 -72px -72px; text-align: center; }
+.fit-home-hero__pack img { mix-blend-mode: screen; max-width: 460px; height: auto; }
 .fit-home-hero .wp-block-cover__image-background { object-position: 68% center; }
 
 /* Follicle pattern — full-bleed split: image flush left, ice copy right */
@@ -158,8 +158,9 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
 	.fit-home-hero__pack { margin-inline: auto; margin-bottom: 0; }
 	.fit-home-account a, .fit-home-cart a { padding: 8px 4px; font-size: .875rem; }
-	.fit-home-hero .wp-block-cover__image-background { object-position: 72% center; }
-	.fit-home-hero__columns { padding-block: 56px 64px; }
+	.fit-home-hero .wp-block-cover__image-background { object-position: 38% 42%; }
+	.fit-home-hero .wp-block-cover__background { opacity: .55; }
+	.fit-home-hero__columns { padding-block: 56px 64px; background: linear-gradient(90deg, rgba(0, 45, 35, .86) 0%, rgba(0, 45, 35, .62) 68%, rgba(0, 45, 35, 0) 100%); }
 	.fit-home-hero__pack img { max-width: 220px; }
 	.fit-home-follicle__media img { min-height: 240px; }
 	.fit-home-follicle__copy { padding: 36px 20px 44px; }

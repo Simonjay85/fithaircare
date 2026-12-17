@@ -108,17 +108,36 @@ Screenshots: `wp-content/themes/fit-haircare/tests/fit365-home/evidence/`.
 
 ## Deployment and rollback
 
-Deploy lead files together with the module bootstraps in one staging build:
+Deployable file manifest: [`docs/fit365-deploy-manifest.txt`](fit365-deploy-manifest.txt)
+(163 files under `wp-content/themes/fit-haircare/`, tests/evidence excluded;
+regenerate with the command in its header). Deploy exactly those files,
+preserving directory structure.
 
-1. Merge module branches (fit365-interactive/pages/shop) with this branch.
-2. On staging, activate theme, check Site Editor templates resolve
-   (header/footer parts, both patterns, four `fit/*` blocks registered).
+1. Copy manifest files to staging `wp-content/themes/fit-haircare/`
+   (backup the current theme folder first).
+2. On staging, check Site Editor templates resolve (header/footer parts,
+   both patterns, `fit/*` blocks registered) and `/` renders the block
+   homepage.
 3. Verify `/` at 360/390/768/1440, editor (no invalid blocks), cart/account/
-   search routes, then production during the agreed window.
-4. Rollback: delete `templates/front-page.html` (and optionally revert the
-   `functions.php` enqueue). WordPress falls back to classic
-   `front-page.php`; `parts/` and `patterns/` become inert. No DB migration
-   is involved, so rollback needs no data repair.
+   search routes, quiz outcomes, then production during the agreed window.
+   Production prerequisites outside the theme: WooCommerce products
+   `active-shampoo`, `active-conditioner`, `keep-thick`, `duo`, `trio`
+   published (parent SKUs may be empty; variation SKUs per contract),
+   vi_VN language packs, VN checkout defaults, a payment gateway (COD).
+4. Rollback: restore the backed-up theme folder, or delete
+   `templates/front-page.html` (and optionally revert the `functions.php`
+   enqueue). WordPress falls back to classic `front-page.php`; `parts/`
+   and `patterns/` become inert. No DB migration is involved, so rollback
+   needs no data repair.
+
+Local preview (disposable, outside repo): sync the theme with
+`/tmp/fit365-wp/sync-theme.sh`, then `/tmp/fit365-wp/start.sh --reset`
+(seed v4 in `/tmp/fit365-wp/blueprint.json` + `seed-products.php.txt`;
+preview at http://127.0.0.1:9787/ while the session runs — macOS has no
+`setsid`, so the preview stops when the worker session ends). Guest QA
+scripts: `/tmp/fit365-wp/wp-guest-qa.py`, `wp-candidate-qa.py`,
+`wp-quiz-outcomes.py` (all scroll the page and await `img.decode()` before
+capturing screenshots so lazy ritual/card images are loaded).
 
 ## WordPress runtime verification (isolated Playground, 2026-12-18)
 
@@ -193,20 +212,28 @@ Integration fixes applied on this branch (lead-owned assembly):
 4. Classic header Woo guard (FIXED here): `template-parts/site-header.php`
    called `is_product()` unguarded — fatal when WooCommerce is inactive.
    Now wrapped in `function_exists( 'is_product' )`.
-5. Without Woo catalog data, quiz result and products blocks fall back to
-   `/shop/` links and an empty-state message. With the seeded disposable
-   catalog, the serum quiz outcome links to the real product
-   (`/product/fit-keep-thick/`); duo/trio outcomes still fall back to
-   `/shop/` because no combo products exist in the catalog yet — production
-   must create the combo products (SKUs `FIT-DUO-*`, `FIT-TRIO-*`) or remap
-   those outcomes. Expected degradation, not a silent break.
-6. fit-pages combined-load test (FIXED here): `tests/registration-check.php`
+5. Quiz links resolve via the real WooCommerce permalink with a published
+   slug fallback (FIXED here): production variable products carry empty
+   parent SKUs, so SKU-only lookup missed them and quiz outcomes fell back
+   to generic `/shop/`. `fit_catalog_product()` now falls back to the
+   published product slug (`active-shampoo`, `active-conditioner`,
+   `keep-thick`, `duo`, `trio`) after the SKU lookup (variation SKUs still
+   resolve to their parent first). Verified in the disposable runtime with
+   seed v4 (parent SKUs empty, production slugs): duo →
+   `/product/duo/`, serum → `/product/keep-thick/`, trio → `/product/trio/`,
+   all HTTP 200. The generic shop URL is now only used when a product is
+   genuinely absent from the catalog.
+6. Quiz duo scalp tip (FIXED here): the oily/normal scalp tips instructed
+   serum use even when the outcome was the shampoo+conditioner duo.
+   Tips are now outcome-aware; the duo variant describes the gội+xả routine
+   with no serum instruction (verified by walking all three quiz paths).
+7. fit-pages combined-load test (FIXED here): `tests/registration-check.php`
    now loads the integrated in-tree modules first (no sibling paths), stubs
    `get_theme_file_uri()`/`get_stylesheet()`, and expects the integrated
    block set (interactions 4 + shop `fit/products`, 12 pages patterns).
    Result: PASS. Lead harness (`bootstrap-harness.php`, both modes) also
    passes on the integrated tree.
-7. Lead `assets/js/collection.js` stepper crash (FIXED here):
+8. Lead `assets/js/collection.js` stepper crash (FIXED here):
    `box.insertBefore(btn, input)` threw `NotFoundError` whenever the qty
    input was not a direct child of `.quantity` (cart drawer/table markup),
    aborting stepper init and logging a page error on cart flows. Replaced
@@ -231,6 +258,19 @@ payment gateway is enabled in the seed ("no payment methods available"
 notice) — production needs vi_VN, VN defaults and COD/bank transfer enabled.
 Store currency in the disposable seed is VND with test-only prices; never
 ship seed data.
+
+Visual round (2026-12-18, seed v4): hero now has a single gold primary CTA
+(secondary ghost button removed from the pattern); desktop packshot enlarged
+(460px) and pulled down (−72px) so the bottle base sits on the rock ledge;
+mobile hero shifts the campaign crop (object-position 38% 42%), deepens the
+dim and adds a dark gradient text zone so the headline no longer crosses the
+model's face. Quiz: the oversized aside photo is removed, progress + Back/
+Next controls moved into the compact left column (JS now queries controls
+from the quiz root), and the top-view scalp illustrations enlarged to 168px
+with larger labels. Ritual, shop-card and PDP images use
+`object-fit: contain` in 1/1 boxes so complete pump bottles render without
+crop; QA scripts scroll through the page and await `img.decode()` before
+every screenshot. Evidence: `tests/fit365-home/evidence/v2-*.png`.
 
 ## Actual gaps
 

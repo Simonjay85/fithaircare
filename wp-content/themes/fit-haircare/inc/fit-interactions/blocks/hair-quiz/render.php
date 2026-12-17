@@ -29,7 +29,6 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 <section class="fitx fitx-quiz wp-block-fit-hair-quiz" data-fit-quiz aria-labelledby="<?php echo esc_attr( $fitx_uid ); ?>-title">
 	<div class="fitx-quiz__grid">
 		<div class="fitx-quiz__aside">
-			<img class="fitx-quiz__photo" src="<?php echo function_exists( 'fit_asset_url' ) ? esc_url( fit_asset_url( 'images/quiz-hairline.webp' ) ) : esc_url( get_template_directory_uri() . '/assets/images/quiz-hairline.webp' ); ?>" alt="" loading="lazy" decoding="async">
 			<div class="fitx-quiz__aside-copy">
 				<h2 class="fitx-quiz__title" id="<?php echo esc_attr( $fitx_uid ); ?>-title"><?php echo esc_html( $fitx_heading ); ?></h2>
 				<div class="fitx-quiz__progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="<?php esc_attr_e( 'Bước 1/3', 'fit-haircare' ); ?>" data-fit-quiz-progressbar aria-hidden="false">
@@ -37,6 +36,12 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 				</div>
 				<p class="fitx-quiz__step-label" data-fit-quiz-step-label aria-live="polite"><?php esc_html_e( 'Bước 1/3', 'fit-haircare' ); ?></p>
 				<p class="fitx-quiz__intro"><?php echo esc_html( $fitx_intro ); ?></p>
+				<div class="fitx-quiz__controls">
+					<p class="fitx-quiz__alert" data-fit-quiz-alert role="alert" hidden></p>
+					<button type="button" class="fitx-btn fitx-btn--ghost-dark" data-fit-quiz-back hidden><?php esc_html_e( 'Quay lại', 'fit-haircare' ); ?></button>
+					<button type="button" class="fitx-btn fitx-btn--green" data-fit-quiz-next disabled aria-describedby="<?php echo esc_attr( $fitx_uid ); ?>-hint"><span data-fit-quiz-next-label><?php esc_html_e( 'Tiếp tục', 'fit-haircare' ); ?></span> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></button>
+				</div>
+				<p class="fitx-quiz__hint" id="<?php echo esc_attr( $fitx_uid ); ?>-hint" data-fit-quiz-hint><?php esc_html_e( 'Chọn một mục để tiếp tục', 'fit-haircare' ); ?></p>
 			</div>
 		</div>
 
@@ -144,12 +149,6 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 					<button type="button" class="fitx-quiz__reset" data-fit-quiz-reset><?php esc_html_e( 'Làm lại từ đầu', 'fit-haircare' ); ?></button>
 				</div>
 
-				<div class="fitx-quiz__controls">
-					<p class="fitx-quiz__alert" data-fit-quiz-alert role="alert" hidden></p>
-					<button type="button" class="fitx-btn fitx-btn--ghost-dark" data-fit-quiz-back hidden><?php esc_html_e( 'Quay lại', 'fit-haircare' ); ?></button>
-					<button type="button" class="fitx-btn fitx-btn--green" data-fit-quiz-next disabled aria-describedby="<?php echo esc_attr( $fitx_uid ); ?>-hint"><span data-fit-quiz-next-label><?php esc_html_e( 'Tiếp tục', 'fit-haircare' ); ?></span> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></button>
-				</div>
-				<p class="fitx-quiz__hint" id="<?php echo esc_attr( $fitx_uid ); ?>-hint" data-fit-quiz-hint><?php esc_html_e( 'Chọn một mục để tiếp tục', 'fit-haircare' ); ?></p>
 			</form>
 		</div>
 	</div>

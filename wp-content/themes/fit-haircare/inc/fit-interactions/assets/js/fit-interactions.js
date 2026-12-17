@@ -19,12 +19,12 @@
 		var result = form.querySelector('[data-fit-quiz-result]');
 		var noteEl = form.querySelector('[data-fit-quiz-note]');
 		var scalpEl = form.querySelector('[data-fit-quiz-scalp-tip]');
-		var next = form.querySelector('[data-fit-quiz-next]');
-		var nextLabel = form.querySelector('[data-fit-quiz-next-label]');
-		var back = form.querySelector('[data-fit-quiz-back]');
+		var next = root.querySelector('[data-fit-quiz-next]');
+		var nextLabel = root.querySelector('[data-fit-quiz-next-label]');
+		var back = root.querySelector('[data-fit-quiz-back]');
 		var resetBtn = form.querySelector('[data-fit-quiz-reset]');
-		var alertEl = form.querySelector('[data-fit-quiz-alert]');
-		var hint = form.querySelector('[data-fit-quiz-hint]');
+		var alertEl = root.querySelector('[data-fit-quiz-alert]');
+		var hint = root.querySelector('[data-fit-quiz-hint]');
 		var bar = root.querySelector('[data-fit-quiz-progressbar]');
 		var segs = bar ? toArray(bar.querySelectorAll('span')) : [];
 		var stepLabel = root.querySelector('[data-fit-quiz-step-label]');
@@ -133,7 +133,11 @@
 				noticeable: 'rụng nhiều hơn, thấy tóc trên lược và gối',
 				visible: 'tóc mỏng dần, bắt đầu thấy rõ da đầu'
 			}[sev] || '';
-			var scalpTips = {
+			var scalpTips = key === 'duo' ? {
+				oily: 'Da đầu dầu: ưu tiên làm sạch mỗi ngày với dầu gội Active và massage nhẹ nhàng khi gội.',
+				dry: 'Da đầu khô dễ ngứa: massage nhẹ tay khi gội xả, tránh chà xát mạnh. Nếu ngứa rát kéo dài, hãy ngưng dùng và nhắn FIT tư vấn.',
+				normal: 'Da đầu cân bằng: duy trì nhịp gội hằng ngày với bộ đôi gội và xả Active.'
+			} : {
 				oily: 'Da đầu dầu: ưu tiên làm sạch mỗi ngày và massage serum lên da đầu khô ráo sau khi gội.',
 				dry: 'Da đầu khô dễ ngứa: massage nhẹ tay, tránh chà xát mạnh. Nếu ngứa rát kéo dài, hãy ngưng dùng và nhắn FIT tư vấn.',
 				normal: 'Da đầu cân bằng: duy trì nhịp gội hằng ngày và bước serum sáng – tối.'

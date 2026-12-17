@@ -16,30 +16,35 @@ function fit_contract_catalog() {
 	return array(
 		'shampoo' => array(
 			'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
+			'slug'   => 'active-shampoo',
 			'label'  => 'Dầu gội',
 			'filter' => 'dau-goi',
 			'image'  => 'product-shampoo.webp',
 		),
 		'conditioner' => array(
 			'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
+			'slug'   => 'active-conditioner',
 			'label'  => 'Dầu xả',
 			'filter' => 'dau-xa',
 			'image'  => 'product-conditioner.webp',
 		),
 		'serum' => array(
 			'skus'   => array( 'FIT-KT-250' ),
+			'slug'   => 'keep-thick',
 			'label'  => 'Serum',
 			'filter' => 'serum',
 			'image'  => 'product-serum.webp',
 		),
 		'duo' => array(
 			'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
+			'slug'   => 'duo',
 			'label'  => 'Combo',
 			'filter' => 'combo',
 			'image'  => '15.webp',
 		),
 		'trio' => array(
 			'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
+			'slug'   => 'trio',
 			'label'  => 'Combo',
 			'filter' => 'combo',
 			'image'  => '17.webp',
@@ -95,6 +100,20 @@ function fit_catalog_product( $group_key ) {
 		if ( $product ) {
 			$products[ $group_key ] = $product;
 			return $products[ $group_key ];
+		}
+	}
+	// Production catalogs carry empty parent SKUs on variable products, so
+	// fall back to the published product slug before giving up. This keeps
+	// quiz/ritual links on the real permalink instead of the generic shop.
+	$slug = isset( $groups[ $group_key ]['slug'] ) ? $groups[ $group_key ]['slug'] : '';
+	if ( $slug && function_exists( 'get_page_by_path' ) && function_exists( 'wc_get_product' ) ) {
+		$post = get_page_by_path( $slug, OBJECT, 'product' );
+		if ( $post && 'publish' === $post->post_status ) {
+			$product = wc_get_product( $post->ID );
+			if ( $product ) {
+				$products[ $group_key ] = $product;
+				return $products[ $group_key ];
+			}
 		}
 	}
 	$products[ $group_key ] = false;
