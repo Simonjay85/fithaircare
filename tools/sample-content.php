@@ -1,5 +1,5 @@
 <?php
-if(!defined('WP_CLI')||!WP_CLI||wp_get_environment_type()!=='staging'||home_url()!=='https://fithaircare.vn')exit(1);
+if(!defined('WP_CLI')||!WP_CLI||!in_array(wp_get_environment_type(),['staging','production'],true)||home_url()!=='https://fithaircare.vn')exit(1);
 $sample=[
  ['Gừng hay Trầm cho lần gội đầu ngày?', 'so-sanh', 'aroma-ginger.webp',
  'Khi hai chai dầu gội có cùng dung tích, bạn có thể bắt đầu bằng một lựa chọn rất cá nhân. Bạn muốn buổi sáng có chút hương gừng tươi ấm hay thích mùi gỗ trầm lắng hơn?',
