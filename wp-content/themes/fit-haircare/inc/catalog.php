@@ -166,7 +166,7 @@ function fit_plate_src( $key, $lifestyle = false ) {
         'shampoo' => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
         'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
         'serum' => array( 'product-serum.webp', 'ritual-serum.webp', 'Keep-Thick' ),
-        'duo' => array( '15.webp', '15.webp', 'Bộ gội và xả FIT' ),
+        'duo' => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),
         'trio' => array( '17.webp', '17.webp', 'Bộ ba FIT' ),
         'ice' => array( 'ice.webp', 'ice.webp', 'Bộ ba chăm sóc tóc FIT' ),
     );
