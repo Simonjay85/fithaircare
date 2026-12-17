@@ -69,13 +69,15 @@ function fit_qa_make_order(array $lines, string $payment, ?string $coupon_code =
 		$order->add_product(fit_qa_product($suffix), $qty);
 	}
 	if ($with_shipping) {
-		$order->add_shipping(new WC_Shipping_Rate('fit_qa_flat', 'QA flat rate', 30000, [], 'flat_rate'));
+		$shipping = new WC_Order_Item_Shipping();
+		$shipping->set_shipping_rate(new WC_Shipping_Rate('fit_qa_flat', 'QA flat rate', 30000, [], 'flat_rate'));
+		$order->add_item($shipping);
 	}
 	if ($coupon_code !== null) {
 		$applied = $order->apply_coupon($coupon_code);
 		fit_qa_check(!is_wp_error($applied) && $applied !== false, 'coupon ' . $coupon_code . ' applied');
 	}
-	$order->set_payment_method($payment);
+	$order->set_payment_method(WC()->payment_gateways()->payment_gateways()[$payment]);
 	$order->calculate_totals();
 	$order->save();
 	$GLOBALS['fit_qa_order_ids'][] = (int) $order->get_id();
@@ -86,7 +88,7 @@ function fit_qa_check_totals($order, string $label, int $subtotal, int $discount
 	fit_qa_check(fit_qa_vnd($order->get_subtotal()) === $subtotal, $label . ' subtotal VND ' . $subtotal);
 	fit_qa_check(fit_qa_vnd($order->get_discount_total()) === $discount, $label . ' voucher discount VND ' . $discount);
 	fit_qa_check(fit_qa_vnd($order->get_shipping_total()) === $shipping, $label . ' shipping VND ' . $shipping);
-	fit_qa_check(array_sum(array_map('fit_qa_vnd', $order->get_coupon_discount_amounts())) === $discount, $label . ' per-line voucher amounts sum to discount');
+	fit_qa_check(array_sum(array_map(static fn($line) => fit_qa_vnd($line->get_discount()), $order->get_items('coupon'))) === $discount, $label . ' per-line voucher amounts sum to discount');
 	fit_qa_check(fit_qa_vnd($order->get_total()) === $subtotal - $discount + $shipping, $label . ' total VND ' . ($subtotal - $discount + $shipping));
 	fit_qa_check('' !== (string) $order->get_payment_method_title(), $label . ' payment method title present');
 	fit_qa_check(!$order->is_paid(), $label . ' not paid (no real payment)');
@@ -102,6 +104,7 @@ if (function_exists('fit_motohub_connector_queue_order')) {
 	remove_action('woocommerce_order_status_changed', 'fit_motohub_connector_queue_order', 30);
 	remove_action('woocommerce_order_refunded', 'fit_motohub_connector_queue_order', 30);
 }
+add_filter('pre_wp_mail', '__return_true', 999);
 add_filter('woocommerce_email_enabled', static function () {
 	return false;
 }, 999);
@@ -109,10 +112,11 @@ add_filter('woocommerce_can_reduce_order_stock', '__return_false', 999);
 
 global $wpdb;
 $failure = null;
-$wpdb->query('START TRANSACTION');
+fit_qa_check(!defined('FIT_SYNC_SECRET') && !wp_using_ext_object_cache(), 'isolated preview without external cache or sync');
+fit_qa_check(false !== $wpdb->query('START TRANSACTION'), 'transaction started');
 try {
-	$gateways = WC()->payment_gateways()->get_available_payment_gateways();
-	fit_qa_check(isset($gateways['cod'], $gateways['bacs']), 'cod and bacs gateways available');
+	$gateways = WC()->payment_gateways()->payment_gateways();
+	fit_qa_check(isset($gateways['cod'], $gateways['bacs']) && $gateways['cod']->enabled === 'yes' && $gateways['bacs']->enabled === 'yes', 'cod and bacs gateways available');
 
 	// Price preflight against the seeded catalog values in tools/setup.php.
 	fit_qa_check(fit_qa_vnd(fit_qa_product('KT-250')->get_price()) === 1500000, 'FIT-KT-250 price VND 1500000');
@@ -159,7 +163,7 @@ try {
 } catch (Throwable $e) {
 	$failure = $e;
 }
-$wpdb->query('ROLLBACK');
+fit_qa_check(false !== $wpdb->query('ROLLBACK'), 'rollback succeeded');
 wp_cache_flush();
 
 if ($failure !== null) {
