@@ -107,3 +107,10 @@ body.blog .fit-post-grid>.fit-post-card:first-child h2{font-size:clamp(30px,2.8v
 .fe-lead img,.fit-post-card__image img{object-position:80% center}
 .fe-lead img[src*="aroma"],.fit-post-card__image img[src*="aroma"]{object-position:center}
 @media(min-width:851px){body.blog .fit-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fit-site-footer .fit-brand--footer{position:static;transform:none}
+.fe-read .fit-post-card h2{font-size:clamp(25px,2.35vw,38px);margin:12px 0}
+.fe-banner img{height:auto;aspect-ratio:2.8}
+@media(max-width:850px){
+.fe-banner img{height:auto;aspect-ratio:1.18;object-position:89% center}
+.fe-lead img{object-position:85% center}
+}

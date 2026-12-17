@@ -46,6 +46,6 @@ do_action('woocommerce_before_single_product');
 <a href="<?=esc_url(fit_group_product_url($part))?>"><div><?=fit_plate($part,true)?></div><small>0<?=$i?> &nbsp; / &nbsp; <?=esc_html($step[0])?></small><h3><?=esc_html($step[1])?> ↗</h3><p><?=esc_html($step[2])?></p></a>
 <?php endforeach;?></div></section>
 <?php $other=$key==='trio'?'duo':'trio'; ?>
-<a class="fe-banner" href="<?=esc_url(fit_group_product_url($other))?>"><img loading="lazy" src="<?=esc_url(fit_asset_url('images/'.($other==='duo'?'blue':'ice').'.webp'))?>" alt=""><div><small>KHÁM PHÁ THÊM</small><h2><?=$other==='duo'?'Bộ đôi gội & xả':'Bộ ba chăm sóc tóc'?> ↗</h2></div></a>
+<a class="fe-banner" href="<?=esc_url(fit_group_product_url($other))?>"><img src="<?=esc_url(fit_asset_url('images/'.($other==='duo'?'blue':'ice').'.webp'))?>" alt=""><div><small>KHÁM PHÁ THÊM</small><h2><?=$other==='duo'?'Bộ đôi gội & xả':'Bộ ba chăm sóc tóc'?> ↗</h2></div></a>
 <?php do_action('woocommerce_after_single_product');endwhile; ?>
 </main><?php get_footer(); ?>
