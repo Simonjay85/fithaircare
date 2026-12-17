@@ -390,6 +390,29 @@ function fit_commerce_restore_bundle_components_by_id( $order_id ): void {
 	fit_commerce_restore_bundle_components( wc_get_order( absint( $order_id ) ) );
 }
 
+/** Expand refunded bundle units into component quantities; refund amounts do not affect stock. */
+function fit_commerce_refund_bundle_requirements( $order, array $refund_items ): array {
+	if ( ! is_object( $order ) || ! method_exists( $order, 'get_item' ) ) {
+		return array();
+	}
+
+	$lines = array();
+	foreach ( $refund_items as $order_item_id => $refund_line ) {
+		if ( ! is_array( $refund_line ) ) {
+			continue;
+		}
+		$item    = $order->get_item( absint( $order_item_id ) );
+		$product = $item ? $item->get_product() : false;
+		$sku     = fit_commerce_product_bundle_sku( $product );
+		$qty     = isset( $refund_line['qty'] ) ? absint( $refund_line['qty'] ) : 0;
+		if ( $sku && $qty > 0 ) {
+			$lines[] = array( 'sku' => $sku, 'qty' => $qty );
+		}
+	}
+
+	return fit_commerce_aggregate_requirements( $lines );
+}
+
 function fit_commerce_restock_refunded_bundle_components( int $refund_id, array $args ): void {
 	if ( empty( $args['restock_items'] ) || empty( $args['line_items'] ) || empty( $args['order_id'] ) ) {
 		return;
@@ -407,17 +430,7 @@ function fit_commerce_restock_refunded_bundle_components( int $refund_id, array 
 		return;
 	}
 
-	$lines = array();
-	foreach ( $args['line_items'] as $order_item_id => $refund_line ) {
-		$item    = $order->get_item( absint( $order_item_id ) );
-		$product = $item ? $item->get_product() : false;
-		$sku     = fit_commerce_product_bundle_sku( $product );
-		$qty     = isset( $refund_line['qty'] ) ? absint( $refund_line['qty'] ) : 0;
-		if ( $sku && $qty > 0 ) {
-			$lines[] = array( 'sku' => $sku, 'qty' => $qty );
-		}
-	}
-	$requested = fit_commerce_aggregate_requirements( $lines );
+	$requested = fit_commerce_refund_bundle_requirements( $order, $args['line_items'] );
 	if ( empty( $requested ) ) {
 		return;
 	}

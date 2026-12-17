@@ -18,6 +18,13 @@ fit_stock_test_assert(
 	$remaining === array( 'FIT-CO-GIN-250' => 1, 'FIT-KT-250' => 1, 'FIT-SH-GIN-250' => 1 ),
 	'After refunding and restocking one of two Trio units, cancellation must restore only one unit of each component.'
 );
+fit_stock_test_assert(
+	fit_commerce_cap_component_restock(
+		array( 'FIT-CO-GIN-250' => 2, 'FIT-KT-250' => 2, 'FIT-SH-GIN-250' => 2 ),
+		$remaining
+	) === array( 'FIT-CO-GIN-250' => 1, 'FIT-KT-250' => 1, 'FIT-SH-GIN-250' => 1 ),
+	'A repeated or oversized partial refund cannot restock more component units than the order still has outstanding.'
+);
 $stock_after_reduce = array();
 $stock_after_refund = array();
 $stock_after_cancel = array();
