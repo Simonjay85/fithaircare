@@ -32,6 +32,33 @@
 			return;
 		}
 
+		/* Stacked layout (<=1024px): Back/Next + hint must follow the choices
+		   in both visual order and keyboard/tab order, so relocate the nodes
+		   into the form; wide layout keeps them in the progress column. */
+		var controls = root.querySelector('.fitx-quiz__controls');
+		var asideCopy = root.querySelector('.fitx-quiz__aside-copy');
+		function placeControls() {
+			if (!controls || !asideCopy) {
+				return;
+			}
+			if (window.matchMedia('(max-width: 1024px)').matches) {
+				form.appendChild(controls);
+				if (hint) {
+					form.appendChild(hint);
+				}
+			} else {
+				asideCopy.appendChild(controls);
+				if (hint) {
+					asideCopy.appendChild(hint);
+				}
+			}
+		}
+		placeControls();
+		var quizMq = window.matchMedia('(max-width: 1024px)');
+		if (quizMq.addEventListener) {
+			quizMq.addEventListener('change', placeControls);
+		}
+
 		function nameFor(suffix) {
 			var input = form.querySelector('input[name$="-' + suffix + '"]');
 			return input ? input.getAttribute('name') : '';

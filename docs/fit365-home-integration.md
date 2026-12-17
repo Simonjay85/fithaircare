@@ -290,6 +290,24 @@ links now resolve to `/product/duo/`, `/product/keep-thick/`,
 `/product/trio/`). Evidence: `tests/fit365-home/evidence/v3-*.png` plus
 refreshed `guest-*.png`.
 
+Visual round 3 (2026-12-18): on mobile the hero is now an explicit stacked
+composition — the campaign image is constrained to the lower 48% photo band
+below the CTA (`top:auto; bottom:0; height:48%`), the text sits on solid
+deep green with a short soft-blend seam over the photo top, the model's full
+face is visible at right and the packshot grounded on the rocks at left; no
+portrait behind the text and top padding compacted (40px/30px). Desktop is
+unchanged. Quiz at ≤1024px: Back/Next + hint are relocated into the form
+after the choices by JS (`placeControls()` on a matchMedia listener), so
+visual order and keyboard/tab order both follow the options on mobile while
+wide layouts keep the controls in the progress column. Captures at 360/390
+confirm no text over the face (`evidence/v4-*.png`); guest, candidate,
+editor and quiz-outcome suites re-run sequentially in the foreground all
+PASS. Release archive: built from the committed tree with the deploy
+manifest (tests/evidence excluded) into `/tmp/fit365-release-<short-sha>/`
+containing the theme zip, `SHA256SUMS.txt` and `ROLLBACK.md`; rebuild with
+`git ls-files wp-content/themes/fit-haircare | grep -vE '/tests/|tests/fit365-home'`
+piped to `zip`, then `shasum -a 256` the archive.
+
 ## Actual gaps
 
 - Staging still needs one pass for: custom-logo upload behaviour (parts use
