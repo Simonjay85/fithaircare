@@ -221,7 +221,7 @@
 			return;
 		}
 		function updateHeader() {
-			header.classList.toggle( 'is-solid', ! document.body.classList.contains( 'fit-home' ) || window.scrollY > 48 );
+			header.classList.toggle( 'is-scrolled', window.scrollY > 8 );
 		}
 		updateHeader();
 		window.addEventListener( 'scroll', updateHeader, { passive: true } );
@@ -255,6 +255,9 @@
 					var matches = filter === 'all' || card.dataset.fitCategory === filter;
 					card.hidden = ! matches;
 					card.classList.toggle( 'is-filtered-out', ! matches );
+				} );
+				grid.querySelectorAll( '[data-fit-group]' ).forEach( function (group) {
+					group.hidden = ! group.querySelector( '[data-fit-product-card]:not([hidden])' );
 				} );
 			} );
 		} );
@@ -372,13 +375,13 @@
 					return;
 				}
 				observer.unobserve( entry.target );
-				var nodes = entry.target.querySelectorAll( '.fit-section-heading, .fit-ritual-card, .fit-compare-card, .fit-product-card, .fit-post-card, .fit-faq details' );
+				var nodes = entry.target.querySelectorAll( '.fit-section-heading, .fit-ritual-card, .fit-compare-card, .fit-product-card, .fj-story, .fit-accordion details' );
 				if ( nodes.length ) {
 					gsap.from( nodes, { autoAlpha: 0, y: 22, stagger: 0.07, duration: 0.65, ease: 'power2.out', clearProps: 'transform,opacity,visibility' } );
 				}
 			} );
 		}, { rootMargin: '0px 0px -5% 0px' } );
-		document.querySelectorAll( '.fit-main--home section:not(.fit-hero)' ).forEach( function (section) {
+		document.querySelectorAll( '.fit-main--home > section:not(.fit-hero), .fit-main--home > div > section' ).forEach( function (section) {
 			observer.observe( section );
 		} );
 	}

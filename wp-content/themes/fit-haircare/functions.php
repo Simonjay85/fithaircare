@@ -9,12 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FIT_HAIRCARE_VERSION', '1.0.0' );
+define( 'FIT_HAIRCARE_VERSION', '2.0.0' );
 define( 'FIT_HAIRCARE_DIR', trailingslashit( get_template_directory() ) );
 define( 'FIT_HAIRCARE_URI', trailingslashit( get_template_directory_uri() ) );
 
 require_once FIT_HAIRCARE_DIR . 'inc/catalog.php';
 require_once FIT_HAIRCARE_DIR . 'inc/cart.php';
+require_once FIT_HAIRCARE_DIR . 'inc/template-tags.php';
+require_once FIT_HAIRCARE_DIR . 'inc/woocommerce.php';
 
 function fit_haircare_setup() {
 	load_theme_textdomain( 'fit-haircare', FIT_HAIRCARE_DIR . 'languages' );
@@ -153,6 +155,17 @@ function fit_icon( $name ) {
 		'plus'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>',
 		'prev'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>',
 		'search'=> '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',
+		'phone' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
+		'chat'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>',
+		'pin'   => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+		'globe' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>',
+		'drop'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg>',
+		'leaf'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15"/><path d="M5 19 13 11"/></svg>',
+		'check' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+		'box'   => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>',
+		'facebook' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg>',
+		'instagram' => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>',
+		'zoom'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
 	);
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
 }
@@ -164,9 +177,11 @@ function fit_primary_nav_fallback() {
 		'Kiến thức' => fit_page_url( 'kien-thuc' ),
 		'Về FIT' => fit_page_url( 've-fit' ),
 	);
+	$current = untrailingslashit( home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) ) );
 	echo '<ul class="fit-nav__list">';
 	foreach ( $links as $label => $url ) {
-		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+		$is_current = untrailingslashit( $url ) === $current;
+		echo '<li' . ( $is_current ? ' class="current-menu-item"' : '' ) . '><a href="' . esc_url( $url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
 	}
 	echo '</ul>';
 }
@@ -189,6 +204,9 @@ function fit_haircare_body_classes( $classes ) {
 	if ( is_front_page() ) {
 		$classes[] = 'fit-home';
 	}
+	if ( is_page() && ! is_front_page() ) {
+		$classes[] = 'fit-page-' . sanitize_html_class( get_post_field( 'post_name', get_queried_object_id() ) );
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'fit_haircare_body_classes' );
@@ -198,14 +216,19 @@ function fit_excerpt_length( $length ) {
 }
 add_filter( 'excerpt_length', 'fit_excerpt_length', 99 );
 
-add_action('wp_enqueue_scripts', function(){
-    foreach (['css','js'] as $ext) {
-        $rel = "assets/$ext/collection.$ext";
-        $version = filemtime(FIT_HAIRCARE_DIR.$rel);
-        if ($ext === 'css') wp_enqueue_style('fit-collection', FIT_HAIRCARE_URI.$rel, ['fit-haircare-theme'], $version);
-        elseif (is_singular(['product','post'])) wp_enqueue_script('fit-collection', FIT_HAIRCARE_URI.$rel, (is_singular('product') ? ['jquery','wc-add-to-cart-variation'] : ['jquery']), $version, true);
-    }
-}, 100);
+/** Product gallery, variation swatches, quantity steppers and article table of contents. */
+function fit_haircare_collection_script() {
+	if ( ! is_singular( array( 'product', 'post', 'page' ) ) && ! ( function_exists( 'is_cart' ) && is_cart() ) ) {
+		return;
+	}
+	$rel  = 'assets/js/collection.js';
+	$deps = array( 'jquery' );
+	if ( is_singular( 'product' ) ) {
+		$deps[] = 'wc-add-to-cart-variation';
+	}
+	wp_enqueue_script( 'fit-collection', FIT_HAIRCARE_URI . $rel, $deps, (string) filemtime( FIT_HAIRCARE_DIR . $rel ), true );
+}
+add_action( 'wp_enqueue_scripts', 'fit_haircare_collection_script', 100 );
 
 /** Editorial art for the three launch stories. Other posts use the editor's featured image. */
 function fit_journal_photo($story, $eager=false){

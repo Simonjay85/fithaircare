@@ -1,25 +1,31 @@
 <?php
 /** Site header and progressive navigation controls. */
 
-$fit_logo = get_theme_mod( 'custom_logo' );
+$fit_logo    = get_theme_mod( 'custom_logo' );
+$fit_contact = fit_contact_details();
 ?>
 <a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>
 <header class="fit-site-header" data-fit-header>
-	<div class="fit-site-header__inner">
+	<div class="fit-container fit-site-header__inner">
 		<details class="fit-mobile-menu">
 			<summary aria-label="Mở menu điều hướng"><?php echo fit_icon( 'menu' ); ?><span class="screen-reader-text">Menu</span></summary>
 			<div class="fit-mobile-menu__panel">
 				<?php
 				wp_nav_menu(
 					array(
-						'theme_location' => 'primary',
-						'container'      => 'nav',
+						'theme_location'       => 'primary',
+						'container'            => 'nav',
 						'container_aria_label' => 'Điều hướng chính',
-						'menu_class'     => 'fit-nav__list',
-						'fallback_cb'    => 'fit_primary_nav_fallback',
+						'menu_class'           => 'fit-nav__list',
+						'fallback_cb'          => 'fit_primary_nav_fallback',
 					)
 				);
 				?>
+				<div class="fit-mobile-menu__contact">
+					<p>Cần tư vấn chọn sản phẩm?</p>
+					<a href="<?php echo esc_url( $fit_contact['phone_href'] ); ?>"><?php echo fit_icon( 'phone' ); ?> <?php echo esc_html( $fit_contact['phone'] ); ?></a>
+					<a href="<?php echo esc_url( $fit_contact['zalo'] ); ?>" target="_blank" rel="noopener"><?php echo fit_icon( 'chat' ); ?> Nhắn Zalo</a>
+				</div>
 			</div>
 		</details>
 
@@ -51,7 +57,7 @@ $fit_logo = get_theme_mod( 'custom_logo' );
 				<form class="fit-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<label for="fit-site-search">Tìm sản phẩm</label>
 					<div class="fit-search-form__row">
-						<input id="fit-site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Tìm sản phẩm…">
+						<input id="fit-site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Dầu gội, dầu xả, serum…">
 						<input type="hidden" name="post_type" value="product">
 						<button type="submit" aria-label="Tìm kiếm"><?php echo fit_icon( 'arrow' ); ?></button>
 					</div>

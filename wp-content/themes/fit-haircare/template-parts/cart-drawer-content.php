@@ -9,7 +9,7 @@ $fit_cart = function_exists( 'WC' ) ? WC()->cart : null;
 			<p class="fit-eyebrow">Giỏ hàng</p>
 			<h3>Giỏ hàng đang trống</h3>
 			<p>Chọn sản phẩm để tiếp tục.</p>
-			<a class="fit-button fit-button--dark" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng <?php echo fit_icon( 'arrow' ); ?></a>
+			<a class="fit-button" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng <?php echo fit_icon( 'arrow' ); ?></a>
 		</div>
 	<?php else : ?>
 		<ul class="fit-cart-items">
@@ -23,7 +23,7 @@ $fit_cart = function_exists( 'WC' ) ? WC()->cart : null;
 				$fit_quantity = (int) $fit_cart_item['quantity'];
 				?>
 				<li class="fit-cart-item">
-					<div class="fit-cart-item__image"><?php echo $fit_item_product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<div class="fit-cart-item__image"><?php echo fit_product_thumb( $fit_item_product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 					<div class="fit-cart-item__info">
 						<?php if ( $fit_item_url ) : ?><a class="fit-cart-item__name" href="<?php echo esc_url( $fit_item_url ); ?>"><?php echo esc_html( $fit_item_product->get_name() ); ?></a><?php else : ?><span class="fit-cart-item__name"><?php echo esc_html( $fit_item_product->get_name() ); ?></span><?php endif; ?>
 						<?php echo wc_get_formatted_cart_item_data( $fit_cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -43,7 +43,7 @@ $fit_cart = function_exists( 'WC' ) ? WC()->cart : null;
 		<div class="fit-cart-summary">
 			<div class="fit-cart-summary__row"><span>Tạm tính</span><strong><?php echo wp_kses_post( $fit_cart->get_cart_subtotal() ); ?></strong></div>
 			<p>Phí giao hàng và thuế, nếu có, được tính tại bước thanh toán.</p>
-			<a class="fit-button fit-button--dark fit-button--full" href="<?php echo esc_url( fit_checkout_url() ); ?>">Tiến hành đặt hàng <?php echo fit_icon( 'arrow' ); ?></a>
+			<a class="fit-button fit-button--full" href="<?php echo esc_url( fit_checkout_url() ); ?>">Tiến hành thanh toán <?php echo fit_icon( 'arrow' ); ?></a>
 			<a class="fit-cart-summary__continue" href="<?php echo esc_url( fit_cart_url() ); ?>">Xem giỏ hàng</a>
 		</div>
 	<?php endif; ?>
