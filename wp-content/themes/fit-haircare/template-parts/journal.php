@@ -21,7 +21,7 @@ $tag = $categories[0]->name ?? 'FIT Haircare';
 $feature = !$index;
 ?>
 <a href="<?=esc_url(get_permalink($story))?>" class="fj-story <?=$feature?'fj-feature':'fj-note'?>">
-<div class="fj-frame"><?=fit_journal_photo($story, $listing && $index<3)?></div>
+<div class="fj-frame"><?=fit_journal_photo($story, $listing ? $index<3 : $index===0)?></div>
 <div class="fj-copy">
 <div class="fj-meta"><?=esc_html($tag)?><i></i><time datetime="<?=esc_attr(get_the_date('c',$story))?>"><?=esc_html(get_the_date('d.m.Y',$story))?></time></div>
 <<?=$sub?>><?=esc_html(get_the_title($story))?></<?=$sub?>>

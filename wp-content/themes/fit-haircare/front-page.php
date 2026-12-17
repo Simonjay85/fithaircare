@@ -26,7 +26,7 @@ $fit_hero_slides = array(
 		'body'   => 'Khám phá lựa chọn Gừng của dòng Active Shampoo.',
 		'action' => 'Chọn Gừng',
 		'url'    => fit_group_product_url( 'shampoo', 'ginger' ),
-		'scene'  => 'duet.webp',
+		'scene'  => 'duet-ginger.webp',
 		'tab'    => 'Gừng',
 	),
 	array(
@@ -36,7 +36,7 @@ $fit_hero_slides = array(
 		'body'   => 'Khám phá lựa chọn Trầm của dòng Active Shampoo.',
 		'action' => 'Chọn Trầm',
 		'url'    => fit_group_product_url( 'shampoo', 'oudwood' ),
-		'scene'  => 'duet.webp',
+		'scene'  => 'duet-oudwood.webp',
 		'tab'    => 'Trầm',
 	),
 );
@@ -46,7 +46,7 @@ $fit_first_slide = $fit_hero_slides[0];
 	<section class="fit-hero" aria-label="Bộ sưu tập FIT Haircare" data-fit-hero>
 		<div class="fit-hero__scenes" aria-hidden="true">
 			<?php foreach ( $fit_hero_slides as $fit_index => $fit_slide ) : ?>
-				<img class="fit-hero__scene<?php echo 0 === $fit_index ? ' is-active' : ''; ?><?php echo 2 === $fit_index ? ' fit-hero__scene--oud' : ''; ?>" data-fit-hero-scene src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_slide['scene'] ) ); ?>" alt="" <?php echo 0 === $fit_index ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
+				<img class="fit-hero__scene<?php echo 0 === $fit_index ? ' is-active' : ''; ?>" data-fit-hero-scene src="<?php echo esc_url( fit_asset_url( 'images/' . $fit_slide['scene'] ) ); ?>" alt="" <?php echo 0 === $fit_index ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
 			<?php endforeach; ?>
 		</div>
 		<div class="fit-hero__veil" aria-hidden="true"></div>
@@ -92,7 +92,7 @@ $fit_first_slide = $fit_hero_slides[0];
 					?>
 					<article class="fit-ritual-card">
 						<a class="fit-ritual-card__image" href="<?php echo esc_url( $fit_url ); ?>">
-							<?php if ( $fit_product ) : ?><?php echo fit_product_media( $fit_product, $fit_item['group'], 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php else : ?><img src="<?php echo esc_url( fit_asset_url( 'images/range.webp' ) ); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
+							<?php if ( $fit_product ) : ?><?php echo fit_product_media( $fit_product, $fit_item['group'], 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php else : ?><img class="fit-plate" src="<?php echo esc_url( fit_asset_url( 'images/product-' . $fit_item['group'] . '.webp' ) ); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
 						</a>
 						<a class="fit-ritual-card__caption" href="<?php echo esc_url( $fit_url ); ?>"><span><small><?php echo esc_html( $fit_item['number'] . ' / ' . ( $fit_product ? $fit_product->get_name() : 'FIT Haircare' ) ); ?></small><?php echo esc_html( $fit_item['step'] ); ?></span><?php echo fit_icon( 'arrow' ); ?></a>
 					</article>
@@ -112,9 +112,7 @@ $fit_first_slide = $fit_hero_slides[0];
 				<?php foreach ( array( 'ginger' => 'Gừng', 'oudwood' => 'Trầm' ) as $fit_scent => $fit_scent_label ) : ?>
 					<?php $fit_variant = fit_contract_variant( 'shampoo', $fit_scent ); ?>
 					<article class="fit-compare-card fit-compare-card--<?php echo esc_attr( $fit_scent ); ?>">
-						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
 						<div class="fit-compare-card__copy">
-							<p class="fit-eyebrow"><?php echo esc_html( $fit_variant ? $fit_variant->get_name() : 'ACTIVE SHAMPOO' ); ?></p>
 							<h3><?php echo esc_html( $fit_scent_label ); ?></h3>
 							<?php if ( $fit_variant && $fit_variant->get_price_html() ) : ?><p class="fit-compare-card__price"><?php echo wp_kses_post( $fit_variant->get_price_html() ); ?></p><?php endif; ?>
 							<a class="fit-button fit-button--light" href="<?php echo esc_url( fit_group_product_url( 'shampoo', $fit_scent ) ); ?>">Chọn <?php echo esc_html( $fit_scent_label ); ?> <?php echo fit_icon( 'arrow' ); ?></a>
@@ -154,14 +152,13 @@ $fit_first_slide = $fit_hero_slides[0];
 
 	<?php if ( $fit_duo ) : ?>
 		<section class="fit-combo-banner">
-			<img class="fit-combo-banner__image" src="<?php echo esc_url( fit_asset_url( 'images/blue.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
-			<div class="fit-container fit-combo-banner__content">
+			<div class="fit-combo-banner__content">
 				<p class="fit-eyebrow">BỘ SƯU TẬP FIT HAIRCARE</p>
 				<h2><?php echo esc_html( $fit_duo->get_name() ); ?></h2>
 				<p class="fit-combo-banner__price"><?php echo wp_kses_post( $fit_duo->get_price_html() ); ?></p>
 				<a class="fit-button fit-button--light" href="<?php echo esc_url( get_permalink( $fit_duo->get_id() ) ); ?>">Xem bộ gội &amp; xả <?php echo fit_icon( 'arrow' ); ?></a>
 			</div>
-			<div class="fit-combo-banner__product"><?php echo fit_product_media( $fit_duo, 'duo', 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<div class="fit-combo-banner__media"><img src="<?php echo esc_url( fit_asset_url( 'images/15.webp' ) ); ?>" alt="" loading="lazy" decoding="async"></div>
 		</section>
 	<?php endif; ?>
 
