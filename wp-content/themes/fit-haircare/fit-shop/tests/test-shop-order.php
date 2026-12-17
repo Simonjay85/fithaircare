@@ -442,8 +442,18 @@ $GLOBALS['__route_flags'] = array( 'account' => true );
 assert_same( FIT_SHOP_DIR . 'templates/account.php', fit_shop_template_include( '/theme/page.php' ), 'template_include maps account to module template' );
 $GLOBALS['__route_flags'] = array();
 assert_same( '/theme/page.php', fit_shop_template_include( '/theme/page.php' ), 'generic pages keep the active theme template' );
-assert_same( FIT_SHOP_DIR . 'template-parts/product-card.php', apply_filters( 'get_template_part', '/theme/template-parts/product-card.php', 'template-parts/product-card', '', array() ), 'product-card part resolves to the module location' );
-assert_same( '/theme/template-parts/post-card.php', apply_filters( 'get_template_part', '/theme/template-parts/post-card.php', 'template-parts/post-card', '', array() ), 'other template parts keep active-theme resolution' );
+// WP core get_template_part() uses do_action (by-value $templates) and
+// locate_template() has no filter, so a get_template_part filter can never
+// swap the loaded file. The module must register none; the working override
+// is the delegation shim in the active theme's root product-card part.
+$registered_callbacks = array();
+foreach ( $GLOBALS['__hooks'] as $hook_callbacks ) {
+	$registered_callbacks = array_merge( $registered_callbacks, (array) $hook_callbacks );
+}
+assert_true( ! in_array( 'fit_shop_get_template_part', $registered_callbacks, true ), 'module registers no dead get_template_part filter/action callback' );
+$root_card = dirname( __DIR__, 2 ) . '/template-parts/product-card.php';
+$root_card_src = file_exists( $root_card ) ? (string) file_get_contents( $root_card ) : '';
+assert_true( false !== strpos( $root_card_src, '/fit-shop/template-parts/product-card.php' ) && false !== strpos( $root_card_src, 'file_exists' ), 'theme root product-card delegates to the shop module card' );
 
 /* --- Woo-owned media: grid + variation images, plate only as fallback --- */
 $ginger_media = fit_shop_product_media( wc_get_product( 201 ) );

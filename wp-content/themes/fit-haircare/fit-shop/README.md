@@ -75,10 +75,17 @@ Coordination với header chung (header/footer thuộc lead, giữ nguyên):
 - Sau mỗi lần đổi giỏ, module dispatch `fit:cart-updated` trên `document`
   (`detail = { markup, count }`) để header cập nhật badge/UI của mình.
 - Card sản phẩm dùng chung: templates của lead và của fit-pages gọi
-  `get_template_part('template-parts/product-card', ...)`; filter
-  `get_template_part` (và filter riêng theo slug) chuyển đúng part này tới
-  `fit-shop/template-parts/product-card.php`. Mọi part khác giữ nguyên
-  phân giải của theme đang active.
+  `get_template_part('template-parts/product-card', ...)`. Đã kiểm chứng với
+  source WordPress core (`wp-includes/general-template.php`,
+  `wp-includes/template.php`): `get_template_part()` chỉ bắn
+  `do_action("get_template_part_{slug}")` và `do_action('get_template_part', ...)`
+  với `$templates` truyền theo trị, rồi nạp `locate_template($templates)` —
+  `locate_template()` không có filter — nên **không có filter/action nào đổi
+  được file được nạp**. Cơ chế đúng là shim ủy quyền ở đầu
+  `template-parts/product-card.php` của theme (file lead, tích hợp bằng commit
+  riêng sau `8f93ea5`): nếu `fit-shop/template-parts/product-card.php` tồn tại
+  thì include file đó và dừng; bỏ shim là trở về card cũ bên dưới. Module
+  không đăng ký callback `get_template_part` nào.
 
 Block `fit/products` trong Gutenberg: chèn block “Sản phẩm FIT”, sửa trong
 Inspector — tiêu đề, nguồn (Nổi bật Keep-Thick đầu tiên / Toàn bộ danh mục /
@@ -97,7 +104,7 @@ tồn kho và ảnh WooCommerce thật.
 | Thanh toán (`is_checkout`, gồm order-pay/order-received) | `fit-shop/templates/checkout.php` | Shop; nội dung trang hoặc `[woocommerce_checkout]` |
 | Tài khoản (`is_account_page` + endpoints) | `fit-shop/templates/account.php` | Shop; nội dung trang hoặc `[woocommerce_my_account]` |
 | Tra cứu đơn `/tra-cuu-don-hang/` | `fit-pages/templates/fit-pages-page.php` | Pages: `template_include` @9 chọn key `page`, shop @20 không can thiệp (không phải cart/checkout/account). Form là output `[woocommerce_order_tracking]` trong nội dung trang, render đúng một lần — đã kiểm chứng ở bản kết hợp disposable |
-| Tìm kiếm (`is_search`, kể cả `post_type=product`) | `fit-pages/templates/fit-pages-search.php` | Pages giữ chrome/form; thẻ sản phẩm qua `get_template_part` được chuyển tới `fit-shop/template-parts/product-card.php` |
+| Tìm kiếm (`is_search`, kể cả `post_type=product`) | `fit-pages/templates/fit-pages-search.php` | Pages giữ chrome/form; thẻ sản phẩm do shim ở `template-parts/product-card.php` (theme) ủy quyền tới `fit-shop/template-parts/product-card.php` |
 | 404, trang nội dung, archives bài viết | Template fit-pages / lead | Không thuộc module này |
 
 ## Kiểm thử (fixture cục bộ, không đơn thật)

@@ -42,25 +42,14 @@ if ( ! function_exists( 'fit_shop_template_include' ) ) {
 	add_filter( 'template_include', 'fit_shop_template_include', 20 );
 }
 
-if ( ! function_exists( 'fit_shop_get_template_part' ) ) {
-	/**
-	 * Route the shared product-card part to this module's card.
-	 *
-	 * Active-theme templates and the fit-pages search template call
-	 * get_template_part('template-parts/product-card', ...), which resolves
-	 * under the theme root — where the legacy lead card lives. The shop
-	 * module owns the commerce card (Woo-first media, fit_shop_* helpers),
-	 * so redirect that one part to fit-shop/template-parts/product-card.php.
-	 * Every other part keeps the active theme's resolution untouched.
-	 */
-	function fit_shop_get_template_part( $template, $slug, $name = null, $args = array() ) {
-		if ( 'template-parts/product-card' !== $slug || '' !== (string) $name ) {
-			return $template;
-		}
-		$candidate = FIT_SHOP_DIR . 'template-parts/product-card.php';
-		return file_exists( $candidate ) ? $candidate : $template;
-	}
-	add_filter( 'get_template_part', 'fit_shop_get_template_part', 20, 4 );
-	// Specific filter actually applied by get_template_part() in WordPress.
-	add_filter( 'get_template_part_template-parts/product-card', 'fit_shop_get_template_part', 20, 4 );
-}
+// NOTE — product-card part (verified against WP core, wp-includes/general-template.php):
+// get_template_part() fires do_action("get_template_part_{$slug}", ...) and
+// do_action('get_template_part', $slug, $name, $templates, $args), then loads
+// locate_template($templates). Both hooks are ACTIONS: callbacks receive
+// $templates by value, so no action/filter can swap the file that loads, and
+// locate_template() has no filter. The working override is therefore a
+// delegation shim at the top of the active theme's
+// template-parts/product-card.php (lead file, integrated separately): when
+// fit-shop/template-parts/product-card.php exists it includes that file and
+// returns, leaving the legacy card below untouched as fallback. This module
+// intentionally registers NO get_template_part callbacks.
