@@ -118,7 +118,7 @@ while ( have_posts() ) :
 
 	<section class="fit-section fe-product-tabs" aria-label="Thông tin sản phẩm">
 		<div class="fit-container">
-			<?php woocommerce_template_single_tabs(); ?>
+			<?php woocommerce_output_product_data_tabs(); ?>
 		</div>
 	</section>
 
