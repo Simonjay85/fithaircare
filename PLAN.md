@@ -8,7 +8,7 @@ Cửa hàng [FITHaircare.vn](https://fithaircare.vn/) đã mở bán chính th�
 
 Tài liệu này cập nhật các quyết định sau bản gốc. Website đã chuyển từ phương án local sang VPS qua aaPanel. Mã nguồn cửa hàng được quản lý tại repo riêng tư này. FITSkincare.vn giữ nguyên. Phần dashboard được phát triển trong dự án MotoHub. Phê duyệt hiện có chỉ áp dụng cho phạm vi xem thử và phát hành có giới hạn.
 
-Giao diện tuân thủ mục 5 của bản gốc: Playfair Display cho tiêu đề, Be Vietnam Pro cho nội dung, tông xanh sapphire đậm – bạc – trắng ngà. Ảnh sản phẩm dùng ảnh riêng từng mã (không cắt từ ảnh ghép), banner combo không dùng nền xanh dương điện. Bản đang chạy trên VPS trước đây lệch với repo; các đợt phát hành sau phải deploy từ mã nguồn trong repo và đối chiếu lại trên live.
+Giao diện tuân thủ mục 5 của bản gốc về tông màu xanh sapphire đậm – bạc – trắng ngà, thống nhất một font Be Vietnam Pro toàn site (tiêu đề dùng độ đậm 500–600 thay cho serif riêng). Ảnh sản phẩm dùng ảnh riêng từng mã (không cắt từ ảnh ghép), banner combo không dùng nền xanh dương điện. Bản đang chạy trên VPS trước đây lệch với repo; các đợt phát hành sau phải deploy từ mã nguồn trong repo và đối chiếu lại trên live.
 
 Mở bán đợt đầu: thanh toán COD thật (phí giao hàng 30.000đ, miễn phí từ 1.000.000đ); chuyển khoản ngân hàng đã chuẩn bị cấu hình, chờ số tài khoản để bật. Tồn kho đặt tạm 999/mã chờ nhập số thật trong WooCommerce. Năm trang chính sách vẫn là bản nháp, chưa liên kết từ chân trang, soạn và phát hành chính thức sau khi FIT duyệt nội dung.
 

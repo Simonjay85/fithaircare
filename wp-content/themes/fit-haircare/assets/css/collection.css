@@ -2,7 +2,7 @@
 .fit-plate{display:block;width:100%;height:100%;object-fit:cover}
 .fit-edition{padding-block:108px 90px;max-width:1380px;--rule:1px solid #142f4526}
 .fit-edition [hidden]{display:none!important}
-.fit-edition :is(h1,h2,h3){font-family:var(--fit-display);font-weight:400;letter-spacing:-.035em;line-height:1.14;text-wrap:balance;margin:0}
+.fit-edition :is(h1,h2,h3){font-family:var(--fit-display);font-weight:500;letter-spacing:-.035em;line-height:1.14;text-wrap:balance;margin:0}
 .fit-edition h1{font-size:clamp(36px,3.45vw,62px);margin:16px 0 20px}
 .fit-edition h2{font-size:clamp(32px,3.4vw,54px)}
 .fe-path,.fe-date{font-size:12px;color:#51687a}
@@ -120,7 +120,7 @@ body.blog .fit-post-grid>.fit-post-card:first-child h2{font-size:clamp(30px,2.8v
 .fj-list .fj{padding-top:clamp(108px,9.5vw,164px)}
 .fj-head,.fj-meta,.fj-action,.fj-head a{display:flex;align-items:center}
 .fj-head{gap:clamp(20px,3vw,60px);margin-bottom:clamp(28px,3vw,53px)}
-.fj-head :is(h1,h2){margin:0;font:400 clamp(48px,5.7vw,96px)/1.12 var(--fit-display);letter-spacing:-.055em}
+.fj-head :is(h1,h2){margin:0;font:500 clamp(48px,5.7vw,96px)/1.12 var(--fit-display);letter-spacing:-.055em}
 .fj-head em{font-weight:400;color:var(--bronze)}
 .fj-line{flex:1;border-top:1px solid #855a3857}
 .fj-head span,.fj-head a,.fj-meta{font:500 11px/1.5 var(--fit-body);letter-spacing:.14em;text-transform:uppercase}
@@ -136,7 +136,7 @@ body.blog .fit-post-grid>.fit-post-card:first-child h2{font-size:clamp(30px,2.8v
 .fj-feature:after{content:'';background:linear-gradient(20deg,#150b04ef 0%,#1c0d06ad 30%,transparent 65%);z-index:-1}
 .fj-meta{gap:13px;letter-spacing:.16em;font-size:10px}
 .fj-meta i{width:25px;border-top:1px solid;opacity:.65}
-.fj-story :is(h2,h3){margin:0;font:400 clamp(24px,2vw,36px)/1.24 var(--fit-display);letter-spacing:-.025em;text-wrap:balance}
+.fj-story :is(h2,h3){margin:0;font:500 clamp(24px,2vw,36px)/1.24 var(--fit-display);letter-spacing:-.025em;text-wrap:balance}
 .fj-feature :is(h2,h3){font-size:clamp(37px,3.45vw,64px);line-height:1.12;max-width:17ch;margin:18px 0 28px}
 .fj-action{gap:16px;font-size:14px}
 .fj-note{align-items:center;gap:6%;padding:26px 0;border-bottom:1px solid #865c382f}
