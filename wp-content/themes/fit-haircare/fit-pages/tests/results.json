@@ -1,0 +1,487 @@
+{
+ "status": "PASS",
+ "failures": [],
+ "warnings": [],
+ "results": {
+  "routes": {
+   "article": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 25,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 25,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 25,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 25,
+     "under44_controls": 0
+    }
+   },
+   "home": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 18,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 18,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 18,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 18,
+     "under44_controls": 0
+    }
+   },
+   "archive": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    }
+   },
+   "search": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 20,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 20,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 20,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 20,
+     "under44_controls": 0
+    }
+   },
+   "search-product": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 14,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 14,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 14,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 14,
+     "under44_controls": 0
+    }
+   },
+   "search-empty": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    }
+   },
+   "404": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 10,
+     "under44_controls": 0
+    }
+   },
+   "contact": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 17,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 17,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 17,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 17,
+     "under44_controls": 0
+    }
+   },
+   "ingredients": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    }
+   },
+   "ritual": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 23,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 23,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 23,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 23,
+     "under44_controls": 0
+    }
+   },
+   "page-ve-fit": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 21,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 21,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 21,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 21,
+     "under44_controls": 0
+    }
+   },
+   "page-so-sanh": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 13,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 13,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 13,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 13,
+     "under44_controls": 0
+    }
+   },
+   "page-chon": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 19,
+     "under44_controls": 0
+    }
+   },
+   "page-legal": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    }
+   },
+   "page-tracking": {
+    "360": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "390": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "768": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    },
+    "1440": {
+     "overflow_ok": true,
+     "offenders": [],
+     "targets": 12,
+     "under44_controls": 0
+    }
+   },
+   "forms": {
+    "search_posts": {
+     "method": "get",
+     "name": "s",
+     "value": "gừng",
+     "hiddenPost": false,
+     "cards": 3
+    },
+    "search_product": {
+     "hidden": "product",
+     "productCards": 1,
+     "grid": true
+    },
+    "404": {
+     "hidden": "product",
+     "code": "404",
+     "shop": "http://127.0.0.1:8931/cua-hang/"
+    },
+    "contact_links": [
+     "tel:+84769679184",
+     "tel:+84769679184",
+     "https://zalo.me/0769679184",
+     "https://www.facebook.com/fithaircarevietnam",
+     "https://www.instagram.com/fithaircare.vn",
+     "http://127.0.0.1:8931/tra-cuu-don-hang/"
+    ],
+    "ve_fit_blocks": {
+     "tabs": 3,
+     "faqs": 3,
+     "quizzes": 0
+    },
+    "content_once_page-ve-fit": {
+     "sentinel": 1,
+     "titles": 1,
+     "descriptions": 0,
+     "gioiThieu": false
+    },
+    "content_once_contact": {
+     "sentinel": 1,
+     "titles": 1,
+     "descriptions": 0,
+     "gioiThieu": false
+    },
+    "content_once_ingredients": {
+     "sentinel": 1,
+     "titles": 1,
+     "descriptions": 0,
+     "gioiThieu": false
+    }
+   }
+  },
+  "keyboard": {
+   "tabs_arrow_right": {
+    "selected": [
+     "false",
+     "true",
+     "false"
+    ],
+    "conditioner_visible": true
+   },
+   "quiz_result": {
+    "visible": true,
+    "variant": [
+     "serum"
+    ],
+    "note": "Tóc thưa chủ yếu ở hai bên trán · da đầu dầu."
+   },
+   "article": {
+    "links": 3,
+    "copyVisible": true,
+    "minutes": "\n\t\t\t\t\tSo sánh\t\t\t\t\t17.12.2026\n\t\t\t\t\t1 phút đọc\n\t\t\t\t",
+    "related": 2,
+    "commentForm": true,
+    "hasToc": true
+   }
+  },
+  "reduced_motion": {
+   "article_img_transition": "1e-05s",
+   "quiz_step2": true
+  },
+  "contrast": {
+   "green text on white": 15.0,
+   "white text on green hero": 15.0,
+   "hero lead on green": 12.22,
+   "green text on ice blue": 13.3,
+   "dark text on gold CTA": 7.3,
+   "muted text on white": 6.8,
+   "cyan accent/focus on green (non-text)": 6.62
+  }
+ }
+}

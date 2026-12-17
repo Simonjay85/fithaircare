@@ -1,0 +1,22 @@
+Interactive module: /Users/aaronnguyen/orca/workspaces/fithaircare/fit365-interactive/wp-content/themes/fit-haircare/inc/fit-interactions/
+PASS fit/hair-quiz registered once
+PASS fit/hair-quiz owned by interactive module
+PASS fit/ritual registered once
+PASS fit/ritual owned by interactive module
+PASS fit/faq registered once
+PASS fit/faq owned by interactive module
+PASS fit/faq-item registered once
+PASS fit/faq-item owned by interactive module
+PASS exactly 4 fit/* blocks, no pages duplicates
+PASS 12 fit-pages patterns registered
+PASS 9 fit-pages block templates registered
+PASS pages FAQ markup carries 3 editable faq-item children
+PASS real fit/faq renders pages question 1
+PASS real fit/faq renders pages question 2
+PASS real fit/faq renders pages question 3
+PASS real fit/faq uses interactive item markup
+PASS real fit/faq contact URL resolves to /lien-he/
+PASS real fit/hair-quiz void render works
+PASS real fit/ritual void render works
+
+RESULT PASS
