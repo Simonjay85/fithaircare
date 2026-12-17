@@ -1,0 +1,25 @@
+{
+	"apiVersion": 2,
+	"name": "fit/faq-item",
+	"title": "FIT: FAQ Item",
+	"category": "fit-interactions",
+	"parent": ["fit/faq"],
+	"icon": {
+		"src": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='4' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2'/><path d='M12 8v8M8 12h8' stroke='currentColor' stroke-width='2'/></svg>",
+		"background": "#002D23",
+		"foreground": "#00BFC5"
+	},
+	"description": "Một câu hỏi trong khối FAQ. Phần trả lời dùng các khối đoạn văn bên trong.",
+	"keywords": ["faq", "hỏi đáp"],
+	"textdomain": "fit-haircare",
+	"attributes": {
+		"question": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "fit-interactions-editor",
+	"editorStyle": "fit-interactions",
+	"viewScript": "fit-interactions-view",
+	"viewStyle": "fit-interactions"
+}
