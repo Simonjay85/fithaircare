@@ -13,7 +13,7 @@ $minutes=max(1,ceil(count(preg_split('/\s+/u',wp_strip_all_tags(get_the_content(
 <div><a class="fe-kicker" href="<?=esc_url($journal)?>">FIT JOURNAL <i></i> Kiến thức</a>
 <h1><?php the_title();?></h1>
 <div class="fe-date"><?php echo wp_kses_post(get_the_category_list(' · '));?> &nbsp; / &nbsp; <?=esc_html(get_the_date('d.m.Y'))?> &nbsp; / &nbsp; <?=$minutes?> phút đọc</div></div>
-<?php if(has_post_thumbnail()) the_post_thumbnail('full',['loading'=>'eager','sizes'=>'(max-width: 800px) 100vw, 100vw']);else echo fit_plate('trio'); ?>
+<?=fit_journal_photo(get_post(),true)?>
 </header>
 <div class="fe-story">
 <aside><nav aria-label="Mục lục"></nav><button type="button" class="fe-copy" hidden>Sao chép liên kết ↗</button></aside>

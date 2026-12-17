@@ -165,36 +165,14 @@ $fit_first_slide = $fit_hero_slides[0];
 		</section>
 	<?php endif; ?>
 
-	<section class="fit-section fit-journal" id="kien-thuc">
-		<div class="fit-container">
-			<div class="fit-shop-heading">
-				<div><p class="fit-eyebrow">FIT JOURNAL</p><h2>Góc chăm sóc tóc</h2></div>
-				<a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Xem kiến thức <?php echo fit_icon( 'arrow' ); ?></a>
-			</div>
-			<?php
-			$fit_posts = new WP_Query(
-				array(
-					'post_type'           => 'post',
-					'post_status'         => 'publish',
-					'posts_per_page'      => 3,
-					'ignore_sticky_posts' => true,
-				)
-			);
-			?>
-			<?php if ( $fit_posts->have_posts() ) : ?>
-				<div class="fit-post-grid">
-					<?php while ( $fit_posts->have_posts() ) : $fit_posts->the_post(); ?>
-						<?php get_template_part( 'template-parts/post-card' ); ?>
-					<?php endwhile; ?>
-				</div>
-				<?php wp_reset_postdata(); ?>
-			<?php else : ?>
-				<div class="fit-journal-empty"><p>Nội dung hướng dẫn sẽ được cập nhật tại chuyên mục kiến thức.</p><a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Mở chuyên mục kiến thức <?php echo fit_icon( 'arrow' ); ?></a></div>
-			<?php endif; ?>
-		</div>
-	</section>
+	<div id="kien-thuc">
+        <?php
+        $fit_stories = get_posts(['numberposts'=>3,'post_status'=>'publish']);
+        if ($fit_stories) get_template_part('template-parts/journal',null,['posts'=>$fit_stories]);
+        ?>
+    </div>
 
-	<section class="fit-section fit-faq fit-container" aria-labelledby="fit-faq-title">
+    <section class="fit-section fit-faq fit-container" aria-labelledby="fit-faq-title">
 		<h2 id="fit-faq-title">Câu hỏi <em>thường gặp</em></h2>
 		<details>
 			<summary>Chọn Gừng hay Trầm ở đâu? <?php echo fit_icon( 'down' ); ?></summary>
