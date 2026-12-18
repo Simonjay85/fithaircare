@@ -21,7 +21,7 @@
 	--fp-line: #d5e0dd;
 	--fp-line-strong: #9db8b2;
 	--fp-paper: #ffffff;
-	background: var(--fp-paper);
+	background: var(--fit-ivory, #faf8f3);
 	color: var(--fp-text);
 	overflow-x: clip;
 }
