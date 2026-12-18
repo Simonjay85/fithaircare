@@ -188,7 +188,11 @@ def main():
                 imgs_ok = False
             page.evaluate("window.scrollTo(0, 0)")
             imgs = page.evaluate("""() => Array.from(document.querySelectorAll('.fitx img')).filter(i => !i.closest('[hidden]')).map(i => i.complete && i.naturalWidth > 0)""")
-            check("visible block images load", imgs_ok and len(imgs) == 2 and all(imgs), f"{sum(imgs)}/{len(imgs)}")
+            # Visible on load: 3 quiz scalp photos (step 1) + the default (serum)
+            # ritual panel photo. Hidden ritual panels are excluded above and
+            # asserted per-panel below. (Was len==2, which never matched: the
+            # pre-redesign fixture had only the 1 visible ritual photo.)
+            check("visible block images load", imgs_ok and len(imgs) == 4 and all(imgs), f"{sum(imgs)}/{len(imgs)}")
 
             # Ritual defaults to Dưỡng (serum) on fresh load.
             ritual = page.evaluate("""() => {
