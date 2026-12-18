@@ -71,6 +71,17 @@ function fit_seo_fallback_head() {
 	if ( ! fit_seo_fallback_enabled() ) {
 		return;
 	}
+	if ( is_page( 've-fit' ) ) {
+		$page_id = (int) get_queried_object_id();
+		if ( ! $page_id ) {
+			return;
+		}
+		$description = trim( wp_strip_all_tags( (string) get_post_meta( $page_id, 'rank_math_description', true ) ) );
+		if ( '' !== $description ) {
+			echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
+		}
+		return;
+	}
 	$id = fit_seo_current_page_id();
 	if ( ! $id ) {
 		return;
