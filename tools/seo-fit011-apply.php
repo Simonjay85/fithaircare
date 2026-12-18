@@ -17,7 +17,7 @@ $products = array(
  'Dầu xả Active Conditioner 250 ml Gừng & Trầm | FIT Haircare Việt Nam',
  'Dầu xả Active Conditioner 250 ml dùng sau bước gội: chọn Gừng (Ginger) hoặc Trầm (Oudwood) cùng dòng với dầu gội. Xem giá 625.000 ₫ tại FIT Việt Nam.'
  ),
- 'keep-thick' => array(
+ 'phyto-boost' => array(
  'Serum Phyto Boost 250 ml – Bước 3 chăm sóc tóc | FIT Haircare Việt Nam',
  'Serum Phyto Boost 250 ml của FIT Haircare Việt Nam, dùng sau bước gội và xả theo hướng dẫn trên bao bì. Xem giá 1.500.000 ₫; có thể mua theo Bộ ba.'
  ),
@@ -31,9 +31,35 @@ $products = array(
  ),
 );
 $posts = array();
+$product_skus = array(
+ 'phyto-boost' => 'FIT-KT-250',
+);
 foreach ( $products as $slug => $copy ) {
- $post = get_page_by_path( $slug, OBJECT, 'product' );
+ $post = null;
+ if ( isset( $product_skus[ $slug ] ) ) {
+  $sku = $product_skus[ $slug ];
+  if ( ! function_exists( 'wc_get_product_id_by_sku' ) || ! function_exists( 'wc_get_product' ) ) {
+   WP_CLI::error( "Cannot resolve $slug by stable SKU $sku; no changes" );
+  }
+  $product_id = absint( wc_get_product_id_by_sku( $sku ) );
+  if ( $product_id ) {
+   $product = wc_get_product( $product_id );
+   if ( ! $product || ! $product->is_type( 'simple' ) || $product->get_sku() !== $sku ) {
+    WP_CLI::error( "SKU $sku is not the expected simple product; no changes" );
+   }
+   $post = get_post( $product_id );
+  } else {
+   $post = get_page_by_path( $slug, OBJECT, 'product' );
+   $product = $post ? wc_get_product( $post->ID ) : false;
+   if ( ! $product || ! $product->is_type( 'simple' ) || $product->get_sku() !== $sku ) {
+    WP_CLI::error( "Product $slug does not resolve to SKU $sku; no changes" );
+   }
+  }
+ } else {
+  $post = get_page_by_path( $slug, OBJECT, 'product' );
+ }
  if ( ! $post || 'publish' !== $post->post_status ) { WP_CLI::error( "Product $slug missing; no changes" ); }
+ if ( 'product' !== get_post_type( $post ) ) { WP_CLI::error( "Product $slug resolved outside the product post type; no changes" ); }
  $posts[] = array( $post->ID, $slug, $copy[0], $copy[1] );
 }
 $pages = array(

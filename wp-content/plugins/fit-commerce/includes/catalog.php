@@ -35,6 +35,8 @@ function fit_commerce_catalog(): array {
 			'name'        => 'Serum Phyto Boost',
 			'type'        => 'simple',
 			'description' => 'Serum Phyto Boost 250 ml. Dùng sau bước gội và xả theo hướng dẫn trên bao bì.',
+			'slug'        => 'phyto-boost',
+			'legacy_slugs' => array( 'keep-thick', 'fit-keep-thick' ),
 			'category'    => 'Serum',
 			'image'       => 'assets/products/range.webp',
 			'sku'         => 'FIT-KT-250',
