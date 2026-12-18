@@ -37,6 +37,7 @@ function trailingslashit( $s ) { return rtrim( (string) $s, '/' ) . '/'; }
 function untrailingslashit( $s ) { return rtrim( (string) $s, '/' ); }
 function get_template_directory() { return $GLOBALS['fp_theme_dir']; }
 function get_template_directory_uri() { return 'http://127.0.0.1:8931'; }
+function get_stylesheet() { return 'fit-haircare'; }
 function home_url( $path = '' ) { return 'http://127.0.0.1:8931' . ( $path ? '/' . ltrim( (string) $path, '/' ) : '/' ); }
 function admin_url( $p = '' ) { return home_url( '/wp-admin/' . $p ); }
 function add_action( $hook, $cb, $prio = 10, $args = 1 ) { $GLOBALS['fp_hooks'][ $hook ][] = $cb; return true; }
@@ -139,9 +140,9 @@ function get_the_category( $id = null ) {
 	$map = array(
 		'gung-hay-tram-cho-lan-goi-dau-ngay' => 'So sánh',
 		'co-gi-trong-bo-ba-fit-haircare' => 'Hướng dẫn',
-		'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => 'Chăm sóc tóc',
+		'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => 'Hướng dẫn',
 	);
-	$name = $map[ $slug ] ?? 'Chăm sóc tóc';
+	$name = $map[ $slug ] ?? 'Hướng dẫn';
 	return array( (object) array( 'name' => $name, 'slug' => sanitize_title( $name ) ) );
 }
 function get_category_link( $cat ) { return home_url( '/kien-thuc/' ); }
@@ -162,7 +163,7 @@ function comment_form( $args = array() ) {
 function comments_template() { include get_template_directory() . '/comments.php'; }
 function get_permalink( $post = null ) {
 	$p = fp_post_obj( $post );
-	if ( 42 === (int) $post ) return home_url( '/kien-thuc/' );
+	if ( is_numeric( $post ) && 42 === (int) $post ) return home_url( '/kien-thuc/' );
 	if ( ! $p ) return home_url( '/' );
 	if ( 'page' === $p->post_type ) return home_url( '/' . $p->post_name . '/' );
 	if ( 'product' === $p->post_type ) return home_url( '/san-pham/' . $p->post_name . '/' );
@@ -318,7 +319,7 @@ function get_template_part( $slug, $name = null, $args = array() ) {
 function get_header() {
 	$cls = 'fit-haircare-site' . ( fit_pages_enabled() && fit_pages_is_context() ? ' fit-pages' : '' );
 	echo '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title>';
-	echo '<link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/fit-pages/assets/css/fit-pages.css">';
+	echo '<link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/fit-shop/assets/css/shop.css"><link rel="stylesheet" href="/fit-pages/assets/css/fit-pages.css">';
 	echo '</head><body class="' . esc_attr( $cls ) . '">';
 	echo '<a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>';
 	echo '<header class="fit-site-header"><div class="fit-container" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap">';
@@ -344,9 +345,9 @@ function fp_fixture_posts() {
 		. '<ol><li>Bước một mẫu trong danh sách đánh số.</li><li>Bước hai mẫu.</li></ol>'
 		. '<h2>Lưu ý khi thay đổi thói quen</h2><p>Nội dung mục ba kết thúc bài viết mẫu của fixture.</p>';
 	$posts = array(
-		fp_make_post( 101, 'post', 'gung-hay-tram-cho-lan-goi-dau-ngay', 'Gừng hay Trầm cho lần gội đầu ngày?', 'So sánh hai hương trong một quy trình gội xả dưỡng.', $article ),
-		fp_make_post( 102, 'post', 'co-gi-trong-bo-ba-fit-haircare', 'Có gì trong bộ ba FIT Haircare?', 'Ba chai, ba bước dùng khác nhau trong một quy trình.', '<p>Nội dung bài thứ hai.</p><h2>Mục một</h2><p>Văn bản mẫu.</p><h2>Mục hai</h2><p>Văn bản mẫu.</p>' ),
-		fp_make_post( 103, 'post', 'cach-so-sanh-gia-mua-le-va-gia-bo-fit', 'Cách so sánh giá mua lẻ và giá bộ FIT', 'Đối chiếu dung tích và số chai trước khi chọn mua lẻ hay bộ.', '<p>Nội dung bài thứ ba.</p><h2>Mục một</h2><p>Văn bản mẫu.</p><h2>Mục hai</h2><p>Văn bản mẫu.</p>' ),
+		fp_make_post( 103, 'post', 'cach-so-sanh-gia-mua-le-va-gia-bo-fit', 'Giá mua lẻ và giá bộ FIT Haircare: nên chọn Duo hay Trio?', 'So sánh giá mua lẻ và giá bộ FIT Haircare: Duo, Trio và Duo cộng serum. Xem khoản chênh trước phí giao để chọn đúng món bạn cần.', '<p>Nội dung bài thứ ba.</p><h2>Mục một</h2><p>Văn bản mẫu.</p><h2>Mục hai</h2><p>Văn bản mẫu.</p>' ),
+		fp_make_post( 102, 'post', 'co-gi-trong-bo-ba-fit-haircare', 'Có gì trong bộ ba FIT Haircare?', 'Bộ ba gồm Active Shampoo, Active Conditioner và Serum Phyto Boost. Cả ba đều có dung tích 250 ml nhưng đảm nhiệm những bước khác nhau.', '<p>Nội dung bài thứ hai.</p><h2>Mục một</h2><p>Văn bản mẫu.</p><h2>Mục hai</h2><p>Văn bản mẫu.</p>' ),
+		fp_make_post( 101, 'post', 'gung-hay-tram-cho-lan-goi-dau-ngay', 'Gừng hay Trầm cho lần gội đầu ngày?', 'Khi hai chai dầu gội có cùng dung tích, bạn có thể bắt đầu bằng một lựa chọn rất cá nhân. Bạn muốn buổi sáng có chút hương gừng tươi ấm hay thích mùi gỗ trầm lắng hơn?', $article ),
 		fp_make_post( 7, 'page', 'trang-chu', 'FIT Haircare Việt Nam', '', '' ),
 		fp_make_post( 42, 'page', 'kien-thuc', 'Kiến thức chăm sóc tóc', '', '' ),
 		fp_make_post( 201, 'page', 've-fit', 'Về FIT Haircare', '', '<p>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc. Tại Việt Nam, bộ sản phẩm chăm sóc tóc gồm dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost.</p><h2>Hai dòng hương</h2><p>Khám phá hai dòng hương Gừng và Trầm. Bạn có thể chọn từng chai hoặc kết hợp các bước theo thói quen chăm sóc tóc của mình.</p><h2>Cách dùng theo bộ</h2><p><a href="/so-sanh/">So sánh hai dòng sản phẩm</a></p><p>Đoạn cuối trang giới thiệu mẫu.</p><!-- fixture-content-ve-fit -->' ),

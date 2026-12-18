@@ -100,7 +100,7 @@ foreach ( $fitx_faq_data as $fitx_qa ) {
 <link rel="stylesheet" href="../assets/css/fit-interactions.css">
 </head>
 <body>
-<p style="padding:12px 20px;margin:0;background:#002D23;color:#E2F4FF;font:600 13px system-ui">FIT Interactions fixture — stubs only, no WordPress/WooCommerce.</p>
+<p style="padding:12px 20px;margin:0;background:#22150B;color:#EAF1F8;font:600 13px system-ui">FIT Interactions fixture — stubs only, no WordPress/WooCommerce.</p>
 <?php echo fitx_fixture_render( 'hair-quiz', array() ); ?>
 <?php echo fitx_fixture_render( 'ritual', array() ); ?>
 <?php echo fitx_fixture_render( 'faq', array(), $fitx_faq_items ); ?>

@@ -11,19 +11,20 @@
 			"customDuotone": false,
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "fit-deep-green", "color": "#002D23", "name": "Xanh lá đậm FIT" },
-				{ "slug": "fit-cyan", "color": "#00BFC5", "name": "Cyan FIT" },
-				{ "slug": "fit-ice", "color": "#E2F4FF", "name": "Băng sáng FIT" },
-				{ "slug": "fit-gold", "color": "#C9A45C", "name": "Vàng ấm FIT" },
-				{ "slug": "fit-ink", "color": "#122522", "name": "Mực FIT" },
-				{ "slug": "fit-paper", "color": "#FAFAF6", "name": "Giấy FIT" },
+				{ "slug": "fit-deep-green", "color": "#22150B", "name": "Nâu trầm đậm FIT" },
+				{ "slug": "fit-cyan", "color": "#D98E2B", "name": "Vàng gừng FIT" },
+				{ "slug": "fit-ice", "color": "#EAF1F8", "name": "Xanh băng FIT" },
+				{ "slug": "fit-blue", "color": "#173A63", "name": "Xanh dương sapphire FIT" },
+				{ "slug": "fit-gold", "color": "#D98E2B", "name": "Vàng gừng FIT" },
+				{ "slug": "fit-ink", "color": "#221609", "name": "Mực FIT" },
+				{ "slug": "fit-paper", "color": "#FAF5EC", "name": "Kem ngà FIT" },
 				{ "slug": "base", "color": "#FFFFFF", "name": "Trắng" },
-				{ "slug": "contrast", "color": "#002D23", "name": "Tương phản" }
+				{ "slug": "contrast", "color": "#22150B", "name": "Tương phản" }
 			],
 			"gradients": [
 				{
 					"slug": "fit-deep-gradient",
-					"gradient": "linear-gradient(180deg, #002D23 0%, #02150F 100%)",
+					"gradient": "linear-gradient(180deg, #22150B 0%, #120A04 100%)",
 					"name": "Xanh đậm FIT"
 				}
 			]

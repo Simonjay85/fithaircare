@@ -240,6 +240,17 @@ class Fit_Test_Product {
 	public function get_variation_attributes() {
 		return array( 'pa_dong' => array( 'ginger', 'oudwood' ) );
 	}
+	public function get_attribute( $name ) {
+		if ( 'pa_dong' === $name ) {
+			if ( false !== strpos( $this->sku, 'GIN' ) ) { return 'ginger'; }
+			if ( false !== strpos( $this->sku, 'OUD' ) ) { return 'oudwood'; }
+		}
+		return '';
+	}
+	public function get_attributes() {
+		$value = $this->get_attribute( 'pa_dong' );
+		return $value ? array( 'attribute_pa_dong' => $value ) : array();
+	}
 	public function get_variation_regular_price( $which = 'min', $tax = true ) { return $this->is_on_sale() ? $this->regular : $this->price; }
 	public function get_variation_sale_price( $which = 'min', $tax = true ) { return $this->is_on_sale() ? $this->sale : $this->price; }
 	public function add_to_cart_url() { return '?add-to-cart=' . $this->id; }
@@ -372,6 +383,18 @@ assert_same( 'Tiết kiệm 260.000₫', fit_shop_product_saving_text( wc_get_pr
 assert_same( '', fit_shop_product_saving_text( wc_get_product( 101 ) ), 'Phyto Boost shows no fabricated saving' );
 assert_same( 'Gừng · Trầm', fit_shop_product_scents( wc_get_product( 102 ) ), 'scent labels read from variation attributes' );
 
+/* --- Homepage shelf: Serum, shampoo ginger, shampoo oudwood --- */
+assert_same( array( 101, 201, 202 ), array_map( static function ( $p ) { return $p->get_id(); }, fit_shop_resolve_block_products( array( 'limit' => 3 ) ) ), 'homepage featured limit=3 resolves serum + shampoo ginger/oudwood variations' );
+assert_same( array( 101, 201, 202, 103, 104, 105 ), array_map( static function ( $p ) { return $p->get_id(); }, fit_shop_resolve_block_products( array( 'limit' => 6 ) ) ), 'featured limit=6 appends remaining contract parents after the shelf' );
+assert_same( array( 101, 102, 103, 104, 105 ), array_map( static function ( $p ) { return $p->get_id(); }, fit_shop_resolve_block_products( array( 'source' => 'catalog', 'limit' => 6 ) ) ), 'catalog source still resolves the five parent products' );
+assert_same( 'ginger', fit_shop_product_scent_slug( wc_get_product( 201 ) ), 'variation scent slug read from its pa_dong attribute' );
+assert_same( 202, fit_shop_catalog_scent_variation( 'shampoo', 'oudwood' )->get_id(), 'scent variation resolves by contract SKU' );
+assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 101 ) ), 'card-art-serum.webp' ), 'serum card art maps to card-art-serum' );
+assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 201 ) ), 'card-art-ginger.webp' ), 'shampoo ginger card art maps to card-art-ginger' );
+assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 202 ) ), 'card-art-oudwood.webp' ), 'shampoo oudwood card art maps to card-art-oudwood' );
+assert_same( '', fit_shop_card_art_url( wc_get_product( 203 ) ), 'conditioner variation has no mapped art and falls back to WooCommerce media' );
+assert_same( 'Dầu gội Active Shampoo Ginger', fit_shop_product_display_name( wc_get_product( 201 ) ), 'variation card title combines parent name with Woo scent term' );
+
 /* --- Render: block HTML --- */
 $html = fit_shop_render_products_block( array( 'heading' => 'Sản phẩm FIT', 'source' => 'featured', 'limit' => 6, 'columns' => 3 ) );
 assert_true( false !== strpos( $html, 'Serum Phyto Boost' ), 'block render includes Phyto Boost' );
@@ -381,6 +404,24 @@ assert_true( false !== strpos( $html, 'data-columns="3"' ), 'block render expose
 $pos_kt = strpos( $html, 'Serum Phyto Boost' );
 $pos_sh = strpos( $html, 'Dầu gội Active Shampoo' );
 assert_true( $pos_kt < $pos_sh, 'Phyto Boost card precedes shampoo card in markup' );
+
+/* --- Render: homepage shelf (limit=3) card contract --- */
+$home_html = fit_shop_render_products_block( array( 'heading' => 'Sản phẩm FIT', 'source' => 'featured', 'limit' => 3, 'columns' => 3 ) );
+assert_same( 3, substr_count( $home_html, 'data-fit-shop-product-card' ), 'homepage shelf renders exactly three cards' );
+assert_true( false !== strpos( $home_html, 'card-art-serum.webp' ), 'homepage serum card uses glassy card art' );
+assert_true( false !== strpos( $home_html, 'card-art-ginger.webp' ), 'homepage ginger card uses glassy card art' );
+assert_true( false !== strpos( $home_html, 'card-art-oudwood.webp' ), 'homepage oudwood card uses glassy card art' );
+assert_true( false === strpos( $home_html, 'Dầu xả Active Conditioner' ), 'homepage shelf excludes the conditioner' );
+assert_true( false === strpos( $home_html, 'fs-product-card--featured' ), 'homepage cards carry no featured cyan border class' );
+assert_true( false === strpos( $home_html, 'fs-badge--featured' ), 'homepage cards carry no gold featured badge' );
+assert_true( false === strpos( $home_html, 'Bước serum' ), 'homepage cards carry no step badge copy' );
+assert_true( false !== strpos( $home_html, 'attribute_pa_dong=ginger' ), 'ginger card deep-links with scent preselected' );
+assert_true( false !== strpos( $home_html, 'attribute_pa_dong=oudwood' ), 'oudwood card deep-links with scent preselected' );
+assert_true( false !== strpos( $home_html, 'Dầu gội Active Shampoo Ginger' ), 'ginger card title comes from WooCommerce parent + scent term' );
+assert_true( false !== strpos( $home_html, 'Chọn hương này' ), 'in-stock scent card uses the preselect button label' );
+assert_true( false !== strpos( $home_html, 'data-product_id="101"' ), 'serum card keeps direct add-to-cart product id' );
+assert_true( false !== strpos( $home_html, 'ajax_add_to_cart' ), 'serum card keeps ajax add-to-cart hook' );
+assert_true( false !== strpos( $home_html, 'Tạm hết hàng' ), 'out-of-stock oudwood stub renders the truthful stock state' );
 
 /* --- Cart AJAX: add/update/remove + stock validation, no orders --- */
 function fit_test_cart_ajax( $key, $qty, $nonce_ok = true ) {

@@ -64,6 +64,10 @@ for fg, bg, minimum, label in [
     ("#241A05", "#C9A45C", 4.5, "dark text on gold CTA"),
     ("#47605A", "#FFFFFF", 4.5, "muted text on white"),
     ("#00BFC5", "#002D23", 3.0, "cyan accent/focus on green (non-text)"),
+    ("#8A5A2B", "#FFFDF9", 4.5, "journal accent on warm paper"),
+    ("#FFFFFF", "#4B3424", 4.5, "white text on warm primary"),
+    ("#DFCFBC", "#4B3424", 4.5, "path muted text on warm dark"),
+    ("#D98E2B", "#201409", 3.0, "amber focus on warm dark (non-text)"),
 ]:
     value = round(contrast(fg, bg), 2)
     results["contrast"][label] = value
@@ -255,7 +259,7 @@ with sync_playwright() as pw:
     form = p.evaluate("""() => {
       const f = document.querySelector('.fit-search-inline');
       const h = f.querySelector('input[name=post_type]');
-      return { hidden: h ? h.value : null, productCards: document.querySelectorAll('[data-fit-product-card]').length,
+      return { hidden: h ? h.value : null, productCards: document.querySelectorAll('[data-fit-product-card],[data-fit-shop-product-card]').length,
         grid: !!document.querySelector('[data-fit-product-grid]') };
     }""")
     results["routes"]["forms"]["search_product"] = form
@@ -311,10 +315,15 @@ with sync_playwright() as pw:
     check(len(imgs) == 2 and all("aroma-" in s for s in imgs), "so-sanh scent figures rendered", str(imgs))
 
     p = body_text("home")
-    home_state = p.evaluate("""() => ({ feature: !!document.querySelector('.fj-story--feature'),
-      follicle: Array.from(document.querySelectorAll('.fp-hero__media img')).some(i => i.src.includes('follicle')),
-      cards: document.querySelectorAll('.fj-story').length })""")
-    check(home_state["feature"] and home_state["follicle"] and home_state["cards"] >= 3, "kien-thuc hero + featured story", str(home_state))
+    home_state = p.evaluate("""() => ({ feature: !!document.querySelector('.fj-hub-card--lead'),
+      search: !!document.querySelector('.fj-hub-search input[name=s]') && document.querySelector('.fj-hub-search input[name=post_type]')?.value === 'post',
+      cards: document.querySelectorAll('.fj-hub-card').length,
+      topics: document.querySelectorAll('.fj-hub-topics a').length,
+      steps: document.querySelectorAll('.fj-hub-step').length,
+      highPriority: document.querySelectorAll('.fj-hub-card img[fetchpriority="high"]').length })""")
+    check(home_state["feature"] and home_state["search"] and home_state["cards"] >= 3
+      and home_state["topics"] >= 2 and home_state["steps"] == 3 and home_state["highPriority"] == 1,
+      "kien-thuc editorial hub contract", str(home_state))
 
     # Live Gutenberg content renders exactly once; slug is /ve-fit/ (there is
     # no /gioi-thieu/ route); templates emit no <title>/meta of their own, so

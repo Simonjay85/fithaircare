@@ -67,9 +67,12 @@ for rel, slug in [("patterns/fit-home-hero.php", "fit-haircare/home-hero"),
     check(f"pattern slug header: {rel}", f"Slug: {slug}" in text)
     check(f"pattern content returned: {rel}", "return sprintf" in text and "<!-- wp:" in text)
 
-# Hero imagery is a real theme asset
-check("hero campaign asset copied", (THEME / "assets/images/hero-campaign.webp").stat().st_size > 50000)
-check("hero packshot referenced", "hero-serum-black.webp" in (THEME / "patterns/fit-home-hero.php").read_text(encoding="utf-8"))
+# Hero imagery is a real theme asset (bottle baked into the campaign background)
+check("hero campaign asset copied", (THEME / "assets/images/hero-campaign-product.webp").stat().st_size > 50000)
+hero_pattern = (THEME / "patterns/fit-home-hero.php").read_text(encoding="utf-8")
+check("hero uses baked-bottle campaign background", "hero-campaign-product.webp" in hero_pattern)
+check("hero has no separate packshot figure", "fit-home-hero__pack" not in hero_pattern and "hero-serum-black.webp" not in hero_pattern)
+check("follicle science asset used", "follicle-science.webp" in (THEME / "patterns/fit-home-follicle.php").read_text(encoding="utf-8"))
 
 # No hardcoded prices in lead-owned homepage files
 price_re = re.compile(r"\d{1,3}(?:[.,]\d{3})+\s*(?:đ|₫|VND)", re.IGNORECASE)
