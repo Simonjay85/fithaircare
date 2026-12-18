@@ -8,19 +8,19 @@
 <link rel="stylesheet" href="../../assets/css/home.css">
 <style>
 /* Fixture-only emulation of WP block classes the harness renders by hand. */
-.fixture-note { font-size: .8rem; color: #5b6878; border: 1px dashed #9db4aa; padding: 6px 10px; display: inline-block; }
+.fixture-note { font-size: .8rem; color: #6B5D4C; border: 1px dashed #9db4aa; padding: 6px 10px; display: inline-block; }
 .fit-home-nav__list { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .fit-home-nav__list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
 .fit-home-nav__toggle { display: none; }
 /* Hero fixture mirrors patterns/fit-home-hero.php + home.css (WP cover classes
    are emulated: gold preset color and the stacked-columns breakpoint are
    spelled out here because the harness loads no WP core stylesheet). */
-.fit-home-hero-fixture { position: relative; display: flex; align-items: center; background: #002d23 url("../../assets/images/hero-campaign-product.webp") 62% center/cover no-repeat; color: #fff; min-height: clamp(520px, 82vh, 720px); }
-.fit-home-hero-fixture::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,45,35,.88) 0%, rgba(0,45,35,.70) 24%, rgba(0,45,35,.30) 36%, rgba(0,45,35,.08) 46%, rgba(0,45,35,0) 60%, rgba(0,45,35,0) 100%); }
+.fit-home-hero-fixture { position: relative; display: flex; align-items: center; background: #22150B url("../../assets/images/hero-campaign-product.webp") 62% center/cover no-repeat; color: #fff; min-height: clamp(520px, 82vh, 720px); }
+.fit-home-hero-fixture::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,21,11,.88) 0%, rgba(34,21,11,.70) 24%, rgba(34,21,11,.30) 36%, rgba(34,21,11,.08) 46%, rgba(34,21,11,0) 60%, rgba(34,21,11,0) 100%); }
 .fit-home-hero-fixture__inner { position: relative; width: min(100% - 40px, 1240px); margin-inline: auto; padding-block: clamp(56px, 9vh, 110px); }
 .fit-home-hero-fixture__copy { max-width: 520px; }
-.fit-home-hero-fixture .wp-block-button__link { background: #c9a45c; color: #241a05; text-decoration: none; }
-.fit-home-hero-fixture .wp-block-button__link:hover { background: #b08c46; }
+.fit-home-hero-fixture .wp-block-button__link { background: #D98E2B; color: #241a05; text-decoration: none; }
+.fit-home-hero-fixture .wp-block-button__link:hover { background: #B87618; }
 .fixture-follicle__columns { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
 @media (max-width: 1000px) {
   .fit-home-hero-fixture { min-height: clamp(480px, 72vh, 640px); }
@@ -32,21 +32,21 @@
 .stub-block__title { font-size: clamp(1.6rem, 1.35rem + 1.7vw, 2.4rem); margin: 0 0 12px; }
 .stub-quiz__options { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
 .stub-quiz__options label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
-.stub-ritual__tabs { display: flex; gap: 0; border-bottom: 2px solid #cfe0dc; }
-.stub-ritual__tabs button { background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 600; padding: 12px 22px; min-height: 44px; cursor: pointer; color: #43584f; }
-.stub-ritual__tabs button[aria-selected="true"] { color: #002d23; border-bottom-color: #002d23; }
+.stub-ritual__tabs { display: flex; gap: 0; border-bottom: 2px solid #E3D5BE; }
+.stub-ritual__tabs button { background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 600; padding: 12px 22px; min-height: 44px; cursor: pointer; color: #6B5B45; }
+.stub-ritual__tabs button[aria-selected="true"] { color: #22150B; border-bottom-color: #22150B; }
 .stub-products__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .stub-products__grid article { border: 1px solid #dde1e6; padding: 16px; }
 .stub-faq details { border-top: 1px solid #dde1e6; padding-block: 14px; }
 .stub-faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 900px) {
   .fit-home-nav__toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
-  .fit-home-nav__list { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #002d23; flex-direction: column; padding: 16px 20px 24px; gap: 4px; z-index: 70; }
+  .fit-home-nav__list { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #22150B; flex-direction: column; padding: 16px 20px 24px; gap: 4px; z-index: 70; }
   .fit-home-nav__list.is-open { display: flex; }
 }
 @media (max-width: 700px) {
   /* Mobile hero mirrors home.css: solid top, campaign strip (man + baked bottle) below */
-  .fit-home-hero-fixture { min-height: 0; background: linear-gradient(180deg, #002d23 0%, #002d23 42%, rgba(0,45,35,.55) 54%, rgba(0,45,35,0) 70%), url("../../assets/images/hero-campaign-product.webp") 62% 100%/auto 58% no-repeat #002d23; }
+  .fit-home-hero-fixture { min-height: 0; background: linear-gradient(180deg, #22150B 0%, #22150B 42%, rgba(34,21,11,.55) 54%, rgba(34,21,11,0) 70%), url("../../assets/images/hero-campaign-product.webp") 62% 100%/auto 58% no-repeat #22150B; }
   .fit-home-hero-fixture::before { display: none; }
   .fit-home-hero-fixture__inner { padding-block: 44px 210px; }
   .fit-home-hero-fixture__copy { max-width: 100%; }
@@ -123,7 +123,7 @@
   </section>
 
   <!-- patterns/fit-home-follicle.php (fixture render) -->
-  <section class="fit-home-follicle" style="background:#e2f4ff" aria-labelledby="fixture-follicle-title">
+  <section class="fit-home-follicle" style="background:#EAF1F8" aria-labelledby="fixture-follicle-title">
     <div class="fit-home-follicle__columns fixture-follicle__columns">
       <div class="fit-home-follicle__media-col">
         <figure class="fit-home-follicle__media"><img src="../../assets/images/follicle-science.webp" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async"></figure>

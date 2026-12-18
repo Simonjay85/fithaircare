@@ -1,18 +1,18 @@
 /**
  * FIT Interactions — hair quiz, ritual tabs, FAQ accordion.
- * Tokens: deep green #002D23, cyan #00BFC5, ice blue #E2F4FF, warm gold CTA.
+ * Tokens: deep green #22150B, cyan #D98E2B, ice blue #EAF1F8, warm gold CTA.
  * Clean square edges throughout. Scoped to .fitx so it never leaks.
  */
 .fitx {
-	--fitx-green: #002D23;
-	--fitx-green-2: #00402f;
-	--fitx-cyan: #00bfc5;
-	--fitx-ice: #e2f4ff;
-	--fitx-gold: #c9a45c;
-	--fitx-gold-hover: #b08c46;
-	--fitx-ink: #12201b;
-	--fitx-muted: #3d4f47;
-	--fitx-line: #c8d3cd;
+	--fitx-green: #22150B;
+	--fitx-green-2: #3D2817;
+	--fitx-cyan: #D98E2B;
+	--fitx-ice: #EAF1F8;
+	--fitx-gold: #D98E2B;
+	--fitx-gold-hover: #B87618;
+	--fitx-ink: #1E1308;
+	--fitx-muted: #4A3A26;
+	--fitx-line: #D8C9AE;
 	--fitx-title-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem);
 	--fitx-gutter: clamp(20px, 4vw, 48px);
 	--fitx-max: 1320px;
@@ -28,7 +28,7 @@
 .fitx :focus-visible {
 	outline: 3px solid var(--fitx-green);
 	outline-offset: 2px;
-	box-shadow: 0 0 0 6px rgba(0, 191, 197, 0.45);
+	box-shadow: 0 0 0 6px rgba(217, 142, 43, 0.45);
 }
 .fitx__container {
 	width: min(100% - 2 * var(--fitx-gutter), var(--fitx-max));
@@ -72,7 +72,7 @@
 .fitx-btn svg { width: 20px; height: 20px; flex: none; }
 .fitx-btn--green { background: var(--fitx-green); border-color: var(--fitx-green); color: #fff; }
 .fitx-btn--green:hover { background: var(--fitx-green-2); border-color: var(--fitx-green-2); color: #fff; }
-.fitx-btn--green[disabled] { background: #9db3a9; border-color: #9db3a9; color: #fff; cursor: not-allowed; }
+.fitx-btn--green[disabled] { background: #B09A7A; border-color: #B09A7A; color: #fff; cursor: not-allowed; }
 .fitx-btn--gold { background: var(--fitx-gold); border-color: var(--fitx-gold); color: var(--fitx-green); font-weight: 700; }
 .fitx-btn--gold:hover { background: var(--fitx-gold-hover); border-color: var(--fitx-gold-hover); color: var(--fitx-green); }
 .fitx-btn--ghost-dark { background: #fff; border-color: var(--fitx-green); color: var(--fitx-green); }
@@ -101,7 +101,7 @@
 .fitx-quiz__progress span {
 	height: 4px;
 	flex: 1 1 0;
-	background: #dbe4e6;
+	background: #E5DCC8;
 }
 .fitx-quiz__progress span.is-on { background: var(--fitx-cyan); }
 .fitx-quiz__step-label { font-size: 0.92rem; font-weight: 600; color: var(--fitx-green); margin: 0 0 14px; }
@@ -138,13 +138,13 @@
 }
 /* Keyboard-only focus ring: mouse clicks show just the checked ring, while
    Tab/arrows get a clear outline (the real input itself is opacity:0). */
-.fitx-opt:has(input:focus-visible) { outline: 3px solid var(--fitx-green); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(0, 191, 197, 0.45); }
+.fitx-opt:has(input:focus-visible) { outline: 3px solid var(--fitx-green); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(217, 142, 43, 0.45); }
 .fitx-opt__label { font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--fitx-ink); }
 .fitx-opt__dot {
 	width: 20px;
 	height: 20px;
 	border-radius: 50%;
-	border: 2px solid #8fa89d;
+	border: 2px solid #B09A7A;
 	background: #fff;
 	pointer-events: none;
 	flex: none;
@@ -180,9 +180,9 @@
 	object-fit: cover;
 	transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 45, 35, 0.18); }
+.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34, 21, 11, 0.18); }
 .fitx-opt--illustrated:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan); }
-.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(0, 45, 35, 0.18); }
+.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(34, 21, 11, 0.18); }
 .fitx-opt__choice { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .fitx-opt--illustrated .fitx-opt__label { font-size: 1rem; }
 /* Steps 2/3: clean text rows with hairline separators. */
@@ -196,7 +196,7 @@
 	text-align: left;
 }
 .fitx-quiz__options--rows .fitx-opt:last-child { border-bottom: 1px solid var(--fitx-line); }
-.fitx-quiz__options--rows .fitx-opt:hover { background: #f2f8f9; }
+.fitx-quiz__options--rows .fitx-opt:hover { background: #FBF4E6; }
 .fitx-quiz__controls { display: flex; gap: 12px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
 .fitx-quiz__controls .fitx-btn--green { min-width: 176px; min-height: 48px; padding: 12px 24px; }
 .fitx-quiz__alert { color: #8f1d14; font-weight: 600; margin: 0; flex-basis: 100%; }
@@ -305,8 +305,8 @@
 .fitx-faq__intro h2 { font-size: clamp(1.65rem, 1.25rem + 1vw, 2.15rem); font-weight: 700; line-height: 1.14; color: var(--fitx-green); margin: 0 0 14px; text-wrap: balance; }
 .fitx-faq__intro p { margin: 0 0 14px; color: var(--fitx-muted); max-width: 34ch; font-size: 0.96rem; }
 .fitx-faq__contact { font-weight: 700; color: var(--fitx-green); text-underline-offset: 3px; }
-.fitx-faq__item { border-top: 1px solid #d9e3df; }
-.fitx-faq__item:last-child { border-bottom: 1px solid #d9e3df; }
+.fitx-faq__item { border-top: 1px solid #E5D9C4; }
+.fitx-faq__item:last-child { border-bottom: 1px solid #E5D9C4; }
 .fitx-faq__head { margin: 0; }
 .fitx-faq__button {
 	font: inherit;
@@ -390,7 +390,7 @@
 }
 
 /* ---------- Block editor canvas tweaks ---------- */
-.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(0, 45, 35, 0.35); outline-offset: -1px; }
+.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(34, 21, 11, 0.35); outline-offset: -1px; }
 .fitx-editor-note {
 	font-size: 13px;
 	padding: 10px 14px;
