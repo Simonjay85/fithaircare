@@ -1,0 +1,77 @@
+/*
+ * FIT Haircare — Homepage + Shop mockup sections (additive).
+ * Source of truth: /DESIGN.md tokens (--fit-* in theme.css, hex fallbacks).
+ * Scoped to .fhs-* pattern shells plus narrow .fh-home / .fhs-shop
+ * overrides so existing templates, WooCommerce and module CSS stay intact.
+ * Enqueued by fit_haircare_home_shop_assets() in functions.php.
+ */
+
+.fhs-section{padding-block:clamp(48px,8vw,96px);padding-inline:clamp(16px,4vw,32px);background:var(--fit-ivory,#F5F5F2);color:var(--fit-text,#101416)}
+.fhs-section--white{background:var(--fit-white,#FFFFFF)}
+.fhs-section--dark{background:var(--fit-primary,#082B25);color:var(--fit-ivory,#F5F5F2)}
+.fhs-section>*{width:min(100%,var(--fit-container,1320px));margin-inline:auto}
+.fhs-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fit-botanical,#276A5B);margin:0 0 12px}
+.fhs-section--dark .fhs-eyebrow{color:var(--fit-gold,#D7C49E)}
+.fhs-title{font-family:var(--fit-display,"Manrope","Be Vietnam Pro",sans-serif);font-size:clamp(2rem,1.5rem + 1.7vw,2.75rem);line-height:1.15;margin:0 0 16px}
+.fhs-section--dark .fhs-title{color:var(--fit-white,#FFFFFF)}
+.fhs-lead{font-size:1.125rem;line-height:1.7;color:var(--fit-text-muted,#626B70);max-width:760px;margin:0 0 32px}
+.fhs-section--dark .fhs-lead{color:var(--fit-silver,#BFC6CB)}
+.fhs-note{font-size:.875rem;line-height:1.6;color:var(--fit-text-muted,#626B70);margin-top:24px}
+.fhs-section .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 26px;border-radius:var(--fit-radius-button,4px);border:1px solid var(--fit-cta,#D7C49E);background:var(--fit-cta,#D7C49E);color:var(--fit-cta-text,#101416);font-weight:600;text-decoration:none}
+.fhs-section .wp-block-button__link:hover{background:var(--fit-cta-hover,#C5A06A)}
+.fhs-section a:focus-visible{outline:2px solid var(--fit-gold,#D7C49E);outline-offset:2px}
+
+/* Concern selector: 3 image cards (mockup) */
+.fhs-concern__cards{gap:20px}
+.fhs-concern__card{position:relative;border-radius:var(--fit-radius-card,8px);overflow:hidden;background:var(--fit-primary,#082B25);min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.fhs-concern__card .wp-block-image{margin:0;position:absolute;inset:0}
+.fhs-concern__card .wp-block-image img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.fhs-concern__body{position:relative;padding:24px;background:linear-gradient(transparent,rgba(8,43,37,.92) 45%);color:var(--fit-white,#FFFFFF)}
+.fhs-concern__body h3{margin:0 0 8px;font-size:1.375rem;color:var(--fit-white,#FFFFFF)}
+.fhs-concern__body p{margin:0 0 12px;color:var(--fit-silver,#BFC6CB);line-height:1.6}
+.fhs-concern__body a{color:var(--fit-gold,#D7C49E);font-weight:600;text-decoration:none}
+
+/* Science band (dark, mockup) */
+.fhs-science__columns{gap:clamp(24px,4vw,56px);align-items:center}
+.fhs-science__media{margin:0}
+.fhs-science__media img{width:100%;height:100%;object-fit:cover;border-radius:var(--fit-radius-card,8px)}
+.fhs-science__points{gap:16px;margin:24px 0}
+.fhs-science__point{border-top:1px solid var(--fit-green,#276A5B);padding-top:12px}
+.fhs-science__point h3{margin:0 0 6px;font-size:1rem;color:var(--fit-white,#FFFFFF)}
+.fhs-science__point p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--fit-silver,#BFC6CB)}
+
+/* Latest articles (core/query) */
+.fhs-articles .wp-block-post-template{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0}
+.fhs-articles .wp-block-post-featured-image{margin:0 0 16px}
+.fhs-articles .wp-block-post-featured-image img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--fit-radius-card,8px)}
+.fhs-articles .wp-block-post-title{font-size:1.25rem;line-height:1.35;margin:0 0 8px}
+.fhs-articles .wp-block-post-title a{color:var(--fit-text,#101416);text-decoration:none}
+.fhs-articles .wp-block-post-date{font-size:.875rem;color:var(--fit-text-muted,#626B70)}
+.fhs-articles .wp-block-post-excerpt{color:var(--fit-text-muted,#626B70);line-height:1.65}
+
+/* Trust row */
+.fhs-trust{padding-block:32px;border-block:1px solid var(--fit-border,#DFE3E2)}
+.fhs-trust__items{gap:20px}
+.fhs-trust__item h3{margin:0 0 6px;font-size:1rem}
+.fhs-trust__item p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--fit-text-muted,#626B70)}
+
+/* Shop routine band + FAQ (patterns rendered below the Woo grid) */
+.fhs-routine__columns{gap:clamp(24px,4vw,56px);align-items:center}
+.fhs-routine__media{margin:0}
+.fhs-routine__media img{width:100%;height:100%;object-fit:cover;border-radius:var(--fit-radius-card,8px)}
+.fhs-routine__points{margin:0 0 28px;padding:0;list-style:none}
+.fhs-routine__points li{padding:12px 0;border-top:1px solid var(--fit-border,#DFE3E2);line-height:1.6}
+.fhs-shop-faq .fit-accordion,.fhs-shop-faq details{max-width:860px}
+
+/* Homepage: 4 featured cards like the mockup (was 3) */
+.fh-home .fh-products__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1024px){.fh-home .fh-products__grid{grid-template-columns:repeat(2,1fr)}.fhs-articles .wp-block-post-template{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fh-home .fh-products__grid{grid-template-columns:1fr}.fhs-articles .wp-block-post-template{grid-template-columns:1fr}.fhs-concern__card{min-height:280px}}
+
+/* Shop: category tabs as mockup pills; real server-side filters unchanged */
+.fhs-shop .fs-catalog-filters{display:flex;flex-wrap:wrap;gap:8px}
+.fhs-shop .fs-catalog-filters a{padding:10px 18px;border:1px solid var(--fit-border,#DFE3E2);border-radius:var(--fit-radius-button,4px);background:var(--fit-white,#FFFFFF);color:var(--fit-text,#101416);text-decoration:none;font-weight:600}
+.fhs-shop .fs-catalog-filters a[aria-current="page"]{background:var(--fit-gold,#D7C49E);border-color:var(--fit-gold,#D7C49E);color:var(--fit-black,#101416)}
+.fhs-shop .fs-catalog-filters a:focus-visible{outline:2px solid var(--fit-green,#276A5B);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){.fhs-section *{transition:none!important;animation:none!important}}

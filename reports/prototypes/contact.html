@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liên hệ — FIT Haircare Vietnam (Prototype)</title>
+<meta name="description" content="Liên hệ FIT Haircare Vietnam: địa chỉ tại TP. Hồ Chí Minh, điện thoại/Zalo 0769 679 184.">
+<!-- Prototype only: Google Fonts. Production must self-host WOFF2 (DESIGN.md §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<div class="proto-banner"><strong>Prototype tĩnh Phase 3</strong> — bản dựng giao diện để duyệt, chưa phải trang thật. Tên/dung tích/thành phần đối chiếu Catalogue FIT 2027 (VI) — 6 sản phẩm, đều 250ml; giá lấy từ repo (catalogue không in giá), chờ xác minh WooCommerce.</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="homepage.html" aria-label="FIT Haircare Vietnam — trang chủ">
+      <img src="../../wp-content/themes/fit-haircare/assets/images/logo.jpg" alt="Logo FIT Haircare" width="44" height="44">
+      <span><span class="brand-name">FIT</span><br><span class="brand-sub">Haircare Vietnam</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="shop.html">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html" aria-current="page">Liên hệ</a></nav>
+    <details class="mobile-nav">
+      <summary aria-label="Mở menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav aria-label="Điều hướng di động"><a href="shop.html">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html" aria-current="page">Liên hệ</a></nav>
+    </details>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html" aria-label="Tìm kiếm sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn" href="contact.html" aria-label="Tài khoản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="shop.html" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section-tight section-emerald on-dark">
+  <div class="container">
+    <span class="eyebrow">Liên hệ · Section-level</span>
+    <h1>Liên hệ FIT Haircare Vietnam</h1>
+    <p class="lead" style="max-width:720px">Tư vấn chọn sản phẩm, liệu trình hoặc hỗ trợ đơn hàng — đội ngũ FIT sẵn sàng lắng nghe.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <h3>Địa chỉ</h3>
+        <p>90/5 Yên Thế, phường Tân Sơn Hòa,<br>TP. Hồ Chí Minh</p>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <h3>Điện thoại / Zalo</h3>
+        <p><a href="tel:+84769679184" style="font-size:20px;font-weight:700">0769 679 184</a></p>
+        <p>Nhắn Zalo để được tư vấn chọn dòng hương và liệu trình phù hợp.</p>
+      </div>
+      <div class="card">
+        <h3>Giờ hỗ trợ</h3>
+        <p>Giờ làm việc chính thức: chờ xác minh. Trong lúc chờ, bạn cứ để lại tin nhắn — FIT sẽ phản hồi sớm nhất có thể.</p>
+      </div>
+      <p class="proto-note" style="margin-top:20px">Bản đồ vị trí sẽ nhúng tại đây ở bản thật (prototype không tải nội dung bên ngoài).</p>
+    </div>
+    <form class="card" aria-label="Biểu mẫu liên hệ mẫu">
+      <h2 style="font-size:26px">Gửi tin nhắn cho FIT</h2>
+      <div class="field"><label for="c-name">Họ và tên</label>
+        <input id="c-name" type="text" autocomplete="name" placeholder="Nguyễn Văn A"></div>
+      <div class="field"><label for="c-phone">Số điện thoại / Zalo</label>
+        <input id="c-phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx"></div>
+      <div class="field"><label for="c-topic">Chủ đề</label>
+        <select id="c-topic"><option>Tư vấn chọn sản phẩm</option><option>Hỗ trợ đơn hàng</option><option>Câu hỏi về liệu trình</option><option>Khác</option></select></div>
+      <div class="field"><label for="c-msg">Nội dung</label>
+        <textarea id="c-msg" placeholder="Bạn đang quan tâm điều gì ở mái tóc của mình?"></textarea></div>
+      <label class="checkline" style="margin-bottom:20px"><input type="checkbox"> Tôi đồng ý để FIT liên hệ lại qua số điện thoại/Zalo đã cung cấp.</label>
+      <button class="btn btn-gold" type="submit" style="width:100%">Gửi tin nhắn</button>
+      <p class="price-note" style="margin:12px 0 0">Prototype: biểu mẫu chưa gửi dữ liệu. Bản thật cần chống spam và thông báo quyền riêng tư.</p>
+    </form>
+  </div>
+</section>
+<section class="section section-white">
+  <div class="container reading" style="margin-inline:auto">
+    <div class="section-head center"><span class="eyebrow">Trước khi liên hệ</span><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq"><details><summary>Tôi chưa biết chọn Ginger hay Oud Wood?</summary><div class="faq-body"><p>Nhắn Zalo 0769 679 184, đội ngũ FIT sẽ gợi ý theo sở thích hương và thói quen chăm sóc hiện tại của bạn.</p></div></details><details><summary>Tôi muốn hỏi về đơn hàng đã đặt?</summary><div class="faq-body"><p>Chuẩn bị mã đơn hàng (nếu có) và số điện thoại đặt hàng, FIT sẽ kiểm tra và phản hồi nhanh nhất.</p></div></details><details><summary>Da đầu tôi đang có vấn đề kéo dài?</summary><div class="faq-body"><p>FIT có thể gợi ý chăm sóc chung, nhưng tình trạng da đầu kéo dài nên được bác sĩ da liễu thăm khám trực tiếp.</p></div></details></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>FIT Haircare Vietnam</h3>
+        <p>Chăm sóc tóc và da đầu cho nam giới — khoa học làm nền, thiên nhiên hỗ trợ.</p>
+        <p>90/5 Yên Thế, phường Tân Sơn Hòa, TP. Hồ Chí Minh<br>
+        Điện thoại / Zalo: <a href="tel:+84769679184" style="display:inline">0769 679 184</a></p>
+        <p>Nhập khẩu &amp; phân phối độc quyền tại Việt Nam: Công ty Genstone Beauty<br>Email: <a href="mailto:fitvn@genstone.vn" style="display:inline">fitvn@genstone.vn</a></p>
+      </div>
+      <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3>
+        <a href="category.html">Dầu gội Active Shampoo</a>
+        <a href="category.html">Dầu xả Active Conditioner</a>
+        <a href="product.html">Serum Phyto Boost 250ml</a>
+        <a href="shop.html">Combo Duo &amp; Trio</a>
+      </nav>
+      <nav aria-label="Khám phá"><h3>Khám phá</h3>
+        <a href="routine.html">Liệu trình 3 bước</a>
+        <a href="science.html">Khoa học FIT</a>
+        <a href="blog.html">Kiến thức chăm sóc tóc</a>
+        <a href="about.html">Về FIT</a>
+      </nav>
+      <nav aria-label="Hỗ trợ"><h3>Hỗ trợ</h3>
+        <a href="contact.html">Liên hệ</a>
+        <a href="homepage.html#faq">Câu hỏi thường gặp</a>
+        <a href="shop.html">Mua hàng</a>
+        <a href="index.html">Danh sách prototype</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FIT Haircare Vietnam — bản prototype, chưa xuất bản.</span>
+      <span>Chính sách giao hàng / đổi trả: chờ xác minh nội dung chính thức.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

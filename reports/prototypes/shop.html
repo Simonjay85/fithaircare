@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cửa hàng — FIT Haircare Vietnam (Prototype)</title>
+<meta name="description" content="Prototype trang cửa hàng FIT Haircare Vietnam với bộ lọc và lưới sản phẩm.">
+<!-- Prototype only: Google Fonts. Production must self-host WOFF2 (DESIGN.md §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<div class="proto-banner"><strong>Prototype tĩnh Phase 3</strong> — bản dựng giao diện để duyệt, chưa phải trang thật. Tên/dung tích/thành phần đối chiếu Catalogue FIT 2027 (VI) — 6 sản phẩm, đều 250ml; giá lấy từ repo (catalogue không in giá), chờ xác minh WooCommerce.</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="homepage.html" aria-label="FIT Haircare Vietnam — trang chủ">
+      <img src="../../wp-content/themes/fit-haircare/assets/images/logo.jpg" alt="Logo FIT Haircare" width="44" height="44">
+      <span><span class="brand-name">FIT</span><br><span class="brand-sub">Haircare Vietnam</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="shop.html" aria-current="page">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    <details class="mobile-nav">
+      <summary aria-label="Mở menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav aria-label="Điều hướng di động"><a href="shop.html" aria-current="page">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    </details>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html" aria-label="Tìm kiếm sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn" href="contact.html" aria-label="Tài khoản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="shop.html" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section-tight section-emerald on-dark">
+  <div class="container">
+    <span class="eyebrow">Cửa hàng</span>
+    <h1>Sản phẩm chăm sóc tóc FIT</h1>
+    <p class="lead" style="max-width:720px">Chín SKU theo WooCommerce trong repo (gội, xả, một serum, combo Duo/Trio). Catalogue FIT 2027 gồm 6 sản phẩm lẻ đều 250ml với hai serum riêng biệt — Keep-Thick 250ml chưa có SKU VN, chờ quyết định của chủ shop.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container shop-layout">
+    <aside class="filters" aria-label="Bộ lọc sản phẩm">
+      <h3>Lọc sản phẩm</h3>
+      <form>
+        <fieldset><legend>Loại sản phẩm</legend>
+          <label class="opt"><input type="checkbox" checked> Dầu gội</label>
+          <label class="opt"><input type="checkbox" checked> Dầu xả</label>
+          <label class="opt"><input type="checkbox" checked> Serum</label>
+          <label class="opt"><input type="checkbox" checked> Combo</label>
+        </fieldset>
+        <fieldset><legend>Dòng hương</legend>
+          <label class="opt"><input type="checkbox" checked> Ginger</label>
+          <label class="opt"><input type="checkbox" checked> Oud Wood</label>
+        </fieldset>
+        <fieldset><legend>Mối quan tâm</legend>
+          <label class="opt"><input type="checkbox"> Đường chân tóc</label>
+          <label class="opt"><input type="checkbox"> Vùng đỉnh đầu</label>
+          <label class="opt"><input type="checkbox"> Da đầu dầu</label>
+          <label class="opt"><input type="checkbox"> Tóc khô, xơ</label>
+        </fieldset>
+        <button class="btn btn-ghost" type="submit" style="width:100%">Áp dụng bộ lọc</button>
+        <p class="price-note" style="margin-top:12px">Prototype: bộ lọc chưa hoạt động; bản thật nối với WooCommerce.</p>
+      </form>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <p style="margin:0"><strong>9 sản phẩm</strong> <span class="price-note">(theo catalog trong repo)</span></p>
+        <label style="margin:0">Sắp xếp
+          <select aria-label="Sắp xếp sản phẩm">
+            <option>Mặc định</option><option>Giá thấp đến cao</option>
+            <option>Giá cao đến thấp</option><option>Mới nhất</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-3">
+        <article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/card-shampoo-ginger.webp" alt="Active Shampoo Ginger 250ml" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Dầu gội · Ginger · 250ml</span><h3>Active Shampoo Ginger</h3>
+    <p class="desc">Làm sạch mở đầu liệu trình — Seveov™ rễ maca, caffeine, B5, OXY-FIT-10.</p>
+    <div class="row"><span><span class="price">535.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/card-shampoo-oudwood.webp" alt="Active Shampoo Oud Wood 250ml" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Dầu gội · Oud Wood · 250ml</span><h3>Active Shampoo Oud Wood</h3>
+    <p class="desc">Làm sạch hương trầm — Seveov™ rễ maca, caffeine, B5, OXY-FIT-10.</p>
+    <div class="row"><span><span class="price">535.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/product-conditioner.webp" alt="Active Conditioner Ginger 250ml" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Dầu xả · Ginger · 250ml</span><h3>Active Conditioner Ginger</h3>
+    <p class="desc">Dưỡng thân/ngọn tóc — Seveov™, caffeine, B5, keratin amino acids, wheat protein.</p>
+    <div class="row"><span><span class="price">625.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/ritual-conditioner.webp" alt="Active Conditioner Oud Wood trong liệu trình" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Dầu xả · Oud Wood · 250ml</span><h3>Active Conditioner Oud Wood</h3>
+    <p class="desc">Dưỡng thân tóc hương trầm — Seveov™, caffeine, B5, keratin amino acids, wheat protein.</p>
+    <div class="row"><span><span class="price">625.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/card-serum.webp" alt="Serum Phyto Boost 250ml" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Serum · 250ml</span><h3>Serum Phyto Boost</h3>
+    <p class="desc">Serum sáng &amp; tối — PhytoSpherix™ glycogen, collagen, B5, gừng, HA, OXY-FIT-10.</p>
+    <div class="row"><span><span class="price">1.500.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/duet-ginger.webp" alt="Combo Duo Ginger: gội và xả" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Combo · Ginger · mỗi chai 250ml</span><h3>Combo Duo Ginger</h3>
+    <p class="desc">Bộ đôi gội + xả dòng Ginger.</p>
+    <div class="row"><span><span class="price">1.100.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/duet-oudwood.webp" alt="Combo Duo Oud Wood: gội và xả" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Combo · Oud Wood · mỗi chai 250ml</span><h3>Combo Duo Oud Wood</h3>
+    <p class="desc">Bộ đôi gội + xả dòng Oud Wood.</p>
+    <div class="row"><span><span class="price">1.100.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/combo-duo.webp" alt="Combo bộ ba FIT Trio Ginger" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Combo · Ginger · mỗi chai 250ml</span><h3>Combo Trio Ginger</h3>
+    <p class="desc">Trọn liệu trình gội — xả — serum, dòng Ginger.</p>
+    <div class="row"><span><span class="price">2.400.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+<article class="product-card">
+  <div class="product-card-media"><img src="../../wp-content/themes/fit-haircare/assets/images/17.webp" alt="Combo bộ ba FIT Trio Oud Wood" loading="lazy"></div>
+  <div class="product-card-body">
+    <span class="cat">Combo · Oud Wood · mỗi chai 250ml</span><h3>Combo Trio Oud Wood</h3>
+    <p class="desc">Trọn liệu trình gội — xả — serum, dòng Oud Wood.</p>
+    <div class="row"><span><span class="price">2.400.000đ</span><br><span class="price-note">Giá từ repo — chờ xác minh</span></span>
+    <a class="btn btn-gold" href="product.html">Xem chi tiết</a></div>
+  </div>
+</article>
+      </div>
+      <p class="proto-note" style="margin-top:28px">Giá hiển thị lấy từ <code>docs/PLAN-original.md</code> trong repo (Catalogue 2027 không in giá) và chờ đối chiếu với giá bán/tồn kho WooCommerce. Catalogue xác nhận Phyto Boost và Keep-Thick là hai serum 250ml riêng biệt; Woo VN hiện chỉ có một SKU serum <code>FIT-KT-250</code> (slug <code>phyto-boost</code>) — bổ sung Keep-Thick hay giữ một serum là quyết định của chủ shop.</p>
+    </div>
+  </div>
+</section>
+<section class="section section-science">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Chưa biết chọn gì?</span>
+      <h2>Bắt đầu từ liệu trình, không phải từ kệ hàng</h2>
+      <p class="lead">Xem thứ tự 3 bước và gợi ý chọn combo theo nhu cầu hiện tại của bạn.</p>
+      <p><a class="btn btn-dark" href="routine.html">Xem liệu trình 3 bước</a></p>
+    </div>
+    <div class="media-frame"><img src="../../wp-content/themes/fit-haircare/assets/images/ice.webp" alt="Bộ ba chăm sóc tóc FIT trên nền băng" loading="lazy"></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>FIT Haircare Vietnam</h3>
+        <p>Chăm sóc tóc và da đầu cho nam giới — khoa học làm nền, thiên nhiên hỗ trợ.</p>
+        <p>90/5 Yên Thế, phường Tân Sơn Hòa, TP. Hồ Chí Minh<br>
+        Điện thoại / Zalo: <a href="tel:+84769679184" style="display:inline">0769 679 184</a></p>
+        <p>Nhập khẩu &amp; phân phối độc quyền tại Việt Nam: Công ty Genstone Beauty<br>Email: <a href="mailto:fitvn@genstone.vn" style="display:inline">fitvn@genstone.vn</a></p>
+      </div>
+      <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3>
+        <a href="category.html">Dầu gội Active Shampoo</a>
+        <a href="category.html">Dầu xả Active Conditioner</a>
+        <a href="product.html">Serum Phyto Boost 250ml</a>
+        <a href="shop.html">Combo Duo &amp; Trio</a>
+      </nav>
+      <nav aria-label="Khám phá"><h3>Khám phá</h3>
+        <a href="routine.html">Liệu trình 3 bước</a>
+        <a href="science.html">Khoa học FIT</a>
+        <a href="blog.html">Kiến thức chăm sóc tóc</a>
+        <a href="about.html">Về FIT</a>
+      </nav>
+      <nav aria-label="Hỗ trợ"><h3>Hỗ trợ</h3>
+        <a href="contact.html">Liên hệ</a>
+        <a href="homepage.html#faq">Câu hỏi thường gặp</a>
+        <a href="shop.html">Mua hàng</a>
+        <a href="index.html">Danh sách prototype</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FIT Haircare Vietnam — bản prototype, chưa xuất bản.</span>
+      <span>Chính sách giao hàng / đổi trả: chờ xác minh nội dung chính thức.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

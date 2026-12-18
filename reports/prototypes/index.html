@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách prototype — FIT Haircare Vietnam (Prototype)</title>
+<meta name="description" content="Danh sách prototype tĩnh Phase 3 cho FIT Haircare Vietnam.">
+<!-- Prototype only: Google Fonts. Production must self-host WOFF2 (DESIGN.md §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<div class="proto-banner"><strong>Prototype tĩnh Phase 3</strong> — bản dựng giao diện để duyệt, chưa phải trang thật. Tên/dung tích/thành phần đối chiếu Catalogue FIT 2027 (VI) — 6 sản phẩm, đều 250ml; giá lấy từ repo (catalogue không in giá), chờ xác minh WooCommerce.</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="homepage.html" aria-label="FIT Haircare Vietnam — trang chủ">
+      <img src="../../wp-content/themes/fit-haircare/assets/images/logo.jpg" alt="Logo FIT Haircare" width="44" height="44">
+      <span><span class="brand-name">FIT</span><br><span class="brand-sub">Haircare Vietnam</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="shop.html">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    <details class="mobile-nav">
+      <summary aria-label="Mở menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav aria-label="Điều hướng di động"><a href="shop.html">Sản phẩm</a><a href="routine.html">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    </details>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html" aria-label="Tìm kiếm sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn" href="contact.html" aria-label="Tài khoản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="shop.html" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Phase 3 · Visual Prototypes</span>
+      <h1>Prototype giao diện FIT Haircare Vietnam</h1>
+      <p class="lead">Bản dựng HTML/CSS tĩnh theo <strong>DESIGN.md v1.0</strong> để duyệt hướng thiết kế trước khi triển khai Gutenberg/WooCommerce. Mở trực tiếp từng file trong trình duyệt; mọi trang responsive desktop + di động (breakpoint 900px / 640px).</p>
+    </div>
+    <div class="page-list"><a href="homepage.html"><span class="tag">Ưu tiên</span><h3>Trang chủ</h3><p>Ưu tiên 1 — đầy đủ 15 section theo DESIGN.md §7: hero + 4 chủ đề bộ sưu tập, giá trị, mua theo quan tâm, nổi bật, gợi ý liệu trình, 3 bước, chăm sóc hằng ngày, khoa học, thành phần, kiến thức nang tóc, placeholder đánh giá đã xác minh, so sánh, bài viết, FAQ, CTA cuối.</p></a><a href="shop.html"><span class="tag">Ưu tiên</span><h3>Cửa hàng</h3><p>Ưu tiên 1 — bộ lọc, thanh sắp xếp, lưới 9 SKU theo catalog repo.</p></a><a href="product.html"><span class="tag">Ưu tiên</span><h3>Trang sản phẩm (PDP)</h3><p>Ưu tiên 1 — gallery, biến thể hương, số lượng, accordion thông tin, sản phẩm liên quan, thanh mua dính trên di động.</p></a><a href="category.html"><span class="tag section-level">Section-level</span><h3>Danh mục</h3><p>Section-level — hero danh mục, chip lọc, lưới sản phẩm, nội dung giáo dục ngắn.</p></a><a href="routine.html"><span class="tag section-level">Section-level</span><h3>Liệu trình</h3><p>Section-level — gợi ý liệu trình không chẩn đoán, 3 bước chi tiết, lịch chăm sóc mẫu, FAQ.</p></a><a href="science.html"><span class="tag section-level">Section-level</span><h3>Khoa học</h3><p>Section-level — bố cục editorial sáng, chu kỳ tóc, da đầu & nang tóc, nguyên tắc minh bạch.</p></a><a href="blog.html"><span class="tag section-level">Section-level</span><h3>Kiến thức</h3><p>Section-level — lưới bài viết mẫu (tiêu đề chờ nội dung thật), chủ đề, đăng ký nhận tin.</p></a><a href="about.html"><span class="tag section-level">Section-level</span><h3>Về FIT</h3><p>Section-level — triết lý thương hiệu; câu chuyện chính thức chờ xác minh.</p></a><a href="contact.html"><span class="tag section-level">Section-level</span><h3>Liên hệ</h3><p>Section-level — địa chỉ và điện thoại/Zalo thật theo brief, biểu mẫu liên hệ mẫu.</p></a></div>
+  </div>
+</section>
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Design tokens</span><h2>Bảng màu DESIGN.md §3</h2>
+    <p class="lead">Header emerald #082B25 · CTA champagne gold #D7C49E chữ carbon · nền ivory #F5F5F2 · điểm nhấn botanical #276A5B · mục khoa học #E2EBF0. Container 1320px, bo góc 4px (nút) / 8px (thẻ).</p></div>
+    <div class="swatch-grid"><div class="swatch"><i style="background:#082B25"></i><div><strong>Primary / Emerald</strong><br>#082B25</div></div><div class="swatch"><i style="background:#101416"></i><div><strong>Carbon</strong><br>#101416</div></div><div class="swatch"><i style="background:#276A5B"></i><div><strong>Botanical</strong><br>#276A5B</div></div><div class="swatch"><i style="background:#D7C49E"></i><div><strong>Champagne Gold</strong><br>#D7C49E</div></div><div class="swatch"><i style="background:#F5F5F2"></i><div><strong>Ivory</strong><br>#F5F5F2</div></div><div class="swatch"><i style="background:#E2EBF0"></i><div><strong>Science</strong><br>#E2EBF0</div></div><div class="swatch"><i style="background:#BFC6CB"></i><div><strong>Platinum</strong><br>#BFC6CB</div></div><div class="swatch"><i style="background:#626B70"></i><div><strong>Muted</strong><br>#626B70</div></div><div class="swatch"><i style="background:#DFE3E2"></i><div><strong>Border</strong><br>#DFE3E2</div></div><div class="swatch"><i style="background:#C5A06A"></i><div><strong>Gold Hover</strong><br>#C5A06A</div></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container reading">
+    <div class="section-head"><span class="eyebrow">Ghi chú xác minh</span><h2>Điều cần biết khi duyệt prototype</h2></div>
+    <ul class="tick-list">
+      <li><strong>Font:</strong> Manrope (tiêu đề) + Be Vietnam Pro (nội dung) tải qua Google Fonts <em>chỉ trong prototype</em>; bản thật cần tự host WOFF2 và kiểm tra glyph tiếng Việt (DESIGN.md §5).</li>
+      <li><strong>Tên/dung tích/thành phần:</strong> đối chiếu Catalogue FIT 2027 (VI) — 6 sản phẩm lẻ đều 250ml (Phyto Boost, Keep-Thick, Active Shampoo Ginger/Oud Wood, Active Conditioner Ginger/Oud Wood), sản xuất tại Anh, phân phối độc quyền Genstone Beauty. Tên/dung tích/giá kiểu mockup (Scalp Cleanse, Density Serum, Scalp Repair; 60/100/300ml) không có trong catalogue và không được dùng.</li>
+      <li><strong>Giá:</strong> catalogue không in giá; giá prototype lấy từ repo <code>docs/PLAN-original.md</code> (Shampoo 535.000đ, Conditioner 625.000đ, Serum 1.500.000đ, Duo 1.100.000đ, Trio 2.400.000đ), chờ đối chiếu WooCommerce.</li>
+      <li><strong>Hai serum, một SKU:</strong> catalogue xác nhận Phyto Boost và Keep-Thick là hai serum 250ml riêng biệt; Woo VN hiện chỉ có một SKU <code>FIT-KT-250</code> (slug <code>phyto-boost</code>). Bổ sung Keep-Thick hay giữ một serum là quyết định của chủ shop — prototype ghi rõ điểm này thay vì gộp hai tên.</li>
+      <li><strong>Không có nội dung giả lập:</strong> không testimonial, không xếp hạng/số lượng đánh giá, không tuyên bố lâm sàng hay mọc lại tóc. Mục đánh giá là placeholder chờ dữ liệu đã xác minh.</li>
+      <li><strong>Ảnh:</strong> dùng nguyên ảnh sẵn có trong theme (<code>assets/images/</code>), tham chiếu đường dẫn tương đối, không sao chép file.</li>
+      <li><strong>Trang section-level:</strong> category, routine, science, blog, about, contact dựng ở mức section tiêu biểu, chưa phải bản đầy đủ như homepage/shop/PDP.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>FIT Haircare Vietnam</h3>
+        <p>Chăm sóc tóc và da đầu cho nam giới — khoa học làm nền, thiên nhiên hỗ trợ.</p>
+        <p>90/5 Yên Thế, phường Tân Sơn Hòa, TP. Hồ Chí Minh<br>
+        Điện thoại / Zalo: <a href="tel:+84769679184" style="display:inline">0769 679 184</a></p>
+        <p>Nhập khẩu &amp; phân phối độc quyền tại Việt Nam: Công ty Genstone Beauty<br>Email: <a href="mailto:fitvn@genstone.vn" style="display:inline">fitvn@genstone.vn</a></p>
+      </div>
+      <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3>
+        <a href="category.html">Dầu gội Active Shampoo</a>
+        <a href="category.html">Dầu xả Active Conditioner</a>
+        <a href="product.html">Serum Phyto Boost 250ml</a>
+        <a href="shop.html">Combo Duo &amp; Trio</a>
+      </nav>
+      <nav aria-label="Khám phá"><h3>Khám phá</h3>
+        <a href="routine.html">Liệu trình 3 bước</a>
+        <a href="science.html">Khoa học FIT</a>
+        <a href="blog.html">Kiến thức chăm sóc tóc</a>
+        <a href="about.html">Về FIT</a>
+      </nav>
+      <nav aria-label="Hỗ trợ"><h3>Hỗ trợ</h3>
+        <a href="contact.html">Liên hệ</a>
+        <a href="homepage.html#faq">Câu hỏi thường gặp</a>
+        <a href="shop.html">Mua hàng</a>
+        <a href="index.html">Danh sách prototype</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FIT Haircare Vietnam — bản prototype, chưa xuất bản.</span>
+      <span>Chính sách giao hàng / đổi trả: chờ xác minh nội dung chính thức.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

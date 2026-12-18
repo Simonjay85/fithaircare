@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liệu trình 3 bước — FIT Haircare Vietnam (Prototype)</title>
+<meta name="description" content="Prototype trang liệu trình chăm sóc tóc FIT (section-level).">
+<!-- Prototype only: Google Fonts. Production must self-host WOFF2 (DESIGN.md §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="prototypes.css">
+</head>
+<body>
+<div class="proto-banner"><strong>Prototype tĩnh Phase 3</strong> — bản dựng giao diện để duyệt, chưa phải trang thật. Tên/dung tích/thành phần đối chiếu Catalogue FIT 2027 (VI) — 6 sản phẩm, đều 250ml; giá lấy từ repo (catalogue không in giá), chờ xác minh WooCommerce.</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="homepage.html" aria-label="FIT Haircare Vietnam — trang chủ">
+      <img src="../../wp-content/themes/fit-haircare/assets/images/logo.jpg" alt="Logo FIT Haircare" width="44" height="44">
+      <span><span class="brand-name">FIT</span><br><span class="brand-sub">Haircare Vietnam</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính"><a href="shop.html">Sản phẩm</a><a href="routine.html" aria-current="page">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    <details class="mobile-nav">
+      <summary aria-label="Mở menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <nav aria-label="Điều hướng di động"><a href="shop.html">Sản phẩm</a><a href="routine.html" aria-current="page">Liệu trình</a><a href="science.html">Khoa học</a><a href="blog.html">Kiến thức</a><a href="about.html">Về FIT</a><a href="contact.html">Liên hệ</a></nav>
+    </details>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html" aria-label="Tìm kiếm sản phẩm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="icon-btn" href="contact.html" aria-label="Tài khoản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="shop.html" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section-tight section-emerald on-dark">
+  <div class="container">
+    <span class="eyebrow">Liệu trình · Section-level</span>
+    <h1>Liệu trình 3 bước của FIT</h1>
+    <p class="lead" style="max-width:720px">Gội sạch — dưỡng thân tóc — serum da đầu. Một thứ tự đơn giản, dễ duy trì mỗi ngày.</p>
+  </div>
+</section>
+
+<section class="section section-science">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Gợi ý liệu trình</span>
+      <h2>Bạn nên bắt đầu ở mức nào?</h2>
+      <p class="lead">Trả lời nhanh về thói quen và mối quan tâm hiện tại để nhận gợi ý điểm bắt đầu.</p>
+      <p><strong>Không phải chẩn đoán:</strong> công cụ này chỉ gợi ý chăm sóc chung dựa trên lựa chọn của bạn, không đánh giá tình trạng y khoa và không thay thế bác sĩ da liễu.</p>
+      <form class="card" style="margin-top:20px">
+        <div class="field"><label for="q-concern">Mối quan tâm chính của bạn?</label>
+          <select id="q-concern"><option>Đường chân tóc</option><option>Vùng đỉnh đầu</option><option>Tóc mỏng tổng thể</option><option>Da đầu dầu / khó chịu</option><option>Chăm sóc duy trì</option></select></div>
+        <div class="field"><label for="q-wash">Bạn gội đầu bao nhiêu lần mỗi tuần?</label>
+          <select id="q-wash"><option>1–2 lần</option><option>3–4 lần</option><option>Hằng ngày</option></select></div>
+        <div class="field"><label for="q-scent">Bạn thích dòng hương nào?</label>
+          <select id="q-scent"><option>Ginger — tươi, ấm nhẹ</option><option>Oud Wood — gỗ trầm</option><option>Chưa chắc, cần tư vấn</option></select></div>
+        <button class="btn btn-gold" type="submit" style="width:100%">Nhận gợi ý liệu trình</button>
+        <p class="price-note" style="margin:12px 0 0">Prototype: biểu mẫu chưa xử lý dữ liệu.</p>
+      </form>
+    </div>
+    <div class="media-frame"><img src="../../wp-content/themes/fit-haircare/assets/images/quiz-head-all.webp" alt="Minh họa tổng thể mái tóc trong bảng câu hỏi gợi ý liệu trình" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Ba bước chi tiết</span>
+      <h2>Thứ tự và cách thực hiện</h2>
+    </div>
+    <div class="steps">
+      <article class="step"><img src="../../wp-content/themes/fit-haircare/assets/images/ritual-shampoo.webp" alt="Bước 1: gội đầu với Active Shampoo" loading="lazy"><div class="step-body"><span class="num">BƯỚC 01 · LÀM SẠCH</span><h3>Active Shampoo Ginger / Oud Wood · 250ml</h3><p>Làm ướt tóc, massage da đầu bằng đầu ngón tay rồi xả sạch (Seveov™ rễ maca, caffeine, B5, OXY-FIT-10). Tần suất tùy mức dầu của da đầu.</p><p><a href="category.html">Xem dầu gội →</a></p></div></article>
+      <article class="step"><img src="../../wp-content/themes/fit-haircare/assets/images/ritual-conditioner.webp" alt="Bước 2: dưỡng thân tóc với Active Conditioner" loading="lazy"><div class="step-body"><span class="num">BƯỚC 02 · DƯỠNG</span><h3>Active Conditioner Ginger / Oud Wood · 250ml</h3><p>Thoa lên thân và ngọn tóc, để 1–3 phút rồi xả sạch (Catalogue 2027; Seveov™, keratin amino acids, wheat protein).</p><p><a href="shop.html">Xem dầu xả →</a></p></div></article>
+      <article class="step"><img src="../../wp-content/themes/fit-haircare/assets/images/ritual-serum.webp" alt="Bước 3: thoa serum Phyto Boost lên da đầu" loading="lazy"><div class="step-body"><span class="num">BƯỚC 03 · SERUM</span><h3>Serum Phyto Boost · 250ml</h3><p>Thoa serum lên da đầu, massage nhẹ, dùng sáng &amp; tối theo Catalogue 2027 (PhytoSpherix™ glycogen, collagen, B5, HA, OXY-FIT-10). Keep-Thick 250ml là serum thứ hai trong catalogue, chưa có SKU VN.</p><p><a href="product.html">Xem serum →</a></p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Lịch chăm sóc mẫu</span><h2>Một tuần điển hình</h2>
+    <p class="lead">Lịch mẫu mang tính tham khảo — điều chỉnh theo mức dầu da đầu, lịch vận động và hướng dẫn trên nhãn.</p></div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">Ngày</th><th scope="col">Gội</th><th scope="col">Xả</th><th scope="col">Serum</th><th scope="col">Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thứ 2</th><td>✓</td><td>✓</td><td>Sáng &amp; tối</td><td>Bắt đầu tuần mới</td></tr>
+          <tr><th scope="row">Thứ 4</th><td>✓</td><td>✓</td><td>Sáng &amp; tối</td><td>Sau buổi tập, xả mồ hôi bằng nước nếu cần</td></tr>
+          <tr><th scope="row">Thứ 6</th><td>✓</td><td>✓</td><td>Sáng &amp; tối</td><td>Tránh tạo kiểu nhiệt cao liên tục</td></tr>
+          <tr><th scope="row">Chủ nhật</th><td>Tùy nhu cầu</td><td>Tùy nhu cầu</td><td>Sáng &amp; tối</td><td>Ngày nghỉ cho da đầu nếu tóc chưa bết</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container reading" style="margin-inline:auto">
+    <div class="section-head center"><span class="eyebrow">Hỏi đáp liệu trình</span><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq"><details><summary>Có cần dùng đủ 3 bước ngay từ đầu không?</summary><div class="faq-body"><p>Không bắt buộc. Nhiều người bắt đầu với gội + xả (Combo Duo) rồi bổ sung serum khi đã quen thói quen. Combo Trio dành cho người muốn trọn liệu trình ngay từ đầu.</p></div></details><details><summary>Nên chọn Ginger hay Oud Wood?</summary><div class="faq-body"><p>Chọn theo sở thích hương: Ginger tươi và ấm nhẹ, Oud Wood trầm và gỗ hơn. Hai dòng dùng cùng một thứ tự liệu trình.</p></div></details><details><summary>Da đầu đang ngứa, rát thì sao?</summary><div class="faq-body"><p>Hãy tạm ngưng sản phẩm mới và theo dõi. Nếu tình trạng kéo dài hoặc nặng hơn, bạn nên gặp bác sĩ da liễu thay vì tự xử lý bằng sản phẩm chăm sóc.</p></div></details></div>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-gold" href="shop.html">Chọn sản phẩm cho liệu trình</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>FIT Haircare Vietnam</h3>
+        <p>Chăm sóc tóc và da đầu cho nam giới — khoa học làm nền, thiên nhiên hỗ trợ.</p>
+        <p>90/5 Yên Thế, phường Tân Sơn Hòa, TP. Hồ Chí Minh<br>
+        Điện thoại / Zalo: <a href="tel:+84769679184" style="display:inline">0769 679 184</a></p>
+        <p>Nhập khẩu &amp; phân phối độc quyền tại Việt Nam: Công ty Genstone Beauty<br>Email: <a href="mailto:fitvn@genstone.vn" style="display:inline">fitvn@genstone.vn</a></p>
+      </div>
+      <nav aria-label="Sản phẩm"><h3>Sản phẩm</h3>
+        <a href="category.html">Dầu gội Active Shampoo</a>
+        <a href="category.html">Dầu xả Active Conditioner</a>
+        <a href="product.html">Serum Phyto Boost 250ml</a>
+        <a href="shop.html">Combo Duo &amp; Trio</a>
+      </nav>
+      <nav aria-label="Khám phá"><h3>Khám phá</h3>
+        <a href="routine.html">Liệu trình 3 bước</a>
+        <a href="science.html">Khoa học FIT</a>
+        <a href="blog.html">Kiến thức chăm sóc tóc</a>
+        <a href="about.html">Về FIT</a>
+      </nav>
+      <nav aria-label="Hỗ trợ"><h3>Hỗ trợ</h3>
+        <a href="contact.html">Liên hệ</a>
+        <a href="homepage.html#faq">Câu hỏi thường gặp</a>
+        <a href="shop.html">Mua hàng</a>
+        <a href="index.html">Danh sách prototype</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FIT Haircare Vietnam — bản prototype, chưa xuất bản.</span>
+      <span>Chính sách giao hàng / đổi trả: chờ xác minh nội dung chính thức.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

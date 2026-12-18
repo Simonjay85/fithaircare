@@ -1,0 +1,147 @@
+<?php
+/**
+ * Blog article template (single post) from the owner mockups: breadcrumb,
+ * category eyebrow, title, reading-time meta, wide cover, sticky table of
+ * contents built server-side from the article's own h2/h3 headings,
+ * numbered-step and tip-box styles for post content, dynamic related posts.
+ *
+ * Nothing article-specific is hardcoded: title, cover, body, headings and
+ * related posts all come from WordPress. An optional tip box renders only
+ * when the editor sets the `fit_tip_text` custom field on the post
+ * (optional `fit_tip_title`, default "Mẹo nhỏ từ FIT"). Editors can also
+ * insert the "FIT Editorial — Hộp mẹo" pattern or add class `fite-steps`
+ * to an ordered list in the content for the numbered-step treatment.
+ * Comments and password protection mirror single.php.
+ *
+ * @package Fit_Haircare
+ * @subpackage Fit_Pages
+ */
+
+defined( 'ABSPATH' ) || exit;
+get_header();
+while ( have_posts() ) :
+	the_post();
+	if ( post_password_required() ) {
+		echo '<main id="main-content" class="fit-main fite"><div class="fite-wrap fite-section">' . get_the_password_form() . '</div></main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core password form.
+		continue;
+	}
+	$fite_journal    = get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/kien-thuc/' );
+	$fite_categories = get_the_category();
+	$fite_rendered   = fit_editorial_content_with_toc( apply_filters( 'the_content', get_the_content() ) );
+	$fite_toc        = $fite_rendered['toc'];
+	$fite_tip_text   = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_text', true ) );
+	$fite_tip_title  = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_title', true ) );
+	?>
+<main id="main-content" class="fit-main fite fite-article">
+	<article <?php post_class(); ?>>
+		<header class="fite-article-head">
+			<div class="fite-wrap">
+				<?php
+				$fite_crumbs = array( array( 'Kiến thức', $fite_journal ) );
+				if ( $fite_categories ) {
+					$fite_crumbs[] = array( $fite_categories[0]->name, get_category_link( $fite_categories[0] ) );
+				}
+				$fite_crumbs[] = array( get_the_title(), null );
+				fit_breadcrumbs( $fite_crumbs );
+				?>
+				<?php if ( $fite_categories ) : ?>
+					<p class="fite-eyebrow"><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_categories[0] ) ); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html( $fite_categories[0]->name ); ?></a></p>
+				<?php endif; ?>
+				<h1><?php the_title(); ?></h1>
+				<p class="fite-meta">
+					<span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span>
+					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">Cập nhật: <?php echo esc_html( get_the_modified_date( 'd.m.Y' ) ); ?></time>
+				</p>
+				<?php if ( has_excerpt() ) : ?><p class="fite-lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+			</div>
+		</header>
+
+		<div class="fite-wrap">
+			<figure class="fite-article-cover"><?php echo fit_journal_photo( get_post(), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+		</div>
+
+		<div class="fite-wrap fite-article-layout<?php echo count( $fite_toc ) >= 2 ? '' : ' fite-article-layout--no-toc'; ?>">
+			<?php if ( count( $fite_toc ) >= 2 ) : ?>
+				<aside class="fite-toc">
+					<nav aria-label="Mục lục">
+						<h2>Mục lục</h2>
+						<ol>
+							<?php foreach ( $fite_toc as $fite_item ) : ?>
+								<li<?php echo 3 === $fite_item['level'] ? ' class="fite-toc__sub"' : ''; ?>><a href="#<?php echo esc_attr( $fite_item['id'] ); ?>"><?php echo esc_html( $fite_item['label'] ); ?></a></li>
+							<?php endforeach; ?>
+						</ol>
+					</nav>
+				</aside>
+			<?php endif; ?>
+			<div class="fite-article-body">
+				<div class="fit-prose">
+					<?php echo $fite_rendered['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output with heading ids injected. ?>
+					<?php wp_link_pages(); ?>
+				</div>
+				<?php if ( '' !== $fite_tip_text ) : ?>
+					<aside class="fite-tip">
+						<span class="fite-tip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+						<div>
+							<strong><?php echo esc_html( '' !== $fite_tip_title ? $fite_tip_title : 'Mẹo nhỏ từ FIT' ); ?></strong>
+							<p><?php echo esc_html( $fite_tip_text ); ?></p>
+						</div>
+					</aside>
+				<?php endif; ?>
+				<?php
+				if ( comments_open() || get_comments_number() ) {
+					comments_template();
+				}
+				?>
+			</div>
+		</div>
+	</article>
+
+	<?php
+	$fite_related_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'post__not_in'        => array( get_the_ID() ),
+		'posts_per_page'      => 3,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	);
+	if ( $fite_categories ) {
+		$fite_related_args['category__in'] = wp_list_pluck( $fite_categories, 'term_id' );
+	}
+	$fite_related = new WP_Query( $fite_related_args );
+	if ( ! $fite_related->have_posts() && $fite_categories ) {
+		unset( $fite_related_args['category__in'] );
+		$fite_related = new WP_Query( $fite_related_args );
+	}
+	if ( $fite_related->have_posts() ) :
+		?>
+		<section class="fite-section fite-related" aria-labelledby="fite-related-title">
+			<div class="fite-wrap">
+				<header class="fite-related__head">
+					<h2 class="fite-h2" id="fite-related-title">Bài viết liên quan</h2>
+					<a href="<?php echo esc_url( $fite_journal ); ?>">Xem tất cả <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				</header>
+				<div class="fite-grid">
+					<?php
+					while ( $fite_related->have_posts() ) :
+						$fite_related->the_post();
+						$fite_rel_cats = get_the_category();
+						?>
+						<article class="fite-card">
+							<figure class="fite-media">
+								<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+							</figure>
+							<?php if ( $fite_rel_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_rel_cats[0] ) ); ?>"><?php echo esc_html( $fite_rel_cats[0]->name ); ?></a><?php endif; ?>
+							<h3><a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a></h3>
+							<p class="fite-meta"><span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span></p>
+						</article>
+					<?php endwhile; ?>
+					<?php wp_reset_postdata(); ?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+</main>
+	<?php
+endwhile;
+get_footer();

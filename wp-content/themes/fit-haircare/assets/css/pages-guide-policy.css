@@ -1,0 +1,131 @@
+/*
+ * FIT Haircare — Guide (chăm sóc tóc thưa) + Return policy pages.
+ * Scoped to .fit-gp shells only; tokens from DESIGN.md via theme.css
+ * --fit-* variables (DESIGN hex fallbacks). Guide hero uses the
+ * Keep-Thick Scientific Blue collection palette; policy hero uses
+ * Deep Emerald. Enqueued by fit_haircare_guide_policy_assets()
+ * (fit-pages/bootstrap.php, appended block) on those pages only.
+ */
+
+.fit-gp { background: var(--fit-ivory, #F5F5F2); color: var(--fit-text, #101416); }
+.fit-gp__wrap { width: min(100% - 2 * clamp(16px, 4vw, 32px), var(--fit-container, 1320px)); margin-inline: auto; }
+.fit-gp__section { padding-block: clamp(48px, 7vw, 96px); }
+.fit-gp__section--white { background: var(--fit-white, #FFFFFF); }
+.fit-gp__eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fit-botanical, #276A5B); margin: 0 0 12px; }
+.fit-gp__title { font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", sans-serif); font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem); line-height: 1.15; margin: 0 0 16px; }
+.fit-gp__lead { font-size: 1.0625rem; line-height: 1.7; color: var(--fit-text-muted, #626B70); max-width: 760px; margin: 0 0 32px; }
+.fit-gp__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 26px; border-radius: var(--fit-radius-button, 4px); border: 1px solid var(--fit-cta, #D7C49E); background: var(--fit-cta, #D7C49E); color: var(--fit-cta-text, #101416); font-weight: 600; text-decoration: none; transition: background-color var(--fit-motion, 180ms) ease; }
+.fit-gp__btn:hover { background: var(--fit-cta-hover, #C5A06A); }
+.fit-gp a:focus-visible, .fit-gp button:focus-visible, .fit-gp input:focus-visible, .fit-gp textarea:focus-visible { outline: 2px solid var(--fit-botanical, #276A5B); outline-offset: 3px; }
+.fit-gp__note { font-size: .875rem; line-height: 1.6; color: var(--fit-text-muted, #626B70); }
+
+/* Heroes */
+.fit-gp-hero { color: var(--fit-ivory, #F5F5F2); overflow: hidden; }
+.fit-gp-hero--guide { background: linear-gradient(100deg, #101F30 0%, #203B53 58%, #47738F 130%); }
+.fit-gp-hero--policy { background: linear-gradient(100deg, #061E19 0%, var(--fit-primary, #082B25) 55%, var(--fit-botanical, #276A5B) 135%); }
+.fit-gp-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding-block: clamp(48px, 7vw, 96px); }
+.fit-gp-hero__eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fit-gold, #D7C49E); margin: 0 0 14px; }
+.fit-gp-hero h1 { font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", sans-serif); font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem); line-height: 1.1; margin: 0 0 18px; color: var(--fit-white, #FFFFFF); }
+.fit-gp-hero__lead { font-size: 1.0625rem; line-height: 1.7; color: var(--fit-silver, #BFC6CB); margin: 0 0 28px; max-width: 560px; }
+.fit-gp-hero__media { margin: 0; }
+.fit-gp-hero__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--fit-radius-card, 8px); }
+.fit-gp .fit-breadcrumbs { margin-bottom: 18px; }
+.fit-gp-hero .fit-breadcrumbs ol, .fit-gp-hero .fit-breadcrumbs a { color: var(--fit-silver, #BFC6CB); }
+.fit-gp-hero .fit-breadcrumbs [aria-current] { color: var(--fit-white, #FFFFFF); }
+
+/* Concern cards */
+.fit-gp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
+.fit-gp-card { background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); overflow: hidden; }
+.fit-gp-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.fit-gp-card__body { padding: 20px 22px 24px; }
+.fit-gp-card h3 { font-size: 1.125rem; margin: 0 0 8px; }
+.fit-gp-card p { margin: 0; line-height: 1.65; color: var(--fit-text-muted, #626B70); }
+
+/* Routine steps */
+.fit-gp-steps { display: grid; gap: clamp(20px, 3vw, 36px); }
+.fit-gp-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 56px); align-items: center; background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); overflow: hidden; }
+.fit-gp-step__media { margin: 0; height: 100%; }
+.fit-gp-step__media img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.fit-gp-step__body { padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; }
+.fit-gp-step__num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #203B53; color: var(--fit-white, #FFFFFF); font-weight: 700; margin: 0 0 14px; }
+.fit-gp-step h3 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); margin: 0 0 6px; }
+.fit-gp-step__product { font-weight: 600; color: var(--fit-botanical, #276A5B); margin: 0 0 10px; }
+.fit-gp-step__text { line-height: 1.7; color: var(--fit-text-muted, #626B70); margin: 0 0 18px; max-width: 560px; }
+.fit-gp-step__link { font-weight: 600; color: var(--fit-primary, #082B25); text-underline-offset: 3px; }
+
+/* Science band */
+.fit-gp-science { background: linear-gradient(100deg, #101F30, #203B53); color: var(--fit-ivory, #F5F5F2); }
+.fit-gp-science__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.fit-gp-science img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--fit-radius-card, 8px); }
+.fit-gp-science .fit-gp__eyebrow { color: var(--fit-gold, #D7C49E); }
+.fit-gp-science .fit-gp__title { color: var(--fit-white, #FFFFFF); }
+.fit-gp-science p { line-height: 1.7; color: var(--fit-silver, #BFC6CB); }
+
+/* Quiz / FAQ shells (blocks render their own internals) */
+.fit-gp-quiz { background: var(--fit-science-bg, #E2EBF0); }
+
+/* Related articles */
+.fit-gp-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
+.fit-gp-related__card { background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); overflow: hidden; }
+.fit-gp-related__card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.fit-gp-related__body { padding: 18px 20px 22px; }
+.fit-gp-related__body h3 { font-size: 1.0625rem; line-height: 1.4; margin: 0 0 10px; }
+.fit-gp-related__body h3 a { color: inherit; text-decoration: none; }
+.fit-gp-related__body h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Policy layout: support sidebar + content */
+.fit-gp-policy { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.fit-gp-side { position: sticky; top: 96px; background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); padding: 24px; }
+.fit-gp-side h2 { font-size: 1.125rem; margin: 0 0 14px; }
+.fit-gp-side nav ul { list-style: none; margin: 0 0 20px; padding: 0; }
+.fit-gp-side nav li { border-top: 1px solid var(--fit-border, #DFE3E2); }
+.fit-gp-side nav a, .fit-gp-side nav span { display: block; padding: 11px 12px; color: inherit; text-decoration: none; line-height: 1.45; }
+.fit-gp-side nav a:hover { background: var(--fit-ivory, #F5F5F2); }
+.fit-gp-side nav .is-current span { background: var(--fit-primary, #082B25); color: var(--fit-white, #FFFFFF); border-radius: var(--fit-radius-button, 4px); font-weight: 600; }
+.fit-gp-side__contact { border-top: 1px solid var(--fit-border, #DFE3E2); padding-top: 16px; line-height: 1.65; color: var(--fit-text-muted, #626B70); }
+.fit-gp-side__contact strong { color: var(--fit-text, #101416); }
+.fit-gp-side__contact a { color: var(--fit-primary, #082B25); font-weight: 600; }
+.fit-gp-policy__body { min-width: 0; }
+.fit-gp-policy__body > section { padding-block: clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--fit-border, #DFE3E2); }
+.fit-gp-policy__body > section:first-child { padding-top: 0; }
+.fit-gp-policy__body h2 { font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", sans-serif); font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.2; margin: 0 0 14px; }
+.fit-gp-policy__body p, .fit-gp-policy__body li { line-height: 1.75; }
+.fit-gp-policy__body ul { padding-left: 1.25rem; }
+.fit-gp-policy__media { margin: 24px 0 0; }
+.fit-gp-policy__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--fit-radius-card, 8px); }
+.fit-gp-placeholder { background: #FFF4E0; border: 1px dashed var(--fit-gold-hover, #C5A06A); border-radius: var(--fit-radius-button, 4px); padding: 2px 8px; font-weight: 600; }
+
+/* Policy process */
+.fit-gp-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); margin-top: 24px; }
+.fit-gp-process__step { background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); padding: 22px; }
+.fit-gp-process__num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fit-gold, #D7C49E); color: var(--fit-black, #101416); font-weight: 700; margin: 0 0 12px; }
+.fit-gp-process__step h3 { font-size: 1.0625rem; margin: 0 0 8px; }
+.fit-gp-process__step p { margin: 0; color: var(--fit-text-muted, #626B70); }
+
+/* Request form */
+.fit-gp-form-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); overflow: hidden; }
+.fit-gp-form-card__media { margin: 0; }
+.fit-gp-form-card__media img { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+.fit-gp-form-card__body { padding: clamp(24px, 3.5vw, 44px); }
+.fit-gp-request { padding-bottom: 0; }
+.fit-gp-form-card__lead { margin-bottom: 0; }
+.fit-gp-form { display: grid; gap: 16px; margin-top: 20px; }
+.fit-gp-form label { display: grid; gap: 7px; font-weight: 600; }
+.fit-gp-form input, .fit-gp-form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-button, 4px); background: var(--fit-white, #FFFFFF); color: inherit; width: 100%; box-sizing: border-box; }
+.fit-gp-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fit-gp-form__status { border-radius: var(--fit-radius-button, 4px); padding: 14px 16px; line-height: 1.6; margin: 0 0 18px; }
+.fit-gp-form__status--sent { background: var(--fit-science-bg, #E2EBF0); }
+.fit-gp-form__status--error { background: #FBEAEA; }
+
+@media (max-width: 900px) {
+	.fit-gp-hero__grid, .fit-gp-science__grid, .fit-gp-step, .fit-gp-form-card { grid-template-columns: minmax(0, 1fr); }
+	.fit-gp-step__body { padding: 0 22px 26px; }
+	.fit-gp-step__media img { min-height: 0; aspect-ratio: 16 / 10; }
+	.fit-gp-cards, .fit-gp-related, .fit-gp-process { grid-template-columns: minmax(0, 1fr); }
+	.fit-gp-policy { grid-template-columns: minmax(0, 1fr); }
+	.fit-gp-side { position: static; }
+	.fit-gp-form-card__media img { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.fit-gp__btn { transition: none; }
+}

@@ -1,0 +1,261 @@
+/*
+ * FIT Haircare — editorial pages (brand story, science, knowledge journal,
+ * blog article). Additive, scoped to .fite-* shells only; tokens from
+ * DESIGN.md via --fit-* variables in theme.css (DESIGN hex as fallback).
+ * Enqueued by fit_haircare_editorial_assets() in functions.php, only on
+ * editorial contexts. No legacy palette, no global element restyling.
+ */
+
+.fite { background: var(--fit-ivory, #F5F5F2); color: var(--fit-text, #101416); }
+.fite-wrap { width: min(100% - 2 * clamp(16px, 4vw, 32px), var(--fit-container, 1320px)); margin-inline: auto; }
+.fite-eyebrow {
+	font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
+	text-transform: uppercase; color: var(--fit-botanical, #276A5B);
+	margin: 0 0 14px; display: flex; align-items: center; gap: 14px;
+}
+.fite-eyebrow::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .55; }
+.fite-eyebrow--center { justify-content: center; }
+.fite-eyebrow--center::before { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .55; }
+.fite-eyebrow--light { color: var(--fit-gold, #D7C49E); }
+.fite h1, .fite h2, .fite h3 { font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", sans-serif); line-height: 1.14; margin: 0; }
+.fite-lead { font-size: 1.125rem; line-height: 1.75; color: var(--fit-text-muted, #626B70); margin: 18px 0 0; max-width: 62ch; }
+.fite-btn {
+	display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+	padding: 12px 28px; border-radius: var(--fit-radius-button, 4px);
+	border: 1px solid var(--fit-cta, #D7C49E); background: var(--fit-cta, #D7C49E);
+	color: var(--fit-cta-text, #101416); font-weight: 600; text-decoration: none;
+	transition: background-color var(--fit-motion, 180ms) ease;
+}
+.fite-btn:hover { background: var(--fit-cta-hover, #C5A06A); border-color: var(--fit-cta-hover, #C5A06A); }
+.fite-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.fite a:focus-visible, .fite button:focus-visible, .fite input:focus-visible {
+	outline: 2px solid var(--fit-botanical, #276A5B); outline-offset: 3px;
+}
+.fite-section { padding-block: clamp(52px, 8vw, 112px); }
+.fite-section--white { background: var(--fit-white, #FFFFFF); }
+.fite-section--science { background: var(--fit-science-bg, #E2EBF0); }
+.fite-section--dark { background: var(--fit-primary, #082B25); color: var(--fit-ivory, #F5F5F2); }
+.fite-section--dark h2 { color: var(--fit-white, #FFFFFF); }
+.fite-section--dark .fite-lead { color: var(--fit-silver, #BFC6CB); }
+.fite-center { text-align: center; }
+.fite-center .fite-lead { margin-inline: auto; }
+.fite-h2 { font-size: clamp(2rem, 1.5rem + 1.7vw, 2.75rem); }
+.fite-media { margin: 0; overflow: hidden; border-radius: var(--fit-radius-card, 8px); }
+.fite-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Heroes (brand B&W / science emerald) ---------- */
+.fite-hero { position: relative; isolation: isolate; color: var(--fit-white, #FFFFFF); overflow: hidden; }
+.fite-hero__bg { position: absolute; inset: 0; z-index: -2; }
+.fite-hero__bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fite-hero--mono .fite-hero__bg img { filter: grayscale(1) contrast(1.05); }
+.fite-hero::after {
+	content: ""; position: absolute; inset: 0; z-index: -1;
+	background: linear-gradient(90deg, rgba(8, 43, 37, .88) 0%, rgba(8, 43, 37, .62) 46%, rgba(8, 43, 37, .12) 78%);
+}
+.fite-hero--science::after {
+	background: linear-gradient(90deg, var(--fit-primary, #082B25) 0%, rgba(8, 43, 37, .86) 44%, rgba(8, 43, 37, .18) 80%);
+}
+.fite-hero__inner { padding-block: clamp(72px, 11vw, 152px); max-width: 1320px; }
+.fite-hero h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); max-width: 14ch; }
+.fite-hero .fite-lead { color: var(--fit-silver, #BFC6CB); max-width: 52ch; }
+.fite-hero .fite-btn { margin-top: 32px; }
+.fite-hero .fit-breadcrumbs a, .fite-hero .fit-breadcrumbs [aria-current] { color: var(--fit-silver, #BFC6CB); }
+
+/* ---------- Brand chapters / science splits ---------- */
+.fite-split {
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(28px, 5vw, 72px); align-items: center;
+}
+.fite-split--flip > .fite-split__copy { order: 2; }
+.fite-split--flip > .fite-media { order: 1; }
+.fite-split .fite-media { aspect-ratio: 4 / 3; }
+.fite-chapter-num {
+	font-family: var(--fit-display, "Manrope", sans-serif); font-weight: 700;
+	font-size: clamp(3.4rem, 2.4rem + 3.4vw, 5.5rem); line-height: 1;
+	color: var(--fit-primary, #082B25); margin: 0 0 8px;
+}
+.fite-split h2, .fite-split h3.fite-h2 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); }
+.fite-copy p { line-height: 1.8; color: var(--fit-text-muted, #626B70); margin: 18px 0 0; max-width: 58ch; }
+.fite-copy .fite-btn { margin-top: 28px; }
+.fite-chapters { display: grid; gap: clamp(56px, 8vw, 104px); }
+.fite-quote { text-align: center; padding-block: clamp(8px, 2vw, 24px); }
+.fite-quote blockquote {
+	margin: 0 auto; max-width: 880px; font-family: var(--fit-display, "Manrope", sans-serif);
+	font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.1rem); line-height: 1.45; color: var(--fit-primary, #082B25);
+}
+.fite-quote__mark { display: block; font-size: 3rem; line-height: .6; color: var(--fit-gold-hover, #C5A06A); margin-bottom: 22px; }
+.fite-closing .fite-split .fite-media { aspect-ratio: 16 / 10; }
+
+/* Editor-authored page content, preserved verbatim under the template story. */
+.fite-editor-content { border-top: 1px solid var(--fit-border, #DFE3E2); }
+.fite-editor-content .fit-prose { max-width: var(--fit-reading-width, 760px); margin-inline: auto; }
+
+/* ---------- Science principles ---------- */
+.fite-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(36px, 5vw, 56px); }
+.fite-principle { padding: 8px clamp(20px, 3vw, 40px); text-align: center; }
+.fite-principle + .fite-principle { border-left: 1px solid var(--fit-border, #DFE3E2); }
+.fite-principle__icon { width: 52px; height: 52px; margin: 0 auto 18px; color: var(--fit-primary, #082B25); }
+.fite-principle__icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fite-principle h3 { font-size: 1.3rem; margin-bottom: 12px; }
+.fite-principle p { color: var(--fit-text-muted, #626B70); line-height: 1.75; margin: 0; }
+
+/* ---------- Journal listing ---------- */
+.fite-journal-head { padding-block: clamp(48px, 7vw, 88px) clamp(28px, 4vw, 44px); }
+.fite-journal-head h1 { font-size: clamp(2.4rem, 1.7rem + 2.6vw, 3.8rem); color: var(--fit-primary, #082B25); }
+.fite-featured {
+	display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: clamp(28px, 5vw, 64px); align-items: center; padding-bottom: clamp(40px, 6vw, 72px);
+}
+.fite-featured .fite-media { aspect-ratio: 4 / 3; }
+.fite-featured h2 { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.5rem); }
+.fite-featured h2 a, .fite-card h3 a { color: inherit; text-decoration: none; }
+.fite-featured h2 a:hover, .fite-card h3 a:hover { color: var(--fit-botanical, #276A5B); }
+.fite-meta {
+	display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+	font-size: .875rem; color: var(--fit-text-muted, #626B70); margin: 20px 0 0;
+}
+.fite-meta .fite-cat {
+	font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+	color: var(--fit-botanical, #276A5B); text-decoration: none;
+}
+.fite-featured .fite-btn { margin-top: 28px; }
+.fite-tabs { border-top: 1px solid var(--fit-border, #DFE3E2); padding-block: clamp(28px, 4vw, 44px) 8px; }
+.fite-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.fite-tabs a {
+	display: inline-flex; align-items: center; min-height: 44px; padding: 9px 20px;
+	border: 1px solid var(--fit-border, #DFE3E2); background: var(--fit-white, #FFFFFF);
+	color: var(--fit-text, #101416); text-decoration: none; font-weight: 500;
+	border-radius: var(--fit-radius-button, 4px);
+}
+.fite-tabs a:hover { border-color: var(--fit-primary, #082B25); }
+.fite-tabs a.is-current { background: var(--fit-primary, #082B25); border-color: var(--fit-primary, #082B25); color: var(--fit-white, #FFFFFF); }
+.fite-grid {
+	display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 36px);
+	padding-block: clamp(28px, 4vw, 44px);
+}
+.fite-card .fite-media { aspect-ratio: 4 / 3; margin-bottom: 20px; }
+.fite-card h3 { font-size: 1.3rem; line-height: 1.35; margin-top: 10px; }
+.fite-card .fite-cat { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--fit-botanical, #276A5B); text-decoration: none; }
+.fite-card p { color: var(--fit-text-muted, #626B70); line-height: 1.7; margin: 12px 0 0; }
+.fite-card .fite-meta { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--fit-border, #DFE3E2); }
+.fite-pagination { display: flex; justify-content: center; padding-bottom: clamp(48px, 7vw, 80px); }
+.fite-pagination .nav-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.fite-pagination .page-numbers {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 44px; min-height: 44px; padding: 8px 14px; text-decoration: none;
+	border: 1px solid var(--fit-border, #DFE3E2); background: var(--fit-white, #FFFFFF); color: var(--fit-text, #101416);
+}
+.fite-pagination .page-numbers.current { background: var(--fit-primary, #082B25); color: var(--fit-white, #FFFFFF); border-color: var(--fit-primary, #082B25); }
+.fite-empty { padding-block: 48px 80px; color: var(--fit-text-muted, #626B70); }
+
+/* Newsletter band (form only renders when a provider action is configured) */
+.fite-newsletter { background: var(--fit-white, #FFFFFF); border-top: 1px solid var(--fit-border, #DFE3E2); }
+.fite-newsletter .fite-split .fite-media { aspect-ratio: 16 / 10; }
+.fite-newsletter__form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.fite-newsletter__form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fite-newsletter__form input[type="email"] {
+	flex: 1 1 260px; min-height: 48px; padding: 12px 16px; font: inherit;
+	border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-button, 4px);
+	background: var(--fit-ivory, #F5F5F2); color: var(--fit-text, #101416);
+}
+.fite-newsletter__note { font-size: .875rem; color: var(--fit-text-muted, #626B70); margin-top: 14px; line-height: 1.65; }
+.fite-values {
+	display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+	padding-block: clamp(32px, 5vw, 52px); text-align: center;
+}
+.fite-values p { margin: 10px 0 0; font-weight: 600; line-height: 1.5; }
+.fite-values .fite-principle__icon { width: 40px; height: 40px; margin-bottom: 4px; }
+
+/* ---------- Article ---------- */
+.fite-article-head { padding-block: clamp(36px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+.fite-article-head h1 { font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem); max-width: 22ch; color: var(--fit-primary, #082B25); }
+.fite-article-cover { margin: 0 0 clamp(36px, 5vw, 60px); }
+.fite-article-cover img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; border-radius: var(--fit-radius-card, 8px); }
+.fite-article-layout {
+	display: grid; grid-template-columns: 260px minmax(0, var(--fit-reading-width, 760px));
+	gap: clamp(32px, 5vw, 72px); justify-content: center; align-items: start;
+	padding-bottom: clamp(52px, 8vw, 96px);
+}
+.fite-article-layout--no-toc { grid-template-columns: minmax(0, var(--fit-reading-width, 760px)); }
+.fite-toc { position: sticky; top: calc(var(--fit-header-h, 72px) + 28px); }
+.fite-toc h2 { font-size: 1.05rem; padding-bottom: 14px; border-bottom: 1px solid var(--fit-border, #DFE3E2); margin-bottom: 8px; }
+.fite-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: fite-toc; }
+.fite-toc li { counter-increment: fite-toc; }
+.fite-toc a {
+	display: block; padding: 8px 0 8px 14px; margin-left: -1px;
+	border-left: 2px solid var(--fit-border, #DFE3E2);
+	color: var(--fit-text-muted, #626B70); text-decoration: none; line-height: 1.5; font-size: .95rem;
+}
+.fite-toc a::before { content: counter(fite-toc) ". "; font-weight: 600; color: var(--fit-primary, #082B25); }
+.fite-toc a:hover { color: var(--fit-botanical, #276A5B); border-left-color: var(--fit-botanical, #276A5B); }
+.fite-toc .fite-toc__sub a { padding-left: 30px; font-size: .9rem; }
+.fite-article-body { min-width: 0; }
+.fite-article-body .fit-prose h2, .fite-article-body .fit-prose h3 { scroll-margin-top: calc(var(--fit-header-h, 72px) + 24px); }
+.fite-article-body .fit-prose img { width: 100%; height: auto; border-radius: var(--fit-radius-card, 8px); }
+
+/* Numbered steps + tip box: usable in post content / patterns via class. */
+.fite .fite-steps { list-style: none; counter-reset: fite-step; padding: 0; }
+.fite .fite-steps > li { counter-increment: fite-step; position: relative; padding-left: 56px; margin-top: 22px; }
+.fite .fite-steps > li::before {
+	content: counter(fite-step); position: absolute; left: 0; top: 0;
+	width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+	background: var(--fit-gold, #D7C49E); color: var(--fit-cta-text, #101416); font-weight: 700;
+}
+.fite-tip {
+	display: flex; gap: 16px; margin-top: 36px; padding: 22px 24px;
+	background: var(--fit-science-bg, #E2EBF0); border-left: 3px solid var(--fit-botanical, #276A5B);
+	border-radius: 0 var(--fit-radius-card, 8px) var(--fit-radius-card, 8px) 0; line-height: 1.7;
+}
+.fite-tip__icon { flex: 0 0 auto; width: 26px; height: 26px; color: var(--fit-primary, #082B25); }
+.fite-tip__icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.fite-tip strong { display: block; margin-bottom: 4px; color: var(--fit-primary, #082B25); }
+.fite-tip p { margin: 0; }
+.fite-related { background: var(--fit-white, #FFFFFF); border-top: 1px solid var(--fit-border, #DFE3E2); }
+.fite-related__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.fite-related__head a { color: var(--fit-botanical, #276A5B); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.fite-related .fite-grid { padding-bottom: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+	.fite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fite-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fite-article-layout { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+	.fite-split, .fite-featured { grid-template-columns: minmax(0, 1fr); }
+	.fite-split--flip > .fite-split__copy { order: 1; }
+	.fite-split--flip > .fite-media { order: 2; }
+	.fite-principles { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+	.fite-principle + .fite-principle { border-left: 0; border-top: 1px solid var(--fit-border, #DFE3E2); padding-top: 36px; }
+	.fite-article-layout, .fite-article-layout--no-toc { grid-template-columns: minmax(0, 1fr); }
+	.fite-toc { position: static; background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); padding: 20px; }
+	.fite-article-cover img { aspect-ratio: 4 / 3; }
+	.fite-hero::after, .fite-hero--science::after {
+		background: linear-gradient(180deg, rgba(8, 43, 37, .55) 0%, rgba(8, 43, 37, .92) 78%);
+	}
+}
+@media (max-width: 560px) {
+	.fite-grid, .fite-values { grid-template-columns: minmax(0, 1fr); }
+	.fite-newsletter__form .fite-btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.fite-btn { transition: none; }
+}
+
+/* Catalogue actives / evidence / SKU list (science + brand) */
+.fite-actives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 5vw, 48px); }
+.fite-active { background: var(--fit-surface, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-top: 3px solid var(--fit-botanical, #276A5B); border-radius: var(--fit-radius-card, 8px); padding: 26px 24px; }
+.fite-active h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.fite-active p { color: var(--fit-text-muted, #626B70); line-height: 1.7; margin: 0; }
+.fite-stats { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-top: 20px; }
+.fite-stat strong { display: block; font-family: var(--fit-display, "Manrope", sans-serif); font-size: 1.9rem; color: var(--fit-primary, #082B25); }
+.fite-stat span { font-size: .875rem; color: var(--fit-text-muted, #626B70); line-height: 1.5; }
+.fite-source { font-size: .85rem; line-height: 1.65; color: var(--fit-text-muted, #626B70); margin-top: 18px; max-width: 78ch; }
+.fite-skus { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.fite-skus li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid rgba(191, 198, 203, .35); line-height: 1.55; }
+.fite-skus span { color: var(--fit-silver, #BFC6CB); white-space: nowrap; }
+.fite-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding: 0; list-style: none; }
+.fite-standards li { border: 1px solid var(--fit-border, #DFE3E2); background: var(--fit-white, #FFFFFF); border-radius: 999px; padding: 8px 16px; font-size: .9rem; font-weight: 600; color: var(--fit-primary, #082B25); }
+@media (max-width: 1024px) { .fite-actives { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fite-actives { grid-template-columns: minmax(0, 1fr); } }
