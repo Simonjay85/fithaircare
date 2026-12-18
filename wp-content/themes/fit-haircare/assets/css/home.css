@@ -381,5 +381,4 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-footer__brand .fit-brand__name { margin: 0; font-size: var(--fit-fs-sm, .875rem); letter-spacing: .16em; }
 .fit-home-footer__brand > p:not(.fit-brand__name) { flex: 1 1 100%; }
 .fit-home-footer__brand > div { flex: 1 1 100%; }
-.fit-home-footer .wp-block-button__link { border-radius: 999px; padding: 11px 20px; }
 .fit-home-footer__bottom { padding-block: var(--fit-space-5, 24px); border-top: 1px solid rgba(255, 255, 255, .12); }
