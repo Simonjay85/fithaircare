@@ -195,6 +195,28 @@
 		var note = document.querySelector('[data-fit-shop-scent-note]');
 		var stockNote = document.querySelector('[data-fit-shop-stock-note]');
 		var photoImg = document.querySelector('.fs-pdp__photo-img');
+		var galleryThumbs = Array.prototype.slice.call(document.querySelectorAll('[data-fit-shop-thumb]'));
+		function setPhoto(media, selectedThumb) {
+			if (!photoImg || !media) { return; }
+			var src = media.src || media.url || '';
+			if (!src) { return; }
+			var full = media.full || media.full_src || src;
+			var srcset = media.srcset || '';
+			var sizes = media.sizes || '';
+			photoImg.removeAttribute('srcset');
+			photoImg.removeAttribute('sizes');
+			if (sizes) { photoImg.setAttribute('sizes', sizes); }
+			if (srcset) { photoImg.setAttribute('srcset', srcset); }
+			photoImg.setAttribute('data-fit-shop-full-src', full);
+			if (media.alt) { photoImg.alt = media.alt; }
+			photoImg.src = src;
+			galleryThumbs.forEach(function (thumb) {
+				var thumbSrc = thumb.getAttribute('data-fit-shop-src') || thumb.getAttribute('data-fit-shop-thumb') || '';
+				var thumbFull = thumb.getAttribute('data-fit-shop-full-src') || thumbSrc;
+				var active = selectedThumb ? thumb === selectedThumb : (thumbSrc === src || thumbFull === full);
+				thumb.setAttribute('aria-pressed', active ? 'true' : 'false');
+			});
+		}
 		// Per-variation WooCommerce image URLs rendered server-side from
 		// the variation objects (never hardcoded client-side).
 		var variationImages = {};
@@ -206,14 +228,8 @@
 			}
 		}
 		function showVariationImage(value) {
-			if (!photoImg || !value) { return; }
-			var url = variationImages[value] || '';
-			if (url && photoImg.getAttribute('src') !== url) {
-				photoImg.src = url;
-			}
-			document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
-				thumb.setAttribute('aria-pressed', url && thumb.getAttribute('data-fit-shop-thumb') === url ? 'true' : 'false');
-			});
+			if (!photoImg || !value || !variationImages[value]) { return; }
+			setPhoto(variationImages[value]);
 		}
 
 		if (form && group) {
@@ -280,8 +296,16 @@
 						if (note) { note.textContent = ''; }
 						// Swap the gallery to this variation's own WooCommerce image.
 						if (photoImg && variation && variation.image) {
-							var variationSrc = variation.image.gallery_thumbnail_src || variation.image.src || variation.image.full_src || '';
-							if (variationSrc) { photoImg.src = variationSrc; }
+							var variationSrc = variation.image.src || variation.image.full_src || '';
+							if (variationSrc) {
+								setPhoto({
+									src: variationSrc,
+									full: variation.image.full_src || variationSrc,
+									srcset: variation.image.srcset || '',
+									sizes: variation.image.sizes || '',
+									alt: variation.image.alt || photoImg.alt
+								});
+							}
 						}
 						if (stockNote) {
 							if (variation && variation.is_in_stock) {
@@ -303,17 +327,28 @@
 		// Gallery thumbs + zoom.
 		document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (thumb) {
 			thumb.addEventListener('click', function () {
-				document.querySelectorAll('[data-fit-shop-thumb]').forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });
-				thumb.setAttribute('aria-pressed', 'true');
-				if (photoImg) { photoImg.src = thumb.getAttribute('data-fit-shop-thumb'); }
+				var img = thumb.querySelector('img');
+				var src = thumb.getAttribute('data-fit-shop-src') || thumb.getAttribute('data-fit-shop-thumb') || '';
+				if (!src || thumb.disabled || (img && img.complete && img.naturalWidth === 0)) { return; }
+				setPhoto({
+					src: src,
+					full: thumb.getAttribute('data-fit-shop-full-src') || src,
+					srcset: thumb.getAttribute('data-fit-shop-srcset') || '',
+					sizes: thumb.getAttribute('data-fit-shop-sizes') || '',
+					alt: photoImg ? photoImg.alt : ''
+				}, thumb);
 			});
+			var thumbImage = thumb.querySelector('img');
+			if (thumbImage) {
+				thumbImage.addEventListener('error', function () { thumb.hidden = true; });
+			}
 		});
 		var zoomDialog = document.querySelector('[data-fit-shop-zoom-dialog]');
 		var zoomButton = document.querySelector('[data-fit-shop-zoom]');
 		var zoomImg = document.querySelector('[data-fit-shop-zoom-img]');
 		if (zoomDialog && zoomButton && zoomImg) {
 			zoomButton.addEventListener('click', function () {
-				zoomImg.src = photoImg ? photoImg.src : '';
+				zoomImg.src = photoImg ? (photoImg.getAttribute('data-fit-shop-full-src') || photoImg.currentSrc || photoImg.src) : '';
 				zoomImg.alt = photoImg ? photoImg.alt : '';
 				if (typeof zoomDialog.showModal === 'function' && !zoomDialog.open) { zoomDialog.showModal(); }
 			});
