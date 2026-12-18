@@ -11,9 +11,9 @@
  * templates. Front page, header/footer and every shop/commerce template are
  * delegated back to their existing files untouched.
  *
- * URLs, post content, forms and SEO meta are never written by this module:
- * templates render the same the_content()/the_title() sources and the same
- * GET search / order-tracking / comment forms as the templates they replace.
+ * URLs, post content and SEO meta are never written by this module.
+ * One exception: the contact page request form (fit_pages_contact_request()
+ * below) mails the site admin via wp_mail(); submissions are never stored.
  *
  * Kill switch: define FIT_PAGES_DISABLE before this file loads, or filter
  * 'fit_pages_enabled' to false. Rollback without editing code: remove the
@@ -411,3 +411,85 @@ function fit_pages_register_block_templates() {
 	}
 }
 add_action( 'init', 'fit_pages_register_block_templates', 22 );
+
+/**
+ * Contact request form handler (/lien-he/, template-parts/contact-experience.php).
+ *
+ * Validates nonce + honeypot + fields, then wp_mail()s the site admin with
+ * Reply-To set to the customer. Nothing is stored in the database. Always
+ * redirects back to the contact page with a fit_contact=sent|error flag.
+ * Registered unconditionally so the page-lien-he.php fallback form keeps
+ * working even if the fit-pages templates are disabled.
+ */
+function fit_pages_contact_request() {
+	$redirect = wp_get_referer();
+	if ( ! $redirect ) {
+		$redirect = function_exists( 'fit_page_url' ) ? fit_page_url( 'lien-he' ) : home_url( '/lien-he/' );
+	}
+	$redirect = remove_query_arg( 'fit_contact', $redirect );
+
+	$fail = static function () use ( $redirect ) {
+		wp_safe_redirect( add_query_arg( 'fit_contact', 'error', $redirect ) . '#gui-yeu-cau' );
+		exit;
+	};
+
+	if ( ! isset( $_POST['fit_contact_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['fit_contact_nonce'] ) ), 'fit_contact_request' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified after sanitize_key.
+		$fail();
+	}
+
+	// Honeypot: bots fill the hidden "website" field; pretend success.
+	if ( ! empty( $_POST['fit_contact_website'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+		wp_safe_redirect( add_query_arg( 'fit_contact', 'sent', $redirect ) . '#gui-yeu-cau' );
+		exit;
+	}
+
+	$topics = array(
+		'tu-van-san-pham' => 'Tư vấn sản phẩm',
+		'ho-tro-don-hang' => 'Hỗ trợ đơn hàng',
+		'gop-y-san-pham'  => 'Góp ý sản phẩm',
+		'khac'            => 'Khác',
+	);
+	$name    = isset( $_POST['fit_contact_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fit_contact_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$email   = isset( $_POST['fit_contact_email'] ) ? sanitize_email( wp_unslash( $_POST['fit_contact_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$topic   = isset( $_POST['fit_contact_topic'] ) ? sanitize_key( wp_unslash( $_POST['fit_contact_topic'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$message = isset( $_POST['fit_contact_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fit_contact_message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+
+	if ( '' === $name || '' === $message || ! is_email( $email ) || ! isset( $topics[ $topic ] ) ) {
+		$fail();
+	}
+	$name    = mb_substr( $name, 0, 120 );
+	$message = mb_substr( $message, 0, 4000 );
+
+	$admin_email = get_option( 'admin_email' );
+	if ( ! $admin_email || ! is_email( $admin_email ) ) {
+		$fail();
+	}
+
+	$subject = sprintf( '[FIT Haircare] Yêu cầu liên hệ: %s', $topics[ $topic ] );
+	$body    = implode(
+		"\n",
+		array(
+			'Khách hàng gửi yêu cầu từ trang Liên hệ (fithaircare.vn/lien-he/):',
+			'',
+			'Họ và tên: ' . $name,
+			'Email: ' . $email,
+			'Chủ đề: ' . $topics[ $topic ],
+			'',
+			'Lời nhắn:',
+			$message,
+		)
+	);
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		sprintf( 'Reply-To: %s <%s>', $name, $email ),
+	);
+
+	if ( ! wp_mail( $admin_email, $subject, $body, $headers ) ) {
+		$fail();
+	}
+
+	wp_safe_redirect( add_query_arg( 'fit_contact', 'sent', $redirect ) . '#gui-yeu-cau' );
+	exit;
+}
+add_action( 'admin_post_fit_contact_request', 'fit_pages_contact_request' );
+add_action( 'admin_post_nopriv_fit_contact_request', 'fit_pages_contact_request' );

@@ -283,6 +283,18 @@ with sync_playwright() as pw:
     check(any(h and "zalo.me/0769679184" in h for h in links), "contact zalo preserved", str(links))
     check("90/5 Yên Thế" in text and "0315755766" in text, "contact address/tax preserved")
     check("/tra-cuu-don-hang/" in text or any(h and "tra-cuu" in h for h in links), "contact order-tracking link preserved", str(links))
+    form_state = p.evaluate("""() => {
+      const f = document.querySelector('form.fpc-form');
+      return f ? { method: f.method, action: f.getAttribute('action'),
+        fields: Array.from(f.querySelectorAll('[name]')).map(el => el.getAttribute('name')) } : null;
+    }""")
+    results["routes"]["forms"]["contact_form"] = form_state
+    check(form_state and form_state["method"] == "post" and "admin-post.php" in (form_state["action"] or ""),
+          "contact request form posts to admin-post", str(form_state))
+    check(form_state and all(n in form_state["fields"] for n in
+          ["action", "fit_contact_nonce", "fit_contact_website", "fit_contact_name",
+           "fit_contact_email", "fit_contact_topic", "fit_contact_message"]),
+          "contact form fields + nonce + honeypot present", str(form_state))
 
     p = body_text("page-tracking")
     check(p.query_selector("form.woocommerce-order-tracking") is not None, "order tracking form preserved on tra-cuu page")
@@ -340,7 +352,10 @@ with sync_playwright() as pw:
             gioiThieu: html.includes('/gioi-thieu/') };
         }""", sentinel)
         results["routes"]["forms"][f"content_once_{route}"] = counts
-        check(counts["sentinel"] == 1, f"editor content exactly once {route}", str(counts))
+        # Contact redesign has no editor-body slot (DB content untouched);
+        # other routes still render editor content exactly once.
+        expected_sentinel = 0 if route == "contact" else 1
+        check(counts["sentinel"] == expected_sentinel, f"editor content count {route}", str(counts))
         check(counts["titles"] <= 1 and counts["descriptions"] == 0, f"no template-emitted title/meta {route}", str(counts))
         check(not counts["gioiThieu"], f"no /gioi-thieu/ route referenced {route}", str(counts))
     ctx.close()

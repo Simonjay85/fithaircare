@@ -51,6 +51,9 @@ function do_action( $hook ) {}
 function did_action( $h ) { return 0; }
 function wp_create_nonce( $a ) { return 'fixture-nonce'; }
 function wp_verify_nonce( $n, $a ) { return true; }
+function wp_nonce_field( $action, $name = '_wpnonce' ) { echo '<input type="hidden" name="' . htmlspecialchars( (string) $name, ENT_QUOTES, 'UTF-8' ) . '" value="fixture-nonce">'; return ''; }
+function sanitize_key( $k ) { return strtolower( preg_replace( '/[^a-zA-Z0-9_\-]/', '', (string) $k ) ); }
+function wp_unslash( $v ) { return is_array( $v ) ? array_map( 'wp_unslash', $v ) : stripslashes( (string) $v ); }
 function wp_enqueue_style( $h, $src = '', $deps = array(), $ver = false ) { $GLOBALS['fp_enqueued']['styles'][ $h ] = $src; }
 function wp_enqueue_script( $h, $src = '', $deps = array(), $ver = false, $footer = false ) { $GLOBALS['fp_enqueued']['scripts'][ $h ] = $src; }
 function wp_localize_script( $h, $name, $data ) { $GLOBALS['fp_localized'][ $name ] = $data; }
