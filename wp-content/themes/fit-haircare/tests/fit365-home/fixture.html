@@ -6,6 +6,8 @@
 <title>Fixture — FIT block homepage (fit365-home)</title>
 <link rel="stylesheet" href="../../assets/css/theme.css">
 <link rel="stylesheet" href="../../assets/css/home.css">
+<link rel="stylesheet" href="../../inc/fit-interactions/assets/css/fit-interactions.css">
+<link rel="stylesheet" href="../../fit-shop/assets/css/shop.css">
 <style>
 /* Fixture-only emulation of WP block classes the harness renders by hand. */
 /* Core cover layout (WP core loads these on production; fixture emulates). */
@@ -106,21 +108,122 @@
   </div></div>
   </div>
 
-  <!-- STUB fit/hair-quiz — markup owned by fit-interactions module; fixture placeholder only -->
-  <section class="fit-home-section stub-block" id="lieu-trinh" data-fixture-block="fit/hair-quiz" aria-labelledby="fixture-quiz-title">
-    <div class="fit-container">
-      <p class="fixture-note">Stub cho block fit/hair-quiz — module fit-interactions sở hữu markup thật</p>
-      <h2 class="stub-block__title" id="fixture-quiz-title">Bạn thấy tóc thưa ở đâu?</h2>
-      <fieldset style="border:0; padding:0; margin:0">
-        <legend class="screen-reader-text">Bạn thấy tóc thưa ở đâu?</legend>
-        <div class="stub-quiz__options" role="radiogroup" aria-label="Bạn thấy tóc thưa ở đâu?">
-          <label><input type="radio" name="fixture-loc" value="forehead"> Hai bên trán</label>
-          <label><input type="radio" name="fixture-loc" value="crown"> Đỉnh đầu</label>
-          <label><input type="radio" name="fixture-loc" value="all"> Toàn đầu</label>
-        </div>
-      </fieldset>
-      <p><button type="button" class="fh-button fh-button--green" style="border-radius:0" disabled>Tiếp tục</button></p>
-    </div>
+  <!-- REAL fit/hair-quiz markup rendered from module harness -->
+  <section id="lieu-trinh" class="fit-home-section" data-fixture-block="fit/hair-quiz">
+<section class="fitx fitx-quiz wp-block-fit-hair-quiz" data-fitx-quiz aria-labelledby="fit-quiz-4-title">
+	<div class="fitx-quiz__grid">
+		<div class="fitx-quiz__aside">
+			<div class="fitx-quiz__aside-copy">
+				<h2 class="fitx-quiz__title" id="fit-quiz-4-title">Tìm liệu trình phù hợp</h2>
+				<div class="fitx-quiz__progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Bước 1/3" data-fit-quiz-progressbar aria-hidden="false">
+					<span class="is-on"></span><span></span><span></span>
+				</div>
+				<p class="fitx-quiz__step-label" data-fit-quiz-step-label aria-live="polite">Bước 1/3</p>
+				<div class="fitx-quiz__controls">
+					<p class="fitx-quiz__alert" data-fit-quiz-alert role="alert" hidden></p>
+					<button type="button" class="fitx-btn fitx-btn--ghost-dark" data-fit-quiz-back hidden>Quay lại</button>
+					<button type="button" class="fitx-btn fitx-btn--green" data-fit-quiz-next disabled><span data-fit-quiz-next-label>Tiếp tục</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+				</div>
+			</div>
+		</div>
+
+		<div class="fitx-quiz__main">
+			<form class="fitx-quiz__form" data-fit-quiz-form novalidate>
+				<fieldset class="fitx-quiz__step" data-fit-quiz-step="1">
+					<legend>Bạn thấy tóc thưa ở đâu?</legend>
+					<div class="fitx-quiz__options fitx-quiz__options--illustrated">
+						<label class="fitx-opt fitx-opt--illustrated">
+							<input type="radio" name="fit-quiz-4-loc" value="forehead">
+							<span class="fitx-opt__art"><img src="../../inc/fit-interactions/assets/images/quiz-top-forehead.webp" alt="" width="720" height="720" decoding="async"></span>
+							<span class="fitx-opt__choice"><span class="fitx-opt__dot" aria-hidden="true"></span><span class="fitx-opt__label">Hai bên trán</span></span>
+						</label>
+						<label class="fitx-opt fitx-opt--illustrated">
+							<input type="radio" name="fit-quiz-4-loc" value="crown">
+							<span class="fitx-opt__art"><img src="../../inc/fit-interactions/assets/images/quiz-top-crown.webp" alt="" width="720" height="720" decoding="async"></span>
+							<span class="fitx-opt__choice"><span class="fitx-opt__dot" aria-hidden="true"></span><span class="fitx-opt__label">Đỉnh đầu</span></span>
+						</label>
+						<label class="fitx-opt fitx-opt--illustrated">
+							<input type="radio" name="fit-quiz-4-loc" value="all">
+							<span class="fitx-opt__art"><img src="../../inc/fit-interactions/assets/images/quiz-top-all.webp" alt="" width="720" height="720" decoding="async"></span>
+							<span class="fitx-opt__choice"><span class="fitx-opt__dot" aria-hidden="true"></span><span class="fitx-opt__label">Toàn đầu</span></span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="fitx-quiz__step" data-fit-quiz-step="2" hidden>
+					<legend>Mức độ rụng của bạn thế nào?</legend>
+					<div class="fitx-quiz__options fitx-quiz__options--rows">
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-sev" value="mild">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Rụng ít, chủ yếu thấy khi gội đầu</span>
+						</label>
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-sev" value="noticeable">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Rụng nhiều, thấy tóc trên lược và gối</span>
+						</label>
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-sev" value="visible">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Tóc mỏng dần, bắt đầu thấy rõ da đầu</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset class="fitx-quiz__step" data-fit-quiz-step="3" hidden>
+					<legend>Da đầu của bạn thuộc loại nào?</legend>
+					<div class="fitx-quiz__options fitx-quiz__options--rows">
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-scalp" value="oily">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Da đầu dầu, tóc bết nhanh</span>
+						</label>
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-scalp" value="dry">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Da đầu khô, dễ ngứa</span>
+						</label>
+						<label class="fitx-opt">
+							<input type="radio" name="fit-quiz-4-scalp" value="normal">
+							<span class="fitx-opt__dot" aria-hidden="true"></span>
+							<span class="fitx-opt__label">Bình thường</span>
+						</label>
+					</div>
+				</fieldset>
+
+				<div class="fitx-quiz__result" data-fit-quiz-result hidden>
+					<p class="fitx-eyebrow fitx-eyebrow--green">Lộ trình gợi ý cho bạn</p>
+					<p class="fitx-quiz__result-note" data-fit-quiz-note></p>
+					<p class="fitx-quiz__result-scalp" data-fit-quiz-scalp-tip></p>
+
+					<div class="fitx-quiz__outcome" data-fit-quiz-result-for="duo" hidden>
+						<h3 tabindex="-1">Bộ đôi Active — bắt đầu nhẹ nhàng</h3>
+						<p>Bắt đầu với bước làm sạch và dưỡng thân tóc dùng hằng ngày, phù hợp khi mức rụng còn ít.</p>
+												<a class="fitx-btn fitx-btn--gold" href="/san-pham/bo-doi-gioi-xa-fit/">Xem Bộ đôi Active Gội + Xả <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+					</div>
+
+					<div class="fitx-quiz__outcome" data-fit-quiz-result-for="serum" hidden>
+						<h3 tabindex="-1">Serum Phyto Boost — bước chuyên sâu cho da đầu</h3>
+						<p>Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả — phù hợp khi tóc thưa tập trung một vùng và rụng nhiều hơn.</p>
+												<a class="fitx-btn fitx-btn--gold" href="/san-pham/fit-keep-thick/">Xem FIT Phyto Boost <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+					</div>
+
+					<div class="fitx-quiz__outcome" data-fit-quiz-result-for="trio" hidden>
+						<h3 tabindex="-1">Bộ ba FIT — lộ trình đầy đủ 3 bước</h3>
+						<p>Đủ ba bước gội, xả và serum cho lộ trình chăm sóc da đầu đầy đủ nhất — phù hợp khi tóc mỏng dần thấy rõ hoặc thưa lan rộng.</p>
+												<a class="fitx-btn fitx-btn--gold" href="/san-pham/bo-ba-cham-soc-toc-fit/">Xem Bộ ba chăm sóc tóc FIT <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+					</div>
+
+					<p class="fitx-quiz__disclaimer">Gợi ý dựa trên câu trả lời của bạn, chỉ mang tính tham khảo cho thói quen chăm sóc tóc hằng ngày và không thay thế tư vấn y tế. Nếu da đầu ngứa rát kéo dài, hãy ngưng dùng và tìm tư vấn phù hợp. <a href="/cua-hang/">Xem tất cả sản phẩm</a></p>
+					<button type="button" class="fitx-quiz__reset" data-fit-quiz-reset>Làm lại từ đầu</button>
+				</div>
+
+			</form>
+		</div>
+	</div>
+	<noscript><style>.fitx-quiz [data-fit-quiz-step],.fitx-quiz [data-fit-quiz-result],.fitx-quiz [data-fit-quiz-result-for]{display:block!important}.fitx-quiz [data-fit-quiz-hint],.fitx-quiz__controls{display:none!important}</style></noscript>
+</section>
   </section>
 
   <!-- patterns/fit-home-follicle.php (fixture render) -->
@@ -139,42 +242,158 @@
     </div>
   </section>
 
-  <!-- STUB fit/ritual — owned by fit-interactions module -->
-  <section class="fit-home-section stub-block" id="quy-trinh" data-fixture-block="fit/ritual" aria-labelledby="fixture-ritual-title">
-    <div class="fit-container">
-      <p class="fixture-note">Stub cho block fit/ritual — module fit-interactions sở hữu markup thật</p>
-      <h2 class="stub-block__title" id="fixture-ritual-title">Ba bước chăm sóc tóc</h2>
-      <div class="stub-ritual__tabs" role="tablist" aria-label="Ba bước chăm sóc tóc">
-        <button type="button" role="tab" aria-selected="false">01 Gội</button>
-        <button type="button" role="tab" aria-selected="false">02 Xả</button>
-        <button type="button" role="tab" aria-selected="true">03 Dưỡng</button>
-      </div>
-      <p>Serum chuyên sâu cho tóc thưa và dễ gãy rụng, hỗ trợ sợi tóc chắc khỏe và dày hơn.</p>
-    </div>
+  <!-- REAL fit/ritual markup rendered from module harness -->
+  <section id="quy-trinh" class="fit-home-section" data-fixture-block="fit/ritual">
+<section class="fitx fitx-ritual wp-block-fit-ritual" data-fit-ritual aria-labelledby="fit-ritual-5-title">
+	<div class="fitx__container">
+		<h2 class="fitx-ritual__title" id="fit-ritual-5-title">Ba bước chăm sóc tóc</h2>
+		<div class="fitx-ritual__tabs" role="tablist" aria-label="Ba bước chăm sóc tóc">
+						<button type="button" role="tab" class="fitx-ritual__tab" id="fit-ritual-5-tab-shampoo" aria-controls="fit-ritual-5-panel-shampoo" aria-selected="false" tabindex="-1" data-fit-ritual-tab="shampoo"><span class="fitx-ritual__tab-num" aria-hidden="true">01</span> Gội</button>
+						<button type="button" role="tab" class="fitx-ritual__tab" id="fit-ritual-5-tab-conditioner" aria-controls="fit-ritual-5-panel-conditioner" aria-selected="false" tabindex="-1" data-fit-ritual-tab="conditioner"><span class="fitx-ritual__tab-num" aria-hidden="true">02</span> Xả</button>
+						<button type="button" role="tab" class="fitx-ritual__tab" id="fit-ritual-5-tab-serum" aria-controls="fit-ritual-5-panel-serum" aria-selected="true" tabindex="0" data-fit-ritual-tab="serum"><span class="fitx-ritual__tab-num" aria-hidden="true">03</span> Dưỡng</button>
+					</div>
+	</div>
+
+							<div role="tabpanel" class="fitx-ritual__panel" id="fit-ritual-5-panel-shampoo" aria-labelledby="fit-ritual-5-tab-shampoo" data-fit-ritual-panel="shampoo" hidden tabindex="0">
+			<div class="fitx-ritual__grid">
+				<div class="fitx-ritual__media"><img src="../../assets/images/ritual-shampoo.webp" alt="" loading="lazy" decoding="async"></div>
+				<div class="fitx-ritual__copy">
+					<p class="fitx-eyebrow fitx-eyebrow--green">FIT Haircare</p>
+					<h3>Active Shampoo</h3>
+					<p>Làm sạch nhẹ nhàng mỗi ngày với caffeine, Seveov™ maca và OXY-FIT-10. Massage lên tóc ướt, xả sạch và lặp lại.</p>
+					<a class="fitx-ritual__guide-link" href="/san-pham/active-shampoo/"><span class="fitx-ritual__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></span> Xem hướng dẫn</a>
+				</div>
+			</div>
+		</div>
+							<div role="tabpanel" class="fitx-ritual__panel" id="fit-ritual-5-panel-conditioner" aria-labelledby="fit-ritual-5-tab-conditioner" data-fit-ritual-panel="conditioner" hidden tabindex="0">
+			<div class="fitx-ritual__grid">
+				<div class="fitx-ritual__media"><img src="../../assets/images/ritual-conditioner.webp" alt="" loading="lazy" decoding="async"></div>
+				<div class="fitx-ritual__copy">
+					<p class="fitx-eyebrow fitx-eyebrow--green">FIT Haircare</p>
+					<h3>Active Conditioner</h3>
+					<p>Giúp tóc mềm mượt, chắc khỏe và dày hơn. Massage lên tóc ẩm sau khi gội, để 1–3 phút rồi xả sạch.</p>
+					<a class="fitx-ritual__guide-link" href="/san-pham/active-conditioner/"><span class="fitx-ritual__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></span> Xem hướng dẫn</a>
+				</div>
+			</div>
+		</div>
+							<div role="tabpanel" class="fitx-ritual__panel" id="fit-ritual-5-panel-serum" aria-labelledby="fit-ritual-5-tab-serum" data-fit-ritual-panel="serum" tabindex="0">
+			<div class="fitx-ritual__grid">
+				<div class="fitx-ritual__media fitx-ritual__media--serum"><img src="../../inc/fit-interactions/assets/images/ritual-serum-scene.webp" alt="" loading="lazy" decoding="async"></div>
+				<div class="fitx-ritual__copy fitx-ritual__copy--texture">
+					<p class="fitx-eyebrow fitx-eyebrow--green">FIT Haircare</p>
+					<h3>FIT Phyto Boost</h3>
+					<p>Serum chuyên sâu cho tóc thưa và dễ gãy rụng, hỗ trợ sợi tóc chắc khỏe và dày hơn. Massage nhẹ nhàng lên da đầu, dùng sáng và tối.</p>
+					<a class="fitx-ritual__guide-link" href="/san-pham/fit-keep-thick/"><span class="fitx-ritual__play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></span> Xem hướng dẫn</a>
+				</div>
+			</div>
+		</div>
+			<noscript><style>.fitx-ritual [data-fit-ritual-panel]{display:block!important}.fitx-ritual__tab[aria-selected="false"]{opacity:.6}</style></noscript>
+</section>
   </section>
 
-  <!-- STUB fit/products — owned by fit-shop module; prices must come from WooCommerce at runtime -->
-  <section class="fit-home-section stub-block" id="san-pham" data-fixture-block="fit/products" aria-labelledby="fixture-products-title">
-    <div class="fit-container">
-      <p class="fixture-note">Stub cho block fit/products — giá và tồn kho lấy từ WooCommerce, không hardcode</p>
-      <h2 class="stub-block__title" id="fixture-products-title">Sản phẩm FIT</h2>
-      <div class="stub-products__grid">
-        <article><h3>FIT Phyto Boost</h3><p>250 ml</p><p><a href="/cua-hang/">Xem sản phẩm</a></p></article>
-        <article><h3>Active Shampoo Ginger</h3><p>250 ml</p><p><a href="/cua-hang/">Chọn hương này</a></p></article>
-        <article><h3>Active Shampoo Oudwood</h3><p>250 ml</p><p><a href="/cua-hang/">Chọn hương này</a></p></article>
-      </div>
-    </div>
+  <!-- REAL fit/products markup rendered from fit-shop harness -->
+  <section id="san-pham" class="fit-home-section" data-fixture-block="fit/products">
+<section class="fs-products alignwide" data-fit-products data-columns="3" aria-label="Sản phẩm FIT">
+			<header class="fs-products__head">
+							<h2 class="fs-products__title">Sản phẩm FIT</h2>
+										<a class="fs-text-link" href="/san-pham/11/">Xem tất cả sản phẩm <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+					</header>
+				<div class="fs-product-grid" data-fit-product-grid>
+			<article class="fs-product-card" data-fit-shop-product-card data-fit-shop-category="serum">
+	<a class="fs-product-card__media" href="/san-pham/101/" tabindex="-1" aria-hidden="true">
+					<img src="../../fit-shop/assets/images/product-FIT-KT-250.webp" alt="" class="fs-product-media__image" loading="lazy" decoding="async">					</a>
+	<div class="fs-product-card__body">
+		<h3 class="fs-product-card__title"><a href="/san-pham/101/">Serum FIT Phyto Boost</a></h3>
+		<p class="fs-product-card__volume">250 ml</p>						<div class="fs-product-card__foot">
+			<div class="fs-price">1.500.000₫</div>
+			<div class="fs-product-card__actions">
+									<a href="?add-to-cart=101" data-quantity="1" data-product_id="101" data-product_sku="FIT-KT-250" class="fs-button fs-button--sm add_to_cart_button ajax_add_to_cart product_type_simple" rel="nofollow" aria-label="Thêm “Serum FIT Phyto Boost” vào giỏ hàng">Thêm vào giỏ <span aria-hidden="true">+</span></a>
+							</div>
+		</div>
+	</div>
+</article>
+<article class="fs-product-card fs-product-card--art" data-fit-shop-product-card data-fit-shop-category="dau-goi" data-fit-shop-scent="ginger">
+	<a class="fs-product-card__media" href="/san-pham/102/?attribute_pa_dong=ginger" tabindex="-1" aria-hidden="true">
+					<img class="fs-card-art" src="../../assets/images/card-art-ginger.webp" alt="Dầu gội Active Shampoo Ginger" loading="lazy" decoding="async">
+					</a>
+	<div class="fs-product-card__body">
+		<h3 class="fs-product-card__title"><a href="/san-pham/102/?attribute_pa_dong=ginger">Dầu gội Active Shampoo Ginger</a></h3>
+		<p class="fs-product-card__volume">250 ml</p>						<div class="fs-product-card__foot">
+			<div class="fs-price">535.000₫</div>
+			<div class="fs-product-card__actions">
+									<a class="fs-button fs-button--sm" href="/san-pham/102/?attribute_pa_dong=ginger" aria-label="Chọn hương cho Dầu gội Active Shampoo Ginger">Chọn hương này <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+							</div>
+		</div>
+	</div>
+</article>
+<article class="fs-product-card fs-product-card--art is-out-of-stock" data-fit-shop-product-card data-fit-shop-category="dau-goi" data-fit-shop-scent="oudwood">
+	<a class="fs-product-card__media" href="/san-pham/102/?attribute_pa_dong=oudwood" tabindex="-1" aria-hidden="true">
+					<img class="fs-card-art" src="../../assets/images/card-art-oudwood.webp" alt="Dầu gội Active Shampoo Oudwood" loading="lazy" decoding="async">
+							<span class="fs-badge fs-badge--muted">Tạm hết hàng</span>
+			</a>
+	<div class="fs-product-card__body">
+		<h3 class="fs-product-card__title"><a href="/san-pham/102/?attribute_pa_dong=oudwood">Dầu gội Active Shampoo Oudwood</a></h3>
+		<p class="fs-product-card__volume">250 ml</p>						<div class="fs-product-card__foot">
+			<div class="fs-price">535.000₫</div>
+			<div class="fs-product-card__actions">
+									<a class="fs-button fs-button--outline fs-button--sm" href="/san-pham/102/?attribute_pa_dong=oudwood" aria-label="Dầu gội Active Shampoo Oudwood">Tạm hết hàng</a>
+							</div>
+		</div>
+	</div>
+</article>
+		</div>
+	</section>
   </section>
 
-  <!-- STUB fit/faq — owned by fit-interactions module (void: fit-pages assumption documented in harness) -->
-  <section class="fit-home-section stub-block stub-faq" data-fixture-block="fit/faq" aria-labelledby="fixture-faq-title">
-    <div class="fit-container">
-      <p class="fixture-note">Stub cho block fit/faq — module sở hữu markup thật</p>
-      <h2 class="stub-block__title" id="fixture-faq-title">Câu hỏi thường gặp</h2>
-      <details><summary>Phyto Boost dùng khi nào?</summary><p>Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả.</p></details>
-      <details><summary>Dùng cho tóc dầu được không?</summary><p>Được. Dầu gội và dầu xả Active dùng hằng ngày được; serum thoa trực tiếp lên da đầu, không cần xả lại.</p></details>
-      <details><summary>Nên kết hợp những sản phẩm nào?</summary><p>Quy trình đầy đủ gồm ba bước: dầu gội Active, dầu xả Active và serum Phyto Boost.</p></details>
-    </div>
+  <!-- REAL fit/faq markup rendered from module harness -->
+  <section class="fit-home-section" data-fixture-block="fit/faq">
+<section class="fitx fitx-faq wp-block-fit-faq" data-fit-faq>
+	<div class="fitx__container fitx-faq__grid">
+		<div class="fitx-faq__intro">
+			<h2>Câu hỏi thường gặp</h2>
+			<p>Đội ngũ FIT sẽ giúp bạn đối chiếu sản phẩm và cách dùng.</p>			<p><a class="fitx-faq__contact" href="/lien-he/">Liên hệ FIT</a></p>
+		</div>
+		<div class="fitx-faq__list" data-fit-faq-list>
+			<div class="fitx-faq__item" data-fit-faq-item>
+	<h3 class="fitx-faq__head">
+		<button type="button" class="fitx-faq__button" id="fit-faq-1-btn" aria-expanded="false" aria-controls="fit-faq-1-panel">
+			<span class="fitx-faq__question">Phyto Boost dùng khi nào?</span>
+			<span class="fitx-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span>
+		</button>
+	</h3>
+	<div class="fitx-faq__panel" id="fit-faq-1-panel" role="region" aria-labelledby="fit-faq-1-btn" hidden>
+		<div class="fitx-faq__answer">
+			<p>Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.</p>		</div>
+	</div>
+</div>
+<div class="fitx-faq__item" data-fit-faq-item>
+	<h3 class="fitx-faq__head">
+		<button type="button" class="fitx-faq__button" id="fit-faq-2-btn" aria-expanded="false" aria-controls="fit-faq-2-panel">
+			<span class="fitx-faq__question">Dùng cho tóc dầu được không?</span>
+			<span class="fitx-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span>
+		</button>
+	</h3>
+	<div class="fitx-faq__panel" id="fit-faq-2-panel" role="region" aria-labelledby="fit-faq-2-btn" hidden>
+		<div class="fitx-faq__answer">
+			<p>Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Phyto Boost thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.</p>		</div>
+	</div>
+</div>
+<div class="fitx-faq__item" data-fit-faq-item>
+	<h3 class="fitx-faq__head">
+		<button type="button" class="fitx-faq__button" id="fit-faq-3-btn" aria-expanded="false" aria-controls="fit-faq-3-panel">
+			<span class="fitx-faq__question">Nên kết hợp những sản phẩm nào?</span>
+			<span class="fitx-faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span>
+		</button>
+	</h3>
+	<div class="fitx-faq__panel" id="fit-faq-3-panel" role="region" aria-labelledby="fit-faq-3-btn" hidden>
+		<div class="fitx-faq__answer">
+			<p>Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Phyto Boost để chăm sóc da đầu.</p>		</div>
+	</div>
+</div>
+		</div>
+	</div>
+	<noscript><style>.fitx-faq .fitx-faq__panel{display:block!important}.fitx-faq__icon{display:none!important}</style></noscript>
+</section>
   </section>
 </main>
 
@@ -234,5 +453,6 @@
 })();
 </script>
 <script src="../../assets/js/hero-slider.js"></script>
+<script src="../../inc/fit-interactions/assets/js/fit-interactions.js"></script>
 </body>
 </html>

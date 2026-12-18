@@ -52,12 +52,12 @@ $fp_featured = ! $fp_is_paged && $fp_stories ? array_shift( $fp_stories ) : null
 				<p class="fj-hub-masthead__lead">Hướng dẫn chọn sản phẩm, đọc nhãn và dùng bộ FIT Haircare đúng từng bước, viết ngắn gọn để bạn dễ đối chiếu trước khi dùng.</p>
 			</div>
 			<div class="fj-hub-tools">
-				<p class="fj-hub-tools__count"><strong><?php echo esc_html( $fp_total ); ?></strong> bài viết trong thư viện</p>
+				<p class="fj-hub-tools__count"><strong><?php echo esc_html( $fp_total ); ?></strong><span>bài viết trong thư viện</span></p>
 				<search class="fj-hub-search" aria-label="Tìm trong FIT Journal">
 					<form action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
 						<label for="fj-hub-search-input">Tìm bài viết</label>
 						<div class="fj-hub-search__row">
-							<input id="fj-hub-search-input" type="search" name="s" value="" placeholder="Ví dụ: gừng, serum, giá bộ" autocomplete="off">
+							<input id="fj-hub-search-input" type="search" name="s" value="" placeholder="Gừng, serum, giá bộ" autocomplete="off">
 							<input type="hidden" name="post_type" value="post">
 							<button type="submit"><?php echo fit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <span>Tìm</span></button>
 						</div>

@@ -64,6 +64,10 @@ for fg, bg, minimum, label in [
     ("#241A05", "#C9A45C", 4.5, "dark text on gold CTA"),
     ("#47605A", "#FFFFFF", 4.5, "muted text on white"),
     ("#00BFC5", "#002D23", 3.0, "cyan accent/focus on green (non-text)"),
+    ("#8A5A2B", "#FFFDF9", 4.5, "journal accent on warm paper"),
+    ("#FFFFFF", "#4B3424", 4.5, "white text on warm primary"),
+    ("#DFCFBC", "#4B3424", 4.5, "path muted text on warm dark"),
+    ("#D98E2B", "#201409", 3.0, "amber focus on warm dark (non-text)"),
 ]:
     value = round(contrast(fg, bg), 2)
     results["contrast"][label] = value

@@ -28,9 +28,9 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
 
 .fit-home-header .fit-home-nav a,
-.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #F2E8DA; }
-.fit-home-nav .wp-block-navigation-item__content { color: #F2E8DA; text-decoration: none; padding: 10px 4px; display: inline-flex; align-items: center; min-height: 44px; }
-.fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--fit-gold, #D98E2B); text-decoration-thickness: 2px; }
+.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #E9DCC7; text-decoration: none !important; }
+.fit-home-nav .wp-block-navigation-item__content { color: #E9DCC7; text-decoration: none; padding: 10px 2px; margin-inline: 9px; display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 500; letter-spacing: .01em; border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
+.fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; border-bottom-color: var(--fit-gold, #D98E2B); }
 .fit-home-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff; }
 
 .fit-home-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
@@ -49,7 +49,7 @@ body .wp-site-blocks > * + * { margin-top: 0; }
    sizes the visible input; core handles the hidden state and keyboard. */
 .fit-home-actions .fit-home-search { flex: none; }
 .fit-home-search .wp-block-search__button svg { width: 20px; height: 20px; }
-.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 132px; }
+.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 108px; }
 .fit-home-actions .wp-block-search__inside-wrapper { display: flex; align-items: stretch; gap: 0; }
 .fit-home-actions .wp-block-search__input { flex: 1 1 auto; min-width: 0; }
 .fit-home-actions .wp-block-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -59,8 +59,8 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 	background: transparent;
 	border: 0;
 	color: #fff;
-	min-height: 42px;
-	padding: 8px 4px 8px 16px;
+	min-height: 40px;
+	padding: 6px 4px 6px 14px;
 }
 .fit-home-actions .wp-block-search__input:focus { outline: none; }
 .fit-home-actions .wp-block-search__input::placeholder { color: #B09A7A; }
@@ -68,9 +68,9 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 	background: transparent;
 	border: 0;
 	color: #F0E2CC;
-	min-height: 42px;
-	min-width: 44px;
-	padding: 8px 12px;
+	min-height: 40px;
+	min-width: 40px;
+	padding: 6px 10px;
 	transition: color .2s ease;
 }
 .fit-home-actions .wp-block-search__button:hover { color: #D98E2B; }
@@ -183,11 +183,10 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 /* Điều khiển slider — JS chèn, mặc định không hiển thị khi chưa enhance */
 .fit-hero-slider__arrow {
 	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
 	z-index: 3;
-	width: 48px;
-	height: 48px;
+	bottom: clamp(14px, 3vh, 28px);
+	width: 46px;
+	height: 46px;
 	border: 1px solid rgba(245, 235, 221, .28);
 	border-radius: 999px;
 	background: rgba(20, 12, 5, .46);
@@ -202,14 +201,13 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-hero-slider.is-enhanced .fit-hero-slider__arrow { display: inline-flex; }
 .fit-hero-slider__arrow:hover { background: rgba(217, 142, 43, .92); border-color: transparent; color: #241a05; }
 .fit-hero-slider__arrow svg { width: 20px; height: 20px; }
-.fit-hero-slider__arrow--prev { left: clamp(12px, 2vw, 28px); }
-.fit-hero-slider__arrow--next { right: clamp(12px, 2vw, 28px); }
+.fit-hero-slider__arrow--next { right: clamp(16px, 3vw, 40px); }
+.fit-hero-slider__arrow--prev { right: calc(clamp(16px, 3vw, 40px) + 56px); }
 .fit-hero-slider__dots {
 	position: absolute;
 	z-index: 3;
-	bottom: clamp(16px, 3vh, 30px);
-	left: 50%;
-	transform: translateX(-50%);
+	bottom: clamp(26px, 4.5vh, 42px);
+	left: clamp(20px, 4vw, 40px);
 	display: none;
 	gap: 10px;
 	padding: 6px;

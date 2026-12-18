@@ -138,7 +138,7 @@ $GLOBALS['__products'] = array();
 $GLOBALS['__by_sku'] = array();
 $GLOBALS['__attachments'] = array();
 function fit_fixture_add( $p ) { $GLOBALS['__products'][ $p->get_id() ] = $p; $GLOBALS['__by_sku'][ $p->get_sku() ] = $p->get_id(); }
-fit_fixture_add( new Fit_Fixture_Product( 101, 'FIT-KT-250', 'Serum Keep-Thick', 'simple', 1500000, 0, 10, 0, 9101 ) );
+fit_fixture_add( new Fit_Fixture_Product( 101, 'FIT-KT-250', 'Serum FIT Phyto Boost', 'simple', 1500000, 0, 10, 0, 9101 ) );
 fit_fixture_add( new Fit_Fixture_Product( 201, 'FIT-SH-GIN-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, 10, 102, 9102 ) );
 fit_fixture_add( new Fit_Fixture_Product( 202, 'FIT-SH-OUD-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, 0, 102, 9103 ) );
 fit_fixture_add( new Fit_Fixture_Product( 203, 'FIT-CO-GIN-250', 'Dầu xả Active Conditioner', 'variation', 625000, 0, 10, 103, 9104 ) );
