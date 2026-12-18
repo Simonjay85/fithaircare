@@ -117,6 +117,22 @@ while ( have_posts() ) :
 		'trio'        => array( 'shampoo', 'conditioner', 'serum' ),
 	);
 	$fit_shop_part_keys = isset( $fit_shop_parts[ $fit_shop_key ] ) ? $fit_shop_parts[ $fit_shop_key ] : array( $fit_shop_key );
+	$fit_shop_locale    = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+	$fit_shop_is_vi      = 0 === strcasecmp( substr( (string) $fit_shop_locale, 0, 2 ), 'vi' );
+	$fit_shop_woo_label_fallback = static function ( $translation, $text, $domain ) use ( $fit_shop_is_vi ) {
+		if ( ! $fit_shop_is_vi || 'woocommerce' !== $domain || $translation !== $text ) {
+			return $translation;
+		}
+		$labels = array(
+			'Add to cart'                => 'Thêm vào giỏ hàng',
+			'Additional information'     => 'Thông tin bổ sung',
+			'Description'                => 'Mô tả',
+			'Product Details'            => 'Chi tiết sản phẩm',
+			'Reviews'                    => 'Đánh giá',
+			'Reviews (%d)'               => 'Đánh giá (%d)',
+		);
+		return isset( $labels[ $text ] ) ? $labels[ $text ] : $translation;
+	};
 	?>
 	<div class="fs-container">
 		<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( fit_shop_product_category_label( $product, $fit_shop_key ), fit_shop_category_url( fit_shop_product_filter_key( $product, $fit_shop_key ) ) ) ) ); ?>
@@ -170,7 +186,12 @@ while ( have_posts() ) :
 				<?php endif; ?>
 
 				<div class="fs-pdp__cart" data-fit-shop-cart-area>
-					<?php woocommerce_template_single_add_to_cart(); ?>
+					<?php
+					// Add a Vietnamese fallback only when WooCommerce has no translation for the string.
+					add_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20, 3 );
+					woocommerce_template_single_add_to_cart();
+					remove_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20 );
+					?>
 					<p class="fs-stock-note" data-fit-shop-stock-note role="status" aria-live="polite"<?php echo $fit_shop_in_stock ? ' hidden' : ''; ?>>
 						<?php if ( ! $fit_shop_in_stock ) : ?>Sản phẩm đang tạm hết hàng. <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn FIT qua Zalo</a> để được báo khi có hàng.<?php endif; ?>
 					</p>
@@ -231,7 +252,22 @@ while ( have_posts() ) :
 
 	<section class="fs-section fs-pdp__tabs" aria-label="Thông tin sản phẩm">
 		<div class="fs-container">
-			<?php woocommerce_output_product_data_tabs(); ?>
+			<?php
+			$fit_shop_attribute_label_fallback = static function ( $label, $attribute_name, $attribute_product = null ) use ( $fit_shop_is_vi ) {
+				$attribute = preg_replace( '/^pa_/', '', strtolower( (string) $attribute_name ) );
+				$visible_label = strtolower( trim( wp_strip_all_tags( (string) $label ) ) );
+				if ( $fit_shop_is_vi && 'dong' === $attribute && in_array( $visible_label, array( 'dong', 'dòng' ), true ) ) {
+					return 'Hương';
+				}
+				return $label;
+			};
+			// Display a contextual label for pa_dong without renaming WooCommerce's attribute or terms.
+			add_filter( 'woocommerce_attribute_label', $fit_shop_attribute_label_fallback, 20, 3 );
+			add_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20, 3 );
+			woocommerce_output_product_data_tabs();
+			remove_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20 );
+			remove_filter( 'woocommerce_attribute_label', $fit_shop_attribute_label_fallback, 20 );
+			?>
 		</div>
 	</section>
 

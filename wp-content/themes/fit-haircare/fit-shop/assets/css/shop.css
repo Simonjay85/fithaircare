@@ -1173,3 +1173,99 @@ button.fs-button {
 	.fs-button, .fs-catalog-filters a, .fs-product-card, .fs-scent-option { forced-color-adjust: none; border: 1px solid ButtonText; }
 	.fs-badge { forced-color-adjust: none; }
 }
+
+/* Product detail refinements stay inside the FIT Shop product route. */
+.fs-product-page .fs-pdp__info h1.product_title {
+	font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.25rem);
+	line-height: 1.14;
+}
+.fs-product-page .fs-pdp__desc { max-width: 56ch; line-height: 1.6; }
+.fs-product-page .fs-pdp__cart .single_add_to_cart_button:disabled {
+	opacity: 1;
+	border-color: var(--fs-line-strong);
+	background: var(--fs-ice);
+	color: var(--fs-muted);
+}
+.fs-product-page .fs-accordion { margin-top: 14px; border-top-color: var(--fs-line-strong); }
+.fs-product-page .fs-accordion details { border-bottom-color: var(--fs-line); }
+.fs-product-page .fs-accordion summary {
+	min-height: 50px;
+	padding: 11px 0;
+	font-size: 0.975rem;
+	line-height: 1.4;
+}
+.fs-product-page .fs-accordion summary svg { color: var(--fs-cyan-dark); }
+.fs-product-page .fs-accordion details[open] > summary { color: var(--fs-green); }
+.fs-product-page .fs-accordion details > :not(summary) { line-height: 1.6; }
+.fs-product-page > .fs-pdp__tabs,
+.fs-product-page > .fs-pdp__related { padding-top: clamp(24px, 3vw, 42px); }
+.fs-product-page .fs-pdp__tabs .woocommerce-tabs .panel h2 {
+	margin: 0 0 12px;
+	color: var(--fs-green);
+	font-size: clamp(1.3rem, 1.15rem + 0.55vw, 1.65rem);
+	line-height: 1.2;
+}
+.fs-product-page .fs-pdp__tabs .shop_attributes th,
+.fs-product-page .fs-pdp__tabs .shop_attributes td {
+	padding: 10px 14px;
+	border-color: var(--fs-line);
+}
+.fs-product-page .fs-pdp__tabs .shop_attributes th { background: var(--fs-ice); }
+.fs-product-page .fs-pdp__related .fs-products { padding-block: 0; }
+.fs-product-page .fs-pdp__related .fs-products__head { margin-bottom: 16px; }
+.fs-product-page .fs-pdp__related .fs-products__title {
+	color: var(--fs-green);
+	font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+	line-height: 1.2;
+}
+.fs-product-page .fs-pdp__related .fs-product-grid { gap: 16px; align-items: stretch; }
+.fs-product-page .fs-pdp__related .fs-product-card {
+	min-height: 100%;
+	border: 1px solid var(--fs-line);
+	transition: border-color 160ms var(--fs-ease);
+}
+.fs-product-page .fs-pdp__related .fs-product-card:hover { border-color: var(--fs-cyan-dark); }
+.fs-product-page .fs-pdp__related .fs-product-card__body { gap: 6px; padding: 14px; }
+.fs-product-page .fs-pdp__related .fs-product-card__title {
+	min-height: calc(1.3em * 2);
+	font-size: 1rem;
+	font-weight: 600;
+}
+.fs-product-page .fs-pdp__related .fs-product-card__foot { gap: 10px; padding-top: 10px; }
+
+@media (max-width: 720px) {
+	.fs-product-page > .fs-pdp__tabs,
+	.fs-product-page > .fs-pdp__related { padding-top: 24px; }
+	.fs-product-page .fs-pdp__tabs .woocommerce-tabs ul.tabs { margin-bottom: 16px; }
+	.fs-product-page .fs-pdp__tabs .woocommerce-tabs ul.tabs li a {
+		min-height: 44px;
+		padding: 8px 11px;
+		font-size: 0.875rem;
+	}
+	.fs-product-page .fs-pdp__tabs .shop_attributes th { width: 120px; }
+	.fs-product-page .fs-pdp__related .fs-products__head { margin-bottom: 12px; }
+	.fs-product-page .fs-pdp__related .fs-product-grid { gap: 10px; }
+	.fs-product-page .fs-pdp__related .fs-product-card {
+		display: grid;
+		grid-template-columns: clamp(96px, 31vw, 124px) minmax(0, 1fr);
+		align-items: stretch;
+	}
+	.fs-product-page .fs-pdp__related .fs-product-card__media {
+		min-height: 132px;
+		aspect-ratio: auto;
+	}
+	.fs-product-page .fs-pdp__related .fs-product-card__body { gap: 4px; padding: 11px; }
+	.fs-product-page .fs-pdp__related .fs-product-card__title {
+		min-height: 0;
+		font-size: 0.975rem;
+		line-height: 1.3;
+	}
+	.fs-product-page .fs-pdp__related .fs-product-card__scents { font-size: 0.875rem; }
+	.fs-product-page .fs-pdp__related .fs-product-card__foot { gap: 8px; padding-top: 7px; }
+	.fs-product-page .fs-pdp__related .fs-product-card .fs-price { font-size: 0.95rem; }
+	.fs-product-page .fs-pdp__related .fs-product-card__actions .fs-button {
+		min-height: 42px;
+		padding: 9px 10px;
+		font-size: 0.875rem;
+	}
+}
