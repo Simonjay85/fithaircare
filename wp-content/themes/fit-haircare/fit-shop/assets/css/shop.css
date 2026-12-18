@@ -1257,10 +1257,11 @@ button.fs-button {
 		align-items: stretch;
 	}
 	.fs-product-page .fs-pdp__related .fs-product-card__media {
+		min-width: 0;
 		min-height: 132px;
 		aspect-ratio: auto;
 	}
-	.fs-product-page .fs-pdp__related .fs-product-card__body { gap: 4px; padding: 11px; }
+	.fs-product-page .fs-pdp__related .fs-product-card__body { min-width: 0; gap: 4px; padding: 11px; }
 	.fs-product-page .fs-pdp__related .fs-product-card__title {
 		min-height: 0;
 		font-size: 0.975rem;
