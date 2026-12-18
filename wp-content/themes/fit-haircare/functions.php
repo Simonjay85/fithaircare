@@ -268,17 +268,31 @@ function fit_haircare_collection_script() {
 add_action( 'wp_enqueue_scripts', 'fit_haircare_collection_script', 100 );
 
 /** Editorial art for the three launch stories. Other posts use the editor's featured image. */
-function fit_journal_photo($story, $eager=false){
-    $art = [
-        'gung-hay-tram-cho-lan-goi-dau-ngay' => ['scent','Gừng tươi và gỗ trầm trong ánh nắng'],
-        'co-gi-trong-bo-ba-fit-haircare' => ['textures','Minh họa ba kết cấu gel, kem và serum'],
-        'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => ['pair','Minh họa hai chai chăm sóc tóc trên đá tự nhiên'],
-    ];
-    $photo = $art[$story->post_name] ?? null;
-    $loading = $eager ? 'eager' : 'lazy';
-    if (!$photo && has_post_thumbnail($story)) return get_the_post_thumbnail($story,'full',['loading'=>$loading]);
-    $photo = $photo ?: ['textures',''];
-    return sprintf('<img src="%s" alt="%s" loading="%s" decoding="async">',esc_url(fit_asset_url('images/journal-'.$photo[0].'.webp')),esc_attr($photo[1]),$loading);
+function fit_journal_photo( $story, $eager = false ) {
+	$art = array(
+		'gung-hay-tram-cho-lan-goi-dau-ngay' => array( 'scent', 'Gừng tươi và gỗ trầm trong ánh nắng', 1280, 853 ),
+		'co-gi-trong-bo-ba-fit-haircare' => array( 'textures', 'Minh họa ba kết cấu gel, kem và serum', 900, 900 ),
+		'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => array( 'pair', 'Minh họa hai chai chăm sóc tóc trên đá tự nhiên', 900, 900 ),
+	);
+	$photo   = $art[ $story->post_name ] ?? null;
+	$loading = $eager ? 'eager' : 'lazy';
+	if ( ! $photo && has_post_thumbnail( $story ) ) {
+		$attr = array( 'loading' => $loading );
+		if ( $eager ) {
+			$attr['fetchpriority'] = 'high';
+		}
+		return get_the_post_thumbnail( $story, 'full', $attr );
+	}
+	$photo = $photo ? $photo : array( 'textures', '', 900, 900 );
+	return sprintf(
+		'<img src="%s" alt="%s" width="%d" height="%d" loading="%s" decoding="async"%s>',
+		esc_url( fit_asset_url( 'images/journal-' . $photo[0] . '.webp' ) ),
+		esc_attr( $photo[1] ),
+		(int) $photo[2],
+		(int) $photo[3],
+		esc_attr( $loading ),
+		$eager ? ' fetchpriority="high"' : ''
+	);
 }
 
 /** Pattern category for the editable homepage homepage patterns. */

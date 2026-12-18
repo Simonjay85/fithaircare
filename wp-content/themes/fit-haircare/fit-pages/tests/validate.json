@@ -54,15 +54,15 @@
         "fit-pages"
     ],
     "block_templates": [
-        "fit-pages\/article",
-        "fit-pages\/archive",
-        "fit-pages\/home",
-        "fit-pages\/search",
-        "fit-pages\/not-found",
-        "fit-pages\/page",
-        "fit-pages\/contact",
-        "fit-pages\/ingredients",
-        "fit-pages\/ritual"
+        "fit-haircare\/\/fit-pages\/article",
+        "fit-haircare\/\/fit-pages\/archive",
+        "fit-haircare\/\/fit-pages\/home",
+        "fit-haircare\/\/fit-pages\/search",
+        "fit-haircare\/\/fit-pages\/not-found",
+        "fit-haircare\/\/fit-pages\/page",
+        "fit-haircare\/\/fit-pages\/contact",
+        "fit-haircare\/\/fit-pages\/ingredients",
+        "fit-haircare\/\/fit-pages\/ritual"
     ],
     "errors": []
 }

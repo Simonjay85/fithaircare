@@ -1,4 +1,4 @@
-Interactive module: /Users/aaronnguyen/orca/workspaces/fithaircare/fit365-interactive/wp-content/themes/fit-haircare/inc/fit-interactions/
+Interactive module: /Users/aaronnguyen/Developer/website-sources/fithaircare/wp-content/themes/fit-haircare/inc/fit-interactions/
 PASS fit/hair-quiz registered once
 PASS fit/hair-quiz owned by interactive module
 PASS fit/ritual registered once
@@ -7,7 +7,7 @@ PASS fit/faq registered once
 PASS fit/faq owned by interactive module
 PASS fit/faq-item registered once
 PASS fit/faq-item owned by interactive module
-PASS exactly 4 fit/* blocks, no pages duplicates
+PASS interactive 4 + shop products registered exactly once, no pages duplicates
 PASS 12 fit-pages patterns registered
 PASS 9 fit-pages block templates registered
 PASS pages FAQ markup carries 3 editable faq-item children
