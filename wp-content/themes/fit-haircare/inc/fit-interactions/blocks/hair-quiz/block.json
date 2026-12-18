@@ -5,8 +5,8 @@
 	"category": "fit-interactions",
 	"icon": {
 		"src": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='3' width='16' height='18' fill='none' stroke='currentColor' stroke-width='2'/><path d='M8 12l3 3 5-6' fill='none' stroke='currentColor' stroke-width='2'/></svg>",
-		"background": "#002D23",
-		"foreground": "#00BFC5"
+		"background": "#082B25",
+		"foreground": "#D7C49E"
 	},
 	"description": "Quiz 3 bước tìm lộ trình chăm sóc tóc. Kết quả là gợi ý chăm sóc hằng ngày, không phải tư vấn y tế.",
 	"keywords": ["quiz", "liệu trình", "tóc thưa"],

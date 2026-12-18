@@ -5,8 +5,8 @@
 	"category": "fit-interactions",
 	"icon": {
 		"src": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='4' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2'/><path d='M10 9a2 2 0 1 1 3 1.6c-.7.3-1 .8-1 1.4' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='12' cy='16.5' r='1.1' fill='currentColor'/></svg>",
-		"background": "#002D23",
-		"foreground": "#00BFC5"
+		"background": "#082B25",
+		"foreground": "#D7C49E"
 	},
 	"description": "Câu hỏi thường gặp dạng accordion. Mỗi thẻ con FIT: FAQ Item chứa một câu hỏi và câu trả lời.",
 	"keywords": ["faq", "câu hỏi", "accordion"],

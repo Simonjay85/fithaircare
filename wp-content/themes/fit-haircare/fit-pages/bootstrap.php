@@ -266,10 +266,10 @@ function fit_pages_editor_palette() {
 	}
 	$slugs = wp_list_pluck( $palette, 'slug' );
 	$extra = array(
-		array( 'name' => 'Xanh FIT Pages', 'slug' => 'fit-pages-green', 'color' => '#002D23' ),
-		array( 'name' => 'Cyan FIT Pages', 'slug' => 'fit-pages-cyan', 'color' => '#00BFC5' ),
-		array( 'name' => 'Băng FIT Pages', 'slug' => 'fit-pages-ice', 'color' => '#E2F4FF' ),
-		array( 'name' => 'Vàng ấm FIT Pages', 'slug' => 'fit-pages-gold', 'color' => '#C9A45C' ),
+		array( 'name' => 'Xanh FIT Pages', 'slug' => 'fit-pages-green', 'color' => '#082B25' ),
+		array( 'name' => 'Champagne FIT Pages', 'slug' => 'fit-pages-cyan', 'color' => '#D7C49E' ),
+		array( 'name' => 'Băng FIT Pages', 'slug' => 'fit-pages-ice', 'color' => '#E2EBF0' ),
+		array( 'name' => 'Champagne Gold FIT Pages', 'slug' => 'fit-pages-gold', 'color' => '#D7C49E' ),
 	);
 	foreach ( $extra as $item ) {
 		if ( ! in_array( $item['slug'], $slugs, true ) ) {

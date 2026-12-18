@@ -121,9 +121,9 @@ From the supplied reference (deep-green photographic hero, gold CTA, ice-blue
 science band, square editorial cards) — principles only, the mockup PNG is
 not used as an asset:
 
-- `--fp-green #002D23` (heroes, primary buttons), `--fp-cyan #00BFC5`
+- `--fp-green #082B25` (heroes, primary buttons), `--fp-cyan #D7C49E`
   (rules, focus on dark, progress — never body text on white),
-  `--fp-ice #E2F4FF` (science/related bands), `--fp-gold #C9A45C` (hero CTA,
+  `--fp-ice #E2EBF0` (science/related bands), `--fp-gold #D7C49E` (hero CTA,
   text `#241A05`).
 - Vietnamese sans throughout: self-hosted Be Vietnam Pro (existing theme
   fonts, `font-display: swap`).

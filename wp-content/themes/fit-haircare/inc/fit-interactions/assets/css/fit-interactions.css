@@ -1,20 +1,20 @@
 /**
  * FIT Interactions — hair quiz, ritual tabs, FAQ accordion.
- * Tokens: deep green #22150B, cyan #D98E2B, ice blue #EAF1F8, warm gold CTA.
+ * Tokens: DESIGN.md V1.0 — Deep Emerald #082B25, Champagne Gold #D7C49E, Science Ice #E2EBF0.
  * Clean square edges throughout. Scoped to .fitx so it never leaks.
  */
 .fitx {
-	--fitx-green: #22150B;
-	--fitx-green-2: #3D2817;
-	--fitx-cyan: #D98E2B;
-	--fitx-ice: #EAF1F8;
-	--fitx-gold: #D98E2B;
-	--fitx-gold-hover: #B87618;
-	--fitx-ink: #1E1308;
-	--fitx-muted: #4A3A26;
-	--fitx-line: #D8C9AE;
+	--fitx-green: #082B25;
+	--fitx-green-2: #103C32;
+	--fitx-cyan: #D7C49E;
+	--fitx-ice: #E2EBF0;
+	--fitx-gold: #D7C49E;
+	--fitx-gold-hover: #C5A06A;
+	--fitx-ink: #101416;
+	--fitx-muted: #626B70;
+	--fitx-line: #DFE3E2;
 	--fitx-title-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem);
-	--fitx-gutter: clamp(20px, 4vw, 48px);
+	--fitx-gutter: clamp(16px, 4vw, 32px);
 	--fitx-max: 1320px;
 	font-family: var(--fit-body, "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
 	color: var(--fitx-ink);
@@ -28,7 +28,7 @@
 .fitx :focus-visible {
 	outline: 3px solid var(--fitx-green);
 	outline-offset: 2px;
-	box-shadow: 0 0 0 6px rgba(217, 142, 43, 0.45);
+	box-shadow: 0 0 0 6px rgba(215, 196, 158, 0.45);
 }
 .fitx__container {
 	width: min(100% - 2 * var(--fitx-gutter), var(--fitx-max));
@@ -72,7 +72,7 @@
 .fitx-btn svg { width: 20px; height: 20px; flex: none; }
 .fitx-btn--green { background: var(--fitx-green); border-color: var(--fitx-green); color: #fff; }
 .fitx-btn--green:hover { background: var(--fitx-green-2); border-color: var(--fitx-green-2); color: #fff; }
-.fitx-btn--green[disabled] { background: #B09A7A; border-color: #B09A7A; color: #fff; cursor: not-allowed; }
+.fitx-btn--green[disabled] { background: #9B907B; border-color: #9B907B; color: #fff; cursor: not-allowed; }
 .fitx-btn--gold { background: var(--fitx-gold); border-color: var(--fitx-gold); color: var(--fitx-green); font-weight: 700; }
 .fitx-btn--gold:hover { background: var(--fitx-gold-hover); border-color: var(--fitx-gold-hover); color: var(--fitx-green); }
 .fitx-btn--ghost-dark { background: #fff; border-color: var(--fitx-green); color: var(--fitx-green); }
@@ -138,13 +138,13 @@
 }
 /* Keyboard-only focus ring: mouse clicks show just the checked ring, while
    Tab/arrows get a clear outline (the real input itself is opacity:0). */
-.fitx-opt:has(input:focus-visible) { outline: 3px solid var(--fitx-green); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(217, 142, 43, 0.45); }
+.fitx-opt:has(input:focus-visible) { outline: 3px solid var(--fitx-green); outline-offset: 3px; box-shadow: 0 0 0 6px rgba(215, 196, 158, 0.45); }
 .fitx-opt__label { font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--fitx-ink); }
 .fitx-opt__dot {
 	width: 20px;
 	height: 20px;
 	border-radius: 50%;
-	border: 2px solid #B09A7A;
+	border: 2px solid #9B907B;
 	background: #fff;
 	pointer-events: none;
 	flex: none;
@@ -181,9 +181,9 @@
 	background: #fff;
 	transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34, 21, 11, 0.18); }
+.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(8, 43, 37, 0.18); }
 .fitx-opt--illustrated:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan); }
-.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(34, 21, 11, 0.18); }
+.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(8, 43, 37, 0.18); }
 .fitx-opt__choice { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .fitx-opt--illustrated .fitx-opt__label { font-size: 1rem; }
 /* Steps 2/3: clean text rows with hairline separators. */
@@ -405,7 +405,7 @@
 }
 
 /* ---------- Block editor canvas tweaks ---------- */
-.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(34, 21, 11, 0.35); outline-offset: -1px; }
+.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(8, 43, 37, 0.35); outline-offset: -1px; }
 .fitx-editor-note {
 	font-size: 13px;
 	padding: 10px 14px;

@@ -57,17 +57,16 @@ def contrast(a, b):
 
 
 for fg, bg, minimum, label in [
-    ("#002D23", "#FFFFFF", 4.5, "green text on white"),
-    ("#FFFFFF", "#002D23", 4.5, "white text on green hero"),
-    ("#D9ECE7", "#002D23", 4.5, "hero lead on green"),
-    ("#002D23", "#E2F4FF", 4.5, "green text on ice blue"),
-    ("#241A05", "#C9A45C", 4.5, "dark text on gold CTA"),
-    ("#47605A", "#FFFFFF", 4.5, "muted text on white"),
-    ("#00BFC5", "#002D23", 3.0, "cyan accent/focus on green (non-text)"),
-    ("#8A5A2B", "#FFFDF9", 4.5, "journal accent on warm paper"),
-    ("#FFFFFF", "#4B3424", 4.5, "white text on warm primary"),
-    ("#DFCFBC", "#4B3424", 4.5, "path muted text on warm dark"),
-    ("#D98E2B", "#201409", 3.0, "amber focus on warm dark (non-text)"),
+    ("#082B25", "#FFFFFF", 4.5, "emerald text on white"),
+    ("#FFFFFF", "#082B25", 4.5, "white text on emerald hero"),
+    ("#DFEAE4", "#082B25", 4.5, "hero lead on emerald"),
+    ("#082B25", "#E2EBF0", 4.5, "emerald text on science ice"),
+    ("#101416", "#D7C49E", 4.5, "carbon text on champagne CTA"),
+    ("#101416", "#C5A06A", 4.5, "carbon text on champagne CTA hover"),
+    ("#626B70", "#F5F5F2", 4.5, "muted text on ivory"),
+    ("#D7C49E", "#082B25", 3.0, "champagne accent/focus on emerald (non-text)"),
+    ("#276A5B", "#FFFFFF", 4.5, "botanical link on white"),
+    ("#FFFFFF", "#276A5B", 4.5, "white text on botanical"),
 ]:
     value = round(contrast(fg, bg), 2)
     results["contrast"][label] = value

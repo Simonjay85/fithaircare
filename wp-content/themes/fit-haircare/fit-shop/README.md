@@ -14,7 +14,7 @@ plugin `fit-commerce`. Ảnh trên lưới và trang chi tiết là ảnh WooCom
 fallback khi WooCommerce chưa có ảnh cho sản phẩm/biến thể — module không gán
 hay đổi attachment nào.
 
-Thiết kế: xanh đậm `#002D23`, cyan `#00BFC5`, ice blue `#E2F4FF`, CTA vàng ấm,
+Thiết kế: xanh đậm `#082B25`, cyan `#D7C49E`, ice blue `#E2EBF0`, CTA vàng ấm,
 Be Vietnam Pro (OFL, kèm giấy phép), viền vuông (`border-radius: 0`), ảnh thật
 full-bleed. Thứ tự mặc định: **Serum Phyto Boost đứng đầu**, rồi dầu gội, dầu xả,
 các bộ combo.

@@ -1,8 +1,8 @@
 /* FIT Pages — block editor canvas styles for fit-pages patterns.
-   Mirrors the front-end tokens (#002D23 / #00BFC5 / #E2F4FF / #C9A45C,
+   Mirrors the front-end DESIGN.md tokens (#082B25 / #D7C49E / #E2EBF0,
    square edges) so inserted patterns look honest in the editor. */
 .fit-pages-eyebrow {
-	color: #002d23;
+	color: #082B25;
 	font-size: 12px;
 	font-weight: 600;
 	letter-spacing: .18em;
@@ -11,14 +11,14 @@
 	align-items: center;
 	gap: 12px;
 }
-.fit-pages-eyebrow::before { content: ""; width: 34px; height: 3px; background: #00bfc5; flex: none; }
+.fit-pages-eyebrow::before { content: ""; width: 34px; height: 3px; background: #D7C49E; flex: none; }
 .fit-pages-hero-pattern { color: #fff; }
 .fit-pages-hero-pattern__title { color: #fff !important; }
-.fit-pages-btn-gold .wp-block-button__link { background: #c9a45c !important; color: #241a05 !important; border-radius: 0 !important; }
-.fit-pages-btn-green .wp-block-button__link { background: #002d23 !important; color: #fff !important; border-radius: 0 !important; }
-.fit-pages-follicle__grid > .wp-block-column:last-child { background: #e2f4ff; padding: 28px; }
-.fit-pages-help-pattern__copy { background: rgba(255,255,255,.94); padding: 28px; color: #101e1a; }
-.fit-pages-legal-note { background: #e2f4ff; border-left: 4px solid #00bfc5; padding: 16px 20px; }
-.fit-pages-post-grid-pattern__item { border: 1px solid #d5e0dd; padding: 16px; }
+.fit-pages-btn-gold .wp-block-button__link { background: #D7C49E !important; color: #101416 !important; border-radius: 0 !important; }
+.fit-pages-btn-green .wp-block-button__link { background: #082B25 !important; color: #fff !important; border-radius: 0 !important; }
+.fit-pages-follicle__grid > .wp-block-column:last-child { background: #E2EBF0; padding: 28px; }
+.fit-pages-help-pattern__copy { background: rgba(255,255,255,.94); padding: 28px; color: #101416; }
+.fit-pages-legal-note { background: #E2EBF0; border-left: 4px solid #D7C49E; padding: 16px 20px; }
+.fit-pages-post-grid-pattern__item { border: 1px solid #DFE3E2; padding: 16px; }
 .fit-pages-contact-channels, .fit-pages-ingredients-pattern, .fit-pages-scent-pattern { max-width: 720px; }
 .fit-pages .wp-block-cover { border-radius: 0; }

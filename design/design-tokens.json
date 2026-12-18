@@ -1,0 +1,43 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "FIT Haircare Vietnam design tokens",
+  "version": "1.0",
+  "source": "DESIGN.md (repo root)",
+  "color": {
+    "primary": { "value": "#082B25", "name": "Deep Emerald", "role": "Header and brand identity" },
+    "black": { "value": "#101416", "name": "Carbon Black", "role": "Text and footer" },
+    "botanical": { "value": "#276A5B", "name": "Botanical Green", "role": "Secondary accent, links" },
+    "silver": { "value": "#BFC6CB", "name": "Platinum Silver", "role": "Scientific and metallic details" },
+    "ivory": { "value": "#F5F5F2", "name": "Soft Ivory", "role": "Main background" },
+    "white": { "value": "#FFFFFF", "name": "Pure White", "role": "Surfaces" },
+    "gold": { "value": "#D7C49E", "name": "Champagne Gold", "role": "Primary CTA" },
+    "gold-hover": { "value": "#C5A06A", "name": "Champagne Gold Hover" },
+    "muted": { "value": "#626B70", "name": "Muted Slate", "role": "Secondary text" },
+    "border": { "value": "#DFE3E2", "name": "Soft Border" },
+    "science": { "value": "#E2EBF0", "name": "Science Ice", "role": "Educational sections" }
+  },
+  "collection": {
+    "phyto": { "dark": "#061E19", "deep": "#103C32", "accent": "#276A5B", "highlight": "#78A69A", "light": "#DFEAE4" },
+    "keep": { "dark": "#101F30", "deep": "#203B53", "accent": "#47738F", "highlight": "#93B5C8", "light": "#E2EBF0" },
+    "ginger": { "dark": "#251D16", "deep": "#503A29", "accent": "#93643D", "highlight": "#C5A06A", "light": "#EDE0CC" },
+    "oud": { "dark": "#191918", "deep": "#34312D", "accent": "#61594B", "highlight": "#9B907B", "light": "#DED9D0" }
+  },
+  "typography": {
+    "display": { "value": "Manrope", "weights": "500 800", "subsets": ["vietnamese", "latin"] },
+    "body": { "value": "Be Vietnam Pro", "weights": [400, 500, 600, 700], "subsets": ["vietnamese", "latin"] },
+    "h1": "clamp(2.3rem, 1.55rem + 2.5vw, 3.9rem)",
+    "h2": "clamp(2rem, 1.5rem + 1.7vw, 2.75rem)",
+    "h3": "clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem)"
+  },
+  "layout": { "container": "1320px", "readingWidth": "760px", "gutter": "clamp(16px, 4vw, 32px)", "section": "clamp(48px, 8vw, 120px)" },
+  "radius": { "button": "4px", "card": "8px" },
+  "spacing": { "unit": "8px" },
+  "motion": { "duration": "180ms" },
+  "legacyAliases": {
+    "--fit-green": "#082B25 (dark primary; DESIGN botanical is --fit-botanical)",
+    "--fit-sapphire": "#276A5B",
+    "--fit-ink": "#101416",
+    "--fit-paper": "#FFFFFF",
+    "--fit-max": "1320px"
+  }
+}

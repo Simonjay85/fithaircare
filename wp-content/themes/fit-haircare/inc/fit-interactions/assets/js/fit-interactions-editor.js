@@ -18,8 +18,8 @@
 	var SelectControl = wp.components.SelectControl;
 	var ServerSideRender = wp.serverSideRender && (wp.serverSideRender.default || wp.serverSideRender);
 
-	var ICON_BG = '#002D23';
-	var ICON_FG = '#00BFC5';
+	var ICON_BG = '#082B25';
+	var ICON_FG = '#D7C49E';
 
 	function ssrNote() {
 		return el(

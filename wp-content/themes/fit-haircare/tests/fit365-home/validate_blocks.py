@@ -38,13 +38,14 @@ except Exception as exc:  # noqa: BLE001
     print("theme.json parse error:", exc)
 check("theme.json parses", parse_ok)
 palette = {p["slug"]: p["color"].lower() for p in data.get("settings", {}).get("color", {}).get("palette", [])}
-check("palette deep green #002d23", palette.get("fit-deep-green") == "#002d23")
-check("palette cyan #00bfc5", palette.get("fit-cyan") == "#00bfc5")
-check("palette ice #e2f4ff", palette.get("fit-ice") == "#e2f4ff")
+check("palette deep emerald #082b25", palette.get("fit-deep-green") == "#082b25")
+check("palette champagne #d7c49e", palette.get("fit-cyan") == "#d7c49e")
+check("palette science ice #e2ebf0", palette.get("fit-ice") == "#e2ebf0")
 check("palette warm gold present", "fit-gold" in palette)
 fonts = data.get("settings", {}).get("typography", {}).get("fontFamilies", [])
 check("Be Vietnam Pro font family", any(f.get("slug") == "fit-body" and f.get("fontFace") for f in fonts))
-check("contentSize 1240px", data.get("settings", {}).get("layout", {}).get("contentSize") == "1240px")
+check("contentSize 760px", data.get("settings", {}).get("layout", {}).get("contentSize") == "760px")
+check("wideSize 1320px", data.get("settings", {}).get("layout", {}).get("wideSize") == "1320px")
 
 # Block delimiter balance
 for rel in ["templates/front-page.html", "parts/header.html", "parts/footer.html"]:
