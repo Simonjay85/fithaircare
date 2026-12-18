@@ -23,7 +23,10 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-brand { display: flex; align-items: center; gap: 12px; }
 .fit-home-brand .fit-brand__image { margin: 0; }
 .fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; }
-.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; }
+/* Wordmark is a header touch target like the nav/account/cart links:
+   inline-flex + min-height keeps the click area >= 44px instead of the
+   ~19px inline box of the bare text link. */
+.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .fit-home-brand .fit-brand__name span { color: #D98E2B; font-weight: 500; }
 .fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
 
