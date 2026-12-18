@@ -23,7 +23,7 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-brand { display: flex; align-items: center; gap: 12px; }
 .fit-home-brand .fit-brand__image { margin: 0; }
 .fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; }
-.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; }
 .fit-home-brand .fit-brand__name span { color: #D98E2B; font-weight: 500; }
 .fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
 
@@ -305,6 +305,11 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 @media (max-width: 960px) {
 	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.fit-home-footer__brand { grid-column: 1 / -1; }
+}
+
+/* Match the theme header: wordmark hidden at small widths. */
+@media (max-width: 900px) {
+	.fit-home-brand .fit-brand__name { display: none; }
 }
 
 @media (max-width: 700px) {
