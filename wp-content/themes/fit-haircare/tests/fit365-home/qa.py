@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda exc: errors.append(str(exc)[:160]))
         page.goto(FIXTURE, wait_until="networkidle")
         page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(350)
+        page.wait_for_timeout(1100)
 
         overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(f"[{width}px] no horizontal overflow", overflow <= 1, f"overflow={overflow}px")

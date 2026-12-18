@@ -21,10 +21,11 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 }
 
 .fit-home-brand { display: flex; align-items: center; gap: 12px; }
-.fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
+.fit-home-brand .fit-brand__image { margin: 0; }
+.fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; }
 .fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.fit-home-brand .fit-brand__name span { color: #B09A7A; font-weight: 500; }
-.fit-home-brand img { display: block; }
+.fit-home-brand .fit-brand__name span { color: #D98E2B; font-weight: 500; }
+.fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
 
 .fit-home-header .fit-home-nav a,
 .fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #F2E8DA; }
@@ -48,28 +49,31 @@ body .wp-site-blocks > * + * { margin-top: 0; }
    sizes the visible input; core handles the hidden state and keyboard. */
 .fit-home-actions .fit-home-search { flex: none; }
 .fit-home-search .wp-block-search__button svg { width: 20px; height: 20px; }
-.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 160px; }
+.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 132px; }
 .fit-home-actions .wp-block-search__inside-wrapper { display: flex; align-items: stretch; gap: 0; }
 .fit-home-actions .wp-block-search__input { flex: 1 1 auto; min-width: 0; }
 .fit-home-actions .wp-block-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fit-home-actions .wp-block-search__inside-wrapper { border-radius: 999px; overflow: hidden; border: 1px solid rgba(245, 235, 221, .18); background: rgba(245, 235, 221, .07); transition: border-color .25s ease, background .25s ease; }
+.fit-home-actions .wp-block-search__inside-wrapper:focus-within { border-color: rgba(217, 142, 43, .65); background: rgba(245, 235, 221, .1); }
 .fit-home-actions .wp-block-search__input {
-	background: rgba(255, 255, 255, .08);
-	border: 1px solid rgba(255, 255, 255, .35);
-	border-radius: 0;
+	background: transparent;
+	border: 0;
 	color: #fff;
-	min-height: 44px;
-	padding: 8px 12px;
+	min-height: 42px;
+	padding: 8px 4px 8px 16px;
 }
-.fit-home-actions .wp-block-search__input::placeholder { color: #C9B69C; }
+.fit-home-actions .wp-block-search__input:focus { outline: none; }
+.fit-home-actions .wp-block-search__input::placeholder { color: #B09A7A; }
 .fit-home-actions .wp-block-search__button {
-	background: rgba(255, 255, 255, .12);
-	border: 1px solid rgba(255, 255, 255, .35);
-	border-radius: 0;
-	color: #fff;
-	min-height: 44px;
+	background: transparent;
+	border: 0;
+	color: #F0E2CC;
+	min-height: 42px;
 	min-width: 44px;
 	padding: 8px 12px;
+	transition: color .2s ease;
 }
+.fit-home-actions .wp-block-search__button:hover { color: #D98E2B; }
 .fit-home-account, .fit-home-cart { margin: 0; }
 .fit-home-account a, .fit-home-cart a {
 	display: inline-flex; align-items: center; justify-content: center; position: relative;
@@ -85,37 +89,151 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 }
 .fit-cart-count[hidden] { display: none; }
 
-/* Hero pattern — cinematic full-bleed cover, bottle baked into the background */
-.fit-home-hero { border-radius: 0; min-height: clamp(520px, 82vh, 720px); }
-.fit-home-hero .wp-block-cover__background {
+/* Hero slider — 3 slides theo hương trên sân khấu đá ẩm nâu trầm.
+   Các slide xếp chồng tuyệt đối, JS (hero-slider.js) crossfade + điều khiển;
+   không JS thì slide đầu hiển thị tĩnh, không có nút chết. */
+.fit-hero-slider {
+	position: relative;
+	overflow: hidden;
+	background: #22150B;
+	min-height: clamp(520px, 82vh, 720px);
+	margin: 0;
+}
+.fit-hero-slider .fit-hero-slide {
+	position: absolute;
+	inset: 0;
+	border-radius: 0;
+	min-height: 0;
+	padding: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .9s var(--fit-ease, ease), visibility 0s linear .9s;
+}
+.fit-hero-slider .fit-hero-slide.is-active {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity .9s var(--fit-ease, ease);
+	z-index: 1;
+}
+/* Scrim: copy zone tối bên trái, sản phẩm/nhân vật bên phải giữ độ rõ */
+.fit-hero-slide .wp-block-cover__background {
 	background-color: transparent;
-	background-image: linear-gradient(90deg, rgba(34, 21, 11, .88) 0%, rgba(34, 21, 11, .70) 24%, rgba(34, 21, 11, .30) 36%, rgba(34, 21, 11, .08) 46%, rgba(34, 21, 11, 0) 60%, rgba(34, 21, 11, 0) 100%);
+	background-image: linear-gradient(90deg, rgba(34, 21, 11, .92) 0%, rgba(34, 21, 11, .74) 24%, rgba(34, 21, 11, .34) 38%, rgba(34, 21, 11, .08) 50%, rgba(34, 21, 11, 0) 64%, rgba(34, 21, 11, 0) 100%);
 	opacity: 1;
 }
-.fit-home-hero .wp-block-cover__inner-container { width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1240px)); }
-.fit-home-hero__columns { padding-block: clamp(56px, 9vh, 110px); align-items: center; }
-.fit-home-hero__copy { max-width: 520px; }
-.fit-home-hero .fh-eyebrow { color: #F0E2CC; }
-.fit-home-hero .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #D98E2B); border-radius: 0; height: 3px; width: 38px; }
-.fit-home-hero h1 {
+/* Liền mạch với header: mép trên slide đậm dần về nâu trầm của header */
+.fit-hero-slide::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 88px;
+	background: linear-gradient(180deg, #22150B 0%, rgba(34, 21, 11, 0) 100%);
+	z-index: 1;
+	pointer-events: none;
+}
+.fit-hero-slide .wp-block-cover__inner-container {
+	margin-inline: auto;
+	width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1240px));
+	height: 100%;
+	display: flex;
+	align-items: center;
+	padding-block: clamp(56px, 9vh, 110px);
+	position: relative;
+	z-index: 2;
+}
+.fit-hero-slide__copy { max-width: 540px; }
+.fit-hero-slide .fh-eyebrow { color: #F0E2CC; margin-bottom: var(--fit-space-4, 16px); }
+.fit-hero-slide .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #D98E2B); border-radius: 0; height: 3px; width: 38px; }
+.fit-hero-slide__title,
+.fit-hero-slide h1, .fit-hero-slide h2 {
 	color: #fff;
-	font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4rem);
+	font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem);
 	font-weight: 700;
-	line-height: 1.06;
+	line-height: 1.08;
 	letter-spacing: -.01em;
-	max-width: 14ch;
+	max-width: 15ch;
 	margin-bottom: 20px;
 }
-.fit-home-hero__lead { color: #F5EBDD; max-width: 36ch; line-height: 1.6; margin-bottom: 28px; }
-.fit-home-hero .wp-block-button__link {
+.fit-hero-slide__lead { color: #F5EBDD; max-width: 36ch; line-height: 1.6; margin-bottom: 28px; }
+.fit-hero-slide .wp-block-button__link {
 	border-radius: 0;
 	min-height: 54px;
 	padding: 14px 28px;
 	display: inline-flex; align-items: center;
 	font-weight: 600;
+	background-color: var(--wp--preset--color--fit-gold, #D98E2B);
+	color: #241a05;
 }
-.fit-home-hero .wp-block-button__link:hover { background-color: var(--fit-gold-hover, #B87618); }
-.fit-home-hero .wp-block-cover__image-background { object-position: 62% center; }
+.fit-hero-slide .wp-block-button__link:hover { background-color: var(--fit-gold-hover, #B87618); color: #fff; }
+.fit-hero-slide .wp-block-cover__image-background { object-position: 62% center; }
+.fit-hero-slide--ginger .wp-block-cover__image-background { object-position: 68% center; }
+.fit-hero-slide--oudwood .wp-block-cover__image-background { object-position: 68% center; }
+
+/* Copy fade-up khi slide active (tắt ở reduced-motion bên dưới) */
+.fit-hero-slider.is-enhanced .fit-hero-slide__copy > * {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity .5s var(--fit-ease, ease) .1s, transform .5s var(--fit-ease, ease) .1s;
+}
+.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > * { opacity: 1; transform: none; }
+.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(2) { transition-delay: .16s; }
+.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(3) { transition-delay: .22s; }
+.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(4) { transition-delay: .28s; }
+
+/* Điều khiển slider — JS chèn, mặc định không hiển thị khi chưa enhance */
+.fit-hero-slider__arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 3;
+	width: 48px;
+	height: 48px;
+	border: 1px solid rgba(245, 235, 221, .28);
+	border-radius: 999px;
+	background: rgba(20, 12, 5, .46);
+	color: #F5EBDD;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	backdrop-filter: blur(6px);
+	transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.fit-hero-slider.is-enhanced .fit-hero-slider__arrow { display: inline-flex; }
+.fit-hero-slider__arrow:hover { background: rgba(217, 142, 43, .92); border-color: transparent; color: #241a05; }
+.fit-hero-slider__arrow svg { width: 20px; height: 20px; }
+.fit-hero-slider__arrow--prev { left: clamp(12px, 2vw, 28px); }
+.fit-hero-slider__arrow--next { right: clamp(12px, 2vw, 28px); }
+.fit-hero-slider__dots {
+	position: absolute;
+	z-index: 3;
+	bottom: clamp(16px, 3vh, 30px);
+	left: 50%;
+	transform: translateX(-50%);
+	display: none;
+	gap: 10px;
+	padding: 6px;
+}
+.fit-hero-slider.is-enhanced .fit-hero-slider__dots { display: inline-flex; }
+.fit-hero-slider__dot {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.fit-hero-slider__dot::before {
+	content: "";
+	width: 22px;
+	height: 3px;
+	background: rgba(245, 235, 221, .38);
+	transition: background .3s ease;
+}
+.fit-hero-slider__dot[aria-selected="true"]::before { background: var(--wp--preset--color--fit-gold, #D98E2B); }
 
 /* Follicle pattern — full-bleed split: science image flush left, ice copy right */
 .fit-home-follicle { border-radius: 0; }
@@ -178,36 +296,43 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-footer__bottom p { margin: 0; }
 
 @media (max-width: 1100px) {
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 130px; }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 108px; }
 }
 
 @media (max-width: 1000px) {
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 110px; }
-	.fit-home-hero { min-height: clamp(480px, 72vh, 640px); }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 88px; }
+	.fit-hero-slider { min-height: clamp(480px, 72vh, 640px); }
 }
 
 @media (max-width: 960px) {
 	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.fit-home-footer__brand { grid-column: 1 / -1; }
+	.fit-home-brand .fit-brand__name { display: none; }
 }
 
 @media (max-width: 700px) {
 	.fit-home-header .fit-home-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; width: calc(100% - 24px); }
 	.fit-home-brand .fit-brand__name { display: none; }
 	.fit-home-actions { gap: 2px; }
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 76px; }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 52px; min-width: 0; }
+	.fit-home-actions .wp-block-search__input { padding-left: 12px; font-size: .875rem; }
 	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
 	.fit-home-account a, .fit-home-cart a { padding: 8px 4px; font-size: .875rem; }
-	/* Mobile hero: copy over solid deep green on top, campaign image (man + baked
-	   bottle) in the bottom strip so the bottle never crops out at 390px. */
-	.fit-home-hero { background-color: #22150B; min-height: 0; }
-	.fit-home-hero .wp-block-cover__image-background { top: auto; bottom: 0; height: 58%; object-position: 62% center; }
-	.fit-home-hero .wp-block-cover__background { background-color: transparent; background-image: linear-gradient(180deg, #22150B 0%, #22150B 42%, rgba(34, 21, 11, .55) 54%, rgba(34, 21, 11, 0) 70%); opacity: 1; }
-	.fit-home-hero__columns { padding-block: 44px 210px; }
-	.fit-home-hero__copy { max-width: 100%; }
+	/* Mobile slider: copy nằm trên nền nâu trầm đặc, ảnh chiếm dải dưới
+	   để sản phẩm không bị crop ở 390px. */
+	.fit-hero-slider { min-height: min(660px, 100svh); }
+	.fit-hero-slide .wp-block-cover__image-background { top: auto; bottom: 0; height: 52%; object-position: 62% center; }
+	.fit-hero-slide--ginger .wp-block-cover__image-background,
+	.fit-hero-slide--oudwood .wp-block-cover__image-background { object-position: 50% center; }
+	.fit-hero-slide .wp-block-cover__background { background-image: linear-gradient(180deg, #22150B 0%, #22150B 46%, rgba(34, 21, 11, .55) 56%, rgba(34, 21, 11, 0) 72%); }
+	.fit-hero-slide::before { height: 56px; }
+	.fit-hero-slide .wp-block-cover__inner-container { align-items: flex-start; padding-block: 40px 0; }
+	.fit-hero-slide__copy { max-width: 100%; }
+	.fit-hero-slider__arrow { display: none !important; }
 	.fit-home-follicle__media img { min-height: 240px; }
 	.fit-home-follicle__copy { padding: 36px 20px 44px; }
-	.fit-home-hero h1 { max-width: 15ch; }
+	.fit-hero-slide__title,
+	.fit-hero-slide h1, .fit-hero-slide h2 { max-width: 16ch; font-size: clamp(1.9rem, 1.5rem + 2.6vw, 2.5rem); }
 }
 
 @media (max-width: 520px) {
@@ -219,8 +344,8 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-header a:focus-visible,
 .fit-home-header button:focus-visible,
 .fit-home-header input:focus-visible,
-.fit-home-hero a:focus-visible,
-.fit-home-hero button:focus-visible,
+.fit-hero-slider a:focus-visible,
+.fit-hero-slider button:focus-visible,
 .fit-home-follicle a:focus-visible,
 .fit-home-follicle button:focus-visible,
 .fit-home-footer a:focus-visible,
@@ -234,9 +359,11 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.fit-hero-slide { transition: none; }
+	.fit-hero-slide__copy > * { opacity: 1; transform: none; transition: none; }
 	html { scroll-behavior: auto; }
 	.fit-home-header *,
-	.fit-home-hero *,
+	.fit-hero-slider *,
 	.fit-home-follicle *,
 	.fit-home-footer * {
 		animation: none !important;

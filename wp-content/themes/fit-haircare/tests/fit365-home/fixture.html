@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="../../assets/css/home.css">
 <style>
 /* Fixture-only emulation of WP block classes the harness renders by hand. */
+/* Core cover layout (WP core loads these on production; fixture emulates). */
+.wp-block-cover:not(.fit-hero-slide) { position: relative; }
+.wp-block-cover .wp-block-cover__image-background { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.wp-block-cover__background { position: absolute; inset: 0; }
 .fixture-note { font-size: .8rem; color: #5b6878; border: 1px dashed #9db4aa; padding: 6px 10px; display: inline-block; }
 .fit-home-nav__list { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .fit-home-nav__list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
@@ -33,7 +37,6 @@
 }
 @media (max-width: 700px) {
   .fit-home-hero-fixture__inner { grid-template-columns: 1fr; }
-  .fit-home-actions .wp-block-search { width: 128px; }
   .stub-products__grid { grid-template-columns: 1fr; }
   .fit-home-header { position: relative; }
 }
@@ -46,7 +49,7 @@
 <header class="fit-site-header fit-home-header">
   <div class="fit-home-header__inner">
     <div class="fit-home-brand">
-      <img src="../../assets/images/logo.jpg" width="54" height="54" alt="FIT Haircare" decoding="async">
+      <img src="../../assets/images/logo.jpg" width="40" height="40" alt="FIT Haircare" decoding="async">
       <p class="fit-brand__name"><a href="/">FIT <span>Haircare</span></a></p>
     </div>
     <nav class="fit-home-nav" aria-label="Điều hướng chính">
@@ -61,10 +64,12 @@
       </ul>
     </nav>
     <div class="fit-home-actions">
-      <form class="wp-block-search fit-home-search" role="search" method="get" action="/" style="display:flex; align-items:stretch; width:190px">
-        <label class="wp-block-search__label" for="fixture-search">Tìm kiếm</label>
-        <input id="fixture-search" class="wp-block-search__input" type="search" name="s" placeholder="Dầu gội, dầu xả, serum…">
-        <button class="wp-block-search__button" type="submit">Tìm</button>
+      <form class="wp-block-search fit-home-search" role="search" method="get" action="/">
+        <label class="wp-block-search__label screen-reader-text" for="fixture-search">Tìm kiếm</label>
+        <div class="wp-block-search__inside-wrapper">
+          <input id="fixture-search" class="wp-block-search__input" type="search" name="s" placeholder="Dầu gội, dầu xả, serum…">
+          <button class="wp-block-search__button" type="submit" aria-label="Tìm"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
       </form>
       <p class="fit-home-account"><a href="/tai-khoan/" aria-label="Tài khoản của bạn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="screen-reader-text">Tài khoản</span></a></p>
       <p class="fit-home-cart"><a href="/gio-hang/" data-fit-open-cart aria-controls="fit-cart-dialog" aria-haspopup="dialog" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="fit-cart-count" aria-label="Có 0 sản phẩm trong giỏ" aria-live="polite" aria-atomic="true" hidden>0</span><span class="screen-reader-text">Giỏ hàng</span></a></p>
@@ -73,23 +78,33 @@
 </header>
 
 <main id="main-content">
-  <!-- patterns/fit-home-hero.php (fixture render) -->
-  <section class="fit-home-hero fit-home-hero-fixture" aria-label="FIT Haircare cho tóc thưa ở nam giới">
-    <div class="fit-home-hero-fixture__inner">
-      <div>
-        <p class="fh-eyebrow">FIT Haircare</p>
-        <h1>Chăm sóc tóc thưa ở nam giới</h1>
-        <p class="fit-home-hero__lead" style="font-size:1.125rem">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
-        <p>
-          <a class="fh-button fh-button--gold" href="#lieu-trinh" style="border-radius:0">Tìm liệu trình</a>
-          <a class="fh-button fh-button--ghost" href="/cua-hang/" style="border-radius:0">Xem tất cả sản phẩm</a>
-        </p>
-      </div>
-      <figure class="fit-home-hero__pack">
-        <img src="../../assets/images/hero-serum-black.webp" alt="Serum FIT Phyto Boost 250 ml" width="360" fetchpriority="high" decoding="async">
-      </figure>
+  <!-- patterns/fit-home-hero.php (fixture render — mirror of the block pattern) -->
+  <div class="wp-block-group alignfull fit-hero-slider" aria-roledescription="carousel" aria-label="Giới thiệu FIT Haircare">
+  <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--serum is-active" aria-roledescription="slide" aria-label="1 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-serum.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
+    <div class="wp-block-group fit-hero-slide__copy">
+      <p class="fh-eyebrow">FIT Haircare</p>
+      <h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc thưa ở nam giới</h1>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div></div>
     </div>
-  </section>
+  </div></div>
+  <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--ginger" aria-roledescription="slide" aria-label="2 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-ginger.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
+    <div class="wp-block-group fit-hero-slide__copy">
+      <p class="fh-eyebrow">Dầu gội Active</p>
+      <h2 class="wp-block-heading fit-hero-slide__title">Buổi sáng tươi ấm hương gừng</h2>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gừng — cay nhẹ và tươi sáng cho lần gội đầu ngày.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương gừng →</a></div></div>
+    </div>
+  </div></div>
+  <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--oudwood" aria-roledescription="slide" aria-label="3 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-oudwood.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
+    <div class="wp-block-group fit-hero-slide__copy">
+      <p class="fh-eyebrow">Dầu gội Active</p>
+      <h2 class="wp-block-heading fit-hero-slide__title">Buổi tối lắng sâu hương trầm</h2>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gỗ trầm — ấm và lắng cho lần gội cuối ngày.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương trầm →</a></div></div>
+    </div>
+  </div></div>
+  </div>
 
   <!-- STUB fit/hair-quiz — markup owned by fit-interactions module; fixture placeholder only -->
   <section class="fit-home-section stub-block" id="lieu-trinh" data-fixture-block="fit/hair-quiz" aria-labelledby="fixture-quiz-title">
@@ -112,7 +127,7 @@
   <section class="fit-home-follicle" style="background:#EAF1F8" aria-labelledby="fixture-follicle-title">
     <div class="fit-container" style="display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding-block:clamp(40px,6vw,80px)">
       <div>
-        <img src="../../assets/images/follicle.webp" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async" style="width:100%; display:block">
+        <img src="../../assets/images/follicle-light.webp" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async" style="width:100%; display:block">
         <p class="fit-home-note" style="font-size:.875rem">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
       </div>
       <div>
@@ -139,7 +154,7 @@
   </section>
 
   <!-- STUB fit/products — owned by fit-shop module; prices must come from WooCommerce at runtime -->
-  <section class="fit-home-section stub-block" data-fixture-block="fit/products" aria-labelledby="fixture-products-title">
+  <section class="fit-home-section stub-block" id="san-pham" data-fixture-block="fit/products" aria-labelledby="fixture-products-title">
     <div class="fit-container">
       <p class="fixture-note">Stub cho block fit/products — giá và tồn kho lấy từ WooCommerce, không hardcode</p>
       <h2 class="stub-block__title" id="fixture-products-title">Sản phẩm FIT</h2>
@@ -218,5 +233,6 @@
   });
 })();
 </script>
+<script src="../../assets/js/hero-slider.js"></script>
 </body>
 </html>

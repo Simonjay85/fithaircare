@@ -108,6 +108,9 @@ function fit_haircare_assets() {
 		$home_style_file    = FIT_HAIRCARE_DIR . 'assets/css/home.css';
 		$home_style_version = file_exists( $home_style_file ) ? (string) filemtime( $home_style_file ) : FIT_HAIRCARE_VERSION;
 		wp_enqueue_style( 'fit-haircare-home', FIT_HAIRCARE_URI . 'assets/css/home.css', array( 'fit-haircare-theme' ), $home_style_version );
+		$slider_file    = FIT_HAIRCARE_DIR . 'assets/js/hero-slider.js';
+		$slider_version = file_exists( $slider_file ) ? (string) filemtime( $slider_file ) : FIT_HAIRCARE_VERSION;
+		wp_enqueue_script( 'fit-hero-slider', FIT_HAIRCARE_URI . 'assets/js/hero-slider.js', array(), $slider_version, true );
 	}
 
 	if ( function_exists( 'is_product' ) && is_product() ) {
