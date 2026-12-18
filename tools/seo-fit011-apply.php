@@ -18,8 +18,8 @@ $products = array(
  'Dầu xả Active Conditioner 250 ml dùng sau bước gội: chọn Gừng (Ginger) hoặc Trầm (Oudwood) cùng dòng với dầu gội. Xem giá 625.000 ₫ tại FIT Việt Nam.'
  ),
  'keep-thick' => array(
- 'Serum Keep-Thick 250 ml – Bước 3 chăm sóc tóc | FIT Haircare Việt Nam',
- 'Serum Keep-Thick 250 ml của FIT Haircare Việt Nam, dùng sau bước gội và xả theo hướng dẫn trên bao bì. Xem giá 1.500.000 ₫; có thể mua theo Bộ ba.'
+ 'Serum Phyto Boost 250 ml – Bước 3 chăm sóc tóc | FIT Haircare Việt Nam',
+ 'Serum Phyto Boost 250 ml của FIT Haircare Việt Nam, dùng sau bước gội và xả theo hướng dẫn trên bao bì. Xem giá 1.500.000 ₫; có thể mua theo Bộ ba.'
  ),
  'duo' => array(
  'Bộ gội & xả Active 250 ml Gừng hoặc Trầm | FIT Haircare Việt Nam',
@@ -27,7 +27,7 @@ $products = array(
  ),
  'trio' => array(
  'Bộ ba FIT Haircare 250 ml: gội, xả & serum | FIT Haircare Việt Nam',
- 'Bộ ba FIT gồm Active Shampoo, Active Conditioner cùng hương và serum Keep-Thick, mỗi chai 250 ml. Giá bộ 2.400.000 ₫, giảm 260.000 ₫ so với mua lẻ.'
+ 'Bộ ba FIT gồm Active Shampoo, Active Conditioner cùng hương và serum Phyto Boost, mỗi chai 250 ml. Giá bộ 2.400.000 ₫, giảm 260.000 ₫ so với mua lẻ.'
  ),
 );
 $posts = array();
@@ -37,7 +37,7 @@ foreach ( $products as $slug => $copy ) {
  $posts[] = array( $post->ID, $slug, $copy[0], $copy[1] );
 }
 $pages = array(
- array( get_option( 'woocommerce_shop_page_id' ), 'cua-hang', 'Cửa hàng FIT Haircare | Dầu gội, dầu xả, serum và bộ chăm sóc tóc', 'Khám phá dầu gội Active Shampoo, dầu xả Active Conditioner, serum Keep-Thick và bộ chăm sóc tóc FIT Haircare. Chọn hương Gừng hoặc Trầm theo sở thích.' ),
+ array( get_option( 'woocommerce_shop_page_id' ), 'cua-hang', 'Cửa hàng FIT Haircare | Dầu gội, dầu xả, serum và bộ chăm sóc tóc', 'Khám phá dầu gội Active Shampoo, dầu xả Active Conditioner, serum Phyto Boost và bộ chăm sóc tóc FIT Haircare. Chọn hương Gừng hoặc Trầm theo sở thích.' ),
  array( get_option( 'page_for_posts' ), 'kien-thuc', 'Kiến thức chăm sóc tóc | FIT Haircare Việt Nam', 'Tìm hiểu cách lựa chọn dầu gội, dầu xả, serum và xây dựng thói quen chăm sóc tóc cùng FIT Haircare. Nội dung tham khảo, đối chiếu hướng dẫn trên nhãn.' )
 );
 foreach ( $pages as $data ) {
@@ -51,6 +51,6 @@ foreach ( $posts as $data ) {
  WP_CLI::log( "{$data[1]}: updated id={$data[0]}" );
 }
 $opt = get_option( 'rank-math-options-titles', array() );
-$opt['homepage_description'] = 'FIT Haircare Việt Nam giới thiệu dầu gội Active Shampoo, dầu xả Active Conditioner và serum Keep-Thick 250 ml. Khám phá hương Gừng, Trầm và các bộ chăm sóc tóc.';
+$opt['homepage_description'] = 'FIT Haircare Việt Nam giới thiệu dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost 250 ml. Khám phá hương Gừng, Trầm và các bộ chăm sóc tóc.';
 update_option( 'rank-math-options-titles', $opt );
 WP_CLI::success( 'FIT-011 Rank Math metadata saved; validate live output before acceptance.' );

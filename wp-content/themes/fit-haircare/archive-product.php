@@ -37,7 +37,7 @@ $fit_title = woocommerce_page_title( false );
 				<?php if ( is_product_category() && term_description() ) : ?>
 					<div class="fit-page-hero__lead"><?php echo wp_kses_post( term_description() ); ?></div>
 				<?php else : ?>
-					<p class="fit-page-hero__lead">Dầu gội Active Shampoo, dầu xả Active Conditioner và serum Keep-Thick — chọn từng chai hoặc theo bộ, với hai hương Gừng và Trầm.</p>
+					<p class="fit-page-hero__lead">Dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost — chọn từng chai hoặc theo bộ, với hai hương Gừng và Trầm.</p>
 				<?php endif; ?>
 			</div>
 			<div class="fit-shop-hero__media"><img src="<?php echo esc_url( fit_asset_url( 'images/ice.webp' ) ); ?>" alt="Bộ ba chăm sóc tóc FIT trên mặt nước" decoding="async" fetchpriority="high"></div>

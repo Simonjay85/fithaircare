@@ -104,7 +104,7 @@ function fit_ritual_steps() {
 		'serum'       => array(
 			'number' => '03',
 			'step'   => 'Bước serum',
-			'name'   => 'Keep-Thick',
+			'name'   => 'Phyto Boost',
 			'text'   => 'Dùng serum sau bước gội và xả theo hướng dẫn trên chai.',
 		),
 	);
@@ -159,7 +159,7 @@ function fit_product_detail_data( $group_key ) {
 	$part_titles = array(
 		'shampoo'     => 'Active Shampoo',
 		'conditioner' => 'Active Conditioner',
-		'serum'       => 'Keep-Thick',
+		'serum'       => 'Phyto Boost',
 	);
 	$seveov_block = array(
 		'title'  => 'Seveov™ — chiết xuất rễ maca',
@@ -173,7 +173,7 @@ function fit_product_detail_data( $group_key ) {
 	);
 	$bio_block = array(
 		'title'  => 'Bioenergizer™ — sức mạnh từ rong biển',
-		'text'   => 'Keep-Thick dùng Bioenergizer™ — tổ hợp Pro-Vitamin B5 với hai chiết xuất rong biển nâu Laminaria digitata và Pelvetia canaliculata. Đây là những loài thực vật biển đã phát triển khả năng chống chịu đáng kinh ngạc trong môi trường khắc nghiệt: Pelvetia chịu được thời gian phơi ngoài không khí khi thủy triều xuống, trong khi Laminaria phát triển mạnh dưới nước trước những dòng hải lưu mạnh. Tổ hợp này giúp nuôi dưỡng da đầu, duy trì độ ẩm và hỗ trợ mái tóc chắc khỏe, đầy đặn hơn.',
+		'text'   => 'Phyto Boost dùng Bioenergizer™ — tổ hợp Pro-Vitamin B5 với hai chiết xuất rong biển nâu Laminaria digitata và Pelvetia canaliculata. Đây là những loài thực vật biển đã phát triển khả năng chống chịu đáng kinh ngạc trong môi trường khắc nghiệt: Pelvetia chịu được thời gian phơi ngoài không khí khi thủy triều xuống, trong khi Laminaria phát triển mạnh dưới nước trước những dòng hải lưu mạnh. Tổ hợp này giúp nuôi dưỡng da đầu, duy trì độ ẩm và hỗ trợ mái tóc chắc khỏe, đầy đặn hơn.',
 		'stats'  => array(
 			array( '+27%', 'Tốc độ mọc tóc' ),
 			array( '+10%', 'Số sợi tóc' ),
@@ -183,16 +183,16 @@ function fit_product_detail_data( $group_key ) {
 	$shorts = array(
 		'shampoo'     => 'Dầu gội hằng ngày với caffeine, Seveov™ maca và OXY-FIT-10 — làm sạch nhẹ nhàng, hỗ trợ tóc chắc khỏe, đầy đặn hơn. Chọn hương Gừng hoặc Trầm.',
 		'conditioner' => 'Dầu xả giúp tóc mềm mượt, chắc khỏe và dày hơn với caffeine, Seveov™ maca và OXY-FIT-10. Chọn hương Gừng hoặc Trầm.',
-		'serum'       => 'Serum da đầu Keep-Thick với Bioenergizer™ rong biển, collagen và OXY-FIT-10 — hỗ trợ giảm rụng, cho tóc đầy đặn hơn. Dùng sáng và tối.',
+		'serum'       => 'Serum da đầu Phyto Boost với Bioenergizer™ rong biển, collagen và OXY-FIT-10 — hỗ trợ giảm rụng, cho tóc đầy đặn hơn. Dùng sáng và tối.',
 		'duo'         => 'Bộ gội + xả Active 250 ml với caffeine, Seveov™ maca và OXY-FIT-10. Chọn hương Gừng hoặc Trầm cho cả hai chai.',
-		'trio'        => 'Bộ ba chăm sóc tóc FIT: dầu gội, dầu xả và serum Keep-Thick, mỗi chai 250 ml. Chọn hương Gừng hoặc Trầm cho dầu gội và dầu xả.',
+		'trio'        => 'Bộ ba chăm sóc tóc FIT: dầu gội, dầu xả và serum Phyto Boost, mỗi chai 250 ml. Chọn hương Gừng hoặc Trầm cho dầu gội và dầu xả.',
 	);
 	$faqs = array(
 		'shampoo'     => 'Dầu gội Active dùng hằng ngày được. Công thức thông minh tự điều chỉnh theo mọi loại tóc; để đạt hiệu quả tối đa, dùng cùng dầu xả Active và lặp lại bước gội mỗi lần.',
 		'conditioner' => 'Dùng dầu xả sau mỗi lần gội: massage lên tóc ẩm, để 1–3 phút rồi xả sạch. Dùng cùng dầu gội Active để đạt hiệu quả tối đa.',
-		'serum'       => 'Serum Keep-Thick dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Serum là bước riêng, không thay thế dầu gội và dầu xả.',
+		'serum'       => 'Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Serum là bước riêng, không thay thế dầu gội và dầu xả.',
 		'duo'         => 'Bộ đôi gồm dầu gội và dầu xả Active, mỗi chai 250 ml, cùng một hương. Dùng hằng ngày theo hướng dẫn trên từng chai để đạt hiệu quả tối đa.',
-		'trio'        => 'Bộ ba gồm dầu gội, dầu xả và serum Keep-Thick, mỗi chai 250 ml. Dầu gội dùng hằng ngày, serum dùng sáng và tối sau bước gội xả.',
+		'trio'        => 'Bộ ba gồm dầu gội, dầu xả và serum Phyto Boost, mỗi chai 250 ml. Dầu gội dùng hằng ngày, serum dùng sáng và tối sau bước gội xả.',
 	);
 	$parts_map = array(
 		'shampoo'     => array( 'shampoo' ),

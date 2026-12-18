@@ -41,7 +41,7 @@ $fitx_panels = array(
 	'serum' => array(
 		'number' => '03',
 		'short'  => __( 'Dưỡng', 'fit-haircare' ),
-		'name'   => __( 'Serum FIT Keep-Thick', 'fit-haircare' ),
+		'name'   => __( 'Serum FIT Phyto Boost', 'fit-haircare' ),
 		'text'   => __( 'Serum chuyên sâu cho tóc thưa và dễ gãy rụng, hỗ trợ sợi tóc chắc khỏe và dày hơn. Massage nhẹ nhàng lên da đầu, dùng sáng và tối.', 'fit-haircare' ),
 		'guide'  => array(
 			__( 'Dùng sau bước gội và xả', 'fit-haircare' ),
@@ -69,7 +69,7 @@ $fitx_asset = function_exists( 'fit_asset_url' ) ? 'fit_asset_url' : null;
 			$fitx_product = fit_interactions_product( $fitx_key );
 			$fitx_name = $fitx_product['name'] ? $fitx_product['name'] : $fitx_panel['name'];
 			if ( 'serum' === $fitx_key && 0 !== strpos( $fitx_name, 'Serum' ) && isset( $fitx_theme_steps['serum']['name'] ) ) {
-				// WooCommerce name ("FIT Keep-Thick") kept as-is; heading text below stays truthful either way.
+				// WooCommerce name ("FIT Phyto Boost") kept as-is; heading text below stays truthful either way.
 			}
 			$fitx_img = $fitx_asset ? fit_asset_url( 'images/' . $fitx_panel['image'] ) : get_template_directory_uri() . '/assets/images/' . $fitx_panel['image'];
 			?>

@@ -132,7 +132,7 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 					</div>
 
 					<div class="fitx-quiz__outcome" data-fit-quiz-result-for="serum" hidden>
-						<h3 tabindex="-1"><?php esc_html_e( 'Serum Keep-Thick — bước chuyên sâu cho da đầu', 'fit-haircare' ); ?></h3>
+						<h3 tabindex="-1"><?php esc_html_e( 'Serum Phyto Boost — bước chuyên sâu cho da đầu', 'fit-haircare' ); ?></h3>
 						<p><?php esc_html_e( 'Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả — phù hợp khi tóc thưa tập trung một vùng và rụng nhiều hơn.', 'fit-haircare' ); ?></p>
 						<?php if ( $fitx_serum['price_html'] ) : ?><p class="fitx-quiz__price"><?php echo wp_kses_post( $fitx_serum['price_html'] ); ?></p><?php endif; ?>
 						<a class="fitx-btn fitx-btn--gold" href="<?php echo esc_url( $fitx_serum['url'] ); ?>"><?php echo esc_html( sprintf( __( 'Xem %s', 'fit-haircare' ), $fitx_serum['name'] ) ); ?> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></a>

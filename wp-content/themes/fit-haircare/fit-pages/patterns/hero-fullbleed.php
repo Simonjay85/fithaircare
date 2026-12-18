@@ -14,7 +14,7 @@ return array(
 	'content'     =>
 		'<!-- wp:cover {"url":"' . $img . '","dimRatio":70,"overlayColor":"fit-pages-green","minHeight":420,"align":"full","className":"fit-pages-hero-pattern"} -->'
 		. '<div class="wp-block-cover alignfull fit-pages-hero-pattern" style="min-height:420px">'
-		. '<img class="wp-block-cover__image-background" alt="Serum FIT Keep-Thick" src="' . $img . '" data-object-fit="cover"/>'
+		. '<img class="wp-block-cover__image-background" alt="Serum FIT Phyto Boost" src="' . $img . '" data-object-fit="cover"/>'
 		. '<span aria-hidden="true" class="wp-block-cover__background has-fit-pages-green-background-color has-background-dim-70"></span>'
 		. '<div class="wp-block-cover__inner-container">'
 		. '<!-- wp:paragraph {"className":"fit-pages-eyebrow"} --><p class="fit-pages-eyebrow">FIT Haircare</p><!-- /wp:paragraph -->'

@@ -37,10 +37,10 @@
 
 	wp.blocks.registerBlockType( 'fit/products', {
 		title: __( 'Sản phẩm FIT', 'fit-shop' ),
-		description: __( 'Danh sách sản phẩm FIT từ WooCommerce. Mặc định Serum Keep-Thick đứng đầu.' , 'fit-shop' ),
+		description: __( 'Danh sách sản phẩm FIT từ WooCommerce. Mặc định Serum Phyto Boost đứng đầu.' , 'fit-shop' ),
 		icon: 'products',
 		category: 'widgets',
-		keywords: [ 'fit', 'woocommerce', 'keep-thick' ],
+		keywords: [ 'fit', 'woocommerce', 'phyto-boost' ],
 		attributes: attributes,
 		supports: { align: [ 'wide', 'full' ], html: false, anchor: true, className: true },
 		edit: function ( props ) {
@@ -65,8 +65,8 @@
 							label: __( 'Nguồn sản phẩm', 'fit-shop' ),
 							value: attrs.source,
 							options: [
-								{ value: 'featured', label: __( 'Nổi bật — Keep-Thick đầu tiên', 'fit-shop' ) },
-								{ value: 'catalog', label: __( 'Toàn bộ danh mục — Keep-Thick đầu tiên', 'fit-shop' ) },
+								{ value: 'featured', label: __( 'Nổi bật — Phyto Boost đầu tiên', 'fit-shop' ) },
+								{ value: 'catalog', label: __( 'Toàn bộ danh mục — Phyto Boost đầu tiên', 'fit-shop' ) },
 								{ value: 'category', label: __( 'Theo danh mục', 'fit-shop' ) },
 								{ value: 'manual', label: __( 'Chọn thủ công', 'fit-shop' ) },
 							],
@@ -101,7 +101,7 @@
 							label: __( 'Thứ tự', 'fit-shop' ),
 							value: attrs.order,
 							options: [
-								{ value: 'keepThickFirst', label: __( 'Keep-Thick đầu tiên', 'fit-shop' ) },
+								{ value: 'keepThickFirst', label: __( 'Phyto Boost đầu tiên', 'fit-shop' ) },
 								{ value: 'priceAsc', label: __( 'Giá tăng dần', 'fit-shop' ) },
 								{ value: 'priceDesc', label: __( 'Giá giảm dần', 'fit-shop' ) },
 								{ value: 'titleAsc', label: __( 'Tên A–Z', 'fit-shop' ) },

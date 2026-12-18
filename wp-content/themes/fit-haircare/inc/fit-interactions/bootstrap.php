@@ -58,7 +58,7 @@ function fit_interactions_product( $group_key ) {
 	$defaults = array(
 		'shampoo'     => 'Active Shampoo',
 		'conditioner' => 'Active Conditioner',
-		'serum'       => 'Serum FIT Keep-Thick',
+		'serum'       => 'Serum FIT Phyto Boost',
 		'duo'         => 'Bộ đôi Active Gội + Xả',
 		'trio'        => 'Bộ ba chăm sóc tóc FIT',
 	);

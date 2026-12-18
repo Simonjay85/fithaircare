@@ -195,7 +195,7 @@ foreach ( $matches as $m ) {
 	$items_html .= call_user_func( $item_cb, is_array( $attrs ) ? $attrs : array(), $answer, null );
 }
 $faq_html = call_user_func( $faq_cb, array(), $items_html, null );
-rc_check( false !== strpos( $faq_html, 'Keep-Thick dùng khi nào?' ), 'real fit/faq renders pages question 1' );
+rc_check( false !== strpos( $faq_html, 'Phyto Boost dùng khi nào?' ), 'real fit/faq renders pages question 1' );
 rc_check( false !== strpos( $faq_html, 'Dùng cho tóc dầu được không?' ), 'real fit/faq renders pages question 2' );
 rc_check( false !== strpos( $faq_html, 'Nên kết hợp những sản phẩm nào?' ), 'real fit/faq renders pages question 3' );
 rc_check( false !== strpos( $faq_html, 'fitx-faq__item' ), 'real fit/faq uses interactive item markup' );

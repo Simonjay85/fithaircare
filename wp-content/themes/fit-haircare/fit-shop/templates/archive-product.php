@@ -1,7 +1,7 @@
 <?php
 /**
  * Shop, product-category and product-tag archives.
- * Singles are ordered Serum Keep-Thick first, then shampoo and
+ * Singles are ordered Serum Phyto Boost first, then shampoo and
  * conditioner; combos follow in wide cards. The ?danh-muc= filter route
  * is applied server-side (pre_get_posts in inc/woocommerce.php) so
  * category links work without JavaScript.
@@ -27,7 +27,7 @@ if ( woocommerce_product_loop() ) {
 	}
 	rewind_posts();
 }
-// Keep-Thick (serum) first among singles, then shampoo, conditioner, others.
+// Phyto Boost (serum) first among singles, then shampoo, conditioner, others.
 $fit_shop_single_order = array( 'serum' => 0, 'shampoo' => 1, 'conditioner' => 2 );
 usort(
 	$fit_shop_singles,
@@ -67,7 +67,7 @@ $fit_shop_filters  = array(
 				<?php if ( is_product_category() && term_description() ) : ?>
 					<div class="fs-shop-hero__lead"><?php echo wp_kses_post( term_description() ); ?></div>
 				<?php else : ?>
-					<p class="fs-shop-hero__lead">Serum Keep-Thick, dầu gội Active Shampoo và dầu xả Active Conditioner — chọn từng chai 250 ml hoặc theo bộ, với hai hương Gừng và Trầm.</p>
+					<p class="fs-shop-hero__lead">Serum Phyto Boost, dầu gội Active Shampoo và dầu xả Active Conditioner — chọn từng chai 250 ml hoặc theo bộ, với hai hương Gừng và Trầm.</p>
 				<?php endif; ?>
 			</div>
 			<figure class="fs-shop-hero__media">

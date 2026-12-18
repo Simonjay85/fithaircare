@@ -3,7 +3,7 @@
  * FIT Shop catalog helpers — WooCommerce is the only source of truth for
  * names, prices, stock and SKUs. The groups below mirror the fit-commerce
  * catalog contract (_lookup keys only_) and define the storefront order:
- * Serum Keep-Thick first, then shampoo, conditioner, then combos.
+ * Serum Phyto Boost first, then shampoo, conditioner, then combos.
  *
  * @package Fit_Shop
  */
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 	/**
 	 * Contract groups keyed by storefront role, in display order.
-	 * Keep-Thick (serum) is always first.
+	 * Phyto Boost (serum) is always first.
 	 */
 	function fit_shop_contract_catalog() {
 		return array(
@@ -24,7 +24,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'label'  => 'Serum',
 				'filter' => 'serum',
 				'image'  => 'product-serum.webp',
-				'alt'    => 'Serum Keep-Thick FIT',
+				'alt'    => 'Serum Phyto Boost FIT',
 				'volume' => '250 ml',
 			),
 			'shampoo' => array(
@@ -115,7 +115,7 @@ if ( ! function_exists( 'fit_shop_catalog_product' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_catalog_groups' ) ) {
-	/** Contract groups with resolved products, Keep-Thick first. */
+	/** Contract groups with resolved products, Phyto Boost first. */
 	function fit_shop_catalog_groups() {
 		$groups = fit_shop_contract_catalog();
 		foreach ( $groups as $key => $group ) {
@@ -200,7 +200,7 @@ if ( ! function_exists( 'fit_shop_plate_src' ) ) {
 	/** Per-group photography: [studio image, ritual image, alt]. */
 	function fit_shop_plate_src( $key, $lifestyle = false ) {
 		$frames = array(
-			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Keep-Thick FIT' ),
+			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Phyto Boost FIT' ),
 			'shampoo'     => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
 			'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
 			'duo'         => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),

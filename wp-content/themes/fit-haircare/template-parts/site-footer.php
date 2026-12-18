@@ -27,7 +27,7 @@ $fit_policies = fit_policy_links();
 		<div class="fit-site-footer__col">
 			<h2>Sản phẩm</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Keep-Thick</a></li>
+				<li><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Phyto Boost</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Active Shampoo Ginger</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Active Shampoo Oudwood</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Gội + Xả</a></li>

@@ -144,7 +144,7 @@ while ( have_posts() ) :
 					<details open>
 						<summary>Cách dùng <?php echo fit_shop_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 						<?php if ( in_array( 'serum', $fit_shop_part_keys, true ) ) : ?>
-							<p><strong>Serum Keep-Thick · 250 ml</strong></p>
+							<p><strong>Serum Phyto Boost · 250 ml</strong></p>
 							<ol>
 								<li>Xoay nắp để mở/khóa.</li>
 								<li>Massage nhẹ nhàng lên da đầu.</li>
