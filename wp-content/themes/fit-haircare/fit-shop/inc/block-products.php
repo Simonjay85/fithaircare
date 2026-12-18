@@ -8,8 +8,11 @@
  * block inspector (blocks/products/index.js): source product set, category
  * slug, manual product selection, columns, limit, ordering and toggles.
  *
- * Default source `featured` resolves the contract catalog with Serum
- * Keep-Thick first.
+ * Default source `featured` is the homepage shelf: Serum Keep-Thick,
+ * then the Active Shampoo ginger and oudwood variations, followed by
+ * the remaining contract products (so the homepage instance with
+ * limit=3 shows exactly those three cards). Source `catalog` keeps
+ * the five parent contract products.
  *
  * @package Fit_Shop
  */
@@ -85,8 +88,11 @@ if ( ! function_exists( 'fit_shop_resolve_block_products' ) ) {
 			return is_array( $products ) ? $products : array();
 		}
 
-		// featured (default) and catalog: the nine-SKU contract, Keep-Thick first.
-		$products = fit_shop_ordered_catalog_products( $limit );
+		// catalog: the five parent contract products. featured (default):
+		// the homepage shelf first (Serum, then shampoo ginger/oudwood
+		// variations), then the contract products the shelf does not
+		// already represent, so limit=3 is exactly the shelf.
+		$products = 'catalog' === $source ? fit_shop_ordered_catalog_products( $limit ) : fit_shop_featured_shelf_products( $limit );
 		if ( 'priceAsc' === $order_by || 'priceDesc' === $order_by ) {
 			usort(
 				$products,
@@ -103,6 +109,36 @@ if ( ! function_exists( 'fit_shop_resolve_block_products' ) ) {
 					return strcmp( (string) $a->get_name(), (string) $b->get_name() );
 				}
 			);
+		}
+		return $products;
+	}
+}
+
+if ( ! function_exists( 'fit_shop_featured_shelf_products' ) ) {
+	/**
+	 * Featured block set: homepage shelf (Serum Keep-Thick, Active
+	 * Shampoo Ginger, Active Shampoo Oudwood) followed by any contract
+	 * products not already represented by the shelf (parent included).
+	 *
+	 * @param int $limit Max products to return (0 = all).
+	 * @return array<int,object>
+	 */
+	function fit_shop_featured_shelf_products( $limit = 0 ) {
+		$products     = fit_shop_homepage_shelf_products();
+		$represented  = array();
+		foreach ( $products as $product ) {
+			$represented[ (int) $product->get_id() ] = true;
+			if ( method_exists( $product, 'get_parent_id' ) && $product->get_parent_id() ) {
+				$represented[ (int) $product->get_parent_id() ] = true;
+			}
+		}
+		foreach ( fit_shop_ordered_catalog_products() as $product ) {
+			if ( ! isset( $represented[ (int) $product->get_id() ] ) ) {
+				$products[] = $product;
+			}
+		}
+		if ( $limit > 0 ) {
+			$products = array_slice( $products, 0, $limit );
 		}
 		return $products;
 	}
