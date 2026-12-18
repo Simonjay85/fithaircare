@@ -28,8 +28,8 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
 
 .fit-home-header .fit-home-nav a,
-.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #E9DCC7; text-decoration: none !important; }
-.fit-home-nav .wp-block-navigation-item__content { color: #E9DCC7; text-decoration: none; padding: 10px 2px; margin-inline: 9px; display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 500; letter-spacing: .01em; border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
+.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #F2E8DA; text-decoration: none !important; }
+.fit-home-nav .wp-block-navigation-item__content { color: #F2E8DA; text-decoration: none; padding: 10px 2px; margin-inline: 9px; display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 500; letter-spacing: .01em; border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
 .fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; border-bottom-color: var(--fit-gold, #D98E2B); }
 .fit-home-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff; }
 
@@ -305,12 +305,10 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 @media (max-width: 960px) {
 	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.fit-home-footer__brand { grid-column: 1 / -1; }
-	.fit-home-brand .fit-brand__name { display: none; }
 }
 
 @media (max-width: 700px) {
 	.fit-home-header .fit-home-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; width: calc(100% - 24px); }
-	.fit-home-brand .fit-brand__name { display: none; }
 	.fit-home-actions { gap: 2px; }
 	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 52px; min-width: 0; }
 	.fit-home-actions .wp-block-search__input { padding-left: 12px; font-size: .875rem; }

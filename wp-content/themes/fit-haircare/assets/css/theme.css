@@ -1268,7 +1268,10 @@ form.woocommerce-checkout #order_review { grid-column: 2; grid-row: 2; }
 .fe-story.has-toc > .fe-text { margin-inline: 0; }
 .fe-aside { display: none; }
 .fe-story.has-toc .fe-aside, .fit-article .fe-aside { display: block; }
-.fe-aside nav, .fe-aside .fe-copy { position: sticky; top: calc(var(--fit-header-h) + 32px); }
+.fe-aside nav, .fe-aside .fe-copy { position: static; }
+/* Stick the whole aside (nav + copy button together). Sticking nav and
+   button separately at the same top made the button slide over the nav. */
+@media (min-width: 1001px) { .fe-aside { position: sticky; top: calc(var(--fit-header-h) + 32px); align-self: start; } }
 .fe-aside nav { display: grid; gap: 2px; border-left: 1px solid var(--fit-line-strong); }
 .fe-aside__title { margin: 0 0 8px; padding-left: 16px; font-size: var(--fit-fs-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--fit-subtle); }
 .fe-aside nav a { display: block; padding: 6px 0 6px 16px; margin-left: -1px; border-left: 2px solid transparent; color: var(--fit-muted); font-size: var(--fit-fs-sm); line-height: 1.45; text-decoration: none; }
@@ -1853,6 +1856,12 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 	color: var(--fit-sapphire);
 	transform: translateX(3px);
 }
+
+/* Mega links sit inside .fit-nav__list, so the dark-header nav color rule
+   (.fit-site-header .fit-nav__list a) outranks .fit-mega__col a on
+   specificity. Re-assert the panel ink colors at header specificity. */
+.fit-site-header .fit-mega__col a { color: var(--fit-ink); }
+.fit-site-header .fit-mega__col a:hover { color: var(--fit-sapphire); }
 
 .fit-page-hero {
 	padding: clamp(28px, 4vw, 44px) clamp(20px, 3.5vw, 40px);
