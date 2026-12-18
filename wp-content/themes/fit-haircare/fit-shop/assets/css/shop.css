@@ -1072,9 +1072,15 @@ button.fs-button {
 	display: inline-flex; align-items: center; justify-content: center;
 	border: none; background: #fff; color: var(--fs-green); cursor: pointer;
 }
+.fs-pdp__cart .quantity .fs-qty-stepper { border: 0; background: transparent; }
 .fs-qty-stepper button:hover { background: var(--fs-ice); }
 .fs-qty-stepper button svg { width: 18px; height: 18px; }
 .fs-qty-stepper input.qty { border: none !important; width: 56px !important; }
+.fs-qty-stepper button:focus-visible,
+.fs-qty-stepper input.qty:focus-visible {
+	outline: 2px solid var(--fs-green);
+	outline-offset: -4px;
+}
 
 /* ---------- Footer (deep green, full-bleed) ---------- */
 .fs-site-footer {

@@ -173,11 +173,28 @@
 			wrap.appendChild(input);
 			wrap.appendChild(plus);
 			function step(delta) {
-				var min = parseInt(input.min, 10) || 0;
-				var max = parseInt(input.max, 10) || 9999;
-				var next = (parseInt(input.value, 10) || 0) + delta;
-				if (next < min) { next = min; }
-				if (next > max) { next = max; }
+				if (input.disabled || input.readOnly) { return; }
+				var min = input.min !== '' ? Number(input.min) : 0;
+				var max = input.max !== '' ? Number(input.max) : Infinity;
+				var stepAttr = input.step;
+				var amount = stepAttr && stepAttr !== 'any' ? Number(stepAttr) : 1;
+				if (!Number.isFinite(min)) { min = 0; }
+				if (!Number.isFinite(max)) { max = Infinity; }
+				if (!Number.isFinite(amount) || amount <= 0) { amount = 1; }
+				if (max < min) { return; }
+				var current = input.valueAsNumber;
+				if (!Number.isFinite(current)) { current = min; }
+				var next = Math.max(min, current + (delta * amount));
+				if (Number.isFinite(max)) { next = Math.min(max, next); }
+				if (!Number.isFinite(next)) { return; }
+				function decimalPlaces(value) {
+					var text = String(value);
+					var decimal = text.indexOf('.');
+					return decimal < 0 ? 0 : Math.min(10, text.length - decimal - 1);
+				}
+				var precision = Math.max(decimalPlaces(current), decimalPlaces(amount), decimalPlaces(min), Number.isFinite(max) ? decimalPlaces(max) : 0);
+				next = Number(next.toFixed(precision));
+				if (next === current) { return; }
 				input.value = String(next);
 				input.dispatchEvent(new Event('input', { bubbles: true }));
 				input.dispatchEvent(new Event('change', { bubbles: true }));
