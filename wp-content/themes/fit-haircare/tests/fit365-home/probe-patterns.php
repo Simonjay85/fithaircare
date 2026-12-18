@@ -19,8 +19,13 @@ function fit_page_url( $slug ) {
 
 $patterns_dir = dirname( __DIR__, 2 ) . '/patterns';
 $expect       = array(
-	'fit-home-hero'     => array( 'hero-campaign.webp', 'hero-serum-black.webp', 'Chăm sóc tóc thưa ở nam giới' ),
-	'fit-home-follicle' => array( 'follicle.webp', 'Hiểu về nang tóc' ),
+	'fit-home-hero'     => array( 'hero-campaign-product.webp', 'Chăm sóc tóc thưa ở nam giới', 'Tìm liệu trình →' ),
+	'fit-home-follicle' => array( 'follicle-science.webp', 'Hiểu về nang tóc', 'Đọc bài viết →' ),
+);
+// The hero bottle is baked into hero-campaign-product.webp; no separate packshot figure.
+$forbidden    = array(
+	'fit-home-hero'     => array( 'hero-serum-black.webp', 'fit-home-hero__pack' ),
+	'fit-home-follicle' => array(),
 );
 $failures     = 0;
 
@@ -38,6 +43,9 @@ foreach ( $expect as $name => $needles ) {
 	$ok    = $opens > 0;
 	foreach ( $needles as $needle ) {
 		$ok = $ok && false !== strpos( $out, $needle );
+	}
+	foreach ( $forbidden[ $name ] ?? array() as $needle ) {
+		$ok = $ok && false === strpos( $out, $needle );
 	}
 	echo ( $ok ? 'PASS ' : 'FAIL ' ) . "{$name} renders (opens={$opens}, closes={$closes})" . PHP_EOL;
 	if ( ! $ok ) {

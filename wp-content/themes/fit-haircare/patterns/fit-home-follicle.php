@@ -9,7 +9,7 @@
  * @package Fit_Haircare
  */
 
-$fit_home_follicle_img = esc_url( get_theme_file_uri( 'assets/images/follicle.webp' ) );
+$fit_home_follicle_img = esc_url( get_theme_file_uri( 'assets/images/follicle-science.webp' ) );
 $fit_home_knowledge    = function_exists( 'fit_page_url' ) ? esc_url( fit_page_url( 'kien-thuc' ) ) : '/kien-thuc/';
 
 return sprintf(
@@ -33,14 +33,12 @@ return sprintf(
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading">Hiểu về nang tóc</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Tìm hiểu chu kỳ phát triển của tóc và cách chăm sóc da đầu đúng cách mỗi ngày.</p>
+<!-- wp:paragraph {"className":"fit-home-follicle__text"} -->
+<p class="fit-home-follicle__text">Tìm hiểu chu kỳ phát triển của tóc và cách chăm sóc da đầu đúng cách mỗi ngày.</p>
 <!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="%2$s">Đọc bài viết</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
+<!-- wp:paragraph {"className":"fit-home-follicle__link"} -->
+<p class="fit-home-follicle__link"><a href="%2$s">Đọc bài viết →</a></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"fit-home-note","fontSize":"fit-sm"} -->
 <p class="wp-block-paragraph fit-home-note has-fit-sm-font-size">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
 <!-- /wp:paragraph -->
