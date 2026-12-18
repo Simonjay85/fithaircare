@@ -38,10 +38,10 @@ return sprintf(
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
-</div>
 <!-- wp:image {"className":"fit-home-hero__pack"} -->
 <figure class="wp-block-image fit-home-hero__pack"><img src="%2$s" alt="Chai serum FIT Phyto Boost 250 ml với vòi bơm"/></figure>
 <!-- /wp:image -->
+</div>
 </div>
 <!-- /wp:cover -->
 HTML
