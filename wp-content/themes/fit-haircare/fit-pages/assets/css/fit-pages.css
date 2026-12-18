@@ -1131,7 +1131,7 @@
 }
 .fit-pages .fpc-band__inner { position: relative; }
 .fit-pages .fpc-band__copy {
-	position: relative; z-index: 1; max-width: 560px;
+	position: relative; z-index: 1; max-width: min(560px, 50%);
 	padding-block: clamp(48px, 6vw, 80px);
 }
 .fit-pages .fpc-band__copy p:not(.fpc-eyebrow) { color: var(--fpc-muted); line-height: 1.75; max-width: 48ch; margin: 0 0 28px; }
@@ -1165,7 +1165,7 @@
 		height: 280px; object-position: 78% 16%;
 		-webkit-mask-image: none; mask-image: none;
 	}
-	.fit-pages .fpc-band__copy { padding-bottom: 36px; }
+	.fit-pages .fpc-band__copy { max-width: none; padding-bottom: 36px; }
 }
 @media (max-width: 640px) {
 	.fit-pages .fpc-method { gap: 16px; }

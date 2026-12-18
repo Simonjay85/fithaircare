@@ -161,7 +161,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 						<path d="M-20 430 C220 390 480 460 830 400" stroke-width="18"/>
 						<path d="M640 -20 C600 160 680 330 640 540" stroke-width="13"/>
 					</g>
-					<text x="300" y="196" fill="#7a8471" font-size="17" font-weight="600" transform="rotate(4 300 196)">Đường Yên Thế</text>
+					<text x="205" y="192" fill="#7a8471" font-size="17" font-weight="600" transform="rotate(4 205 192)">Đường Yên Thế</text>
 					<text x="586" y="330" fill="#6d8560" font-size="16" font-weight="600">Tân Sơn Hòa</text>
 					<g transform="translate(372 238)">
 						<path d="M0 44C-26 16-34 2-34-14a34 34 0 1 1 68 0C34 2 26 16 0 44Z" fill="#0b3d2e"/>
