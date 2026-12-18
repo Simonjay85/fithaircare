@@ -12,9 +12,22 @@
 .fit-home-nav__list { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .fit-home-nav__list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
 .fit-home-nav__toggle { display: none; }
-.fit-home-hero-fixture { background: #002d23 url("../../assets/images/hero-campaign.webp") 68% center/cover no-repeat; color: #fff; }
-.fit-home-hero-fixture__inner { width: min(100% - 40px, 1240px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); align-items: center; gap: 24px; padding-block: clamp(48px, 7vw, 96px); }
-.fit-home-hero-fixture .fit-home-hero__pack { align-self: end; margin-bottom: -6px; }
+/* Hero fixture mirrors patterns/fit-home-hero.php + home.css (WP cover classes
+   are emulated: gold preset color and the stacked-columns breakpoint are
+   spelled out here because the harness loads no WP core stylesheet). */
+.fit-home-hero-fixture { position: relative; display: flex; align-items: center; background: #002d23 url("../../assets/images/hero-campaign-product.webp") 62% center/cover no-repeat; color: #fff; min-height: clamp(520px, 82vh, 720px); }
+.fit-home-hero-fixture::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,45,35,.88) 0%, rgba(0,45,35,.64) 38%, rgba(0,45,35,.20) 68%, rgba(0,45,35,.06) 100%); }
+.fit-home-hero-fixture__inner { position: relative; width: min(100% - 40px, 1240px); margin-inline: auto; padding-block: clamp(56px, 9vh, 110px); }
+.fit-home-hero-fixture__copy { max-width: 520px; }
+.fit-home-hero-fixture .wp-block-button__link { background: #c9a45c; color: #241a05; text-decoration: none; }
+.fit-home-hero-fixture .wp-block-button__link:hover { background: #b08c46; }
+.fixture-follicle__columns { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+@media (max-width: 1000px) {
+  .fit-home-hero-fixture { min-height: clamp(480px, 72vh, 640px); }
+}
+@media (max-width: 781px) {
+  .fit-home-hero-fixture__copy { max-width: 520px; }
+}
 .stub-block { padding-block: clamp(40px, 6vw, 72px); }
 .stub-block__title { font-size: clamp(1.6rem, 1.35rem + 1.7vw, 2.4rem); margin: 0 0 12px; }
 .stub-quiz__options { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
@@ -32,8 +45,13 @@
   .fit-home-nav__list.is-open { display: flex; }
 }
 @media (max-width: 700px) {
-  .fit-home-hero-fixture__inner { grid-template-columns: 1fr; }
-  .fit-home-actions .wp-block-search { width: 128px; }
+  /* Mobile hero mirrors home.css: solid top, campaign strip (man + baked bottle) below */
+  .fit-home-hero-fixture { min-height: 0; background: linear-gradient(180deg, #002d23 0%, #002d23 42%, rgba(0,45,35,.55) 54%, rgba(0,45,35,0) 70%), url("../../assets/images/hero-campaign-product.webp") 62% 100%/auto 58% no-repeat #002d23; }
+  .fit-home-hero-fixture::before { display: none; }
+  .fit-home-hero-fixture__inner { padding-block: 44px 210px; }
+  .fit-home-hero-fixture__copy { max-width: 100%; }
+  .fixture-follicle__columns { grid-template-columns: 1fr; }
+  .fit-home-actions form.wp-block-search { width: auto !important; }
   .stub-products__grid { grid-template-columns: 1fr; }
   .fit-home-header { position: relative; }
 }
@@ -76,18 +94,14 @@
   <!-- patterns/fit-home-hero.php (fixture render) -->
   <section class="fit-home-hero fit-home-hero-fixture" aria-label="FIT Haircare cho tóc thưa ở nam giới">
     <div class="fit-home-hero-fixture__inner">
-      <div>
+      <div class="fit-home-hero__copy fit-home-hero-fixture__copy">
         <p class="fh-eyebrow">FIT Haircare</p>
         <h1>Chăm sóc tóc thưa ở nam giới</h1>
         <p class="fit-home-hero__lead" style="font-size:1.125rem">Khám phá serum FIT Keep-Thick và quy trình chăm sóc ba bước.</p>
-        <p>
-          <a class="fh-button fh-button--gold" href="#lieu-trinh" style="border-radius:0">Tìm liệu trình</a>
-          <a class="fh-button fh-button--ghost" href="/cua-hang/" style="border-radius:0">Xem tất cả sản phẩm</a>
-        </p>
+        <div class="wp-block-buttons">
+          <div class="wp-block-button fit-home-hero__cta has-text-color has-background has-fit-ink-color has-fit-gold-background-color"><a class="wp-block-button__link has-fit-ink-color has-fit-gold-background-color has-text-color has-background wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div>
+        </div>
       </div>
-      <figure class="fit-home-hero__pack">
-        <img src="../../assets/images/hero-serum-black.webp" alt="Serum FIT Keep-Thick 250 ml" width="360" fetchpriority="high" decoding="async">
-      </figure>
     </div>
   </section>
 
@@ -110,16 +124,16 @@
 
   <!-- patterns/fit-home-follicle.php (fixture render) -->
   <section class="fit-home-follicle" style="background:#e2f4ff" aria-labelledby="fixture-follicle-title">
-    <div class="fit-container" style="display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding-block:clamp(40px,6vw,80px)">
-      <div>
-        <img src="../../assets/images/follicle.webp" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async" style="width:100%; display:block">
-        <p class="fit-home-note" style="font-size:.875rem">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
+    <div class="fit-home-follicle__columns fixture-follicle__columns">
+      <div class="fit-home-follicle__media-col">
+        <figure class="fit-home-follicle__media"><img src="../../assets/images/follicle-science.webp" alt="Minh họa nang tóc dưới da đầu" loading="lazy" decoding="async"></figure>
       </div>
-      <div>
+      <div class="fit-home-follicle__copy">
         <p class="fh-eyebrow fh-eyebrow--green">FIT Haircare</p>
         <h2 id="fixture-follicle-title">Hiểu về nang tóc</h2>
-        <p>Tìm hiểu chu kỳ phát triển của tóc và cách chăm sóc da đầu đúng cách mỗi ngày.</p>
-        <p><a href="/kien-thuc/">Đọc bài viết</a></p>
+        <p class="fit-home-follicle__text">Tìm hiểu chu kỳ phát triển của tóc và cách chăm sóc da đầu đúng cách mỗi ngày.</p>
+        <p class="fit-home-follicle__link"><a href="/kien-thuc/">Đọc bài viết →</a></p>
+        <p class="fit-home-note">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
       </div>
     </div>
   </section>
