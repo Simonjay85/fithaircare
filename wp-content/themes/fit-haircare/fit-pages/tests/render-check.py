@@ -287,7 +287,7 @@ with sync_playwright() as pw:
     text = p.inner_text("body")
     check("Đọc nhãn theo ba bước" in text and "INCI là gì?" in text and "in trên chai tại thời điểm mua là thông tin chuẩn cuối cùng" in text,
           "ingredients structured copy preserved")
-    check(text.count("Xem Active Shampoo") >= 1 and "Xem Serum Keep-Thick" in text, "ingredients product links preserved")
+    check(text.count("Xem Active Shampoo") >= 1 and "Xem Serum Phyto Boost" in text, "ingredients product links preserved")
 
     p = body_text("page-legal")
     text = p.inner_text("body")

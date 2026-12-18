@@ -30,7 +30,7 @@ $fit_product_search = 'product' === get_query_var( 'post_type' );
 			</div>
 			<?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => 'Trang trước', 'next_text' => 'Trang tiếp theo' ) ); ?>
 		<?php else : ?>
-			<div class="fit-empty-state"><h2>Không tìm thấy kết quả phù hợp</h2><p>Thử từ khóa khác như “dầu gội”, “Gừng” hoặc “Keep-Thick”.</p><a class="fit-button fit-button--outline" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng <?php echo fit_icon( 'arrow' ); ?></a></div>
+			<div class="fit-empty-state"><h2>Không tìm thấy kết quả phù hợp</h2><p>Thử từ khóa khác như “dầu gội”, “Gừng” hoặc “Phyto Boost”.</p><a class="fit-button fit-button--outline" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng <?php echo fit_icon( 'arrow' ); ?></a></div>
 		<?php endif; ?>
 	</div>
 </main>

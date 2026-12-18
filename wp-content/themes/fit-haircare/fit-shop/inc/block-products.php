@@ -8,7 +8,7 @@
  * block inspector (blocks/products/index.js): source product set, category
  * slug, manual product selection, columns, limit, ordering and toggles.
  *
- * Default source `featured` is the homepage shelf: Serum Keep-Thick,
+ * Default source `featured` is the homepage shelf: Serum,
  * then the Active Shampoo ginger and oudwood variations, followed by
  * the remaining contract products (so the homepage instance with
  * limit=3 shows exactly those three cards). Source `catalog` keeps
@@ -116,7 +116,7 @@ if ( ! function_exists( 'fit_shop_resolve_block_products' ) ) {
 
 if ( ! function_exists( 'fit_shop_featured_shelf_products' ) ) {
 	/**
-	 * Featured block set: homepage shelf (Serum Keep-Thick, Active
+	 * Featured block set: homepage shelf (Serum, Active
 	 * Shampoo Ginger, Active Shampoo Oudwood) followed by any contract
 	 * products not already represented by the shelf (parent included).
 	 *

@@ -122,7 +122,7 @@ while ( have_posts() ) :
 <details open>
 <summary>Chọn sản phẩm theo bước chăm sóc tóc <?php echo fit_icon( 'plus' ); ?></summary>
 <?php if ( 'serum' === $key ) : ?>
-<p>Keep-Thick là bước serum riêng, dùng sau dầu gội và dầu xả. Sản phẩm không thay thế hai bước đó. Đọc hướng dẫn trên nhãn để xác định cách thoa, lượng dùng và tần suất.</p>
+<p>Phyto Boost là bước serum riêng, dùng sau dầu gội và dầu xả. Sản phẩm không thay thế hai bước đó. Đọc hướng dẫn trên nhãn để xác định cách thoa, lượng dùng và tần suất.</p>
 <?php elseif ( 'shampoo' === $key ) : ?>
 <p>Active Shampoo là bước làm sạch. Bạn có thể mua riêng chai 250 ml khi cần thay dầu gội, hoặc chọn bộ đôi nếu cần cả dầu xả.</p>
 <?php elseif ( 'conditioner' === $key ) : ?>
@@ -135,11 +135,11 @@ while ( have_posts() ) :
 						<summary>Câu hỏi thường gặp <?php echo fit_icon( 'plus' ); ?></summary>
 						<p><?php echo esc_html( $detail['faq'] ); ?></p>
 						<?php if ( 'shampoo' === $key || 'conditioner' === $key ) : ?>
-							<p>Mua cả bộ đôi tiết kiệm hơn mua lẻ hai chai: <a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Active Shampoo + Active Conditioner</a>. Bộ ba gồm thêm serum Keep-Thick: <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a>.</p>
+							<p>Mua cả bộ đôi tiết kiệm hơn mua lẻ hai chai: <a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Active Shampoo + Active Conditioner</a>. Bộ ba gồm thêm serum Phyto Boost: <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a>.</p>
 						<?php elseif ( 'serum' === $key ) : ?>
 							<p>Serum là bước thứ ba sau dầu gội và dầu xả. <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a> gồm đủ 3 bước với giá tiết kiệm hơn mua lẻ từng chai.</p>
 						<?php elseif ( 'duo' === $key ) : ?>
-							<p>Muốn bổ sung serum da đầu sau bước gội xả? <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a> gồm thêm Keep-Thick với giá tiết kiệm hơn mua lẻ từng chai.</p>
+							<p>Muốn bổ sung serum da đầu sau bước gội xả? <a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc FIT</a> gồm thêm Phyto Boost với giá tiết kiệm hơn mua lẻ từng chai.</p>
 						<?php endif; ?>
 					</details>
 <details>

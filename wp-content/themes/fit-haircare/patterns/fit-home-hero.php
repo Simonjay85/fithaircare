@@ -2,14 +2,15 @@
 /**
  * Title: FIT — Hero trang chủ
  * Slug: fit-haircare/home-hero
- * Description: Hero toàn chiều rộng cho trang chủ — ảnh chiến dịch, tiêu đề và CTA tới liệu trình.
+ * Description: Hero toàn chiều rộng cho trang chủ — ảnh chiến dịch, chai serum trên đá ướt, tiêu đề và CTA tới liệu trình.
  * Categories: fit-home
  * Block Types: core/post-content
  *
  * @package Fit_Haircare
  */
 
-$fit_home_hero_bg = esc_url( get_theme_file_uri( 'assets/images/hero-campaign-product.webp' ) );
+$fit_home_hero_bg   = esc_url( get_theme_file_uri( 'assets/images/hero-campaign.webp' ) );
+$fit_home_hero_pack = esc_url( get_theme_file_uri( 'assets/images/fit-phyto-boost-serum.png' ) );
 
 return sprintf(
 	<<<'HTML'
@@ -26,7 +27,7 @@ return sprintf(
 <h1 class="wp-block-heading">Chăm sóc tóc thưa ở nam giới</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-home-hero__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-home-hero__lead has-fit-lg-font-size">Khám phá serum FIT Keep-Thick và quy trình chăm sóc ba bước.</p>
+<p class="wp-block-paragraph fit-home-hero__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"fit-gold","textColor":"fit-ink","className":"fit-home-hero__cta"} -->
@@ -37,9 +38,14 @@ return sprintf(
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
-</div></div>
+<!-- wp:image {"className":"fit-home-hero__pack"} -->
+<figure class="wp-block-image fit-home-hero__pack"><img src="%2$s" alt="Chai serum FIT Phyto Boost 250 ml với vòi bơm"/></figure>
+<!-- /wp:image -->
+</div>
+</div>
 <!-- /wp:cover -->
 HTML
 	,
-	$fit_home_hero_bg
+	$fit_home_hero_bg,
+	$fit_home_hero_pack
 );

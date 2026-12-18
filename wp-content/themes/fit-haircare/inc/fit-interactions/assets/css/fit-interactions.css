@@ -177,7 +177,8 @@
 .fitx-opt__art img {
 	width: 100%;
 	aspect-ratio: 1 / 1;
-	object-fit: cover;
+	object-fit: contain;
+	background: #fff;
 	transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34, 21, 11, 0.18); }
@@ -224,21 +225,20 @@
 .fitx-quiz [hidden] { display: none !important; }
 
 /* ---------- Ritual ---------- */
-.fitx-ritual { padding: 36px 0 0; background: #fff; }
+.fitx-ritual { padding: 32px 0 0; background: #fff; }
 .fitx-ritual__title {
 	font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem);
 	font-weight: 700;
 	line-height: 1.12;
 	color: var(--fitx-green);
-	margin: 0 auto 22px;
-	text-align: center;
+	margin: 0 0 18px;
+	text-align: left;
 	text-wrap: balance;
 }
 .fitx-ritual__tabs {
-	display: flex;
-	justify-content: center;
-	max-width: 880px;
-	margin-inline: auto;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	width: 100%;
 	border-bottom: 1px solid var(--fitx-line);
 }
 .fitx-ritual__tab {
@@ -248,10 +248,10 @@
 	color: var(--fitx-muted);
 	background: #fff;
 	border: 0;
-	border-bottom: 4px solid transparent;
+	border-bottom: 3px solid transparent;
 	margin-bottom: -1px;
 	min-height: 54px;
-	padding: 12px 42px;
+	padding: 12px 16px;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
@@ -272,7 +272,16 @@
 .fitx-ritual__media { aspect-ratio: 16 / 10; background: var(--fitx-ice); min-width: 0; }
 .fitx-ritual__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .fitx-ritual__media--serum img { object-position: center 28%; }
-.fitx-ritual__copy { padding: 44px var(--fitx-gutter) 44px 52px; background: var(--fitx-ice); display: flex; flex-direction: column; justify-content: center; }
+.fitx-ritual__copy { padding: 44px var(--fitx-gutter) 44px 52px; background: var(--fitx-ice); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.fitx-ritual__copy--texture::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../images/ritual-serum-texture.webp") right center / cover no-repeat;
+	opacity: 0.5;
+	pointer-events: none;
+}
+.fitx-ritual__copy--texture > * { position: relative; z-index: 1; }
 .fitx-ritual__copy h3 { font-size: clamp(1.9rem, 1.45rem + 1vw, 2.4rem); line-height: 1.14; color: var(--fitx-green); margin: 0 0 14px; text-wrap: balance; }
 .fitx-ritual__copy p { margin: 0 0 24px; max-width: 48ch; color: var(--fitx-ink); font-size: 1.02rem; }
 .fitx-ritual__guide-link {
@@ -300,9 +309,9 @@
 .fitx-ritual__play svg { width: 18px; height: 18px; margin-left: 2px; }
 
 /* ---------- FAQ ---------- */
-.fitx-faq { padding: 40px 0 48px; background: #fff; }
-.fitx-faq__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 64px; }
-.fitx-faq__intro h2 { font-size: clamp(1.65rem, 1.25rem + 1vw, 2.15rem); font-weight: 700; line-height: 1.14; color: var(--fitx-green); margin: 0 0 14px; text-wrap: balance; }
+.fitx-faq { padding: 32px 0 36px; background: #fff; }
+.fitx-faq__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 48px; }
+.fitx-faq__intro h2 { font-size: clamp(1.65rem, 1.25rem + 1vw, 2.15rem); font-weight: 700; line-height: 1.14; color: var(--fitx-green); margin: 0 0 10px; text-wrap: balance; }
 .fitx-faq__intro p { margin: 0 0 14px; color: var(--fitx-muted); max-width: 34ch; font-size: 0.96rem; }
 .fitx-faq__contact { font-weight: 700; color: var(--fitx-green); text-underline-offset: 3px; }
 .fitx-faq__item { border-top: 1px solid #E5D9C4; }
@@ -311,7 +320,7 @@
 .fitx-faq__button {
 	font: inherit;
 	width: 100%;
-	min-height: 52px;
+	min-height: 48px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -319,7 +328,7 @@
 	text-align: left;
 	background: #fff;
 	border: 0;
-	padding: 12px 4px;
+	padding: 10px 4px;
 	cursor: pointer;
 	color: var(--fitx-green);
 	font-size: 1.02rem;
@@ -342,7 +351,7 @@
 .fitx-faq__button[aria-expanded="true"] .fitx-faq__icon { transform: rotate(45deg); }
 .fitx-faq__panel[hidden] { display: none !important; }
 .fitx-faq__panel { animation: fitx-panel-in 0.18s ease; }
-.fitx-faq__answer { padding: 2px 44px 20px 4px; color: var(--fitx-ink); max-width: 68ch; }
+.fitx-faq__answer { padding: 2px 44px 14px 4px; color: var(--fitx-ink); max-width: 68ch; }
 .fitx-faq__answer p { margin: 0 0 12px; }
 @keyframes fitx-panel-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
@@ -359,6 +368,12 @@
 	.fitx-faq__grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
 @media (max-width: 640px) {
+	/* Compact progress/aside on phones so choices come first. */
+	.fitx-quiz__aside-copy { padding: 18px var(--fitx-gutter) 16px; }
+	.fitx-quiz__title { font-size: 1.35rem; margin-bottom: 10px; }
+	.fitx-quiz__progress { margin-bottom: 6px; }
+	.fitx-quiz__progress span { height: 3px; }
+	.fitx-quiz__step-label { font-size: 0.85rem; margin-bottom: 0; }
 	/* Keep the three scalp photos in one row down to small phones. */
 	.fitx-quiz__options--illustrated { gap: 10px; }
 	.fitx-opt--illustrated { gap: 8px; }

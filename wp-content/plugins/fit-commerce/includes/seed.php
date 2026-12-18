@@ -25,13 +25,16 @@ function fit_commerce_seed_catalog( bool $apply = false ): array {
 
 	$catalog = fit_commerce_catalog();
 	if ( ! $apply ) {
-		foreach ( $catalog as $slug => $group ) {
-			$parent = get_page_by_path( $slug, OBJECT, 'product' );
-			$result[ $parent ? 'existing' : 'created' ][] = 'Sản phẩm ' . $group['name'] . ( $parent ? ' (giữ nguyên dữ liệu hiện có)' : ' (dự kiến tạo)' );
+		foreach ( $catalog as $catalog_key => $group ) {
+			$slug = fit_commerce_catalog_slug( $catalog_key, $group );
+
 			if ( 'simple' === $group['type'] ) {
-				$result[ fit_commerce_existing_sku_id( $group['sku'] ) ? 'existing' : 'created' ][] = $group['sku'];
+				fit_commerce_seed_simple_product( $catalog_key, $group, false, $result );
 				continue;
 			}
+
+			$parent = get_page_by_path( $slug, OBJECT, 'product' );
+			$result[ $parent ? 'existing' : 'created' ][] = 'Sản phẩm ' . $group['name'] . ( $parent ? ' (giữ nguyên dữ liệu hiện có)' : ' (dự kiến tạo)' );
 			foreach ( $group['variations'] as $sku => $variation ) {
 				$result[ fit_commerce_existing_sku_id( $sku ) ? 'existing' : 'created' ][] = $sku . ( ! empty( $variation['components'] ) ? ' (tồn kho lấy từ thành phần)' : '' );
 			}
@@ -45,58 +48,16 @@ function fit_commerce_seed_catalog( bool $apply = false ): array {
 		return $result;
 	}
 
-	foreach ( $catalog as $slug => $group ) {
+	foreach ( $catalog as $catalog_key => $group ) {
+		$slug = fit_commerce_catalog_slug( $catalog_key, $group );
 		$parent_id = 0;
-		$parent    = get_page_by_path( $slug, OBJECT, 'product' );
 
 		if ( 'simple' === $group['type'] ) {
-			$existing_id = fit_commerce_existing_sku_id( $group['sku'] );
-			if ( $existing_id ) {
-				$existing_product = wc_get_product( $existing_id );
-				if ( ! $existing_product || ! $existing_product->is_type( 'simple' ) ) {
-					$result['errors'][] = $group['sku'] . ' đã gắn với một sản phẩm không phải simple; giữ nguyên để tránh trùng SKU.';
-					continue;
-				}
-				$result['existing'][] = $group['sku'] . ' (giữ nguyên giá, giảm giá, tồn kho và ảnh hiện có)';
-				if ( ! $existing_product->get_image_id() ) {
-					$image_id = fit_commerce_import_image_asset( $group['image'] );
-					if ( ! is_wp_error( $image_id ) && $image_id ) {
-						$existing_product->set_image_id( $image_id );
-						$existing_product->save();
-						$result['images'][] = $group['sku'] . ' ← ' . basename( $group['image'] );
-					}
-				}
-				continue;
-			}
-
-			if ( $parent ) {
-				$result['errors'][] = 'Đường dẫn ' . $slug . ' đã được dùng nhưng chưa có SKU ' . $group['sku'] . '; kiểm tra thủ công trước khi tạo.';
-				continue;
-			}
-
-			$product = new WC_Product_Simple();
-			$product->set_name( $group['name'] );
-			$product->set_slug( $slug );
-			$product->set_status( 'publish' );
-			$product->set_description( $group['description'] );
-			$product->set_sku( $group['sku'] );
-			$product->set_regular_price( (string) $group['regular'] );
-			$product->set_sale_price( '' );
-			$product->set_manage_stock( true );
-			$product->set_stock_quantity( 0 );
-			$product->set_stock_status( 'outofstock' );
-			$product->set_backorders( 'no' );
-			$product->set_category_ids( fit_commerce_ensure_category( $group['category'] ) );
-			$product->update_meta_data( '_fit_catalog_seed', FIT_COMMERCE_VERSION );
-			$product_id = $product->save();
-			if ( ! $product_id ) {
-				$result['errors'][] = 'Không tạo được SKU ' . $group['sku'] . '.';
-				continue;
-			}
-			fit_commerce_attach_seed_image( $product, $group['image'], $result );
-			$result['created'][] = $group['sku'] . ' (tồn kho khởi tạo 0, chưa mở bán đến khi nhập tồn)';
+			fit_commerce_seed_simple_product( $catalog_key, $group, true, $result );
 			continue;
 		}
+
+		$parent = get_page_by_path( $slug, OBJECT, 'product' );
 
 		if ( $parent ) {
 			$parent_product = wc_get_product( $parent->ID );
@@ -178,6 +139,106 @@ function fit_commerce_seed_catalog( bool $apply = false ): array {
 	}
 
 	return $result;
+}
+
+/** Resolve a catalog entry's public product slug without changing its stable internal key. */
+function fit_commerce_catalog_slug( string $catalog_key, array $group ): string {
+	$slug = isset( $group['slug'] ) ? (string) $group['slug'] : $catalog_key;
+	return '' !== $slug ? $slug : $catalog_key;
+}
+
+/** Find a current or legacy path owned by a different product. */
+function fit_commerce_seed_catalog_path_conflict( string $slug, array $group, int $expected_post_id = 0 ) {
+	$legacy_slugs = isset( $group['legacy_slugs'] ) && is_array( $group['legacy_slugs'] ) ? $group['legacy_slugs'] : array();
+	$paths        = array_values( array_unique( array_filter( array_merge( array( $slug ), $legacy_slugs ), 'is_string' ) ) );
+
+	foreach ( $paths as $path ) {
+		$post = get_page_by_path( $path, OBJECT, 'product' );
+		if ( $post && (int) $post->ID !== $expected_post_id ) {
+			return array(
+				'slug' => $path,
+				'post' => $post,
+			);
+		}
+	}
+
+	return false;
+}
+
+/** Seed one simple product while preferring its stable SKU and never rewriting an existing row. */
+function fit_commerce_seed_simple_product( string $catalog_key, array $group, bool $apply, array &$result ): void {
+	$slug        = fit_commerce_catalog_slug( $catalog_key, $group );
+	$existing_id = fit_commerce_existing_sku_id( $group['sku'] );
+
+	if ( ! $apply ) {
+		if ( $existing_id ) {
+			$conflict = fit_commerce_seed_catalog_path_conflict( $slug, $group, $existing_id );
+			if ( $conflict ) {
+				$result['errors'][] = 'Đường dẫn ' . $conflict['slug'] . ' thuộc một sản phẩm khác với SKU ' . $group['sku'] . '; giữ nguyên dữ liệu để kiểm tra thủ công.';
+				return;
+			}
+
+			$result['existing'][] = 'Sản phẩm ' . $group['name'] . ' (giữ nguyên theo SKU ' . $group['sku'] . ')';
+			$result['existing'][] = $group['sku'];
+			return;
+		}
+
+		$conflict = fit_commerce_seed_catalog_path_conflict( $slug, $group );
+		if ( $conflict ) {
+			$result['errors'][] = 'Đường dẫn ' . $conflict['slug'] . ' đã được dùng nhưng chưa có SKU ' . $group['sku'] . '; kiểm tra thủ công trước khi tạo.';
+			return;
+		}
+
+		$result['created'][] = 'Sản phẩm ' . $group['name'] . ' (dự kiến tạo)';
+		$result['created'][] = $group['sku'] . ' (dự kiến tạo)';
+		return;
+	}
+
+	if ( $existing_id ) {
+		$existing_product = wc_get_product( $existing_id );
+		if ( ! $existing_product || ! $existing_product->is_type( 'simple' ) ) {
+			$result['errors'][] = $group['sku'] . ' đã gắn với một sản phẩm không phải simple; giữ nguyên để tránh trùng SKU.';
+			return;
+		}
+
+		$conflict = fit_commerce_seed_catalog_path_conflict( $slug, $group, $existing_id );
+		if ( $conflict ) {
+			$result['errors'][] = 'Đường dẫn ' . $conflict['slug'] . ' thuộc một sản phẩm khác với SKU ' . $group['sku'] . '; giữ nguyên dữ liệu để kiểm tra thủ công.';
+			return;
+		}
+
+		$result['existing'][] = $group['sku'] . ' (giữ nguyên giá, giảm giá, tồn kho và ảnh hiện có)';
+		return;
+	}
+
+	$conflict = fit_commerce_seed_catalog_path_conflict( $slug, $group );
+	if ( $conflict ) {
+		$result['errors'][] = 'Đường dẫn ' . $conflict['slug'] . ' đã được dùng nhưng chưa có SKU ' . $group['sku'] . '; kiểm tra thủ công trước khi tạo.';
+		return;
+	}
+
+	$product = new WC_Product_Simple();
+	$product->set_name( $group['name'] );
+	$product->set_slug( $slug );
+	$product->set_status( 'publish' );
+	$product->set_description( $group['description'] );
+	$product->set_sku( $group['sku'] );
+	$product->set_regular_price( (string) $group['regular'] );
+	$product->set_sale_price( '' );
+	$product->set_manage_stock( true );
+	$product->set_stock_quantity( 0 );
+	$product->set_stock_status( 'outofstock' );
+	$product->set_backorders( 'no' );
+	$product->set_category_ids( fit_commerce_ensure_category( $group['category'] ) );
+	$product->update_meta_data( '_fit_catalog_seed', FIT_COMMERCE_VERSION );
+	$product_id = $product->save();
+	if ( ! $product_id ) {
+		$result['errors'][] = 'Không tạo được SKU ' . $group['sku'] . '.';
+		return;
+	}
+
+	fit_commerce_attach_seed_image( $product, $group['image'], $result );
+	$result['created'][] = $group['sku'] . ' (tồn kho khởi tạo 0, chưa mở bán đến khi nhập tồn)';
 }
 
 function fit_commerce_existing_sku_id( string $sku ): int {

@@ -32,9 +32,11 @@ function fit_commerce_catalog(): array {
 			),
 		),
 		'keep-thick' => array(
-			'name'        => 'Serum Keep-Thick',
+			'name'        => 'Serum Phyto Boost',
 			'type'        => 'simple',
-			'description' => 'Serum Keep-Thick 250 ml. Dùng sau bước gội và xả theo hướng dẫn trên bao bì.',
+			'description' => 'Serum Phyto Boost 250 ml. Dùng sau bước gội và xả theo hướng dẫn trên bao bì.',
+			'slug'        => 'phyto-boost',
+			'legacy_slugs' => array( 'keep-thick', 'fit-keep-thick' ),
 			'category'    => 'Serum',
 			'image'       => 'assets/products/range.webp',
 			'sku'         => 'FIT-KT-250',
@@ -57,7 +59,7 @@ function fit_commerce_catalog(): array {
 		'trio' => array(
 			'name'        => 'Bộ ba chăm sóc tóc FIT',
 			'type'        => 'variable',
-			'description' => 'Bộ ba gồm dầu gội, dầu xả cùng dòng và serum Keep-Thick; mỗi chai 250 ml. Giá bộ đã giảm 260.000 ₫ so với mua lẻ.',
+			'description' => 'Bộ ba gồm dầu gội, dầu xả cùng dòng và serum Phyto Boost; mỗi chai 250 ml. Giá bộ đã giảm 260.000 ₫ so với mua lẻ.',
 			'category'    => 'Combo',
 			'image'       => 'assets/products/trio.webp',
 			'attribute'   => 'pa_dong',

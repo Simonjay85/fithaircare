@@ -231,7 +231,7 @@ function wc_price( $n ) { return number_format( (float) $n, 0, ',', '.' ) . '₫
 function has_shortcode( $content, $tag ) { return false !== strpos( (string) $content, '[' . $tag . ']' ); }
 class FP_Fixture_Product {
 	public function get_id() { return 901; }
-	public function get_name() { return 'FIT Keep-Thick (fixture)'; }
+	public function get_name() { return 'FIT Phyto Boost (fixture)'; }
 	public function get_sku() { return 'FIT-KT-250'; }
 	public function is_in_stock() { return true; }
 	public function is_purchasable() { return true; }
@@ -298,7 +298,7 @@ function do_blocks( $content ) {
 		function ( $m ) {
 			if ( 'fit/hair-quiz' === $m[1] ) return fp_render_hair_quiz();
 			if ( 'fit/ritual' === $m[1] ) return fp_render_ritual();
-			$items = '<details><summary>Keep-Thick dùng khi nào? ' . fit_icon( 'plus' ) . '</summary><p>Serum Keep-Thick dùng sáng và tối.</p></details>'
+			$items = '<details><summary>Phyto Boost dùng khi nào? ' . fit_icon( 'plus' ) . '</summary><p>Serum Phyto Boost dùng sáng và tối.</p></details>'
 				. '<details><summary>Dùng cho tóc dầu được không? ' . fit_icon( 'plus' ) . '</summary><p>Được.</p></details>'
 				. '<details><summary>Nên kết hợp những sản phẩm nào? ' . fit_icon( 'plus' ) . '</summary><p>Đủ ba bước gội, xả và serum.</p></details>';
 			return fp_render_faq_items( $items );
@@ -350,15 +350,15 @@ function fp_fixture_posts() {
 		fp_make_post( 101, 'post', 'gung-hay-tram-cho-lan-goi-dau-ngay', 'Gừng hay Trầm cho lần gội đầu ngày?', 'Khi hai chai dầu gội có cùng dung tích, bạn có thể bắt đầu bằng một lựa chọn rất cá nhân. Bạn muốn buổi sáng có chút hương gừng tươi ấm hay thích mùi gỗ trầm lắng hơn?', $article ),
 		fp_make_post( 7, 'page', 'trang-chu', 'FIT Haircare Việt Nam', '', '' ),
 		fp_make_post( 42, 'page', 'kien-thuc', 'Kiến thức chăm sóc tóc', '', '' ),
-		fp_make_post( 201, 'page', 've-fit', 'Về FIT Haircare', '', '<p>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc. Tại Việt Nam, bộ sản phẩm chăm sóc tóc gồm dầu gội Active Shampoo, dầu xả Active Conditioner và serum Keep-Thick.</p><h2>Hai dòng hương</h2><p>Khám phá hai dòng hương Gừng và Trầm. Bạn có thể chọn từng chai hoặc kết hợp các bước theo thói quen chăm sóc tóc của mình.</p><h2>Cách dùng theo bộ</h2><p><a href="/so-sanh/">So sánh hai dòng sản phẩm</a></p><p>Đoạn cuối trang giới thiệu mẫu.</p><!-- fixture-content-ve-fit -->' ),
+		fp_make_post( 201, 'page', 've-fit', 'Về FIT Haircare', '', '<p>FIT là thương hiệu chăm sóc cá nhân đến từ Anh Quốc. Tại Việt Nam, bộ sản phẩm chăm sóc tóc gồm dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost.</p><h2>Hai dòng hương</h2><p>Khám phá hai dòng hương Gừng và Trầm. Bạn có thể chọn từng chai hoặc kết hợp các bước theo thói quen chăm sóc tóc của mình.</p><h2>Cách dùng theo bộ</h2><p><a href="/so-sanh/">So sánh hai dòng sản phẩm</a></p><p>Đoạn cuối trang giới thiệu mẫu.</p><!-- fixture-content-ve-fit -->' ),
 		fp_make_post( 202, 'page', 'so-sanh', 'Gừng hay Trầm?', '', '<h2>Gừng · Ginger</h2><p>Hương gừng cay nhẹ. Phù hợp nếu bạn thích một mùi hương tươi ấm cho buổi sáng.</p><h2>Trầm · Oudwood</h2><p>Hương gỗ trầm ấm. Cả hai dòng đều có dầu gội và dầu xả 250 ml.</p><p><a href="/cua-hang/">Xem sản phẩm</a></p>' ),
-		fp_make_post( 203, 'page', 'chon-san-pham', 'Chọn sản phẩm', '', '<p>Chọn dầu gội để bắt đầu. Nếu muốn dưỡng thân và ngọn tóc, bạn có thể chọn bộ gội xả. Bộ ba bao gồm cả serum Keep-Thick.</p><p><a href="/so-sanh/">Chọn hương Gừng hoặc Trầm</a></p>' ),
+		fp_make_post( 203, 'page', 'chon-san-pham', 'Chọn sản phẩm', '', '<p>Chọn dầu gội để bắt đầu. Nếu muốn dưỡng thân và ngọn tóc, bạn có thể chọn bộ gội xả. Bộ ba bao gồm cả serum Phyto Boost.</p><p><a href="/so-sanh/">Chọn hương Gừng hoặc Trầm</a></p>' ),
 		fp_make_post( 204, 'page', 'lien-he', 'Liên hệ FIT', '', '<p>Bạn đang cân nhắc giữa Gừng và Trầm hoặc muốn hỏi về một đơn hàng? Hãy nhắn cho đội ngũ FIT qua <a href="https://www.facebook.com/fithaircarevietnam">Facebook FIT Haircare Việt Nam</a>.</p><p><a href="/tra-cuu-don-hang/">Tra cứu đơn hàng</a></p><!-- fixture-content-lien-he -->' ),
 		fp_make_post( 205, 'page', 'thanh-phan', 'Thành phần', '', '<p>Trong công thức Active Shampoo Ginger, FIT giới thiệu gừng, caffeine, panthenol (vitamin B5) và chiết xuất rễ maca. Khi mua sản phẩm, hãy đối chiếu danh sách thành phần trên đúng chai bạn chọn.</p><!-- fixture-content-thanh-phan -->' ),
 		fp_make_post( 206, 'page', 'tra-cuu-don-hang', 'Tra cứu đơn hàng', '', '<form class="woocommerce-order-tracking"><p><label>Mã đơn hàng</label><input type="text" placeholder="Ví dụ: 12345"></p><p><button type="submit">Tra cứu</button></p></form>' ),
 		fp_make_post( 207, 'page', 'giao-hang', 'Chính sách giao hàng', '', '<p>Chờ FIT xác nhận nội dung chính thức.</p>' ),
 		fp_make_post( 208, 'page', 'lieu-trinh', 'Liệu trình chăm sóc tóc', 'Tìm liệu trình phù hợp với tình trạng tóc của bạn.', '' ),
-		fp_make_post( 901, 'product', 'fit-keep-thick', 'FIT Keep-Thick', '', '' ),
+		fp_make_post( 901, 'product', 'fit-keep-thick', 'FIT Phyto Boost', '', '' ),
 	);
 	return $posts;
 }
@@ -418,9 +418,9 @@ function fp_render_hair_quiz() {
 						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Xem Bộ ba <?php echo $arrow; // phpcs:ignore ?></a>
 					</div>
 					<div class="fh-quiz__result-variant" data-fh-result-for="serum" hidden>
-						<h3>Serum FIT Keep-Thick</h3><p>Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả.</p>
+						<h3>Serum FIT Phyto Boost</h3><p>Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả.</p>
 						<?php if ( $serum ) : ?><p class="fh-quiz__result-price fit-price"><?php echo wp_kses_post( $serum->get_price_html() ); ?></p><?php endif; ?>
-						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Keep-Thick <?php echo $arrow; // phpcs:ignore ?></a>
+						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Phyto Boost <?php echo $arrow; // phpcs:ignore ?></a>
 					</div>
 					<div class="fh-quiz__result-variant" data-fh-result-for="duo" hidden>
 						<h3>Bộ đôi Active Gội + Xả</h3><p>Bắt đầu nhẹ nhàng với bước làm sạch và dưỡng thân tóc dùng hằng ngày.</p>

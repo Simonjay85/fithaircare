@@ -3,7 +3,7 @@
  * FIT Shop catalog helpers — WooCommerce is the only source of truth for
  * names, prices, stock and SKUs. The groups below mirror the fit-commerce
  * catalog contract (_lookup keys only_) and define the storefront order:
- * Serum Keep-Thick first, then shampoo, conditioner, then combos.
+ * Serum Phyto Boost first, then shampoo, conditioner, then combos.
  *
  * @package Fit_Shop
  */
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 	/**
 	 * Contract groups keyed by storefront role, in display order.
-	 * Keep-Thick (serum) is always first.
+	 * Phyto Boost (serum) is always first.
 	 */
 	function fit_shop_contract_catalog() {
 		return array(
@@ -24,7 +24,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'label'  => 'Serum',
 				'filter' => 'serum',
 				'image'  => 'product-serum.webp',
-				'alt'    => 'Serum Keep-Thick FIT',
+				'alt'    => 'Serum Phyto Boost FIT',
 				'volume' => '250 ml',
 			),
 			'shampoo' => array(
@@ -115,7 +115,7 @@ if ( ! function_exists( 'fit_shop_catalog_product' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_catalog_groups' ) ) {
-	/** Contract groups with resolved products, Keep-Thick first. */
+	/** Contract groups with resolved products, Phyto Boost first. */
 	function fit_shop_catalog_groups() {
 		$groups = fit_shop_contract_catalog();
 		foreach ( $groups as $key => $group ) {
@@ -200,7 +200,7 @@ if ( ! function_exists( 'fit_shop_plate_src' ) ) {
 	/** Per-group photography: [studio image, ritual image, alt]. */
 	function fit_shop_plate_src( $key, $lifestyle = false ) {
 		$frames = array(
-			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Keep-Thick FIT' ),
+			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Phyto Boost FIT' ),
 			'shampoo'     => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
 			'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
 			'duo'         => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),
@@ -482,40 +482,130 @@ if ( ! function_exists( 'fit_shop_category_url' ) ) {
 	}
 }
 
-if ( ! function_exists( 'fit_shop_product_scent_slug' ) ) {
+if ( ! function_exists( 'fit_shop_product_scent_options' ) ) {
+	/** Raw pa_dong option slugs exposed by this WooCommerce variable parent. */
+	function fit_shop_product_scent_options( $product ) {
+		if ( ! $product || ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variable' ) || ! method_exists( $product, 'get_variation_attributes' ) ) {
+			return array();
+		}
+		$attributes = (array) $product->get_variation_attributes();
+		$values     = array();
+		foreach ( array( 'attribute_pa_dong', 'pa_dong' ) as $key ) {
+			if ( isset( $attributes[ $key ] ) ) {
+				$values = (array) $attributes[ $key ];
+				break;
+			}
+		}
+		$values = array_map( 'strval', $values );
+		$values = array_filter( $values, static function ( $value ) { return '' !== $value; } );
+		return array_values( array_unique( $values ) );
+	}
+}
+
+if ( ! function_exists( 'fit_shop_variation_scent_value' ) ) {
 	/**
-	 * Scent slug (e.g. "ginger", "oudwood") of a variation product, read
-	 * from the variation's own WooCommerce attribute. Falls back to the
-	 * contract SKU order (first shampoo SKU = ginger, second = oudwood)
-	 * only when the variation object exposes no attribute value.
+	 * Raw scent value attached to this exact variation, preferring the
+	 * parent-generated variation row and then the variation's own attributes.
 	 */
-	function fit_shop_product_scent_slug( $product ) {
-		if ( ! $product || ! is_object( $product ) || ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variation' ) ) {
+	function fit_shop_variation_scent_value( $product, $parent ) {
+		if ( ! $product || ! method_exists( $product, 'get_id' ) ) {
 			return '';
 		}
-		if ( method_exists( $product, 'get_attribute' ) ) {
-			$value = (string) $product->get_attribute( 'pa_dong' );
-			if ( '' !== $value ) {
-				return sanitize_title( $value );
-			}
-		}
-		if ( method_exists( $product, 'get_attributes' ) ) {
-			$attributes = (array) $product->get_attributes();
-			if ( ! empty( $attributes['attribute_pa_dong'] ) ) {
-				return sanitize_title( (string) $attributes['attribute_pa_dong'] );
-			}
-		}
-		if ( method_exists( $product, 'get_sku' ) ) {
-			$scents_by_index = array( 'ginger', 'oudwood' );
-			foreach ( fit_shop_contract_catalog() as $group ) {
-				foreach ( $group['skus'] as $index => $sku ) {
-					if ( $sku === $product->get_sku() && isset( $scents_by_index[ $index ] ) ) {
-						return $scents_by_index[ $index ];
+		if ( $parent && method_exists( $parent, 'get_available_variations' ) ) {
+			foreach ( (array) $parent->get_available_variations() as $row ) {
+				if ( empty( $row['variation_id'] ) || (int) $row['variation_id'] !== (int) $product->get_id() ) {
+					continue;
+				}
+				$attributes = isset( $row['attributes'] ) && is_array( $row['attributes'] ) ? $row['attributes'] : array();
+				foreach ( array( 'attribute_pa_dong', 'pa_dong' ) as $key ) {
+					if ( isset( $attributes[ $key ] ) && '' !== (string) $attributes[ $key ] ) {
+						return (string) $attributes[ $key ];
 					}
 				}
 			}
 		}
+		if ( method_exists( $product, 'get_attributes' ) ) {
+			$attributes = (array) $product->get_attributes();
+			foreach ( array( 'attribute_pa_dong', 'pa_dong' ) as $key ) {
+				if ( isset( $attributes[ $key ] ) && '' !== (string) $attributes[ $key ] ) {
+					return (string) $attributes[ $key ];
+				}
+			}
+		}
 		return '';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_contract_variation_scent' ) ) {
+	/** Known canonical scent for a contract variation SKU, if any. */
+	function fit_shop_contract_variation_scent( $product ) {
+		if ( ! $product || ! method_exists( $product, 'get_sku' ) ) {
+			return '';
+		}
+		$sku = (string) $product->get_sku();
+		$groups = fit_shop_contract_catalog();
+		foreach ( array( 'shampoo', 'conditioner', 'duo', 'trio' ) as $group_key ) {
+			if ( ! isset( $groups[ $group_key ] ) ) {
+				continue;
+			}
+			$group = $groups[ $group_key ];
+			foreach ( $group['skus'] as $index => $contract_sku ) {
+				if ( $contract_sku === $sku ) {
+					return 0 === $index ? 'ginger' : ( 1 === $index ? 'oudwood' : '' );
+				}
+			}
+		}
+		return '';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_canonical_scent_slug' ) ) {
+	/** Canonical art identity for known option slugs; unknown real options stay unmapped. */
+	function fit_shop_canonical_scent_slug( $scent ) {
+		$aliases = array(
+			'ginger'  => 'ginger',
+			'gung'    => 'ginger',
+			'oudwood' => 'oudwood',
+			'tram'    => 'oudwood',
+		);
+		$scent = (string) $scent;
+		return isset( $aliases[ $scent ] ) ? $aliases[ $scent ] : '';
+	}
+}
+
+if ( ! function_exists( 'fit_shop_product_scent_slug' ) ) {
+	/**
+	 * Actual pa_dong option value for a variation, resolved against its Woo
+	 * parent. Display names are deliberately ignored: sanitizing a localized
+	 * name such as "Gừng" does not recover the parent's "ginger" option slug.
+	 * Known contract SKUs may supply the canonical value only when that value
+	 * exists in the parent's real option set; mismatched rows fail closed.
+	 */
+	function fit_shop_product_scent_slug( $product ) {
+		if ( ! $product || ! is_object( $product ) || ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variation' ) || ! method_exists( $product, 'get_parent_id' ) || ! function_exists( 'wc_get_product' ) ) {
+			return '';
+		}
+		$parent = wc_get_product( $product->get_parent_id() );
+		$options = fit_shop_product_scent_options( $parent );
+		if ( ! $options ) {
+			return '';
+		}
+		$expected = fit_shop_contract_variation_scent( $product );
+		$value    = fit_shop_variation_scent_value( $product, $parent );
+		if ( '' !== $value ) {
+			$value_identity = fit_shop_canonical_scent_slug( $value );
+			if ( $expected && $value_identity && $expected !== $value_identity ) {
+				return '';
+			}
+			if ( in_array( $value, $options, true ) ) {
+				return $value;
+			}
+			if ( $expected && $expected === $value_identity && in_array( $expected, $options, true ) ) {
+				return $expected;
+			}
+			return '';
+		}
+		return $expected && in_array( $expected, $options, true ) ? $expected : '';
 	}
 }
 
@@ -530,19 +620,16 @@ if ( ! function_exists( 'fit_shop_catalog_scent_variation' ) ) {
 		if ( ! isset( $groups[ $group_key ]['skus'] ) ) {
 			return false;
 		}
-		$scent = sanitize_title( (string) $scent );
+		$scent          = (string) $scent;
+		$wanted_identity = fit_shop_canonical_scent_slug( $scent );
 		foreach ( $groups[ $group_key ]['skus'] as $sku ) {
 			$product = fit_shop_exact_product_for_sku( $sku );
-			if ( $product && $product->is_type( 'variation' ) && $scent === fit_shop_product_scent_slug( $product ) ) {
-				return $product;
-			}
-		}
-		$scents_by_index = array( 'ginger', 'oudwood' );
-		$index           = array_search( $scent, $scents_by_index, true );
-		if ( false !== $index && isset( $groups[ $group_key ]['skus'][ $index ] ) ) {
-			$product = fit_shop_exact_product_for_sku( $groups[ $group_key ]['skus'][ $index ] );
 			if ( $product && $product->is_type( 'variation' ) ) {
-				return $product;
+				$actual_option   = fit_shop_product_scent_slug( $product );
+				$actual_identity = fit_shop_canonical_scent_slug( $actual_option ) ?: fit_shop_contract_variation_scent( $product );
+				if ( $actual_option && ( $scent === $actual_option || ( $wanted_identity && $wanted_identity === $actual_identity ) ) ) {
+					return $product;
+				}
 			}
 		}
 		return false;
@@ -551,7 +638,7 @@ if ( ! function_exists( 'fit_shop_catalog_scent_variation' ) ) {
 
 if ( ! function_exists( 'fit_shop_homepage_shelf_products' ) ) {
 	/**
-	 * Homepage shelf in display order: Serum Keep-Thick first, then the
+	 * Homepage shelf in display order: Serum first, then the
 	 * Active Shampoo ginger and oudwood variations. Everything is
 	 * resolved from WooCommerce by contract SKU; a missing variation
 	 * falls back to the shampoo parent so the shelf never invents data.
@@ -585,10 +672,16 @@ if ( ! function_exists( 'fit_shop_homepage_shelf_products' ) ) {
 
 if ( ! function_exists( 'fit_shop_card_art_url' ) ) {
 	/**
-	 * Glassy card artwork for mapped contract products: serum uses
-	 * card-art-serum, shampoo ginger/oudwood variations use their scent
-	 * artwork. Returns '' for anything unmapped (including the generic
-	 * shampoo parent) so callers fall back to the WooCommerce image.
+	 * Card artwork for mapped contract products: shampoo variations with
+	 * confirmed scent option values use their matching artwork (sharp bottle
+	 * photography on icy-water scenes). Known English/Vietnamese slugs map to
+	 * an art identity, while the Woo option value itself stays untouched.
+	 * Conflicting variation identity and option values fail closed. The serum maps to '' so its card
+	 * always uses the product's own WooCommerce image — WooCommerce owns
+	 * the current packaging photography, and no baked-label artwork may
+	 * override it. Returns '' for anything unmapped (including the
+	 * generic shampoo parent) so callers fall back to the WooCommerce
+	 * image.
 	 */
 	function fit_shop_card_art_url( $product, $group_key = '', $scent = '' ) {
 		if ( ! $product ) {
@@ -596,13 +689,19 @@ if ( ! function_exists( 'fit_shop_card_art_url' ) ) {
 		}
 		$group_key = $group_key ?: fit_shop_product_group_key( $product );
 		$file      = '';
-		if ( 'serum' === $group_key ) {
-			$file = 'card-art-serum.webp';
-		} elseif ( 'shampoo' === $group_key ) {
-			$scent = $scent ?: fit_shop_product_scent_slug( $product );
-			if ( 'ginger' === $scent ) {
+		if ( 'shampoo' === $group_key && method_exists( $product, 'is_type' ) && $product->is_type( 'variation' ) ) {
+			$actual_scent      = fit_shop_product_scent_slug( $product );
+			$actual_identity   = fit_shop_canonical_scent_slug( $actual_scent );
+			$sku_identity      = fit_shop_contract_variation_scent( $product );
+			$actual_identity   = $actual_identity ?: $sku_identity;
+			$requested_scent   = (string) $scent;
+			$requested_identity = fit_shop_canonical_scent_slug( $requested_scent );
+			if ( ! $actual_scent || ! $actual_identity || ( $sku_identity && $actual_identity !== $sku_identity ) || ( $requested_scent && $requested_scent !== $actual_scent && ( ! $requested_identity || $requested_identity !== $actual_identity ) ) ) {
+				return '';
+			}
+			if ( 'ginger' === $actual_identity ) {
 				$file = 'card-art-ginger.webp';
-			} elseif ( 'oudwood' === $scent ) {
+			} elseif ( 'oudwood' === $actual_identity ) {
 				$file = 'card-art-oudwood.webp';
 			}
 		}
@@ -674,8 +773,9 @@ if ( ! function_exists( 'fit_shop_group_product_url' ) ) {
 			return fit_shop_url();
 		}
 		$url = get_permalink( $product->get_id() );
-		if ( $scent && $product->is_type( 'variable' ) ) {
-			$url = add_query_arg( 'attribute_pa_dong', sanitize_title( $scent ), $url );
+		$scent = (string) $scent;
+		if ( $scent && $product->is_type( 'variable' ) && in_array( $scent, fit_shop_product_scent_options( $product ), true ) ) {
+			$url = add_query_arg( 'attribute_pa_dong', $scent, $url );
 		}
 		return $url;
 	}

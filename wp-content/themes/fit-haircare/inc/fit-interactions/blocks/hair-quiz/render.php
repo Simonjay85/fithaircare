@@ -21,10 +21,10 @@ $fitx_serum = fit_interactions_product( 'serum' );
 $fitx_duo   = fit_interactions_product( 'duo' );
 $fitx_shop  = function_exists( 'fit_shop_url' ) ? fit_shop_url() : home_url( '/cua-hang/' );
 
-$fitx_asset      = function_exists( 'fit_asset_url' ) ? 'fit_asset_url' : null;
-$fitx_head_forehead = $fitx_asset ? fit_asset_url( 'images/quiz-head-forehead.webp' ) : get_template_directory_uri() . '/assets/images/quiz-head-forehead.webp';
-$fitx_head_crown    = $fitx_asset ? fit_asset_url( 'images/quiz-head-crown.webp' ) : get_template_directory_uri() . '/assets/images/quiz-head-crown.webp';
-$fitx_head_all      = $fitx_asset ? fit_asset_url( 'images/quiz-head-all.webp' ) : get_template_directory_uri() . '/assets/images/quiz-head-all.webp';
+$fitx_module_uri    = function_exists( 'fit_interactions_uri' ) ? fit_interactions_uri() : get_template_directory_uri() . '/inc/fit-interactions/';
+$fitx_head_forehead = $fitx_module_uri . 'assets/images/quiz-top-forehead.webp';
+$fitx_head_crown    = $fitx_module_uri . 'assets/images/quiz-top-crown.webp';
+$fitx_head_all      = $fitx_module_uri . 'assets/images/quiz-top-all.webp';
 $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
 ?>
 <section class="fitx fitx-quiz wp-block-fit-hair-quiz" data-fitx-quiz aria-labelledby="<?php echo esc_attr( $fitx_uid ); ?>-title">
@@ -36,13 +36,11 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 					<span class="is-on"></span><span></span><span></span>
 				</div>
 				<p class="fitx-quiz__step-label" data-fit-quiz-step-label aria-live="polite"><?php esc_html_e( 'Bước 1/3', 'fit-haircare' ); ?></p>
-				<p class="fitx-quiz__intro"><?php echo esc_html( $fitx_intro ); ?></p>
 				<div class="fitx-quiz__controls">
 					<p class="fitx-quiz__alert" data-fit-quiz-alert role="alert" hidden></p>
 					<button type="button" class="fitx-btn fitx-btn--ghost-dark" data-fit-quiz-back hidden><?php esc_html_e( 'Quay lại', 'fit-haircare' ); ?></button>
-					<button type="button" class="fitx-btn fitx-btn--green" data-fit-quiz-next disabled aria-describedby="<?php echo esc_attr( $fitx_uid ); ?>-hint"><span data-fit-quiz-next-label><?php esc_html_e( 'Tiếp tục', 'fit-haircare' ); ?></span> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></button>
+					<button type="button" class="fitx-btn fitx-btn--green" data-fit-quiz-next disabled><span data-fit-quiz-next-label><?php esc_html_e( 'Tiếp tục', 'fit-haircare' ); ?></span> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></button>
 				</div>
-				<p class="fitx-quiz__hint" id="<?php echo esc_attr( $fitx_uid ); ?>-hint" data-fit-quiz-hint><?php esc_html_e( 'Chọn một mục để tiếp tục', 'fit-haircare' ); ?></p>
 			</div>
 		</div>
 
@@ -124,7 +122,7 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 					</div>
 
 					<div class="fitx-quiz__outcome" data-fit-quiz-result-for="serum" hidden>
-						<h3 tabindex="-1"><?php esc_html_e( 'Serum Keep-Thick — bước chuyên sâu cho da đầu', 'fit-haircare' ); ?></h3>
+						<h3 tabindex="-1"><?php esc_html_e( 'Serum Phyto Boost — bước chuyên sâu cho da đầu', 'fit-haircare' ); ?></h3>
 						<p><?php esc_html_e( 'Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả — phù hợp khi tóc thưa tập trung một vùng và rụng nhiều hơn.', 'fit-haircare' ); ?></p>
 						<?php if ( $fitx_serum['price_html'] ) : ?><p class="fitx-quiz__price"><?php echo wp_kses_post( $fitx_serum['price_html'] ); ?></p><?php endif; ?>
 						<a class="fitx-btn fitx-btn--gold" href="<?php echo esc_url( $fitx_serum['url'] ); ?>"><?php echo esc_html( sprintf( __( 'Xem %s', 'fit-haircare' ), $fitx_serum['name'] ) ); ?> <?php echo $fitx_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></a>
