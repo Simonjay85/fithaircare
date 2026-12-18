@@ -12,7 +12,10 @@ Giá, tồn kho, SKU, ảnh sản phẩm và trạng thái giỏ luôn lấy t�
 plugin `fit-commerce`. Ảnh trên lưới và trang chi tiết là ảnh WooCommerce của
 đúng sản phẩm/biến thể đó (kể cả khi đổi hương); ảnh chụp nhóm của theme chỉ là
 fallback khi WooCommerce chưa có ảnh cho sản phẩm/biến thể — module không gán
-hay đổi attachment nào.
+hay đổi attachment nào. Ngoại lệ trình bày trên thẻ lưới: ba sản phẩm có
+artwork đối chiếu (serum, dầu gội Gừng, dầu gội Trầm) dùng ảnh
+`assets/images/card-art-*.webp` của theme; sản phẩm không có artwork đối
+chiếu vẫn dùng ảnh WooCommerce như cũ.
 
 Thiết kế: xanh đậm `#002D23`, cyan `#00BFC5`, ice blue `#E2F4FF`, CTA vàng ấm,
 Be Vietnam Pro (OFL, kèm giấy phép), viền vuông (`border-radius: 0`), ảnh thật
@@ -88,11 +91,15 @@ Coordination với header chung (header/footer thuộc lead, giữ nguyên):
   không đăng ký callback `get_template_part` nào.
 
 Block `fit/products` trong Gutenberg: chèn block “Sản phẩm FIT”, sửa trong
-Inspector — tiêu đề, nguồn (Nổi bật Keep-Thick đầu tiên / Toàn bộ danh mục /
+Inspector — tiêu đề, nguồn (Kệ nổi bật trang chủ / Toàn bộ danh mục /
 Theo danh mục / Chọn thủ công), slug danh mục, thứ tự (Keep-Thick đầu tiên,
 giá tăng/giảm, tên A–Z), số cột, số sản phẩm, hiện mô tả/nhãn/liên kết. Block
 là dynamic (server-render + ServerSideRender trong editor) nên luôn hiện giá,
-tồn kho và ảnh WooCommerce thật.
+tồn kho và ảnh WooCommerce thật. Nguồn nổi bật mặc định là kệ trang chủ:
+Serum Keep-Thick, rồi biến thể dầu gội Gừng và Trầm (link tới trang cha với
+`?attribute_pa_dong=` chọn sẵn hương, nút “Chọn hương này”); instance trang
+chủ dùng `limit=3` nên hiện đúng ba thẻ. Nguồn catalog giữ năm sản phẩm cha
+cho các vị trí khác; archive không dùng block này nên không đổi hành vi.
 
 ## Route → template đã chọn (kiểm chứng kết hợp với fit-pages d7c33eb)
 
@@ -110,7 +117,7 @@ tồn kho và ảnh WooCommerce thật.
 ## Kiểm thử (fixture cục bộ, không đơn thật)
 
 - `php wp-content/themes/fit-haircare/fit-shop/tests/test-shop-order.php` —
-  45 kiểm tra: vị trí module trong theme active, phân giải URI, chọn template
+  70 kiểm tra: vị trí module trong theme active, phân giải URI, chọn template
   từng route thương mại + giữ nguyên route generic, product-card part trỏ về
   module, thứ tự Keep-Thick đầu tiên, resolve block, ảnh Woo của từng biến thể
   (distinct) + fallback plate khi biến thể không có ảnh, AJAX giỏ (đổi số
