@@ -33,27 +33,70 @@ while ( have_posts() ) :
 	// variation's own image. Theme plates are fallback only, used when
 	// WooCommerce has no image for this product/variation. Attachment
 	// assignments are never changed here.
-	$fit_shop_main_url       = fit_shop_product_image_url( $product, 'large' );
-	$fit_shop_variation_urls = fit_shop_variation_image_urls( $product );
-	$fit_shop_gallery_urls   = array();
+	$fit_shop_image_source = function ( $attachment_id ) {
+		if ( ! $attachment_id || ! function_exists( 'wp_get_attachment_image_url' ) ) {
+			return array();
+		}
+		$src = wp_get_attachment_image_url( $attachment_id, 'large' );
+		if ( ! $src ) {
+			$src = wp_get_attachment_image_url( $attachment_id, 'full' );
+		}
+		if ( ! $src ) {
+			return array();
+		}
+		return array(
+			'src'    => (string) $src,
+			'full'   => (string) ( wp_get_attachment_image_url( $attachment_id, 'full' ) ?: $src ),
+			'thumb'  => (string) ( wp_get_attachment_image_url( $attachment_id, 'woocommerce_thumbnail' ) ?: $src ),
+			'srcset' => function_exists( 'wp_get_attachment_image_srcset' ) ? (string) wp_get_attachment_image_srcset( $attachment_id, 'large' ) : '',
+			'sizes'  => function_exists( 'wp_get_attachment_image_sizes' ) ? (string) wp_get_attachment_image_sizes( $attachment_id, 'large' ) : '',
+		);
+	};
+	$fit_shop_main_id      = method_exists( $product, 'get_image_id' ) ? (int) $product->get_image_id() : 0;
+	$fit_shop_main_media   = $fit_shop_image_source( $fit_shop_main_id );
+	$fit_shop_main_url     = ! empty( $fit_shop_main_media['src'] ) ? $fit_shop_main_media['src'] : fit_shop_product_image_url( $product, 'large' );
+	$fit_shop_variation_media = array();
+	$fit_shop_gallery_media = array();
+	$fit_shop_add_gallery_media = function ( $media ) use ( &$fit_shop_gallery_media ) {
+		if ( empty( $media['src'] ) ) {
+			return;
+		}
+		foreach ( $fit_shop_gallery_media as $existing ) {
+			if ( $existing['src'] === $media['src'] ) {
+				return;
+			}
+		}
+		$fit_shop_gallery_media[] = $media;
+	};
 	if ( $fit_shop_main_url ) {
-		$fit_shop_gallery_urls[] = $fit_shop_main_url;
+		if ( empty( $fit_shop_main_media['src'] ) ) {
+			$fit_shop_main_media = array( 'src' => $fit_shop_main_url, 'full' => $fit_shop_main_url, 'thumb' => $fit_shop_main_url, 'srcset' => '', 'sizes' => '' );
+		}
+		$fit_shop_add_gallery_media( $fit_shop_main_media );
 	}
 	if ( method_exists( $product, 'get_gallery_image_ids' ) && function_exists( 'wp_get_attachment_image_url' ) ) {
 		foreach ( (array) $product->get_gallery_image_ids() as $fit_shop_attachment_id ) {
-			$fit_shop_gallery_url = wp_get_attachment_image_url( $fit_shop_attachment_id, 'woocommerce_thumbnail' );
-			if ( $fit_shop_gallery_url && ! in_array( $fit_shop_gallery_url, $fit_shop_gallery_urls, true ) ) {
-				$fit_shop_gallery_urls[] = $fit_shop_gallery_url;
+			$fit_shop_gallery_item = $fit_shop_image_source( (int) $fit_shop_attachment_id );
+			$fit_shop_add_gallery_media( $fit_shop_gallery_item );
+		}
+	}
+	if ( $product->is_type( 'variable' ) && method_exists( $product, 'get_available_variations' ) && function_exists( 'wc_get_product' ) ) {
+		foreach ( (array) $product->get_available_variations() as $fit_shop_variation_row ) {
+			$fit_shop_variation_id = isset( $fit_shop_variation_row['variation_id'] ) ? (int) $fit_shop_variation_row['variation_id'] : 0;
+			$fit_shop_attributes   = isset( $fit_shop_variation_row['attributes'] ) && is_array( $fit_shop_variation_row['attributes'] ) ? $fit_shop_variation_row['attributes'] : array();
+			$fit_shop_variation    = $fit_shop_variation_id ? wc_get_product( $fit_shop_variation_id ) : false;
+			$fit_shop_media        = $fit_shop_variation ? $fit_shop_image_source( (int) $fit_shop_variation->get_image_id() ) : array();
+			if ( empty( $fit_shop_media['src'] ) ) {
+				continue;
+			}
+			$fit_shop_add_gallery_media( $fit_shop_media );
+			foreach ( $fit_shop_attributes as $fit_shop_attribute_value ) {
+				$fit_shop_variation_media[ (string) $fit_shop_attribute_value ] = $fit_shop_media;
 			}
 		}
 	}
-	foreach ( $fit_shop_variation_urls as $fit_shop_variation_url ) {
-		if ( $fit_shop_variation_url && ! in_array( $fit_shop_variation_url, $fit_shop_gallery_urls, true ) ) {
-			$fit_shop_gallery_urls[] = $fit_shop_variation_url;
-		}
-	}
 	$fit_shop_slides = array();
-	if ( ! $fit_shop_gallery_urls ) {
+	if ( ! $fit_shop_gallery_media ) {
 		foreach ( array( false, true ) as $fit_shop_lifestyle ) {
 			$fit_shop_frame = fit_shop_plate_src( $fit_shop_key, $fit_shop_lifestyle );
 			if ( $fit_shop_frame && ! in_array( $fit_shop_frame[0], $fit_shop_slides, true ) ) {
@@ -74,6 +117,22 @@ while ( have_posts() ) :
 		'trio'        => array( 'shampoo', 'conditioner', 'serum' ),
 	);
 	$fit_shop_part_keys = isset( $fit_shop_parts[ $fit_shop_key ] ) ? $fit_shop_parts[ $fit_shop_key ] : array( $fit_shop_key );
+	$fit_shop_locale    = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+	$fit_shop_is_vi      = 0 === strcasecmp( substr( (string) $fit_shop_locale, 0, 2 ), 'vi' );
+	$fit_shop_woo_label_fallback = static function ( $translation, $text, $domain ) use ( $fit_shop_is_vi ) {
+		if ( ! $fit_shop_is_vi || 'woocommerce' !== $domain || $translation !== $text ) {
+			return $translation;
+		}
+		$labels = array(
+			'Add to cart'                => 'Thêm vào giỏ hàng',
+			'Additional information'     => 'Thông tin bổ sung',
+			'Description'                => 'Mô tả',
+			'Product Details'            => 'Chi tiết sản phẩm',
+			'Reviews'                    => 'Đánh giá',
+			'Reviews (%d)'               => 'Đánh giá (%d)',
+		);
+		return isset( $labels[ $text ] ) ? $labels[ $text ] : $translation;
+	};
 	?>
 	<div class="fs-container">
 		<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( fit_shop_product_category_label( $product, $fit_shop_key ), fit_shop_category_url( fit_shop_product_filter_key( $product, $fit_shop_key ) ) ) ) ); ?>
@@ -82,16 +141,16 @@ while ( have_posts() ) :
 			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
 				<button type="button" class="fs-pdp__photo" data-fit-shop-zoom aria-label="Phóng to ảnh">
 					<?php if ( $fit_shop_main_url ) : ?>
-						<img class="fs-plate fs-pdp__photo-img" src="<?php echo esc_url( $fit_shop_main_url ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="eager" decoding="async" fetchpriority="high">
+						<img class="fs-plate fs-pdp__photo-img" src="<?php echo esc_url( $fit_shop_main_url ); ?>"<?php echo ! empty( $fit_shop_main_media['srcset'] ) ? ' srcset="' . esc_attr( $fit_shop_main_media['srcset'] ) . '"' : ''; ?><?php echo ! empty( $fit_shop_main_media['sizes'] ) ? ' sizes="' . esc_attr( $fit_shop_main_media['sizes'] ) . '"' : ''; ?> data-fit-shop-full-src="<?php echo esc_url( $fit_shop_main_media['full'] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="eager" decoding="async" fetchpriority="high">
 					<?php else : ?>
 						<?php echo fit_shop_plate( $fit_shop_key, false, true, 'fs-plate fs-pdp__photo-img' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>
 					<span class="fs-pdp__zoom" aria-hidden="true"><?php echo fit_shop_icon( 'zoom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</button>
-				<?php if ( count( $fit_shop_gallery_urls ) > 1 ) : ?>
+				<?php if ( count( $fit_shop_gallery_media ) > 1 ) : ?>
 					<div class="fs-pdp__thumbs">
-						<?php foreach ( $fit_shop_gallery_urls as $fit_shop_i => $fit_shop_gallery_url ) : ?>
-							<button type="button" data-fit-shop-thumb="<?php echo esc_url( $fit_shop_gallery_url ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( $fit_shop_gallery_url ); ?>" alt="" loading="lazy" decoding="async"></button>
+						<?php foreach ( $fit_shop_gallery_media as $fit_shop_i => $fit_shop_gallery_item ) : ?>
+							<button type="button" data-fit-shop-thumb="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-src="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-full-src="<?php echo esc_url( $fit_shop_gallery_item['full'] ); ?>" data-fit-shop-srcset="<?php echo esc_attr( $fit_shop_gallery_item['srcset'] ); ?>" data-fit-shop-sizes="<?php echo esc_attr( $fit_shop_gallery_item['sizes'] ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( $fit_shop_gallery_item['thumb'] ); ?>" alt="" loading="lazy" decoding="async"></button>
 						<?php endforeach; ?>
 					</div>
 				<?php elseif ( count( $fit_shop_slides ) > 1 ) : ?>
@@ -121,13 +180,18 @@ while ( have_posts() ) :
 				<?php if ( $fit_shop_variable ) : ?>
 					<div class="fs-pdp__choices">
 						<p class="fs-pdp__choices-head"><span>Chọn hương</span></p>
-						<div class="fs-scent-options" role="radiogroup" aria-label="Chọn hương" data-fit-shop-scent-options data-fit-shop-variation-images="<?php echo esc_attr( wp_json_encode( $fit_shop_variation_urls ) ); ?>"></div>
+						<div class="fs-scent-options" role="radiogroup" aria-label="Chọn hương" data-fit-shop-scent-options data-fit-shop-variation-images="<?php echo esc_attr( wp_json_encode( $fit_shop_variation_media ) ); ?>"></div>
 						<p class="fs-pdp__scent-note" data-fit-shop-scent-note role="status" aria-live="polite"></p>
 					</div>
 				<?php endif; ?>
 
 				<div class="fs-pdp__cart" data-fit-shop-cart-area>
-					<?php woocommerce_template_single_add_to_cart(); ?>
+					<?php
+					// Add a Vietnamese fallback only when WooCommerce has no translation for the string.
+					add_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20, 3 );
+					woocommerce_template_single_add_to_cart();
+					remove_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20 );
+					?>
 					<p class="fs-stock-note" data-fit-shop-stock-note role="status" aria-live="polite"<?php echo $fit_shop_in_stock ? ' hidden' : ''; ?>>
 						<?php if ( ! $fit_shop_in_stock ) : ?>Sản phẩm đang tạm hết hàng. <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn FIT qua Zalo</a> để được báo khi có hàng.<?php endif; ?>
 					</p>
@@ -188,7 +252,22 @@ while ( have_posts() ) :
 
 	<section class="fs-section fs-pdp__tabs" aria-label="Thông tin sản phẩm">
 		<div class="fs-container">
-			<?php woocommerce_output_product_data_tabs(); ?>
+			<?php
+			$fit_shop_attribute_label_fallback = static function ( $label, $attribute_name, $attribute_product = null ) use ( $fit_shop_is_vi ) {
+				$attribute = preg_replace( '/^pa_/', '', strtolower( (string) $attribute_name ) );
+				$visible_label = strtolower( trim( wp_strip_all_tags( (string) $label ) ) );
+				if ( $fit_shop_is_vi && 'dong' === $attribute && in_array( $visible_label, array( 'dong', 'dòng' ), true ) ) {
+					return 'Hương';
+				}
+				return $label;
+			};
+			// Display a contextual label for pa_dong without renaming WooCommerce's attribute or terms.
+			add_filter( 'woocommerce_attribute_label', $fit_shop_attribute_label_fallback, 20, 3 );
+			add_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20, 3 );
+			woocommerce_output_product_data_tabs();
+			remove_filter( 'gettext_woocommerce', $fit_shop_woo_label_fallback, 20 );
+			remove_filter( 'woocommerce_attribute_label', $fit_shop_attribute_label_fallback, 20 );
+			?>
 		</div>
 	</section>
 

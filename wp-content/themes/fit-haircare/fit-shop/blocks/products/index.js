@@ -65,7 +65,7 @@
 							label: __( 'Nguồn sản phẩm', 'fit-shop' ),
 							value: attrs.source,
 							options: [
-								{ value: 'featured', label: __( 'Nổi bật — Phyto Boost đầu tiên', 'fit-shop' ) },
+								{ value: 'featured', label: __( 'Kệ nổi bật trang chủ — Serum, Gừng, Trầm', 'fit-shop' ) },
 								{ value: 'catalog', label: __( 'Toàn bộ danh mục — Phyto Boost đầu tiên', 'fit-shop' ) },
 								{ value: 'category', label: __( 'Theo danh mục', 'fit-shop' ) },
 								{ value: 'manual', label: __( 'Chọn thủ công', 'fit-shop' ) },

@@ -8,7 +8,9 @@ jQuery( function ( $ ) {
 		$( scope ).find( '.quantity' ).each( function () {
 			var box = this;
 			var input = box.querySelector( 'input.qty' );
-			if ( ! input || box.classList.contains( 'fit-qty' ) || input.type === 'hidden' ) {
+			/* FIT Shop owns the native cart-form stepper when its assets are active. */
+			var fitShopOwnsForm = window.FIT_SHOP && box.closest( 'form.cart' );
+			if ( ! input || box.classList.contains( 'fit-qty' ) || input.dataset.fitShopStepper === '1' || fitShopOwnsForm || input.type === 'hidden' ) {
 				return;
 			}
 			box.classList.add( 'fit-qty' );
