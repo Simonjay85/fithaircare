@@ -27,7 +27,7 @@ return sprintf(
 <h1 class="wp-block-heading">Chăm sóc tóc thưa ở nam giới</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-home-hero__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-home-hero__lead has-fit-lg-font-size">Khám phá serum FIT Keep-Thick và quy trình chăm sóc ba bước.</p>
+<p class="wp-block-paragraph fit-home-hero__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"fit-gold","textColor":"fit-ink","className":"fit-home-hero__cta"} -->
@@ -39,7 +39,7 @@ return sprintf(
 <!-- wp:column {"width":"45%%"} -->
 <div class="wp-block-column" style="flex-basis:45%%">
 <!-- wp:image {"width":"460px","className":"fit-home-hero__pack"} -->
-<figure class="wp-block-image is-resized fit-home-hero__pack"><img src="%2$s" alt="Serum FIT Keep-Thick 250 ml" style="width:460px;height:auto"/></figure>
+<figure class="wp-block-image is-resized fit-home-hero__pack"><img src="%2$s" alt="Serum FIT Phyto Boost 250 ml" style="width:460px;height:auto"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

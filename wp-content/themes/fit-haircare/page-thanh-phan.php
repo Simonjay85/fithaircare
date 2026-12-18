@@ -20,7 +20,7 @@ $fit_contact = fit_contact_details();
 
 			<figure class="fit-ingr-hero">
 				<img src="<?php echo esc_url( fit_asset_url( 'images/journal-textures.webp' ) ); ?>" alt="Kết cấu gel dầu gội, kem xả và serum FIT trên nền đá" loading="eager" decoding="async">
-				<figcaption>Ba kết cấu trong một quy trình: dầu gội Active Shampoo, dầu xả Active Conditioner và serum Keep-Thick — mỗi chai đọc nhãn riêng.</figcaption>
+				<figcaption>Ba kết cấu trong một quy trình: dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost — mỗi chai đọc nhãn riêng.</figcaption>
 			</figure>
 
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-steps-title">
@@ -28,7 +28,7 @@ $fit_contact = fit_contact_details();
 				<ol class="fit-ingr-steps">
 					<li>
 						<h3>Mặt trước: tên, dòng hương, dung tích</h3>
-						<p>Đọc đúng tên sản phẩm và phiên bản: “Active Shampoo” là dầu gội, “Active Conditioner” là dầu xả, “Keep-Thick” là serum. Hai chai cùng ghi Ginger vẫn là hai bước dùng khác nhau; cả bộ FIT đều 250&nbsp;ml/chai.</p>
+						<p>Đọc đúng tên sản phẩm và phiên bản: “Active Shampoo” là dầu gội, “Active Conditioner” là dầu xả, “Phyto Boost” là serum. Hai chai cùng ghi Ginger vẫn là hai bước dùng khác nhau; cả bộ FIT đều 250&nbsp;ml/chai.</p>
 					</li>
 					<li>
 						<h3>Mục Ingredients: tìm đúng cách viết</h3>
@@ -61,11 +61,11 @@ $fit_contact = fit_contact_details();
 						</div>
 					</article>
 					<article class="fit-ingr-line">
-						<figure><img src="<?php echo esc_url( fit_asset_url( 'images/product-serum.webp' ) ); ?>" alt="Chai serum FIT Keep-Thick" loading="lazy" decoding="async"></figure>
+						<figure><img src="<?php echo esc_url( fit_asset_url( 'images/product-serum.webp' ) ); ?>" alt="Chai serum FIT Phyto Boost" loading="lazy" decoding="async"></figure>
 						<div>
-							<h3>Bước 3 · Dưỡng — Serum Keep-Thick</h3>
-							<p>Serum là bước dưỡng sau gội và xả, với hướng dẫn dùng riêng trên chai. Đọc kỹ cách dùng, lưu ý và danh sách thành phần của Keep-Thick thay vì áp dụng hướng dẫn của hai chai còn lại trong bộ.</p>
-							<p><a class="fit-text-link" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Keep-Thick <?php echo fit_icon( 'arrow' ); ?></a></p>
+							<h3>Bước 3 · Dưỡng — Serum Phyto Boost</h3>
+							<p>Serum là bước dưỡng sau gội và xả, với hướng dẫn dùng riêng trên chai. Đọc kỹ cách dùng, lưu ý và danh sách thành phần của Phyto Boost thay vì áp dụng hướng dẫn của hai chai còn lại trong bộ.</p>
+							<p><a class="fit-text-link" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Phyto Boost <?php echo fit_icon( 'arrow' ); ?></a></p>
 						</div>
 					</article>
 				</div>

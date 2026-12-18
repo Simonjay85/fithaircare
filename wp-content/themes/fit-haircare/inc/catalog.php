@@ -30,7 +30,7 @@ function fit_contract_catalog() {
 		),
 		'serum' => array(
 			'skus'   => array( 'FIT-KT-250' ),
-			'slug'   => 'keep-thick',
+			'slug'   => 'phyto-boost',
 			'label'  => 'Serum',
 			'filter' => 'serum',
 			'image'  => 'product-serum.webp',
@@ -184,7 +184,7 @@ function fit_plate_src( $key, $lifestyle = false ) {
     $frames = array(
         'shampoo' => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
         'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
-        'serum' => array( 'product-serum.webp', 'ritual-serum.webp', 'Keep-Thick' ),
+        'serum' => array( 'product-serum.webp', 'ritual-serum.webp', 'Phyto Boost' ),
         'duo' => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),
         'trio' => array( '17.webp', '17.webp', 'Bộ ba FIT' ),
         'ice' => array( 'ice.webp', 'ice.webp', 'Bộ ba chăm sóc tóc FIT' ),

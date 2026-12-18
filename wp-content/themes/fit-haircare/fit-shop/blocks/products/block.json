@@ -4,8 +4,8 @@
   "name": "fit/products",
   "title": "Sản phẩm FIT",
   "category": "widgets",
-  "description": "Danh sách sản phẩm FIT từ WooCommerce. Mặc định Serum Keep-Thick đứng đầu, sau đó dầu gội, dầu xả và các bộ. Giá, tồn kho và liên kết luôn lấy từ dữ liệu thật.",
-  "keywords": ["fit", "sản phẩm", "woocommerce", "keep-thick", "cửa hàng"],
+  "description": "Danh sách sản phẩm FIT từ WooCommerce. Mặc định Serum Phyto Boost đứng đầu, sau đó dầu gội, dầu xả và các bộ. Giá, tồn kho và liên kết luôn lấy từ dữ liệu thật.",
+  "keywords": ["fit", "sản phẩm", "woocommerce", "phyto-boost", "cửa hàng"],
   "textdomain": "fit-shop",
   "icon": "products",
   "attributes": {

@@ -25,7 +25,7 @@ get_header();
 			<div class="fit-not-found__actions"><a class="fit-button fp-btn-gold" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem cửa hàng <?php echo fit_icon( 'arrow' ); ?></a><a class="fit-button fit-button--outline" href="<?php echo esc_url( home_url( '/' ) ); ?>">Về trang chủ</a></div>
 		</div>
 		<figure class="fp-notfound__media">
-			<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Keep-Thick 250 ml" loading="lazy" decoding="async">
+			<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Phyto Boost 250 ml" loading="lazy" decoding="async">
 		</figure>
 	</div>
 </main>

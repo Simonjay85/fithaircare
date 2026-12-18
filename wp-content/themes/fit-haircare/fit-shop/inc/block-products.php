@@ -9,7 +9,7 @@
  * slug, manual product selection, columns, limit, ordering and toggles.
  *
  * Default source `featured` resolves the contract catalog with Serum
- * Keep-Thick first.
+ * Phyto Boost first.
  *
  * @package Fit_Shop
  */
@@ -85,7 +85,7 @@ if ( ! function_exists( 'fit_shop_resolve_block_products' ) ) {
 			return is_array( $products ) ? $products : array();
 		}
 
-		// featured (default) and catalog: the nine-SKU contract, Keep-Thick first.
+		// featured (default) and catalog: the nine-SKU contract, Phyto Boost first.
 		$products = fit_shop_ordered_catalog_products( $limit );
 		if ( 'priceAsc' === $order_by || 'priceDesc' === $order_by ) {
 			usort(

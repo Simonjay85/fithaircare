@@ -23,7 +23,7 @@ get_header();
 					<p class="fp-hero__lead"><?php echo has_excerpt() ? esc_html( get_the_excerpt() ) : 'Chỉ cần 3 câu hỏi ngắn về tình trạng tóc và da đầu của bạn.'; ?></p>
 				</div>
 				<figure class="fp-hero__media">
-					<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Keep-Thick 250 ml" fetchpriority="high" decoding="async">
+					<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Phyto Boost 250 ml" fetchpriority="high" decoding="async">
 				</figure>
 			</div>
 		</section>

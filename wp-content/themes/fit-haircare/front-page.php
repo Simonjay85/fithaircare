@@ -13,9 +13,9 @@ $fit_quiz_products = array(
 	'serum' => $fit_serum,
 );
 $fit_faq = array(
-	array( 'Keep-Thick dùng khi nào?', 'Serum Keep-Thick dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.' ),
-	array( 'Dùng cho tóc dầu được không?', 'Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Keep-Thick thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.' ),
-	array( 'Nên kết hợp những sản phẩm nào?', 'Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Keep-Thick để chăm sóc da đầu. Bạn có thể bổ sung đúng bước còn thiếu, hoặc chọn bộ ba để dùng đủ ba bước với giá tiết kiệm hơn mua lẻ.' ),
+	array( 'Phyto Boost dùng khi nào?', 'Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.' ),
+	array( 'Dùng cho tóc dầu được không?', 'Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Phyto Boost thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.' ),
+	array( 'Nên kết hợp những sản phẩm nào?', 'Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Phyto Boost để chăm sóc da đầu. Bạn có thể bổ sung đúng bước còn thiếu, hoặc chọn bộ ba để dùng đủ ba bước với giá tiết kiệm hơn mua lẻ.' ),
 );
 $fit_step_panels = array(
 	'shampoo'     => 'Làm sạch nhẹ nhàng mỗi ngày với caffeine, Seveov™ maca và OXY-FIT-10. Massage lên tóc ướt, xả sạch và lặp lại.',
@@ -29,14 +29,14 @@ $fit_step_panels = array(
 			<div class="fh-hero__copy">
 				<p class="fh-eyebrow">FIT Haircare</p>
 				<h1>Chăm sóc tóc thưa ở nam giới</h1>
-				<p class="fh-hero__lead">Khám phá serum FIT Keep-Thick và quy trình chăm sóc ba bước.</p>
+				<p class="fh-hero__lead">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
 				<div class="fh-hero__actions">
 					<a class="fh-button fh-button--gold" href="#lieu-trinh">Tìm liệu trình <?php echo fit_icon( 'arrow' ); ?></a>
 					<a class="fh-button fh-button--ghost" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm</a>
 				</div>
 			</div>
 			<div class="fh-hero__visual">
-				<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Keep-Thick 250 ml" fetchpriority="high" decoding="async">
+				<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="Serum FIT Phyto Boost 250 ml" fetchpriority="high" decoding="async">
 			</div>
 		</div>
 	</section>
@@ -105,10 +105,10 @@ $fit_step_panels = array(
 						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Xem Bộ ba <?php echo fit_icon( 'arrow' ); ?></a>
 					</div>
 					<div class="fh-quiz__result-variant" data-fh-result-for="serum" hidden>
-						<h3>Serum FIT Keep-Thick</h3>
+						<h3>Serum FIT Phyto Boost</h3>
 						<p>Bước chuyên sâu cho da đầu, dùng sáng và tối sau khi gội xả.</p>
 						<?php if ( $fit_quiz_products['serum'] ) : ?><p class="fh-quiz__result-price fit-price"><?php echo wp_kses_post( $fit_quiz_products['serum']->get_price_html() ); ?></p><?php endif; ?>
-						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Keep-Thick <?php echo fit_icon( 'arrow' ); ?></a>
+						<a class="fh-button fh-button--green" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem Serum Phyto Boost <?php echo fit_icon( 'arrow' ); ?></a>
 					</div>
 					<div class="fh-quiz__result-variant" data-fh-result-for="duo" hidden>
 						<h3>Bộ đôi Active Gội + Xả</h3>
@@ -173,11 +173,11 @@ $fit_step_panels = array(
 						<img src="<?php echo esc_url( fit_asset_url( 'images/card-serum.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
 					</a>
 					<div class="fh-card__body">
-						<h3><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Keep-Thick</a></h3>
+						<h3><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Phyto Boost</a></h3>
 						<p class="fh-card__meta">250 ml</p>
 						<?php if ( $fit_serum ) : ?><p class="fh-card__price fit-price"><?php echo wp_kses_post( $fit_serum->get_price_html() ); ?></p><?php endif; ?>
 						<?php if ( $fit_serum && $fit_serum->is_purchasable() && $fit_serum->is_in_stock() ) : ?>
-							<a href="<?php echo esc_url( $fit_serum->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo esc_attr( (string) $fit_serum->get_id() ); ?>" data-product_sku="<?php echo esc_attr( $fit_serum->get_sku() ); ?>" class="fh-button fh-button--green fh-button--full ajax_add_to_cart product_type_simple" rel="nofollow" aria-label="Thêm FIT Keep-Thick vào giỏ hàng">Thêm vào giỏ <span aria-hidden="true">+</span></a>
+							<a href="<?php echo esc_url( $fit_serum->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo esc_attr( (string) $fit_serum->get_id() ); ?>" data-product_sku="<?php echo esc_attr( $fit_serum->get_sku() ); ?>" class="fh-button fh-button--green fh-button--full ajax_add_to_cart product_type_simple" rel="nofollow" aria-label="Thêm FIT Phyto Boost vào giỏ hàng">Thêm vào giỏ <span aria-hidden="true">+</span></a>
 						<?php else : ?>
 							<a class="fh-button fh-button--green fh-button--full" href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Xem sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
 						<?php endif; ?>

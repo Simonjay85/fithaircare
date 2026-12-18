@@ -2,7 +2,7 @@
 /**
  * Standalone checks for FIT Shop helpers (run: php tests/test-shop-order.php).
  * Defines the minimal WP/WooCommerce surface, loads bootstrap.php, and
- * verifies: Keep-Thick-first ordering, block attribute resolution, cart
+ * verifies: Phyto Boost-first ordering, block attribute resolution, cart
  * AJAX validation behaviour (with no order side effects), and routes.
  * Mirrors the pattern of wp-content/plugins/fit-commerce/tests/*.
  */
@@ -252,7 +252,7 @@ function fit_test_add_product( $product ) {
 	$GLOBALS['__by_sku'][ $product->get_sku() ] = $product->get_id();
 }
 // Parent IDs: serum 101, shampoo 102, conditioner 103, duo 104, trio 105.
-fit_test_add_product( new Fit_Test_Product( 101, 'FIT-KT-250', 'Serum Keep-Thick', 'simple', 1500000, 0, true, 10, 0, '', 9101 ) );
+fit_test_add_product( new Fit_Test_Product( 101, 'FIT-KT-250', 'Serum Phyto Boost', 'simple', 1500000, 0, true, 10, 0, '', 9101 ) );
 fit_test_add_product( new Fit_Test_Product( 201, 'FIT-SH-GIN-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, true, 5, 102, '', 9102 ) );
 fit_test_add_product( new Fit_Test_Product( 202, 'FIT-SH-OUD-250', 'Dầu gội Active Shampoo', 'variation', 535000, 0, false, 0, 102, '', 9103 ) );
 fit_test_add_product( new Fit_Test_Product( 203, 'FIT-CO-GIN-250', 'Dầu xả Active Conditioner', 'variation', 625000, 0, true, 3, 103, '', 9104 ) );
@@ -352,14 +352,14 @@ assert_true( defined( 'FIT_SHOP_BOOTSTRAPPED' ), 'bootstrap marks itself loaded'
 require_once dirname( __DIR__ ) . '/bootstrap.php';
 assert_true( true, 'bootstrap is idempotent on second load' );
 
-/* --- Ordering: Keep-Thick first --- */
+/* --- Ordering: Phyto Boost first --- */
 $ordered = fit_shop_ordered_catalog_products();
 $names = array_map( static function ( $p ) { return $p->get_name(); }, $ordered );
-assert_same( 'Serum Keep-Thick', $names[0], 'featured catalog starts with Serum Keep-Thick' );
+assert_same( 'Serum Phyto Boost', $names[0], 'featured catalog starts with Serum Phyto Boost' );
 assert_same( 5, count( $ordered ), 'featured catalog resolves five contract products' );
 
 $block_default = fit_shop_resolve_block_products( array() );
-assert_same( 'Serum Keep-Thick', $block_default[0]->get_name(), 'fit/products default also starts with Keep-Thick' );
+assert_same( 'Serum Phyto Boost', $block_default[0]->get_name(), 'fit/products default also starts with Phyto Boost' );
 
 $manual = fit_shop_resolve_block_products( array( 'source' => 'manual', 'products' => array( 104, 101 ), 'limit' => 6 ) );
 assert_same( array( 104, 101 ), array_map( static function ( $p ) { return $p->get_id(); }, $manual ), 'manual block source preserves editor order' );
@@ -369,18 +369,18 @@ assert_same( 0, count( array_filter( $bad_manual, static function ( $p ) { retur
 
 /* --- Real prices / savings from stubs seeded by the contract --- */
 assert_same( 'Tiết kiệm 260.000₫', fit_shop_product_saving_text( wc_get_product( 105 ) ), 'trio saving derived from regular/sale prices' );
-assert_same( '', fit_shop_product_saving_text( wc_get_product( 101 ) ), 'Keep-Thick shows no fabricated saving' );
+assert_same( '', fit_shop_product_saving_text( wc_get_product( 101 ) ), 'Phyto Boost shows no fabricated saving' );
 assert_same( 'Gừng · Trầm', fit_shop_product_scents( wc_get_product( 102 ) ), 'scent labels read from variation attributes' );
 
 /* --- Render: block HTML --- */
 $html = fit_shop_render_products_block( array( 'heading' => 'Sản phẩm FIT', 'source' => 'featured', 'limit' => 6, 'columns' => 3 ) );
-assert_true( false !== strpos( $html, 'Serum Keep-Thick' ), 'block render includes Keep-Thick' );
-assert_true( false !== strpos( $html, '1.500.000₫' ), 'block render shows real Keep-Thick price' );
-assert_true( strpos( $html, 'Serum Keep-Thick' ) < strpos( $html, 'Dầu gội Active Shampoo' ), 'block render orders Keep-Thick before shampoo' );
+assert_true( false !== strpos( $html, 'Serum Phyto Boost' ), 'block render includes Phyto Boost' );
+assert_true( false !== strpos( $html, '1.500.000₫' ), 'block render shows real Phyto Boost price' );
+assert_true( strpos( $html, 'Serum Phyto Boost' ) < strpos( $html, 'Dầu gội Active Shampoo' ), 'block render orders Phyto Boost before shampoo' );
 assert_true( false !== strpos( $html, 'data-columns="3"' ), 'block render exposes columns attribute' );
-$pos_kt = strpos( $html, 'Serum Keep-Thick' );
+$pos_kt = strpos( $html, 'Serum Phyto Boost' );
 $pos_sh = strpos( $html, 'Dầu gội Active Shampoo' );
-assert_true( $pos_kt < $pos_sh, 'Keep-Thick card precedes shampoo card in markup' );
+assert_true( $pos_kt < $pos_sh, 'Phyto Boost card precedes shampoo card in markup' );
 
 /* --- Cart AJAX: add/update/remove + stock validation, no orders --- */
 function fit_test_cart_ajax( $key, $qty, $nonce_ok = true ) {
@@ -421,7 +421,7 @@ assert_true( ! isset( $cart->items[ $kt_key ] ), 'removed item leaves the cart' 
 assert_true( ! method_exists( WC(), 'create_order' ) && ! class_exists( 'WC_Checkout' ), 'no order/payment code path is exercised by cart tests' );
 
 /* --- Filter keys for category routes --- */
-assert_same( 'serum', fit_shop_product_filter_key( wc_get_product( 101 ) ), 'Keep-Thick filter key is serum' );
+assert_same( 'serum', fit_shop_product_filter_key( wc_get_product( 101 ) ), 'Phyto Boost filter key is serum' );
 assert_same( 'combo', fit_shop_product_filter_key( wc_get_product( 105 ) ), 'trio filter key is combo' );
 $cat_url = fit_shop_category_url( 'serum' );
 assert_true( false !== strpos( $cat_url, 'danh-muc=serum' ), 'category URL carries ?danh-muc=serum' );
@@ -460,7 +460,7 @@ $ginger_media = fit_shop_product_media( wc_get_product( 201 ) );
 assert_true( false !== strpos( $ginger_media, 'fixture-FIT-SH-GIN-250.webp' ), 'variation card uses its own WooCommerce image' );
 assert_true( false !== strpos( $ginger_media, 'fs-product-media__image' ), 'variation card media is the WooCommerce image element' );
 $kt_media = fit_shop_product_media( wc_get_product( 101 ) );
-assert_true( false !== strpos( $kt_media, 'fixture-FIT-KT-250.webp' ), 'Keep-Thick card uses its WooCommerce image' );
+assert_true( false !== strpos( $kt_media, 'fixture-FIT-KT-250.webp' ), 'Phyto Boost card uses its WooCommerce image' );
 $no_image_media = fit_shop_product_media( wc_get_product( 204 ) );
 assert_true( false !== strpos( $no_image_media, 'product-conditioner.webp' ), 'variation without Woo image falls back to group plate' );
 assert_same( '', fit_shop_product_image_url( wc_get_product( 204 ) ), 'product without image yields empty URL (no invented media)' );

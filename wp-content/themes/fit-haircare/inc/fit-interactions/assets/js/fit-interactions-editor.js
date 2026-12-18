@@ -145,8 +145,8 @@
 						template: [
 							[
 								'fit/faq-item',
-								{ question: __('Keep-Thick dùng khi nào?', 'fit-haircare') },
-								[['core/paragraph', { content: __('Serum Keep-Thick dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả.', 'fit-haircare') }]],
+								{ question: __('Phyto Boost dùng khi nào?', 'fit-haircare') },
+								[['core/paragraph', { content: __('Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả.', 'fit-haircare') }]],
 							],
 							[
 								'fit/faq-item',
@@ -156,7 +156,7 @@
 							[
 								'fit/faq-item',
 								{ question: __('Nên kết hợp những sản phẩm nào?', 'fit-haircare') },
-								[['core/paragraph', { content: __('Quy trình đầy đủ gồm ba bước: dầu gội Active, dầu xả Active và serum Keep-Thick.', 'fit-haircare') }]],
+								[['core/paragraph', { content: __('Quy trình đầy đủ gồm ba bước: dầu gội Active, dầu xả Active và serum Phyto Boost.', 'fit-haircare') }]],
 							],
 						],
 					})
