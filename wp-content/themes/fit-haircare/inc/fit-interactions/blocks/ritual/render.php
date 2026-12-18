@@ -19,11 +19,6 @@ $fitx_panels = array(
 		'short'  => __( 'Gội', 'fit-haircare' ),
 		'name'   => __( 'Active Shampoo', 'fit-haircare' ),
 		'text'   => __( 'Làm sạch nhẹ nhàng mỗi ngày với caffeine, Seveov™ maca và OXY-FIT-10. Massage lên tóc ướt, xả sạch và lặp lại.', 'fit-haircare' ),
-		'guide'  => array(
-			__( 'Làm ướt tóc và da đầu', 'fit-haircare' ),
-			__( 'Massage dầu gội nhẹ nhàng 1–2 phút', 'fit-haircare' ),
-			__( 'Xả sạch, lặp lại nếu cần', 'fit-haircare' ),
-		),
 		'image'  => 'ritual-shampoo.webp',
 	),
 	'conditioner' => array(
@@ -31,11 +26,6 @@ $fitx_panels = array(
 		'short'  => __( 'Xả', 'fit-haircare' ),
 		'name'   => __( 'Active Conditioner', 'fit-haircare' ),
 		'text'   => __( 'Giúp tóc mềm mượt, chắc khỏe và dày hơn. Massage lên tóc ẩm sau khi gội, để 1–3 phút rồi xả sạch.', 'fit-haircare' ),
-		'guide'  => array(
-			__( 'Sau khi gội, lấy lượng vừa đủ', 'fit-haircare' ),
-			__( 'Thoa lên thân và ngọn tóc ẩm', 'fit-haircare' ),
-			__( 'Để 1–3 phút rồi xả sạch', 'fit-haircare' ),
-		),
 		'image'  => 'ritual-conditioner.webp',
 	),
 	'serum' => array(
@@ -48,7 +38,8 @@ $fitx_panels = array(
 			__( 'Massage nhẹ nhàng lên da đầu', 'fit-haircare' ),
 			__( 'Dùng sáng và tối, không cần xả lại', 'fit-haircare' ),
 		),
-		'image'  => 'ritual-serum.webp',
+		'image'  => 'ritual-serum-scene.webp',
+		'module' => true,
 	),
 );
 $fitx_play = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>';
@@ -71,20 +62,20 @@ $fitx_asset = function_exists( 'fit_asset_url' ) ? 'fit_asset_url' : null;
 			if ( 'serum' === $fitx_key && 0 !== strpos( $fitx_name, 'Serum' ) && isset( $fitx_theme_steps['serum']['name'] ) ) {
 				// WooCommerce name ("FIT Phyto Boost") kept as-is; heading text below stays truthful either way.
 			}
-			$fitx_img = $fitx_asset ? fit_asset_url( 'images/' . $fitx_panel['image'] ) : get_template_directory_uri() . '/assets/images/' . $fitx_panel['image'];
+			if ( ! empty( $fitx_panel['module'] ) ) {
+				$fitx_mod = function_exists( 'fit_interactions_uri' ) ? fit_interactions_uri() : get_template_directory_uri() . '/inc/fit-interactions/';
+				$fitx_img = $fitx_mod . 'assets/images/' . $fitx_panel['image'];
+			} else {
+				$fitx_img = $fitx_asset ? fit_asset_url( 'images/' . $fitx_panel['image'] ) : get_template_directory_uri() . '/assets/images/' . $fitx_panel['image'];
+			}
 			?>
 		<div role="tabpanel" class="fitx-ritual__panel" id="<?php echo esc_attr( $fitx_uid ); ?>-panel-<?php echo esc_attr( $fitx_key ); ?>" aria-labelledby="<?php echo esc_attr( $fitx_uid ); ?>-tab-<?php echo esc_attr( $fitx_key ); ?>" data-fit-ritual-panel="<?php echo esc_attr( $fitx_key ); ?>"<?php echo $fitx_key === $fitx_default ? '' : ' hidden'; ?> tabindex="0">
 			<div class="fitx-ritual__grid">
-				<div class="fitx-ritual__media"><img src="<?php echo esc_url( $fitx_img ); ?>" alt="" loading="lazy" decoding="async"></div>
-				<div class="fitx-ritual__copy">
+				<div class="fitx-ritual__media<?php echo 'serum' === $fitx_key ? ' fitx-ritual__media--serum' : ''; ?>"><img src="<?php echo esc_url( $fitx_img ); ?>" alt="" loading="lazy" decoding="async"></div>
+				<div class="fitx-ritual__copy<?php echo 'serum' === $fitx_key ? ' fitx-ritual__copy--texture' : ''; ?>">
 					<p class="fitx-eyebrow fitx-eyebrow--green"><?php esc_html_e( 'FIT Haircare', 'fit-haircare' ); ?></p>
 					<h3><?php echo esc_html( $fitx_name ); ?></h3>
 					<p><?php echo esc_html( $fitx_panel['text'] ); ?></p>
-					<ol class="fitx-ritual__guide">
-						<?php foreach ( $fitx_panel['guide'] as $fitx_guide_item ) : ?>
-						<li><?php echo esc_html( $fitx_guide_item ); ?></li>
-						<?php endforeach; ?>
-					</ol>
 					<a class="fitx-ritual__guide-link" href="<?php echo esc_url( $fitx_product['url'] ); ?>"><span class="fitx-ritual__play" aria-hidden="true"><?php echo $fitx_play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG. ?></span> <?php esc_html_e( 'Xem hướng dẫn', 'fit-haircare' ); ?></a>
 				</div>
 			</div>
