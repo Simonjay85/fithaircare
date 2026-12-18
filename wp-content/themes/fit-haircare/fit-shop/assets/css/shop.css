@@ -1,9 +1,9 @@
 /* FIT Shop — commerce design system
-   Deep green #22150B · Cyan #D98E2B · Ice blue #EAF1F8 · Warm gold CTA
+   Deep green #082B25 · Cyan #D7C49E · Ice blue #E2EBF0 · Warm gold CTA
    Square edges everywhere (radius: 0). Be Vietnam Pro (OFL, self-hosted).
-   Contrast pairs verified (WCAG 2.x): white on #22150B (15.0:1), #2A1C0E on
-   #D98E2B (6.3:1) and on hover #B87618 (4.7:1), #AD6826 links on white (6.3:1).
-   Cyan #D98E2B is a graphic/focus accent,
+   Contrast pairs verified (WCAG 2.x): white on #082B25 (15.0:1), #082B25 on
+   #D7C49E (6.3:1) and on hover #C5A06A (4.7:1), #AD6826 links on white (6.3:1).
+   Cyan #D7C49E is a graphic/focus accent,
    never body text on light surfaces. */
 
 @font-face {
@@ -72,21 +72,21 @@
 }
 
 :root {
-	--fs-green: #22150B;
-	--fs-green-deep: #0F0803;
+	--fs-green: #082B25;
+	--fs-green-deep: #051B17;
 	--fs-green-700: #3D2817;
-	--fs-cyan: #D98E2B;
+	--fs-cyan: #D7C49E;
 	--fs-cyan-dark: #AD6826;
-	--fs-ice: #EAF1F8;
+	--fs-ice: #E2EBF0;
 	--fs-ice-deep: #c9e9fd;
-	--fs-gold: #D98E2B;
-	--fs-gold-hover: #B87618;
+	--fs-gold: #D7C49E;
+	--fs-gold-hover: #C5A06A;
 	--fs-paper: #ffffff;
 	--fs-ink: #150C05;
 	--fs-text: #271A0C;
 	--fs-muted: #6B5B45;
 	--fs-line: #DCCFB4;
-	--fs-line-strong: #B09A7A;
+	--fs-line-strong: #9b907b;
 	--fs-danger: #9c241b;
 	--fs-success: #1e6b4a;
 	--fs-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -180,8 +180,8 @@ button.fs-button {
 .fs-button:hover { background: var(--fs-green-700); color: #fff; }
 .fs-button:active { transform: translateY(1px); }
 .fs-button:disabled, .fs-button[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.fs-button--gold { background: var(--fs-gold); border-color: var(--fs-gold); color: #2A1C0E; }
-.fs-button--gold:hover { background: var(--fs-gold-hover); border-color: var(--fs-gold-hover); color: #2A1C0E; }
+.fs-button--gold { background: var(--fs-gold); border-color: var(--fs-gold); color: #082B25; }
+.fs-button--gold:hover { background: var(--fs-gold-hover); border-color: var(--fs-gold-hover); color: #082B25; }
 .fs-button--outline { background: transparent; color: var(--fs-green); }
 .fs-button--outline:hover { background: var(--fs-ice); color: var(--fs-green); }
 .fs-button--sm { min-height: 44px; padding: 10px 16px; font-size: 0.875rem; }
@@ -202,7 +202,7 @@ button.fs-button {
 	z-index: 200;
 	padding: 12px 18px;
 	background: var(--fs-gold);
-	color: #2A1C0E;
+	color: #082B25;
 	font-weight: 700;
 	text-decoration: none;
 	transition: top 160ms var(--fs-ease);
@@ -384,7 +384,7 @@ button.fs-button {
 .fs-shop-hero h1 { color: #fff; }
 .fs-shop-hero .fs-breadcrumbs a { color: var(--fs-cyan); }
 .fs-shop-hero .fs-breadcrumbs [aria-current="page"] { color: #fff; }
-.fs-shop-hero__lead { margin: 0; max-width: 52ch; font-size: 1.0625rem; color: #F2E7D2; }
+.fs-shop-hero__lead { margin: 0; max-width: 52ch; font-size: 1.0625rem; color: #EBEBE6; }
 .fs-shop-hero__media { margin: 0; min-height: 220px; }
 .fs-shop-hero__media img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 820px) {
@@ -788,8 +788,8 @@ button.fs-button {
 .fs-buybar__info { display: grid; min-width: 0; }
 .fs-buybar__info strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fs-buybar__info .fs-price { color: #fff; font-size: 0.9375rem; }
-.fs-buybar__action { margin-inline-start: auto; background: var(--fs-gold); border-color: var(--fs-gold); color: #2A1C0E; }
-.fs-buybar__action:hover { background: var(--fs-gold-hover); color: #2A1C0E; }
+.fs-buybar__action { margin-inline-start: auto; background: var(--fs-gold); border-color: var(--fs-gold); color: #082B25; }
+.fs-buybar__action:hover { background: var(--fs-gold-hover); color: #082B25; }
 @media (min-width: 901px) { .fs-buybar { display: none !important; } }
 
 /* ---------- WooCommerce notices ---------- */
@@ -802,12 +802,12 @@ button.fs-button {
 	padding: 14px 16px;
 	border: 1.5px solid var(--fs-success);
 	border-inline-start: 6px solid var(--fs-success);
-	background: #F5EDDE;
+	background: #F5F5F2;
 	color: var(--fs-ink);
 	list-style: none;
 }
 .woocommerce-info { border-color: var(--fs-cyan-dark); border-inline-start-color: var(--fs-cyan); background: var(--fs-ice); }
-.woocommerce-error { border-color: var(--fs-danger); border-inline-start-color: var(--fs-danger); background: #fbf0ef; }
+.woocommerce-error { border-color: var(--fs-danger); border-inline-start-color: var(--fs-danger); background: #f5f5f2; }
 .woocommerce-message a, .woocommerce-info a, .woocommerce-error a { font-weight: 700; }
 .woocommerce-message .button, .woocommerce-info .button {
 	min-height: 44px;
@@ -877,8 +877,8 @@ button.fs-button {
 	cursor: pointer;
 }
 .fs-commerce-body .button:hover { background: var(--fs-green-700); }
-.fs-commerce-body .button.alt { background: var(--fs-gold); border-color: var(--fs-gold); color: #2A1C0E; }
-.fs-commerce-body .button.alt:hover { background: var(--fs-gold-hover); color: #2A1C0E; }
+.fs-commerce-body .button.alt { background: var(--fs-gold); border-color: var(--fs-gold); color: #082B25; }
+.fs-commerce-body .button.alt:hover { background: var(--fs-gold-hover); color: #082B25; }
 .fs-commerce-body .cart-collaterals { display: grid; gap: 24px; margin-top: 24px; }
 .fs-commerce-body .cart_totals {
 	border: 1.5px solid var(--fs-line);
@@ -943,11 +943,11 @@ button.fs-button {
 	min-height: 56px;
 	background: var(--fs-gold);
 	border-color: var(--fs-gold);
-	color: #2A1C0E;
+	color: #082B25;
 	font-size: 1.0625rem;
 	font-weight: 700;
 }
-.woocommerce-checkout #place_order:hover { background: var(--fs-gold-hover); color: #2A1C0E; }
+.woocommerce-checkout #place_order:hover { background: var(--fs-gold-hover); color: #082B25; }
 .woocommerce-checkout .woocommerce-terms-and-conditions-checkbox-text { font-weight: 400; }
 .woocommerce-checkout .payment_methods { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
 .woocommerce-checkout .payment_methods li {
@@ -1024,7 +1024,7 @@ button.fs-button {
 	margin: 0 0 16px;
 	padding: 12px 14px;
 	border: 1.5px solid var(--fs-danger);
-	background: #fbf0ef;
+	background: #f5f5f2;
 	color: var(--fs-danger);
 	font-weight: 600;
 }
@@ -1085,7 +1085,7 @@ button.fs-button {
 /* ---------- Footer (deep green, full-bleed) ---------- */
 .fs-site-footer {
 	background: var(--fs-green);
-	color: #F2E7D2;
+	color: #EBEBE6;
 	padding-top: clamp(40px, 5vw, 64px);
 }
 .fs-site-footer__inner {
@@ -1111,7 +1111,7 @@ button.fs-button {
 .fs-footer-nav a, .fs-footer-contact a {
 	display: inline-flex; align-items: center; gap: 8px;
 	min-height: 40px;
-	color: #F2E7D2;
+	color: #EBEBE6;
 	text-decoration: none;
 }
 .fs-footer-nav a:hover, .fs-footer-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }

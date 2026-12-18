@@ -1,0 +1,719 @@
+/* ==========================================================================
+   FIT Ingredient Atlas — /thanh-phan/ (scoped to main.fit-ingredients-page)
+   Warm luxury editorial: ivory ground, paper panels, oud brown primary,
+   amber highlights. Every rule is scoped under .fit-ingredients-page and
+   every class is prefixed fia- so the rest of the module is untouched.
+
+   Progressive enhancement contract:
+   - Without JS the toolbar (search + chips) stays hidden and every row is
+     visible; the count line renders server-side and is always correct.
+   - fit-atlas.js adds .fia--js to the atlas root, revealing the toolbar
+     and enabling live filtering.
+   ========================================================================== */
+
+.fit-ingredients-page {
+	--fia-primary: #34312D;
+	--fia-primary-hover: #051B17;
+	--fia-accent: #93643D;
+	--fia-amber: #d7c49e;
+	--fia-highlight: #d7c49e;
+	--fia-amber-soft: #f5f5f2;
+	--fia-paper: #ffffff;
+	--fia-ink: var(--fit-ink, #221609);
+	--fia-text: var(--fit-text, #2f2316);
+	--fia-muted: var(--fit-muted, #57493a);
+	--fia-subtle: var(--fit-subtle, #6b5d4c);
+	--fia-sapphire: #47738f;
+	--fia-line: rgba(75, 52, 36, .13);
+	--fia-line-strong: rgba(75, 52, 36, .22);
+	--fia-shadow: 0 1px 2px rgba(34, 22, 9, .03), 0 14px 38px rgba(34, 22, 9, .05);
+	--fia-shadow-hover: 0 2px 4px rgba(34, 22, 9, .035), 0 22px 56px rgba(34, 22, 9, .085);
+	--fia-ease: var(--fit-ease, cubic-bezier(.2, .7, .2, 1));
+}
+
+/* Hidden must always win over the display overrides below (rows, cells). */
+.fit-ingredients-page .fia-atlas [hidden] { display: none !important; }
+
+.fit-ingredients-page .fia-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ----------------------------------------------------------- section head */
+.fit-ingredients-page .fia-atlas {
+	margin: clamp(34px, 4.5vw, 58px) 0 clamp(44px, 5vw, 68px);
+}
+.fit-ingredients-page .fia-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 14px;
+	color: var(--fia-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	letter-spacing: .02em;
+}
+.fit-ingredients-page .fia-eyebrow::before {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+	opacity: .55;
+	flex: none;
+}
+.fit-ingredients-page .fia-head h2 {
+	margin: 0;
+	color: var(--fia-ink);
+	font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+	font-weight: 500;
+	line-height: 1.14;
+	letter-spacing: -.02em;
+}
+.fit-ingredients-page .fia-lead {
+	max-width: 66ch;
+	margin: 16px 0 0;
+	color: var(--fia-muted);
+	font-size: clamp(1rem, .95rem + .2vw, 1.08rem);
+	line-height: 1.78;
+}
+.fit-ingredients-page .fia-lead em { font-style: italic; }
+
+/* --------------------------------------------------------------- toolbar */
+.fit-ingredients-page .fia-toolbar { display: none; }
+.fit-ingredients-page .fia-atlas.fia--js .fia-toolbar {
+	display: grid;
+	grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+	gap: 22px 28px;
+	margin-top: clamp(24px, 3vw, 34px);
+	padding: clamp(18px, 2.2vw, 26px);
+	background: var(--fia-paper);
+	border: 1px solid var(--fia-line);
+	border-radius: 22px;
+	box-shadow: var(--fia-shadow);
+}
+.fit-ingredients-page .fia-search label {
+	display: block;
+	margin-bottom: 9px;
+	color: var(--fia-ink);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+}
+.fit-ingredients-page .fia-search__row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 54px;
+	padding: 4px 6px 4px 16px;
+	background: #fff;
+	border: 1px solid var(--fia-line-strong);
+	border-radius: 999px;
+	transition: border-color .18s var(--fia-ease), box-shadow .18s var(--fia-ease);
+}
+.fit-ingredients-page .fia-search__row:focus-within {
+	border-color: var(--fia-accent);
+	box-shadow: 0 0 0 4px rgba(217, 142, 43, .18);
+}
+.fit-ingredients-page .fia-search__row svg {
+	flex: none;
+	width: 19px;
+	height: 19px;
+	color: var(--fia-subtle);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.fit-ingredients-page .fia-search input[type="search"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 44px;
+	padding: 8px 14px 8px 8px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--fia-ink);
+	font: inherit;
+	font-size: 1rem;
+	border-radius: 999px;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.fit-ingredients-page .fia-search input[type="search"]:focus {
+	outline: none;
+	box-shadow: none;
+}
+.fit-ingredients-page .fia-search input[type="search"]::placeholder { color: var(--fia-subtle); opacity: .8; }
+.fit-ingredients-page .fia-search input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+
+.fit-ingredients-page .fia-filters {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 14px;
+	align-content: start;
+}
+.fit-ingredients-page .fia-chipgroup__label {
+	margin: 0 0 8px;
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 500;
+	letter-spacing: .02em;
+}
+.fit-ingredients-page .fia-chipgroup__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.fit-ingredients-page .fia-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 9px 17px;
+	border: 1px solid var(--fia-line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .55);
+	color: var(--fia-text);
+	font: inherit;
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 400;
+	cursor: pointer;
+	transition: border-color .18s var(--fia-ease), background .18s var(--fia-ease), color .18s var(--fia-ease), transform .18s var(--fia-ease), box-shadow .18s var(--fia-ease);
+}
+.fit-ingredients-page .fia-chip:hover {
+	border-color: rgba(138, 90, 43, .38);
+	background: var(--fia-amber-soft);
+	color: var(--fia-accent);
+	transform: translateY(-1px);
+}
+.fit-ingredients-page .fia-chip[aria-pressed="true"] {
+	border-color: var(--fia-primary);
+	background: var(--fia-primary);
+	color: #fff;
+	font-weight: 500;
+	box-shadow: 0 1px 2px rgba(34, 22, 9, .12);
+}
+.fit-ingredients-page .fia-chip[aria-pressed="true"]:hover {
+	background: var(--fia-primary-hover);
+	border-color: var(--fia-primary-hover);
+	color: #fff;
+}
+.fit-ingredients-page .fia-chip:focus-visible {
+	outline: 3px solid var(--fia-accent);
+	outline-offset: 2px;
+}
+.fit-ingredients-page .fia-filter-note {
+	margin: 0;
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.6;
+}
+
+/* ------------------------------------------------------------ count line */
+.fit-ingredients-page .fia-count {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: clamp(20px, 2.4vw, 28px) 0 12px;
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-variant-numeric: tabular-nums;
+}
+.fit-ingredients-page .fia-count::after {
+	content: "";
+	flex: 1 1 auto;
+	height: 1px;
+	background: var(--fia-line);
+}
+
+/* --------------------------------------------------------- table (wide) */
+.fit-ingredients-page .fia-table-wrap {
+	background: var(--fia-paper);
+	border: 1px solid var(--fia-line);
+	border-radius: 22px;
+	box-shadow: var(--fia-shadow);
+	overflow: hidden;
+}
+.fit-ingredients-page .fia-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: .95rem;
+	line-height: 1.55;
+}
+.fit-ingredients-page .fia-table thead th {
+	padding: 15px 16px 13px;
+	border-bottom: 1px solid var(--fia-line-strong);
+	background: rgba(245, 237, 222, .42);
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 500;
+	letter-spacing: .02em;
+	text-align: left;
+	vertical-align: bottom;
+}
+.fit-ingredients-page .fia-table .fia-col-name { width: 21%; }
+.fit-ingredients-page .fia-table .fia-col-roles { width: 13%; }
+.fit-ingredients-page .fia-table .fia-col-ev { width: 14%; }
+.fit-ingredients-page .fia-table .fia-col-fit { width: 10%; }
+.fit-ingredients-page .fia-table .fia-col-summary { width: 42%; }
+
+.fit-ingredients-page .fia-row {
+	position: relative;
+	transition: background .18s var(--fia-ease);
+}
+.fit-ingredients-page .fia-row + .fia-row .fia-cell { border-top: 1px solid var(--fia-line); }
+.fit-ingredients-page .fia-row--fit:hover { background: rgba(245, 237, 222, .5); }
+.fit-ingredients-page .fia-cell {
+	padding: 18px 16px;
+	vertical-align: top;
+	text-align: left;
+	font-weight: 400;
+}
+
+/* Name cell: link / plain name, INCI, kind, reference note. */
+.fit-ingredients-page .fia-cell--name { color: var(--fia-ink); }
+/* The stretched-link pattern: the link itself must stay unpositioned so
+   its ::after can escape to the nearest positioned ancestor — the table
+   row or the card — exactly like .fj-card-link in fit-pages.css. */
+.fit-ingredients-page .fia-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	color: var(--fia-primary);
+	font-size: 1.04rem;
+	font-weight: 500;
+	letter-spacing: -.01em;
+	line-height: 1.3;
+	text-decoration: none;
+	border-radius: 6px;
+}
+.fit-ingredients-page .fia-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+}
+.fit-ingredients-page .fia-link:hover { color: var(--fia-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fit-ingredients-page .fia-link:focus-visible { outline: none; }
+.fit-ingredients-page .fia-row:has(.fia-link:focus-visible) {
+	outline: 3px solid var(--fia-accent);
+	outline-offset: -3px;
+}
+.fit-ingredients-page .fia-name-plain {
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	color: var(--fia-ink);
+	font-size: 1.04rem;
+	font-weight: 500;
+	letter-spacing: -.01em;
+	line-height: 1.3;
+}
+.fit-ingredients-page .fia-inci,
+.fit-ingredients-page .fia-kind {
+	display: block;
+	margin-top: 5px;
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 400;
+	line-height: 1.5;
+}
+.fit-ingredients-page .fia-inci { color: var(--fia-muted); font-style: italic; }
+.fit-ingredients-page .fia-kind { color: var(--fia-subtle); }
+.fit-ingredients-page .fia-refnote {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 9px;
+	padding: 4px 10px;
+	border: 1px dashed rgba(75, 52, 36, .3);
+	border-radius: 999px;
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+/* Reference rows: quiet, neutral, never mistakable for FIT ingredients. */
+.fit-ingredients-page .fia-row--ref { background: rgba(242, 238, 229, .34); }
+.fit-ingredients-page .fia-row--ref .fia-cell--summary,
+.fit-ingredients-page .fia-row--ref .fia-cell--roles { color: var(--fia-muted); }
+
+/* Roles: small quiet badges. */
+.fit-ingredients-page .fia-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.fit-ingredients-page .fia-role {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border: 1px solid var(--fia-line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .6);
+	color: var(--fia-text);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 400;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/* Evidence badge: letter chip + short label, colour-coded A→E. */
+.fit-ingredients-page .fia-ev {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 11px 4px 5px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 500;
+	line-height: 1.35;
+	white-space: nowrap;
+}
+.fit-ingredients-page .fia-ev__letter {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 21px;
+	height: 21px;
+	border-radius: 7px;
+	color: #fff;
+	font-size: .72rem;
+	font-weight: 600;
+	line-height: 1;
+}
+.fit-ingredients-page .fia-ev--a { background: #e8f1e4; border-color: rgba(39, 92, 57, .24); color: #275c39; }
+.fit-ingredients-page .fia-ev--a .fia-ev__letter { background: #2e6b41; }
+.fit-ingredients-page .fia-ev--b { background: #eef1e0; border-color: rgba(76, 96, 32, .24); color: #41541d; }
+.fit-ingredients-page .fia-ev--b .fia-ev__letter { background: #4c6020; }
+.fit-ingredients-page .fia-ev--c { background: #e6edf5; border-color: rgba(23, 58, 99, .22); color: #47738f; }
+.fit-ingredients-page .fia-ev--c .fia-ev__letter { background: #47738f; }
+.fit-ingredients-page .fia-ev--d { background: #f5ebdd; border-color: rgba(111, 74, 32, .26); color: #6f4a20; }
+.fit-ingredients-page .fia-ev--d .fia-ev__letter { background: #93643D; }
+.fit-ingredients-page .fia-ev--e { background: #efece4; border-color: rgba(75, 52, 36, .18); color: #5c5142; }
+.fit-ingredients-page .fia-ev--e .fia-ev__letter { background: #7a6d5b; }
+
+/* In-FIT membership badge. */
+.fit-ingredients-page .fia-fitbadge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 26px;
+	padding: 4px 11px;
+	border-radius: 999px;
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+.fit-ingredients-page .fia-fitbadge--in {
+	background: var(--fia-primary);
+	color: #fff;
+}
+.fit-ingredients-page .fia-fitbadge--ref {
+	background: transparent;
+	border: 1px solid var(--fia-line-strong);
+	color: var(--fia-subtle);
+	font-weight: 500;
+}
+
+/* Summary: clamped, quiet. */
+.fit-ingredients-page .fia-summary {
+	margin: 0;
+	color: var(--fia-text);
+	font-size: .9rem;
+	line-height: 1.62;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+}
+
+/* --------------------------------------------------------- cards (narrow) */
+.fit-ingredients-page .fia-cards {
+	display: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 14px;
+}
+.fit-ingredients-page .fia-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 20px 20px 18px;
+	background: var(--fia-paper);
+	border: 1px solid var(--fia-line);
+	border-radius: 18px;
+	box-shadow: var(--fia-shadow);
+	transition: transform .22s var(--fia-ease), border-color .22s var(--fia-ease), box-shadow .22s var(--fia-ease);
+}
+.fit-ingredients-page .fia-card--fit:has(.fia-link:hover) {
+	transform: translateY(-2px);
+	border-color: rgba(138, 90, 43, .26);
+	box-shadow: var(--fia-shadow-hover);
+}
+.fit-ingredients-page .fia-card:has(.fia-link:focus-visible) {
+	outline: 3px solid var(--fia-accent);
+	outline-offset: 3px;
+}
+.fit-ingredients-page .fia-card--ref {
+	background: rgba(250, 248, 243, .72);
+	border-style: dashed;
+	border-color: rgba(75, 52, 36, .2);
+	box-shadow: none;
+}
+.fit-ingredients-page .fia-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+.fit-ingredients-page .fia-card__name {
+	margin: 0;
+	color: var(--fia-ink);
+	font-size: 1.16rem;
+	font-weight: 500;
+	letter-spacing: -.015em;
+	line-height: 1.3;
+}
+.fit-ingredients-page .fia-card__name .fia-link {
+	font-size: inherit;
+	font-weight: inherit;
+	letter-spacing: inherit;
+	min-height: 0;
+}
+.fit-ingredients-page .fia-card__head .fia-ev { flex: none; margin-top: 1px; }
+.fit-ingredients-page .fia-card__inci {
+	margin: 7px 0 0;
+	color: var(--fia-muted);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.55;
+}
+.fit-ingredients-page .fia-card .fia-refnote {
+	margin-top: 10px;
+	align-self: flex-start;
+}
+.fit-ingredients-page .fia-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 13px;
+}
+.fit-ingredients-page .fia-card__summary {
+	margin: 13px 0 0;
+	color: var(--fia-text);
+	font-size: .92rem;
+	line-height: 1.66;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	overflow: hidden;
+}
+.fit-ingredients-page .fia-card__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 14px 0 0;
+	color: var(--fia-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+}
+.fit-ingredients-page .fia-card__cta svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform .2s var(--fia-ease);
+}
+.fit-ingredients-page .fia-card:has(.fia-link:hover) .fia-card__cta svg { transform: translateX(3px); }
+
+/* ------------------------------------------------------------- empty state */
+.fit-ingredients-page .fia-empty {
+	margin-top: 14px;
+	padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 36px);
+	background: var(--fia-paper);
+	border: 1px dashed var(--fia-line-strong);
+	border-radius: 22px;
+	text-align: center;
+}
+.fit-ingredients-page .fia-empty__title {
+	margin: 0;
+	color: var(--fia-ink);
+	font-size: 1.08rem;
+	font-weight: 500;
+	letter-spacing: -.01em;
+}
+.fit-ingredients-page .fia-empty__hint {
+	max-width: 46ch;
+	margin: 10px auto 0;
+	color: var(--fia-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.65;
+}
+.fit-ingredients-page .fia-reset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	margin-top: 20px;
+	padding: 10px 22px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--fia-primary);
+	color: #fff;
+	font: inherit;
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	cursor: pointer;
+	transition: background .18s var(--fia-ease), transform .18s var(--fia-ease);
+}
+.fit-ingredients-page .fia-reset:hover { background: var(--fia-primary-hover); transform: translateY(-1px); }
+.fit-ingredients-page .fia-reset:focus-visible {
+	outline: 3px solid var(--fia-accent);
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------- evidence ladder */
+.fit-ingredients-page .fia-ladder {
+	margin-top: clamp(20px, 2.6vw, 30px);
+	padding: clamp(20px, 2.6vw, 30px);
+	background:
+		radial-gradient(circle at 96% 0%, rgba(217, 142, 43, .12), transparent 22rem),
+		var(--fia-amber-soft);
+	border: 1px solid rgba(75, 52, 36, .1);
+	border-radius: 22px;
+}
+.fit-ingredients-page .fia-ladder__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 18px;
+	margin-bottom: 18px;
+}
+.fit-ingredients-page .fia-ladder__head h3 {
+	margin: 0;
+	color: var(--fia-ink);
+	font-size: clamp(1.15rem, 1.05rem + .4vw, 1.32rem);
+	font-weight: 500;
+	letter-spacing: -.015em;
+}
+.fit-ingredients-page .fia-ladder__scale {
+	display: flex;
+	justify-content: space-between;
+	gap: 18px;
+	margin: 0;
+	color: var(--fia-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+}
+.fit-ingredients-page .fia-ladder__scale span:last-child { text-align: right; }
+.fit-ingredients-page .fia-ladder__steps {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: fia-ladder;
+}
+.fit-ingredients-page .fia-ladder__step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 15px 15px 16px;
+	background: rgba(255, 253, 249, .82);
+	border: 1px solid var(--fia-line);
+	border-radius: 15px;
+}
+.fit-ingredients-page .fia-ladder__step::before {
+	content: "";
+	position: absolute;
+	inset-inline: 15px;
+	top: 0;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	opacity: .85;
+}
+.fit-ingredients-page .fia-ladder__step--a::before { background: #2e6b41; }
+.fit-ingredients-page .fia-ladder__step--b::before { background: #4c6020; }
+.fit-ingredients-page .fia-ladder__step--c::before { background: #47738f; }
+.fit-ingredients-page .fia-ladder__step--d::before { background: #93643D; }
+.fit-ingredients-page .fia-ladder__step--e::before { background: #7a6d5b; }
+.fit-ingredients-page .fia-ladder__name {
+	color: var(--fia-ink);
+	font-size: .88rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.fit-ingredients-page .fia-ladder__note {
+	color: var(--fia-muted);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.6;
+}
+.fit-ingredients-page .fia-ladder__honest {
+	margin: 18px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid rgba(75, 52, 36, .14);
+	color: var(--fia-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.7;
+}
+.fit-ingredients-page .fia-ladder__honest em { font-style: italic; color: var(--fia-primary); }
+
+/* -------------------------------------------------------------- layout flip */
+@media (max-width: 1023.98px) {
+	.fit-ingredients-page .fia-atlas.fia--js .fia-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Below 900px the five-column ledger can no longer breathe, so each entry
+   becomes a card: one column on phones, two once there is room. The table
+   keeps every width from 900px up, where it was measured to fit. */
+@media (max-width: 899.98px) {
+	.fit-ingredients-page .fia-table-wrap { display: none; }
+	.fit-ingredients-page .fia-cards { display: grid; }
+}
+
+@media (min-width: 560px) and (max-width: 899.98px) {
+	.fit-ingredients-page .fia-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899.98px) {
+	.fit-ingredients-page .fia-ladder__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fit-ingredients-page .fia-ladder__step:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 559.98px) {
+	.fit-ingredients-page .fia-card { padding: 18px 16px 16px; }
+	.fit-ingredients-page .fia-ladder__steps { grid-template-columns: minmax(0, 1fr); }
+	.fit-ingredients-page .fia-ladder__step:last-child { grid-column: auto; }
+	.fit-ingredients-page .fia-chip { flex: 1 1 auto; }
+}
+
+/* ------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	.fit-ingredients-page .fia-atlas *,
+	.fit-ingredients-page .fia-atlas *::before,
+	.fit-ingredients-page .fia-atlas *::after {
+		animation-duration: .01ms !important;
+		transition-duration: .01ms !important;
+	}
+	.fit-ingredients-page .fia-card--fit:has(.fia-link:hover),
+	.fit-ingredients-page .fia-chip:hover,
+	.fit-ingredients-page .fia-reset:hover { transform: none; }
+}

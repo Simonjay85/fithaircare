@@ -14,7 +14,7 @@
 /* Core columns + color-class emulation for real pattern markup. */
 .wp-block-columns { display: flex; box-sizing: border-box; margin: 0; }
 .wp-block-column { flex-grow: 1; min-width: 0; margin: 0; }
-.has-fit-ice-background-color { background-color: var(--wp--preset--color--fit-ice, #EAF1F8); }
+.has-fit-ice-background-color { background-color: var(--wp--preset--color--fit-ice, #E2EBF0); }
 @media (max-width: 781px) {
   .wp-block-columns { flex-wrap: wrap; }
   .wp-block-column { flex-basis: 100% !important; }
@@ -27,7 +27,7 @@
 .fit-home-nav__list { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .fit-home-nav__list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; }
 .fit-home-nav__toggle { display: none; }
-.fit-home-hero-fixture { background: #22150B url("../../assets/images/hero-campaign.webp") 68% center/cover no-repeat; color: #fff; }
+.fit-home-hero-fixture { background: #082B25 url("../../assets/images/hero-campaign.webp") 68% center/cover no-repeat; color: #fff; }
 .fit-home-hero-fixture__inner { width: min(100% - 40px, 1240px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); align-items: center; gap: 24px; padding-block: clamp(48px, 7vw, 96px); }
 .fit-home-hero-fixture .fit-home-hero__pack { align-self: end; margin-bottom: -6px; }
 .stub-block { padding-block: clamp(40px, 6vw, 72px); }
@@ -36,14 +36,14 @@
 .stub-quiz__options label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .stub-ritual__tabs { display: flex; gap: 0; border-bottom: 2px solid #E3D5BE; }
 .stub-ritual__tabs button { background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 600; padding: 12px 22px; min-height: 44px; cursor: pointer; color: #6B5B45; }
-.stub-ritual__tabs button[aria-selected="true"] { color: #22150B; border-bottom-color: #22150B; }
+.stub-ritual__tabs button[aria-selected="true"] { color: #082B25; border-bottom-color: #082B25; }
 .stub-products__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .stub-products__grid article { border: 1px solid #dde1e6; padding: 16px; }
 .stub-faq details { border-top: 1px solid #dde1e6; padding-block: 14px; }
 .stub-faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 900px) {
   .fit-home-nav__toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
-  .fit-home-nav__list { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #22150B; flex-direction: column; padding: 16px 20px 24px; gap: 4px; z-index: 70; }
+  .fit-home-nav__list { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #082B25; flex-direction: column; padding: 16px 20px 24px; gap: 4px; z-index: 70; }
   .fit-home-nav__list.is-open { display: flex; }
 }
 @media (max-width: 700px) {
@@ -94,25 +94,25 @@
   <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--serum is-active" aria-roledescription="slide" aria-label="1 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-serum.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
     <div class="wp-block-group fit-hero-slide__copy">
       <p class="fh-eyebrow">FIT Haircare</p>
-      <h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc thưa ở nam giới</h1>
-      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
-      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div></div>
+      <h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc từ gốc</h1>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Serum Phyto Boost với OXY-FIT-10 — chăm sóc da đầu và tóc theo khoa học.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Khám phá liệu trình →</a></div></div>
     </div>
   </div></div>
   <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--ginger" aria-roledescription="slide" aria-label="2 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-ginger.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
     <div class="wp-block-group fit-hero-slide__copy">
       <p class="fh-eyebrow">Dầu gội Active</p>
-      <h2 class="wp-block-heading fit-hero-slide__title">Buổi sáng tươi ấm hương gừng</h2>
-      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gừng — cay nhẹ và tươi sáng cho lần gội đầu ngày.</p>
-      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương gừng →</a></div></div>
+      <h2 class="wp-block-heading fit-hero-slide__title">Khởi đầu từ một da đầu khỏe mạnh</h2>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Active Shampoo chiết xuất gừng già — làm sạch nhẹ nhàng, da đầu khỏe mạnh mỗi ngày.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Khám phá Active Shampoo →</a></div></div>
     </div>
   </div></div>
   <div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--oudwood" aria-roledescription="slide" aria-label="3 trên 3"><img class="wp-block-cover__image-background" src="../../assets/images/hero-slide-oudwood.webp" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
     <div class="wp-block-group fit-hero-slide__copy">
       <p class="fh-eyebrow">Dầu gội Active</p>
-      <h2 class="wp-block-heading fit-hero-slide__title">Buổi tối lắng sâu hương trầm</h2>
-      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gỗ trầm — ấm và lắng cho lần gội cuối ngày.</p>
-      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương trầm →</a></div></div>
+      <h2 class="wp-block-heading fit-hero-slide__title">Nâng tầm chăm sóc tóc mỗi ngày</h2>
+      <p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Active Shampoo chiết xuất trầm — trải nghiệm chăm sóc tóc cao cấp, lắng sâu.</p>
+      <div class="wp-block-buttons"><div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Khám phá sản phẩm →</a></div></div>
     </div>
   </div></div>
   </div>

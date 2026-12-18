@@ -2,7 +2,7 @@
 /**
  * Title: FIT — Hero slider trang chủ
  * Slug: fit-haircare/home-hero
- * Description: Hero slider 3 slide theo hương — serum Phyto Boost, dầu gội gừng, dầu gội trầm — trên sân khấu đá ẩm nâu trầm.
+ * Description: Hero slider theo collection palette — Phyto Boost emerald, Active Ginger amber, Active Oud Wood smoky — trên sân khấu đá ẩm điện ảnh.
  * Categories: fit-home
  * Block Types: core/post-content
  *
@@ -25,14 +25,14 @@ return sprintf(
 <p class="fh-eyebrow">FIT Haircare</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"className":"fit-hero-slide__title"} -->
-<h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc thưa ở nam giới</h1>
+<h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc từ gốc</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
+<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Serum Phyto Boost với OXY-FIT-10 — chăm sóc da đầu và tóc theo khoa học.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div>
+<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Khám phá liệu trình →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
@@ -47,14 +47,14 @@ return sprintf(
 <p class="fh-eyebrow">Dầu gội Active</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"className":"fit-hero-slide__title"} -->
-<h2 class="wp-block-heading fit-hero-slide__title">Buổi sáng tươi ấm hương gừng</h2>
+<h2 class="wp-block-heading fit-hero-slide__title">Khởi đầu từ một da đầu khỏe mạnh</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gừng — cay nhẹ và tươi sáng cho lần gội đầu ngày.</p>
+<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Active Shampoo chiết xuất gừng già — làm sạch nhẹ nhàng, da đầu khỏe mạnh mỗi ngày.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương gừng →</a></div>
+<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Khám phá Active Shampoo →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
@@ -69,14 +69,14 @@ return sprintf(
 <p class="fh-eyebrow">Dầu gội Active</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"className":"fit-hero-slide__title"} -->
-<h2 class="wp-block-heading fit-hero-slide__title">Buổi tối lắng sâu hương trầm</h2>
+<h2 class="wp-block-heading fit-hero-slide__title">Nâng tầm chăm sóc tóc mỗi ngày</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gỗ trầm — ấm và lắng cho lần gội cuối ngày.</p>
+<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Active Shampoo chiết xuất trầm — trải nghiệm chăm sóc tóc cao cấp, lắng sâu.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương trầm →</a></div>
+<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Khám phá sản phẩm →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>

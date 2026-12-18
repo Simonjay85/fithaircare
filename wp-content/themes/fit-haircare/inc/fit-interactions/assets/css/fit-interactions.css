@@ -1,16 +1,16 @@
 /**
  * FIT Interactions — hair quiz, ritual tabs, FAQ accordion.
- * Tokens: deep green #22150B, cyan #D98E2B, ice blue #EAF1F8, warm gold CTA.
+ * Tokens: deep green #082B25, cyan #D7C49E, ice blue #E2EBF0, warm gold CTA.
  * Clean square edges throughout. Scoped to .fitx so it never leaks.
  */
 .fitx {
-	--fitx-green: #22150B;
+	--fitx-green: #082B25;
 	--fitx-green-2: #3D2817;
-	--fitx-cyan: #D98E2B;
-	--fitx-ice: #EAF1F8;
-	--fitx-gold: #D98E2B;
-	--fitx-gold-hover: #B87618;
-	--fitx-ink: #1E1308;
+	--fitx-cyan: #D7C49E;
+	--fitx-ice: #E2EBF0;
+	--fitx-gold: #D7C49E;
+	--fitx-gold-hover: #C5A06A;
+	--fitx-ink: #051B17;
 	--fitx-muted: #4A3A26;
 	--fitx-line: #D8C9AE;
 	--fitx-title-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem);
@@ -72,7 +72,7 @@
 .fitx-btn svg { width: 20px; height: 20px; flex: none; }
 .fitx-btn--green { background: var(--fitx-green); border-color: var(--fitx-green); color: #fff; }
 .fitx-btn--green:hover { background: var(--fitx-green-2); border-color: var(--fitx-green-2); color: #fff; }
-.fitx-btn--green[disabled] { background: #B09A7A; border-color: #B09A7A; color: #fff; cursor: not-allowed; }
+.fitx-btn--green[disabled] { background: #9b907b; border-color: #9b907b; color: #fff; cursor: not-allowed; }
 .fitx-btn--gold { background: var(--fitx-gold); border-color: var(--fitx-gold); color: var(--fitx-green); font-weight: 700; }
 .fitx-btn--gold:hover { background: var(--fitx-gold-hover); border-color: var(--fitx-gold-hover); color: var(--fitx-green); }
 .fitx-btn--ghost-dark { background: #fff; border-color: var(--fitx-green); color: var(--fitx-green); }
@@ -144,7 +144,7 @@
 	width: 20px;
 	height: 20px;
 	border-radius: 50%;
-	border: 2px solid #B09A7A;
+	border: 2px solid #9b907b;
 	background: #fff;
 	pointer-events: none;
 	flex: none;
@@ -181,9 +181,9 @@
 	background: #fff;
 	transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34, 21, 11, 0.18); }
+.fitx-opt--illustrated:hover .fitx-opt__art img { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(8, 43, 37, 0.18); }
 .fitx-opt--illustrated:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan); }
-.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(34, 21, 11, 0.18); }
+.fitx-opt--illustrated:hover:has(input:checked) .fitx-opt__art img { box-shadow: 0 0 0 3px var(--fitx-cyan), 0 8px 20px rgba(8, 43, 37, 0.18); }
 .fitx-opt__choice { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .fitx-opt--illustrated .fitx-opt__label { font-size: 1rem; }
 /* Steps 2/3: clean text rows with hairline separators. */
@@ -405,7 +405,7 @@
 }
 
 /* ---------- Block editor canvas tweaks ---------- */
-.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(34, 21, 11, 0.35); outline-offset: -1px; }
+.block-editor-block-list__layout .fitx { outline: 1px dashed rgba(8, 43, 37, 0.35); outline-offset: -1px; }
 .fitx-editor-note {
 	font-size: 13px;
 	padding: 10px 14px;

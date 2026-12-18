@@ -11,21 +11,27 @@
 			"customDuotone": false,
 			"defaultPalette": false,
 			"palette": [
-				{ "slug": "fit-deep-green", "color": "#22150B", "name": "Nâu trầm đậm FIT" },
-				{ "slug": "fit-cyan", "color": "#D98E2B", "name": "Vàng gừng FIT" },
-				{ "slug": "fit-ice", "color": "#EAF1F8", "name": "Xanh băng FIT" },
-				{ "slug": "fit-blue", "color": "#173A63", "name": "Xanh dương sapphire FIT" },
-				{ "slug": "fit-gold", "color": "#D98E2B", "name": "Vàng gừng FIT" },
-				{ "slug": "fit-ink", "color": "#221609", "name": "Mực FIT" },
-				{ "slug": "fit-paper", "color": "#FAF5EC", "name": "Kem ngà FIT" },
+				{ "slug": "fit-deep-green", "color": "#082B25", "name": "Xanh ngọc đậm FIT" },
+				{ "slug": "fit-cyan", "color": "#276A5B", "name": "Xanh botanical FIT" },
+				{ "slug": "fit-ice", "color": "#E2EBF0", "name": "Xanh băng khoa học FIT" },
+				{ "slug": "fit-blue", "color": "#47738F", "name": "Xanh khoa học FIT" },
+				{ "slug": "fit-gold", "color": "#D7C49E", "name": "Vàng sâm panh FIT" },
+				{ "slug": "fit-ink", "color": "#101416", "name": "Mực carbon FIT" },
+				{ "slug": "fit-paper", "color": "#F5F5F2", "name": "Ngà nhạt FIT" },
+				{ "slug": "fit-silver", "color": "#BFC6CB", "name": "Bạc platinum FIT" },
+				{ "slug": "fit-muted", "color": "#626B70", "name": "Xám slate FIT" },
+				{ "slug": "fit-phyto-deep", "color": "#103C32", "name": "Phyto Boost đậm" },
+				{ "slug": "fit-keep-deep", "color": "#203B53", "name": "Keep-Thick đậm" },
+				{ "slug": "fit-ginger-deep", "color": "#503A29", "name": "Gừng đậm" },
+				{ "slug": "fit-oud-deep", "color": "#34312D", "name": "Trầm đậm" },
 				{ "slug": "base", "color": "#FFFFFF", "name": "Trắng" },
-				{ "slug": "contrast", "color": "#22150B", "name": "Tương phản" }
+				{ "slug": "contrast", "color": "#101416", "name": "Tương phản" }
 			],
 			"gradients": [
 				{
 					"slug": "fit-deep-gradient",
-					"gradient": "linear-gradient(180deg, #22150B 0%, #120A04 100%)",
-					"name": "Xanh đậm FIT"
+					"gradient": "linear-gradient(180deg, #082B25 0%, #051B17 100%)",
+					"name": "Xanh ngọc đậm FIT"
 				}
 			]
 		},
@@ -43,6 +49,14 @@
 						{ "fontFamily": "Be Vietnam Pro", "fontStyle": "normal", "fontWeight": "600", "src": ["file:./assets/fonts/be-vietnam-pro-vietnamese-600.woff2", "file:./assets/fonts/be-vietnam-pro-latin-600.woff2"] },
 						{ "fontFamily": "Be Vietnam Pro", "fontStyle": "normal", "fontWeight": "700", "src": ["file:./assets/fonts/be-vietnam-pro-vietnamese-700.woff2", "file:./assets/fonts/be-vietnam-pro-latin-700.woff2"] }
 					]
+				},
+				{
+					"fontFamily": "'Manrope', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+					"slug": "fit-display",
+					"name": "Manrope",
+					"fontFace": [
+						{ "fontFamily": "Manrope", "fontStyle": "normal", "fontWeight": "400 800", "src": ["file:./assets/fonts/manrope-vietnamese.woff2", "file:./assets/fonts/manrope-latin.woff2"] }
+					]
 				}
 			],
 			"fontSizes": [
@@ -51,13 +65,13 @@
 				{ "slug": "fit-body", "size": "1rem", "name": "Thân bài" },
 				{ "slug": "fit-lg", "size": "1.125rem", "name": "Lớn" },
 				{ "slug": "fit-h4", "size": "1.25rem", "name": "Tiêu đề 4" },
-				{ "slug": "fit-h3", "size": "clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem)", "name": "Tiêu đề 3" },
-				{ "slug": "fit-h2", "size": "clamp(1.9rem, 1.35rem + 1.7vw, 2.85rem)", "name": "Tiêu đề 2" },
-				{ "slug": "fit-display", "size": "clamp(2.3rem, 1.55rem + 2.5vw, 3.9rem)", "name": "Hiển thị" }
+				{ "slug": "fit-h3", "size": "clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem)", "name": "Tiêu đề 3" },
+				{ "slug": "fit-h2", "size": "clamp(1.9rem, 1.35rem + 1.7vw, 2.75rem)", "name": "Tiêu đề 2" },
+				{ "slug": "fit-display", "size": "clamp(1.9rem, 1.45rem + 2.4vw, 4rem)", "name": "Hiển thị" }
 			]
 		},
 		"layout": {
-			"contentSize": "1240px",
+			"contentSize": "1320px",
 			"wideSize": "1440px"
 		},
 		"spacing": {
@@ -83,7 +97,7 @@
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--fit-body)",
 			"fontSize": "var(--wp--preset--font-size--fit-body)",
-			"lineHeight": "1.6",
+			"lineHeight": "1.65",
 			"fontWeight": "400"
 		},
 		"spacing": {
@@ -99,8 +113,8 @@
 					"text": "var(--wp--preset--color--fit-ink)"
 				},
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--fit-body)",
-					"fontWeight": "600",
+					"fontFamily": "var(--wp--preset--font-family--fit-display)",
+					"fontWeight": "700",
 					"lineHeight": "1.15"
 				}
 			},
@@ -121,14 +135,14 @@
 			},
 			"button": {
 				"color": {
-					"background": "var(--wp--preset--color--fit-deep-green)",
-					"text": "var(--wp--preset--color--base)"
+					"background": "var(--wp--preset--color--fit-gold)",
+					"text": "var(--wp--preset--color--fit-ink)"
 				},
 				"border": {
-					"radius": "0px",
+					"radius": "4px",
 					"width": "1px",
 					"style": "solid",
-					"color": "var(--wp--preset--color--fit-deep-green)"
+					"color": "var(--wp--preset--color--fit-gold)"
 				},
 				"typography": {
 					"fontWeight": "600",
