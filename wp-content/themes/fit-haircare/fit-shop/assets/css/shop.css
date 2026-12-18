@@ -1257,11 +1257,20 @@ button.fs-button {
 		align-items: stretch;
 	}
 	.fs-product-page .fs-pdp__related .fs-product-card__media {
+		grid-column: 1;
+		width: 100%;
+		max-width: 100%;
 		min-width: 0;
 		min-height: 132px;
 		aspect-ratio: auto;
 	}
-	.fs-product-page .fs-pdp__related .fs-product-card__body { min-width: 0; gap: 4px; padding: 11px; }
+	.fs-product-page .fs-pdp__related .fs-product-card__body {
+		grid-column: 2;
+		width: 100%;
+		min-width: 0;
+		gap: 4px;
+		padding: 11px;
+	}
 	.fs-product-page .fs-pdp__related .fs-product-card__title {
 		min-height: 0;
 		font-size: 0.975rem;
