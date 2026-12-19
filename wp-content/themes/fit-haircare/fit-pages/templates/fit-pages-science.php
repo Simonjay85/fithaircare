@@ -28,13 +28,13 @@ while ( have_posts() ) :
 	$fite_content = trim( wp_strip_all_tags( (string) get_the_content() ) );
 	$fite_lead    = has_excerpt() ? get_the_excerpt() : 'FIT Haircare kết hợp kiến thức về tóc và da đầu với tinh hoa thực vật được chọn lọc, để xây dựng thói quen chăm sóc gọn gàng, đều đặn và bền vững cho nam giới Việt Nam.';
 	?>
-<main id="main-content" class="fit-main fite fite-science">
+<main id="main-content" class="fit-main fit-editorial-v2 fite fite-science">
 	<section class="fite-hero fite-hero--science">
 		<div class="fite-hero__bg" aria-hidden="true">
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php the_post_thumbnail( 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
 			<?php else : ?>
-				<img src="<?php echo esc_url( fit_asset_url( 'images/hero-serum-black.webp' ) ); ?>" alt="" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async">
+				<img src="<?php echo esc_url( fit_asset_url( 'images/campaign/science.webp' ) ); ?>" alt="" width="2060" height="763" loading="eager" fetchpriority="high" decoding="async">
 			<?php endif; ?>
 		</div>
 		<div class="fite-wrap fite-hero__inner">

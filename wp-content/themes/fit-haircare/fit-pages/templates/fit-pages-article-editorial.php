@@ -22,7 +22,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	if ( post_password_required() ) {
-		echo '<main id="main-content" class="fit-main fite"><div class="fite-wrap fite-section">' . get_the_password_form() . '</div></main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core password form.
+		echo '<main id="main-content" class="fit-main fit-editorial-v2 fite"><div class="fite-wrap fite-section">' . get_the_password_form() . '</div></main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core password form.
 		continue;
 	}
 	$fite_journal    = get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/kien-thuc/' );
@@ -32,7 +32,7 @@ while ( have_posts() ) :
 	$fite_tip_text   = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_text', true ) );
 	$fite_tip_title  = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_title', true ) );
 	?>
-<main id="main-content" class="fit-main fite fite-article">
+<main id="main-content" class="fit-main fit-editorial-v2 fite fite-article">
 	<article <?php post_class(); ?>>
 		<header class="fite-article-head">
 			<div class="fite-wrap">

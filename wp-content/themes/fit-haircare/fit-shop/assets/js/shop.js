@@ -217,6 +217,15 @@
 			if (!photoImg || !media) { return; }
 			var src = media.src || media.url || '';
 			if (!src) { return; }
+			var stage = photoImg.closest('[data-fit-shop-zoom]');
+			if (stage) {
+				stage.classList.toggle('is-campaign', /\/campaign\/(phyto|keep|shampoo|conditioner)(-oud)?\.webp(?:\?|$)/i.test(src));
+				if (/\/campaign\/(shampoo|conditioner)-oud\.webp/i.test(src)) {
+					stage.dataset.campaignScent = 'oud';
+				} else if (/\/campaign\/(shampoo|conditioner)\.webp/i.test(src)) {
+					stage.dataset.campaignScent = 'ginger';
+				}
+			}
 			var full = media.full || media.full_src || src;
 			var srcset = media.srcset || '';
 			var sizes = media.sizes || '';
@@ -230,7 +239,7 @@
 			galleryThumbs.forEach(function (thumb) {
 				var thumbSrc = thumb.getAttribute('data-fit-shop-src') || thumb.getAttribute('data-fit-shop-thumb') || '';
 				var thumbFull = thumb.getAttribute('data-fit-shop-full-src') || thumbSrc;
-				var active = selectedThumb ? thumb === selectedThumb : (thumbSrc === src || thumbFull === full);
+				var active = selectedThumb ? thumb === selectedThumb : (thumbSrc === src || thumbFull === full || (thumbSrc.replace('-oud.webp', '.webp') === src.replace('-oud.webp', '.webp')));
 				thumb.setAttribute('aria-pressed', active ? 'true' : 'false');
 			});
 		}
@@ -312,7 +321,9 @@
 					window.jQuery(form).on('found_variation', function (event, variation) {
 						if (note) { note.textContent = ''; }
 						// Swap the gallery to this variation's own WooCommerce image.
-						if (photoImg && variation && variation.image) {
+						if (select && variationImages[select.value]) {
+							setPhoto(variationImages[select.value]);
+						} else if (photoImg && variation && variation.image) {
 							var variationSrc = variation.image.src || variation.image.full_src || '';
 							if (variationSrc) {
 								setPhoto({
@@ -365,6 +376,8 @@
 		var zoomImg = document.querySelector('[data-fit-shop-zoom-img]');
 		if (zoomDialog && zoomButton && zoomImg) {
 			zoomButton.addEventListener('click', function () {
+				zoomDialog.classList.toggle('is-campaign', zoomButton.classList.contains('is-campaign'));
+				zoomDialog.dataset.campaignScent = zoomButton.dataset.campaignScent;
 				zoomImg.src = photoImg ? (photoImg.getAttribute('data-fit-shop-full-src') || photoImg.currentSrc || photoImg.src) : '';
 				zoomImg.alt = photoImg ? photoImg.alt : '';
 				if (typeof zoomDialog.showModal === 'function' && !zoomDialog.open) { zoomDialog.showModal(); }

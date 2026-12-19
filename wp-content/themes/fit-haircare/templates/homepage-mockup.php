@@ -6,21 +6,18 @@ $img = static function ( $file ) {
 };
 $keep_url = function_exists( 'fit_group_product_url' ) ? fit_group_product_url( 'keep-thick' ) : home_url( '/cua-hang/' );
 $shop_url = function_exists( 'fit_shop_url' ) ? fit_shop_url() : home_url( '/cua-hang/' );
-$cards = array(
-	array( 'serum', '', 'Phyto Boost', 'Serum sức khỏe tóc & da đầu, dùng sáng và tối.', 'campaign/phyto.webp' ),
-	array( 'keep-thick', '', 'Keep-Thick', 'Serum chuyên sâu cho tóc thưa, rụng.', 'campaign/keep.webp' ),
-	array( 'shampoo', 'ginger', 'Active Shampoo', 'Dầu gội hoạt tính ngăn rụng, chiết xuất gừng già.', 'campaign/shampoo.webp' ),
-	array( 'conditioner', 'ginger', 'Active Conditioner', 'Dầu xả hoạt tính dày tóc, chiết xuất gừng già.', 'campaign/conditioner.webp' ),
-);
+$contact = fit_contact_details();
+$cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 ?>
 <main class="fhm" id="main-content">
 	<section class="fhm-hero">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow fhm-eyebrow--gold">FIT Haircare Vietnam</p>
 			<h1>Chăm sóc tóc<br>từ gốc</h1>
-			<p class="fhm-hero__lead">Giải pháp chăm sóc tóc nam dựa trên khoa học, giúp tóc dày khỏe hơn, giảm rụng và duy trì phong độ dài lâu.</p>
+			<p class="fhm-hero__lead">Tóc bắt đầu thưa hay dễ gãy khi chải? Tìm cách chăm sóc da đầu và chọn từng bước phù hợp với mái tóc của bạn.</p>
 			<div class="fhm-actions">
 				<a class="fhm-btn fhm-btn--gold" href="<?php echo esc_url( $keep_url ); ?>">Khám phá Keep-Thick →</a>
+				<a class="fit-ed-link" href="#lieu-trinh">Tìm quy trình phù hợp</a>
 			</div>
 		</div>
 	</section>
@@ -44,53 +41,36 @@ $cards = array(
 		</div>
 	</section>
 
-	<section id="quy-trinh" class="fhm-section fhm-section--ivory">
+	<section id="san-pham" class="fhm-section fhm-section--ivory">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow">Sản phẩm nổi bật</p>
 			<h2>Bộ giải pháp chăm sóc tóc toàn diện cho nam</h2>
 			<p class="fhm-lead">Từ làm sạch, nuôi dưỡng đến chăm sóc da đầu nam giới.</p>
-			<div class="fhm-products">
-				<?php foreach ( $cards as $card ) :
-					$product = false;
-					if ( $card[1] && function_exists( 'fit_contract_variant' ) ) {
-						$product = fit_contract_variant( $card[0], $card[1] );
-					} elseif ( function_exists( 'fit_catalog_product' ) ) {
-						$product = fit_catalog_product( $card[0] );
+			<div class="fit-ed-shelf">
+				<?php foreach ( $cards as $group ) :
+					$item = in_array( $group, array( 'shampoo', 'conditioner' ), true ) ? fit_contract_variant( $group, 'ginger' ) : fit_catalog_product( $group );
+					if ( $item && 'publish' === $item->get_status() && defined( 'FIT_SHOP_DIR' ) ) {
+						$args = array( 'product' => $item );
+						include FIT_SHOP_DIR . 'template-parts/product-card.php';
 					}
-					$url   = $product ? get_permalink( $product->get_id() ) : $shop_url;
-					$price = $product ? $product->get_price_html() : '';
-					$pimg = $img( $card[4] );
-					?>
-					<article class="fhm-product">
-						<a class="fhm-product__media" href="<?php echo esc_url( $url ); ?>"><img src="<?php echo esc_url( $pimg ); ?>" alt="<?php echo esc_attr( $card[2] ); ?>" loading="lazy"></a>
-						<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $card[2] ); ?></a></h3>
-						<p><?php echo esc_html( $card[3] ); ?></p>
-						<div class="fhm-product__price"><?php echo wp_kses_post( $price ); ?></div>
-						<?php if ( $product && $product->is_type( 'simple' ) && $product->is_in_stock() && $product->is_purchasable() ) : ?>
-							<a class="fhm-btn fhm-btn--gold fhm-btn--sm add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" rel="nofollow">Thêm vào giỏ</a>
-						<?php else : ?>
-							<a class="fhm-btn" href="<?php echo esc_url( $url ); ?>">Xem sản phẩm</a>
-						<?php endif; ?>
-					</article>
-				<?php endforeach; ?>
+				endforeach; ?>
 			</div>
+			<a class="fit-ed-link" href="<?php echo esc_url( $shop_url ); ?>">Xem tất cả sản phẩm và bộ chăm sóc →</a>
 		</div>
 	</section>
 
-	<section class="fhm-science">
-		<div class="fhm-wrap">
-			<p class="fhm-eyebrow fhm-eyebrow--gold">Khoa học của FIT</p>
-			<h2>Hiệu quả dựa trên<br>nền tảng khoa học</h2>
-			<p class="fhm-lead fhm-lead--light">Tìm hiểu các hoạt chất trong công thức FIT và cách kết hợp từng bước gội, xả, dưỡng theo nhu cầu của tóc và da đầu.</p>
-			<div class="fhm-science__points">
-				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 2h8M9 2v8L2 21h20L15 10V2M6 15h12M10 18h2"/></svg><span>Hoạt chất <br>trong công thức</span></div>
-				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Ba bước <br>chăm sóc tóc</span></div>
-				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2Q7 11 8 17a4 4 0 0 0 8 0Q12 9 13 2ZM1 13h5M18 13h5"/></svg><span>Chu kỳ phát triển <br>của tóc</span></div>
-			</div>
-			<a class="fhm-btn fhm-btn--gold" href="<?php echo esc_url( home_url( '/khoa-hoc/' ) ); ?>">Tìm hiểu thêm về khoa học →</a>
+	<section id="quy-trinh" class="fit-ed-ritual fhm-wrap">
+		<img src="<?php echo esc_url( $img( 'campaign/ritual-man.webp' ) ); ?>" width="1536" height="1024" loading="lazy" alt="Người đàn ông chỉnh tóc trước gương">
+		<div>
+			<p class="fhm-eyebrow">Quy trình chăm sóc</p>
+			<h2>Gội, xả và dưỡng</h2>
+			<ol>
+				<li><strong>Gội</strong> Massage dầu gội trên tóc ướt rồi xả sạch.</li>
+				<li><strong>Xả</strong> Thoa dầu xả lên tóc ẩm, để 1–3 phút rồi xả sạch.</li>
+				<li><strong>Dưỡng</strong> Nếu dùng serum, massage nhẹ trên da đầu vào buổi sáng và tối theo hướng dẫn trên nhãn.</li>
+			</ol>
 		</div>
 	</section>
-
 	<section class="fhm-quiz-banner">
 		<div class="fhm-wrap fhm-quiz-banner__grid">
 			<div>
@@ -105,6 +85,21 @@ $cards = array(
 	<section class="fhm-quiz" id="lieu-trinh" tabindex="-1">
 		<div class="fhm-wrap">
 			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<a href="#hoi-fit" class="fit-ed-link">Chưa rõ tình trạng tóc? Hỏi FIT</a>
+		</div>
+	</section>
+
+	<section class="fhm-science">
+		<div class="fhm-wrap">
+			<p class="fhm-eyebrow fhm-eyebrow--gold">Khoa học của FIT</p>
+			<h2>Hiệu quả dựa trên<br>nền tảng khoa học</h2>
+			<p class="fhm-lead fhm-lead--light">Tìm hiểu các hoạt chất trong công thức FIT và cách kết hợp từng bước gội, xả, dưỡng theo nhu cầu của tóc và da đầu.</p>
+			<div class="fhm-science__points">
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 2h8M9 2v8L2 21h20L15 10V2M6 15h12M10 18h2"/></svg><span>Hoạt chất <br>trong công thức</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Ba bước <br>chăm sóc tóc</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2Q7 11 8 17a4 4 0 0 0 8 0Q12 9 13 2ZM1 13h5M18 13h5"/></svg><span>Chu kỳ phát triển <br>của tóc</span></div>
+			</div>
+			<a class="fhm-btn fhm-btn--gold" href="<?php echo esc_url( home_url( '/khoa-hoc/' ) ); ?>">Tìm hiểu thêm về khoa học →</a>
 		</div>
 	</section>
 
@@ -140,6 +135,24 @@ $cards = array(
 		</div>
 	</section>
 
+	<section id="hoi-fit" class="fit-ed-guide fhm-wrap">
+		<div>
+			<p class="fhm-eyebrow">Tư vấn chọn sản phẩm</p>
+			<h2>Bạn cần thêm thông tin?</h2>
+			<a class="fhm-btn" href="<?php echo esc_url( $contact['zalo'] ); ?>">Hỏi FIT qua Zalo →</a>
+		</div>
+		<div>
+			<details><summary>Phyto Boost và Keep-Thick khác nhau thế nào?</summary>
+				<p><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">Phyto Boost</a> có glycogen thực vật và collagen. <a href="<?php echo esc_url( $keep_url ); ?>">Keep-Thick</a> có chiết xuất rong biển nâu và bạch quả. Cả hai đều là serum chăm sóc tóc và da đầu, dung tích 250 ml.</p>
+			</details>
+			<details><summary>Nên mua lẻ hay chọn cả bộ?</summary>
+				<p>Nếu đã có dầu gội hoặc dầu xả phù hợp, bạn có thể mua riêng bước còn thiếu. Bộ đôi gồm dầu gội và dầu xả. Bộ ba có thêm serum. <a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', $shop_url ) ); ?>">Xem giá từng bộ</a>.</p>
+			</details>
+			<details><summary>Chọn hương Gừng hay Trầm Hương?</summary>
+				<p>Gừng và Trầm Hương đều có ở dầu gội và dầu xả Active. Chọn theo mùi bạn yêu thích và kiểm tra tên hương trên từng chai trước khi mua. <a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai phiên bản</a>.</p>
+			</details>
+		</div>
+	</section>
 	<section class="fhm-trust">
 		<div class="fhm-wrap fhm-trust__grid">
 							<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 5L12 2l9 3v7q0 7-9 10-9-3-9-10z"/></svg><span>Sản xuất<br>tại Anh</span></div>

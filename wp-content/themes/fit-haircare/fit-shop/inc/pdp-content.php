@@ -81,7 +81,7 @@ if ( ! function_exists( 'fit_shop_pdp_routine_steps' ) ) {
 			return array(
 				array( 'label' => 'Bước 1', 'title' => 'Mở nắp và thoa', 'text' => 'Xoay nắp để mở, rồi đưa serum lên vùng da đầu cần chăm sóc.' ),
 				array( 'label' => 'Bước 2', 'title' => 'Massage nhẹ', 'text' => 'Dùng đầu ngón tay massage nhẹ để serum phân bố đều trên da đầu.' ),
-				array( 'label' => 'Bước 3', 'title' => 'Duy trì routine', 'text' => 'Dùng sáng và tối theo hướng dẫn trên nhãn chai.' ),
+				array( 'label' => 'Bước 3', 'title' => 'Dùng đều đặn', 'text' => 'Dùng sáng và tối theo hướng dẫn trên nhãn chai.' ),
 			);
 		}
 		if ( 'conditioner' === $part ) {

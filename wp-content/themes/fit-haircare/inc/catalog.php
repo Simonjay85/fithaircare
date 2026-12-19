@@ -136,6 +136,15 @@ function fit_catalog_groups() {
 }
 
 function fit_group_product_url( $group_key, $scent = '' ) {
+	if ( in_array( $scent, array( 'ginger', 'oudwood' ), true ) ) {
+		$exact = fit_contract_variant( $group_key, $scent );
+		if ( $exact && $exact->is_type( 'simple' ) && 'publish' === $exact->get_status() ) {
+			return get_permalink( $exact->get_id() );
+		}
+		if ( ! $exact ) {
+			return fit_shop_url();
+		}
+	}
 	$product = fit_catalog_product( $group_key );
 	if ( ! $product ) {
 		return fit_shop_url();

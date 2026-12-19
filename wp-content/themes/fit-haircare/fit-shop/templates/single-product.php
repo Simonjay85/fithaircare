@@ -95,6 +95,46 @@ while ( have_posts() ) :
 			}
 		}
 	}
+	// The campaign cutouts are editorial presentation assets. WooCommerce
+	// remains responsible for the selected variation, price, stock and cart.
+	$fit_shop_campaign_files = array(
+		'serum' => 'phyto', 'keep-thick' => 'keep',
+		'shampoo' => 'shampoo', 'conditioner' => 'conditioner',
+		'duo' => 'shampoo', 'trio' => 'shampoo',
+	);
+	$fit_shop_sku = (string) $product->get_sku();
+	$fit_shop_is_oud = (bool) preg_match( '/(?:-O|-OUD(?:-250)?)$/i', $fit_shop_sku );
+	$fit_shop_scent_label = in_array( $fit_shop_key, array( 'shampoo', 'conditioner', 'duo', 'trio' ), true ) && ! $product->is_type( 'variable' )
+		? ( $fit_shop_is_oud ? 'Trầm Hương' : 'Gừng' ) : '';
+	$fit_shop_campaign_file = isset( $fit_shop_campaign_files[ $fit_shop_key ] ) ? $fit_shop_campaign_files[ $fit_shop_key ] : '';
+	if ( $fit_shop_is_oud && in_array( $fit_shop_key, array( 'shampoo', 'conditioner', 'duo', 'trio' ), true ) ) {
+		$fit_shop_campaign_file .= '-oud';
+	}
+	$fit_shop_campaign_src = $fit_shop_campaign_file ? fit_shop_theme_asset_url_if_exists( 'assets/images/campaign/' . $fit_shop_campaign_file . '.webp' ) : '';
+	if ( $fit_shop_campaign_src ) {
+		$fit_shop_campaign_media = array( 'src' => $fit_shop_campaign_src, 'full' => $fit_shop_campaign_src, 'thumb' => $fit_shop_campaign_src, 'srcset' => '', 'sizes' => '' );
+		$fit_shop_gallery_media = array_values( array_filter( $fit_shop_gallery_media, static function ( $item ) use ( $fit_shop_campaign_src ) {
+			return $item['src'] !== $fit_shop_campaign_src;
+		} ) );
+		array_unshift( $fit_shop_gallery_media, $fit_shop_campaign_media );
+		// Context images complement the product's WooCommerce gallery.
+		foreach ( array( 'science', 'scalp' ) as $fit_shop_context_file ) {
+			$fit_shop_context_src = fit_shop_theme_asset_url_if_exists( 'assets/images/campaign/' . $fit_shop_context_file . '.webp' );
+			if ( $fit_shop_context_src ) {
+				$fit_shop_add_gallery_media( array( 'src' => $fit_shop_context_src, 'full' => $fit_shop_context_src, 'thumb' => $fit_shop_context_src, 'srcset' => '', 'sizes' => '' ) );
+			}
+		}
+		$fit_shop_main_media = $fit_shop_campaign_media;
+		$fit_shop_main_url = $fit_shop_campaign_src;
+		foreach ( $fit_shop_variation_media as $fit_shop_value => $fit_shop_existing_media ) {
+			$fit_shop_oud = (bool) preg_match( '/oud|tram|trầm/i', $fit_shop_value );
+			$fit_shop_variant_file = $fit_shop_campaign_file . ( $fit_shop_oud ? '-oud' : '' );
+			$fit_shop_variant_src = fit_shop_theme_asset_url_if_exists( 'assets/images/campaign/' . $fit_shop_variant_file . '.webp' );
+			if ( $fit_shop_variant_src ) {
+				$fit_shop_variation_media[ $fit_shop_value ] = array( 'src' => $fit_shop_variant_src, 'full' => $fit_shop_variant_src );
+			}
+		}
+	}
 	$fit_shop_slides = array();
 	if ( ! $fit_shop_gallery_media ) {
 		foreach ( array( false, true ) as $fit_shop_lifestyle ) {
@@ -129,7 +169,47 @@ while ( have_posts() ) :
 	);
 	$fit_shop_display_name = isset( $fit_shop_display_names[ $fit_shop_key ] ) ? $fit_shop_display_names[ $fit_shop_key ] : get_the_title();
 	$fit_shop_content   = fit_shop_pdp_content( $fit_shop_key, $fit_shop_part_keys, is_array( $fit_shop_detail ) ? $fit_shop_detail : array() );
+	// The 2027 catalogue distinguishes PhytoSpherix from the marine complex
+	// in Keep-Thick. Avoid displaying the legacy shared serum INCI.
+	if ( 'serum' === $fit_shop_key ) {
+		$fit_shop_detail = array();
+		$fit_shop_content['short_fallback'] = 'Serum tóc và da đầu Phyto Boost với PhytoSpherix™ (glycogen thực vật), collagen và hyaluronic acid theo catalogue FIT.';
+		$fit_shop_content['highlights'] = array(
+			array( 'icon' => 'drop', 'title' => 'Serum da đầu', 'text' => 'Massage nhẹ lên da đầu, dùng sáng và tối theo hướng dẫn.' ),
+			array( 'icon' => 'leaf', 'title' => 'PhytoSpherix™', 'text' => 'Glycogen thực vật chiết xuất từ ngô ngọt.' ),
+			array( 'icon' => 'check', 'title' => 'Collagen', 'text' => 'Thành phần được dùng để hỗ trợ độ chắc khỏe của tóc.' ),
+			array( 'icon' => 'box', 'title' => 'Hyaluronic acid', 'text' => 'Thành phần dưỡng ẩm trong công thức công bố.' ),
+		);
+		$fit_shop_content['science']['title'] = 'Glycogen thực vật và chăm sóc da đầu.';
+		$fit_shop_content['science']['lead'] = 'Catalogue FIT 2027 giới thiệu PhytoSpherix™, collagen, vitamin B5, gừng và hyaluronic acid trong công thức Phyto Boost.';
+		$fit_shop_content['science']['cards'] = array(
+			array( 'label' => 'Glycogen thực vật', 'title' => 'PhytoSpherix™', 'text' => 'Glycogen thực vật chiết xuất từ ngô ngọt, được FIT giới thiệu trong công thức chăm sóc da đầu.' ),
+			array( 'label' => 'Thành phần', 'title' => 'Collagen', 'text' => 'Catalogue mô tả vai trò hỗ trợ độ chắc khỏe của tóc.' ),
+			array( 'label' => 'Dưỡng ẩm', 'title' => 'Hyaluronic acid', 'text' => 'Được catalogue giới thiệu trong nhóm thành phần dưỡng ẩm cho da đầu.' ),
+		);
+	}
+	if ( 'keep-thick' === $fit_shop_key ) {
+		$fit_shop_content['short_fallback'] = 'Serum chăm sóc da đầu Keep-Thick với Bioenergizer™, peptide + cỏ ba lá và caffeine trong công thức công bố.';
+		$fit_shop_content['usage_answer'] = 'Massage nhẹ nhàng lên da đầu, dùng sáng và tối theo hướng dẫn trên nhãn chai.';
+		$fit_shop_content['routine']['steps'] = fit_shop_pdp_routine_steps( array( 'serum' ) );
+		$fit_shop_content['highlights'] = array(
+			array( 'icon' => 'drop', 'title' => 'Serum da đầu', 'text' => 'Thoa trực tiếp lên da đầu sau bước gội và xả.' ),
+			array( 'icon' => 'leaf', 'title' => 'Bioenergizer™', 'text' => 'Tổ hợp chiết xuất rong biển trong công thức công bố.' ),
+			array( 'icon' => 'check', 'title' => 'Peptide + cỏ ba lá', 'text' => 'Acetyl Tetrapeptide-3 và Trifolium pratense trong INCI.' ),
+			array( 'icon' => 'box', 'title' => '250 ml', 'text' => 'Dùng sáng và tối theo hướng dẫn trên nhãn.' ),
+		);
+		$fit_shop_content['science']['lead'] = 'Các thành phần được trình bày theo tài liệu nguyên liệu. Nồng độ trong thành phẩm chưa được công bố.';
+		$fit_shop_content['science']['title'] = 'Tổ hợp rong biển Bioenergizer™.';
+		$fit_shop_content['science']['cards'] = array(
+			array( 'label' => 'Tổ hợp rong biển', 'title' => 'Bioenergizer™', 'text' => 'Kết hợp Pro-Vitamin B5 với Laminaria digitata và Pelvetia canaliculata theo catalogue FIT.' ),
+			array( 'label' => 'Thành phần', 'title' => 'Peptide + cỏ ba lá', 'text' => 'Acetyl Tetrapeptide-3 và Trifolium pratense xuất hiện trong INCI công bố.' ),
+			array( 'label' => 'Thành phần', 'title' => 'Bạch quả', 'text' => 'Ginkgo có trong danh sách thành phần của Keep-Thick.' ),
+		);
+	}
 	$fit_shop_short     = $product->get_short_description() ?: ( isset( $fit_shop_content['short_fallback'] ) ? $fit_shop_content['short_fallback'] : $product->get_description() );
+	if ( in_array( $fit_shop_key, array( 'serum', 'keep-thick' ), true ) ) {
+		$fit_shop_short = $fit_shop_content['short_fallback'];
+	}
 	$fit_shop_locale    = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 	$fit_shop_is_vi      = 0 === strcasecmp( substr( (string) $fit_shop_locale, 0, 2 ), 'vi' );
 	$fit_shop_woo_label_fallback = static function ( $translation, $text, $domain ) use ( $fit_shop_is_vi ) {
@@ -155,7 +235,10 @@ while ( have_posts() ) :
 	}
 	if ( 'serum' === $fit_shop_key ) {
 		$fit_shop_hero_facts[] = 'Bước serum riêng, không thay thế dầu gội và dầu xả';
-		$fit_shop_hero_facts[] = 'Bioenergizer™, peptide + cỏ ba lá và caffeine trong INCI công bố';
+		$fit_shop_hero_facts[] = 'PhytoSpherix™, collagen và hyaluronic acid theo catalogue FIT';
+	} elseif ( 'keep-thick' === $fit_shop_key ) {
+		$fit_shop_hero_facts[] = 'Bioenergizer™ với chiết xuất rong biển';
+		$fit_shop_hero_facts[] = 'Dùng sáng và tối theo hướng dẫn trên nhãn';
 	} elseif ( 'shampoo' === $fit_shop_key ) {
 		$fit_shop_hero_facts[] = 'Caffeine, panthenol và Seveov™ maca trong INCI công bố';
 	} elseif ( 'conditioner' === $fit_shop_key ) {
@@ -171,7 +254,7 @@ while ( have_posts() ) :
 		<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'fs-pdp', $product ); ?>>
 			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
 				<div class="fs-pdp__gallery-grid<?php echo $fit_shop_has_thumbs ? ' has-thumbs' : ''; ?>">
-					<button type="button" class="fs-pdp__photo" data-fit-shop-zoom aria-label="Phóng to ảnh">
+					<button type="button" class="fs-pdp__photo<?php echo $fit_shop_campaign_src ? ' is-campaign' : ''; ?>" data-fit-shop-zoom data-campaign-group="<?php echo esc_attr( $fit_shop_key ); ?>" data-campaign-scent="<?php echo $fit_shop_is_oud ? 'oud' : 'ginger'; ?>" aria-label="Phóng to ảnh">
 						<?php if ( $fit_shop_main_url ) : ?>
 							<img class="fs-plate fs-pdp__photo-img" src="<?php echo esc_url( $fit_shop_main_url ); ?>"<?php echo ! empty( $fit_shop_main_media['srcset'] ) ? ' srcset="' . esc_attr( $fit_shop_main_media['srcset'] ) . '"' : ''; ?><?php echo ! empty( $fit_shop_main_media['sizes'] ) ? ' sizes="' . esc_attr( $fit_shop_main_media['sizes'] ) . '"' : ''; ?> data-fit-shop-full-src="<?php echo esc_url( $fit_shop_main_media['full'] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" loading="eager" decoding="async" fetchpriority="high">
 						<?php else : ?>
@@ -193,7 +276,7 @@ while ( have_posts() ) :
 						</div>
 					<?php endif; ?>
 				</div>
-				<dialog class="fs-pdp__zoom-dialog" data-fit-shop-zoom-dialog aria-label="Ảnh phóng to">
+				<dialog class="fs-pdp__zoom-dialog" data-fit-shop-zoom-dialog data-campaign-group="<?php echo esc_attr( $fit_shop_key ); ?>" data-campaign-scent="<?php echo $fit_shop_is_oud ? 'oud' : 'ginger'; ?>" aria-label="Ảnh phóng to">
 					<button type="button" data-fit-shop-zoom-close aria-label="Đóng"><?php echo fit_shop_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 					<img alt="" data-fit-shop-zoom-img>
 				</dialog>
@@ -202,10 +285,17 @@ while ( have_posts() ) :
 			<section class="fs-pdp__info">
 				<p class="fs-pdp__meta"><?php echo esc_html( fit_shop_product_category_label( $product, $fit_shop_key ) . ' · ' . fit_shop_group_volume( $fit_shop_key ) ); ?></p>
 				<h1 class="product_title"><?php echo esc_html( $fit_shop_display_name ); ?></h1>
+				<?php if ( $fit_shop_scent_label ) : ?><p class="fs-pdp__scent-label">Hương <?php echo esc_html( $fit_shop_scent_label ); ?></p><?php endif; ?>
+				<?php if ( $product->get_sku() ) : ?>
+					<p class="fs-pdp__sku" data-fit-shop-sku>Mã sản phẩm · <?php echo esc_html( $product->get_sku() ); ?></p>
+				<?php endif; ?>
 				<div class="fs-pdp__price fs-price">
 					<?php echo wp_kses_post( $product->get_price_html() ); ?>
 					<?php if ( $fit_shop_saving ) : ?><span class="fs-badge"><?php echo esc_html( $fit_shop_saving ); ?></span><?php endif; ?>
 				</div>
+				<?php if ( $product->get_review_count() > 0 ) : ?>
+					<a class="fs-pdp__rating" href="#reviews"><?php echo esc_html( wc_format_decimal( $product->get_average_rating(), 1 ) . ' / 5 · ' . $product->get_review_count() . ' đánh giá' ); ?></a>
+				<?php endif; ?>
 				<?php if ( $fit_shop_short ) : ?>
 					<div class="fs-pdp__desc"><?php echo wp_kses_post( wpautop( $fit_shop_short ) ); ?></div>
 				<?php endif; ?>
@@ -239,7 +329,7 @@ while ( have_posts() ) :
 				<ul class="fs-pdp__assurance">
 					<li><?php echo fit_shop_icon( 'drop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( count( $fit_shop_part_keys ) > 1 ? count( $fit_shop_part_keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml' ); ?></span></li>
 					<li><?php echo fit_shop_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Giao toàn quốc · Phí ship <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['fee'] ) ) ); ?>, miễn phí từ <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['free_over'] ) ) ); ?></span></li>
-					<li><?php echo fit_shop_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Tư vấn qua Zalo: <a href="<?php echo esc_url( $fit_shop_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a></span></li>
+					<li><?php echo fit_shop_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Tư vấn qua Zalo <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a></span></li>
 				</ul>
 				<p class="fs-pdp__importer">Nhập khẩu &amp; phân phối độc quyền tại Việt Nam bởi <strong>Công ty Genstone Beauty</strong>.</p>
 			</section>
@@ -317,7 +407,7 @@ while ( have_posts() ) :
 				<div class="fs-pdp-routine__content">
 					<header class="fs-pdp-section-head">
 						<p class="fs-pdp-kicker"><?php echo esc_html( $fit_shop_routine['kicker'] ); ?></p>
-						<h2 id="fs-pdp-routine-title"><?php echo esc_html( $fit_shop_routine['title'] ); ?></h2>
+						<h2 id="fs-pdp-routine-title"><?php echo esc_html( 'Cách dùng ' . $fit_shop_display_name ); ?></h2>
 						<p><?php echo esc_html( $fit_shop_routine['lead'] ); ?></p>
 					</header>
 					<ol class="fs-pdp-routine__steps">
@@ -325,6 +415,18 @@ while ( have_posts() ) :
 							<li>
 								<span class="fs-pdp-routine__number" aria-hidden="true"><?php echo esc_html( str_pad( (string) ( $fit_shop_step_i + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
 								<div>
+									<?php
+									$step_photos = array(
+										'serum' => array( 'pump', 'massage', 'ritual-man' ),
+										'keep-thick' => array( 'pump', 'massage', 'ritual-man' ),
+										'shampoo' => array( 'fine', 'scalp', 'dry' ),
+										'conditioner' => array( 'pump', 'massage', 'fine' ),
+										'duo' => array( 'scalp', 'fine' ),
+										'trio' => array( 'scalp', 'fine', 'massage' ),
+									);
+									$photo = $step_photos[ $fit_shop_key ][ $fit_shop_step_i ] ?? 'ritual-man';
+									?>
+									<img class="fs-pdp-routine__illustration" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/campaign/' . $photo . '.webp' ); ?>" alt="" loading="lazy">
 									<p class="fs-pdp-routine__label"><?php echo esc_html( $fit_shop_step['label'] ); ?></p>
 									<h3><?php echo esc_html( $fit_shop_step['title'] ); ?></h3>
 									<p><?php echo esc_html( $fit_shop_step['text'] ); ?></p>
@@ -341,7 +443,7 @@ while ( have_posts() ) :
 		<div class="fs-container fs-pdp-faq__container">
 			<header class="fs-pdp-section-head fs-pdp-section-head--center">
 				<p class="fs-pdp-kicker">Câu hỏi thường gặp</p>
-				<h2 id="fs-pdp-faq-title">Giải đáp trước khi chọn <?php the_title(); ?></h2>
+				<h2 id="fs-pdp-faq-title">Giải đáp về <?php echo esc_html( $fit_shop_display_name ); ?></h2>
 			</header>
 			<div class="fs-accordion fs-pdp-faq__accordion">
 				<details open>
@@ -405,7 +507,7 @@ while ( have_posts() ) :
 				<?php
 				echo fit_shop_render_products_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					array(
-						'heading'         => 'Hoàn thiện routine cùng FIT',
+						'heading'         => 'Kết hợp cùng FIT',
 						'source'          => 'manual',
 						'products'        => array_slice( $fit_shop_related_ids, 0, 4 ),
 						'columns'         => 4,
@@ -451,6 +553,7 @@ while ( have_posts() ) :
 
 	<div class="fs-buybar" data-fit-shop-buybar hidden>
 		<div class="fs-buybar__info"><strong><?php the_title(); ?></strong><span class="fs-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
+		<a class="fs-buybar__zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>">Zalo</a>
 		<button type="button" class="fs-button fs-buybar__action" data-fit-shop-buybar-action<?php echo $fit_shop_in_stock ? '' : ' disabled'; ?>><?php echo $fit_shop_in_stock ? ( $fit_shop_variable ? 'Chọn hương' : 'Thêm vào giỏ' ) : 'Tạm hết hàng'; ?></button>
 	</div>
 	<?php do_action( 'woocommerce_after_single_product' ); ?>

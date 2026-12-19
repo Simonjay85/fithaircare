@@ -1,0 +1,235 @@
+/* Product detail edition */
+.fs-product-page {
+  --pdp-forest: #082b25;
+  --pdp-ivory: #f5f5f2;
+  --pdp-gold: #d7c49e;
+  --fs-green: #082b25;
+  --fs-ink: #102b26;
+  --fs-text: #243a34;
+  --fs-cyan-dark: #28594b;
+  --fs-gold: #d7c49e;
+  --fs-gold-hover: #c8b18a;
+  background: var(--pdp-ivory);
+  color: var(--pdp-forest);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.fs-product-page :is(h1,h2,h3,.fs-products__title) {
+  font-family: "Manrope", sans-serif;
+  color: var(--pdp-forest);
+  letter-spacing: -.035em;
+}
+.fs-product-page .fs-container { max-width: 1440px; }
+.fs-product-page .fs-pdp {
+  grid-template-columns: minmax(0, 1.27fr) minmax(330px, .83fr);
+  gap: clamp(28px, 4vw, 64px);
+  padding-top: 12px;
+}
+.fs-product-page .fs-pdp__gallery { position: sticky; top: calc(var(--fs-header-h, 80px) + 16px); }
+.fs-product-page .fs-pdp__gallery-grid.has-thumbs {
+  grid-template-columns: minmax(0, 1fr) clamp(62px, 6vw, 92px);
+  gap: 12px;
+}
+.fs-product-page .fs-pdp__photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  background: #e3e5df;
+  box-shadow: none;
+}
+.fs-product-page .fs-pdp__photo.is-campaign {
+  background: #082b25 url("../images/campaign/forest.webp") center / cover no-repeat;
+}
+.fs-product-page .fs-pdp__photo-img { padding: 0; object-fit: contain; }
+.fs-product-page .is-campaign .fs-pdp__photo-img,
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign img {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: 91%;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.fs-product-page .fs-pdp__photo.is-campaign:hover .fs-pdp__photo-img { transform: translateX(-50%) scale(1.015); }
+.fs-product-page .is-campaign[data-campaign-group="duo"] .fs-pdp__photo-img,
+.fs-product-page .is-campaign[data-campaign-group="trio"] .fs-pdp__photo-img { left: 39%; }
+.fs-product-page .fs-pdp__photo.is-campaign:is([data-campaign-group="duo"],[data-campaign-group="trio"])::before,
+.fs-product-page .fs-pdp__photo.is-campaign[data-campaign-group="trio"]::after {
+  content: "";
+  position: absolute;
+  height: 91%;
+  aspect-ratio: 1;
+  bottom: 8%;
+  left: 61%;
+  transform: translateX(-50%);
+  background: url("../images/campaign/conditioner.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+.fs-product-page .fs-pdp__photo.is-campaign[data-campaign-scent="oud"]::before {
+  background-image: url("../images/campaign/conditioner-oud.webp");
+}
+.fs-product-page .fs-pdp__photo.is-campaign[data-campaign-group="trio"] .fs-pdp__photo-img { left: 30%; }
+.fs-product-page .fs-pdp__photo.is-campaign[data-campaign-group="trio"]::before { left: 50%; }
+.fs-product-page .fs-pdp__photo.is-campaign[data-campaign-group="trio"]::after {
+  left: 70%;
+  background-image: url("../images/campaign/phyto.webp");
+}
+.fs-product-page .fs-pdp__zoom { background: rgba(8,43,37,.75); width: 38px; height: 38px; }
+.fs-product-page .fs-pdp__thumbs { gap: 10px; }
+.fs-product-page .fs-pdp__thumbs button { border-radius: 6px; aspect-ratio: 4 / 5; background: #e5e8e0; }
+.fs-product-page .fs-pdp__thumbs button:has(img[src*="/campaign/phyto.webp"]),
+.fs-product-page .fs-pdp__thumbs button:has(img[src*="/campaign/keep.webp"]),
+.fs-product-page .fs-pdp__thumbs button:has(img[src*="/campaign/shampoo"]),
+.fs-product-page .fs-pdp__thumbs button:has(img[src*="/campaign/conditioner"]) {
+  background: #082b25 url("../images/campaign/forest.webp") center / cover;
+}
+.fs-product-page .fs-pdp__thumbs img { object-fit: contain; }
+.fs-product-page .fs-pdp__thumbs button[aria-pressed="true"] { border-color: #082b25; box-shadow: 0 0 0 2px #d7c49e; }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign {
+  width: min(80vw, 630px);
+  max-width: 90vw;
+  height: min(80vh, 790px);
+  background: #082b25 url("../images/campaign/forest.webp") center / cover;
+}
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign img { width: auto; }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign:is([data-campaign-group="duo"],[data-campaign-group="trio"]) img { left: 39%; }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign:is([data-campaign-group="duo"],[data-campaign-group="trio"])::before,
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign[data-campaign-group="trio"]::after {
+  content: "";
+  position: absolute;
+  height: 91%;
+  aspect-ratio: 1;
+  bottom: 8%;
+  left: 61%;
+  transform: translateX(-50%);
+  background: url("../images/campaign/conditioner.webp") center / contain no-repeat;
+}
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign[data-campaign-scent="oud"]::before { background-image: url("../images/campaign/conditioner-oud.webp"); }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign[data-campaign-group="trio"] img { left: 30%; }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign[data-campaign-group="trio"]::before { left: 50%; }
+.fs-product-page .fs-pdp__zoom-dialog.is-campaign[data-campaign-group="trio"]::after { left: 70%; background-image: url("../images/campaign/phyto.webp"); }
+.fs-product-page .fs-pdp__zoom-dialog button { z-index: 3; }
+.fs-product-page .fs-pdp__meta, .fs-product-page .fs-pdp-kicker {
+  color: #28594b;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.fs-product-page .fs-pdp__info h1.product_title { font-size: clamp(2.15rem, 3.6vw, 3.75rem); line-height: 1.08; margin: 10px 0; }
+.fs-product-page .fs-pdp__sku { font-size: .8rem; color: #52645c; margin: 0 0 12px; }
+.fs-product-page .fs-pdp__scent-label { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.fs-product-page .fs-pdp__price { font-family: "Manrope", sans-serif; font-weight: 700; font-size: clamp(1.55rem, 2.4vw, 2.3rem); margin: 16px 0 10px; }
+.fs-product-page .fs-pdp__desc, .fs-product-page .fs-pdp__facts { font-size: 17px; line-height: 1.65; }
+.fs-product-page .fs-pdp__facts { gap: 9px; margin: 16px 0; }
+.fs-product-page .fs-pdp__facts svg { color: var(--pdp-forest); }
+.fs-product-page .fs-pdp__cart { background: transparent; border: 0; padding: 0; margin-top: 16px; }
+.fs-product-page .fs-pdp__cart .single_add_to_cart_button {
+  background: var(--pdp-gold);
+  border-color: var(--pdp-gold);
+  color: #082b25;
+  border-radius: 6px;
+}
+.fs-product-page .fs-pdp__cart .single_add_to_cart_button:hover { background: #c8b18a; border-color: #c8b18a; }
+.fs-product-page .fs-pdp__assurance { border-top: 1px solid #d6dad1; padding-top: 16px; margin-top: 18px; }
+.fs-product-page .fs-pdp__assurance li { font-size: .88rem; }
+.fs-product-page .fs-pdp-highlights { padding-block: clamp(40px, 5vw, 76px); }
+.fs-product-page .fs-pdp-section-head h2 { font-size: clamp(1.85rem, 3.2vw, 3rem); line-height: 1.15; }
+.fs-product-page .fs-pdp-highlights__grid { gap: 0; }
+.fs-product-page .fs-pdp-highlight {
+  border: 0;
+  border-right: 1px solid #d6dad1;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  text-align: center;
+  padding: 12px clamp(12px, 2vw, 32px);
+}
+.fs-product-page .fs-pdp-highlight:last-child { border-right: 0; }
+.fs-product-page .fs-pdp-highlight__icon { color: var(--pdp-forest); margin-inline: auto; }
+.fs-product-page .fs-pdp-highlight p,
+.fs-product-page .fs-pdp-evidence-card p,
+.fs-product-page .fs-pdp-routine__steps p:not(.fs-pdp-routine__label),
+.fs-product-page .fs-accordion__content { font-size: 17px; }
+.fs-product-page .fs-pdp-science { background: #ecece6; }
+.fs-product-page .fs-pdp-science__media { border-radius: 8px; overflow: hidden; }
+.fs-product-page .fs-pdp-evidence-card { border-radius: 6px; background: #f5f5f2; box-shadow: none; border-color: #d6dad1; }
+.fs-product-page .fs-pdp-routine__media { border-radius: 8px; overflow: hidden; }
+.fs-product-page .fs-pdp-routine__number { background: var(--pdp-gold); color: var(--pdp-forest); border-radius: 4px; }
+.fs-product-page .fs-pdp-faq__container { max-width: 1000px; }
+.fs-product-page .fs-pdp-faq__accordion details { border-radius: 0; background: transparent; }
+.fs-product-page .fs-pdp__related { background: #ecece6; }
+.fs-product-page :focus-visible { outline: 2px solid #28594b; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .fs-product-page .fs-pdp { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fs-product-page .fs-pdp__gallery { position: static; }
+  .fs-product-page .fs-pdp__gallery-grid.has-thumbs { grid-template-columns: minmax(0, 1fr); }
+  .fs-product-page .fs-pdp__thumbs { grid-auto-flow: column; grid-auto-columns: 72px; overflow-x: auto; }
+  .fs-product-page .fs-pdp__photo { aspect-ratio: 5 / 5.5; }
+  .fs-product-page .fs-pdp-highlight { border: 0; }
+}
+@media (max-width: 600px) {
+  .fs-product-page .fs-pdp__info h1.product_title { font-size: 2.15rem; }
+  .fs-product-page .fs-pdp-highlight { padding: 12px 0; text-align: left; }
+  .fs-product-page .fs-pdp-highlight__icon { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-product-page .fs-pdp__photo-img { transition: none; }
+}
+/* Illustrated instructions */
+.fs-product-page .fs-pdp-routine__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.fs-product-page .fs-pdp-routine__media { display: none; }
+.fs-product-page .fs-pdp-routine__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  padding: 0;
+  list-style: none;
+}
+.fs-product-page .fs-pdp-routine__steps li {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 0 18px;
+  border: 0;
+  border-bottom: 1px solid #d6dad1;
+}
+.fs-product-page .fs-pdp-routine__steps li > div { width: 100%; }
+.fs-product-page .fs-pdp-routine__illustration {
+  display: block;
+  width: 100%;
+  height: clamp(100px, 13vw, 185px);
+  margin-bottom: 14px;
+  border-radius: 7px;
+  background: #e9ebe4;
+  stroke: #28594b;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fs-product-page .fs-pdp-routine__steps li > .fs-pdp-routine__number { display: none; }
+.fs-product-page .fs-pdp-routine__label { color: #52645c; }
+.fs-product-page .fs-pdp-faq__accordion details { border-bottom: 1px solid #d6dad1; }
+@media (max-width: 600px) {
+  .fs-product-page .fs-pdp-routine__steps { grid-template-columns: minmax(0, 1fr); }
+  .fs-product-page .fs-pdp-routine__illustration { height: 110px; }
+}
+.fs-product-page img.fs-pdp-routine__illustration {height:auto;aspect-ratio:1.62;object-fit:cover}
+.fs-product-page .fs-pdp-routine__steps:has(li:nth-child(2):last-child) {grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.fs-product-page .fs-buybar__zalo {display:inline-flex;align-items:center;min-height:46px;font-weight:600;color:#fff;text-decoration:underline}
+.fs-product-page .fs-buybar__action {min-height:46px;padding-inline:14px}
+.fs-product-page .fs-buybar__info {flex:1}
+.fs-product-page .fs-pdp__thumbs img {object-fit:cover}
+.fs-product-page .fs-pdp__thumbs img[src*="/campaign/"]:not([src*="science"]):not([src*="scalp"]) {object-fit:contain}
+@media(max-width:450px){
+ .fs-product-page .fs-buybar {gap:10px;padding-inline:12px}
+ .fs-product-page .fs-buybar__info strong {display:none}
+ .fs-product-page .fs-buybar__info .fs-price {font-size:14px;overflow-wrap:anywhere}
+ .fs-product-page .fs-buybar__action {font-size:15px}
+}

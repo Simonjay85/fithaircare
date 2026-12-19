@@ -16,7 +16,7 @@ while ( have_posts() ) :
 	$fp_slug   = (string) get_post_field( 'post_name', get_the_ID() );
 	$fp_blocks = function_exists( 'do_blocks' );
 	?>
-	<main id="main-content" class="fit-main fit-edition fit-editorial-page fit-pages<?php echo 'tra-cuu-don-hang' === $fp_slug ? ' fit-commerce-page' : ''; ?>">
+	<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-editorial-page fit-pages<?php echo 'tra-cuu-don-hang' === $fp_slug ? ' fit-commerce-page' : ''; ?>">
 		<div class="fe-progress" aria-hidden="true"></div>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner fp-hero__inner--solo">

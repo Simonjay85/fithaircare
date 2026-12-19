@@ -96,7 +96,7 @@ $fmx_situations = array(
 	),
 );
 ?>
-<main id="main-content" class="fit-main fit-pages fit-minoxidil-compare-page">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-pages fit-minoxidil-compare-page">
 	<?php while ( have_posts() ) : the_post(); ?>
 
 		<!-- ======================= hero ======================= -->

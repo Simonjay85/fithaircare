@@ -389,7 +389,7 @@ assert_same( array( 101, 201, 202, 103, 104, 105 ), array_map( static function (
 assert_same( array( 101, 102, 103, 104, 105 ), array_map( static function ( $p ) { return $p->get_id(); }, fit_shop_resolve_block_products( array( 'source' => 'catalog', 'limit' => 6 ) ) ), 'catalog source still resolves the five parent products' );
 assert_same( 'ginger', fit_shop_product_scent_slug( wc_get_product( 201 ) ), 'variation scent slug read from its pa_dong attribute' );
 assert_same( 202, fit_shop_catalog_scent_variation( 'shampoo', 'oudwood' )->get_id(), 'scent variation resolves by contract SKU' );
-assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 101 ) ), 'card-art-serum.webp' ), 'serum card art maps to card-art-serum' );
+assert_same( '', fit_shop_card_art_url( wc_get_product( 101 ) ), 'legacy serum helper leaves the original WooCommerce media intact' );
 assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 201 ) ), 'card-art-ginger.webp' ), 'shampoo ginger card art maps to card-art-ginger' );
 assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 202 ) ), 'card-art-oudwood.webp' ), 'shampoo oudwood card art maps to card-art-oudwood' );
 assert_same( '', fit_shop_card_art_url( wc_get_product( 203 ) ), 'conditioner variation has no mapped art and falls back to WooCommerce media' );
@@ -408,17 +408,17 @@ assert_true( $pos_kt < $pos_sh, 'Phyto Boost card precedes shampoo card in marku
 /* --- Render: homepage shelf (limit=3) card contract --- */
 $home_html = fit_shop_render_products_block( array( 'heading' => 'Sản phẩm FIT', 'source' => 'featured', 'limit' => 3, 'columns' => 3 ) );
 assert_same( 3, substr_count( $home_html, 'data-fit-shop-product-card' ), 'homepage shelf renders exactly three cards' );
-assert_true( false !== strpos( $home_html, 'card-art-serum.webp' ), 'homepage serum card uses glassy card art' );
-assert_true( false !== strpos( $home_html, 'card-art-ginger.webp' ), 'homepage ginger card uses glassy card art' );
-assert_true( false !== strpos( $home_html, 'card-art-oudwood.webp' ), 'homepage oudwood card uses glassy card art' );
+assert_true( false !== strpos( $home_html, 'campaign/phyto.webp' ), 'shared shelf uses the phyto packshot' );
+assert_true( false !== strpos( $home_html, 'campaign/shampoo.webp' ), 'shared shelf uses the shampoo packshot' );
+assert_true( false !== strpos( $home_html, 'campaign/shampoo-oud.webp' ), 'shared shelf uses the shampoo-oud packshot' );
 assert_true( false === strpos( $home_html, 'Dầu xả Active Conditioner' ), 'homepage shelf excludes the conditioner' );
 assert_true( false === strpos( $home_html, 'fs-product-card--featured' ), 'homepage cards carry no featured cyan border class' );
 assert_true( false === strpos( $home_html, 'fs-badge--featured' ), 'homepage cards carry no gold featured badge' );
 assert_true( false === strpos( $home_html, 'Bước serum' ), 'homepage cards carry no step badge copy' );
 assert_true( false !== strpos( $home_html, 'attribute_pa_dong=ginger' ), 'ginger card deep-links with scent preselected' );
 assert_true( false !== strpos( $home_html, 'attribute_pa_dong=oudwood' ), 'oudwood card deep-links with scent preselected' );
-assert_true( false !== strpos( $home_html, 'Dầu gội Active Shampoo Ginger' ), 'ginger card title comes from WooCommerce parent + scent term' );
-assert_true( false !== strpos( $home_html, 'Chọn hương này' ), 'in-stock scent card uses the preselect button label' );
+assert_true( false !== strpos( $home_html, 'Dầu gội Active Shampoo · Gừng' ), 'ginger card title shows the selected scent in Vietnamese' );
+assert_true( false !== strpos( $home_html, 'variation_id=201' ), 'ginger purchase explicitly selects the correct variation' );
 assert_true( false !== strpos( $home_html, 'data-product_id="101"' ), 'serum card keeps direct add-to-cart product id' );
 assert_true( false !== strpos( $home_html, 'ajax_add_to_cart' ), 'serum card keeps ajax add-to-cart hook' );
 assert_true( false !== strpos( $home_html, 'Tạm hết hàng' ), 'out-of-stock oudwood stub renders the truthful stock state' );

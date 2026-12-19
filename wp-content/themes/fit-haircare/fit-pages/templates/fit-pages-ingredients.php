@@ -24,7 +24,7 @@ $fia_levels  = $fia_ready ? fit_ingredient_evidence_levels() : array();
 $fia_roles   = $fia_ready ? fit_ingredient_roles() : array();
 $fia_total   = count( $fia_library );
 ?>
-<main id="main-content" class="fit-main fit-edition fit-ingredients-page fit-pages">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-ingredients-page fit-pages">
 	<?php while ( have_posts() ) : the_post(); ?>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner">

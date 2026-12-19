@@ -9,7 +9,7 @@
 
 get_header();
 ?>
-<main id="main-content" class="fit-main fit-archive fit-pages">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-archive fit-pages">
 	<section class="fp-hero" aria-label="<?php echo esc_attr( wp_strip_all_tags( get_the_archive_title() ) ); ?>">
 		<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 			<div>

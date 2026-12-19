@@ -17,7 +17,7 @@ if ( false !== $fp_cover ) {
 	array_unshift( $fp_stories, array_splice( $fp_stories, $fp_cover, 1 )[0] );
 }
 ?>
-<main id="main-content" class="fit-main fj-list fit-pages">
+<main id="main-content" class="fit-main fit-editorial-v2 fj-list fit-pages">
 	<section class="fp-hero" aria-label="Kiến thức chăm sóc tóc">
 		<div class="fit-container fp-hero__inner">
 			<div>

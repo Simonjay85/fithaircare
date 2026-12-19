@@ -13,7 +13,7 @@
 
 get_header();
 ?>
-<main id="main-content" class="fit-main fit-edition fit-pages">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-pages">
 	<?php while ( have_posts() ) : the_post(); ?>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner">

@@ -51,7 +51,7 @@ $fit_gp_faq = array(
 	array( 'Nếu không còn sản phẩm để đổi, tôi có được hoàn tiền không?', '[Cần xác nhận: điều kiện hoàn tiền, phương thức hoàn và thời gian xử lý chính thức.]' ),
 );
 ?>
-<main id="main-content" class="fit-main fit-gp fit-gp--policy">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-gp fit-gp--policy">
 	<?php while ( have_posts() ) : the_post(); ?>
 		<section class="fit-gp-hero fit-gp-hero--policy" aria-labelledby="fit-gp-policy-title">
 			<div class="fit-gp__wrap fit-gp-hero__grid">

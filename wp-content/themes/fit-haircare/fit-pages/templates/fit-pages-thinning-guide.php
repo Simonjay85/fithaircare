@@ -76,7 +76,7 @@ $fit_gp_faq = array(
 	array( 'Ngoài sản phẩm, tôi nên lưu ý gì để giữ tóc khỏe?', 'Ngủ đủ, ăn uống cân bằng, hạn chế tạo kiểu bằng nhiệt quá nóng, không chà xát mạnh khi tóc ướt và tránh đội mũ quá chật trong thời gian dài. Những thói quen này hỗ trợ mái tóc trông khỏe và gọn gàng hơn mỗi ngày.' ),
 );
 ?>
-<main id="main-content" class="fit-main fit-gp fit-gp--guide">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-gp fit-gp--guide">
 	<?php while ( have_posts() ) : the_post(); ?>
 		<section class="fit-gp-hero fit-gp-hero--guide" aria-labelledby="fit-gp-guide-title">
 			<div class="fit-gp__wrap fit-gp-hero__grid">

@@ -763,3 +763,25 @@ add_action( "wp_enqueue_scripts", static function () {
 		wp_enqueue_style( "fit-homepage-mockup", get_template_directory_uri() . "/assets/css/homepage-mockup.css", array(), filemtime( get_template_directory() . "/assets/css/homepage-mockup.css" ) );
 	}
 }, 99 );
+
+/** Shared storefront edition. The contact experience has its own layout. */
+add_action( 'wp_enqueue_scripts', static function () {
+	if ( is_page( array( 'contact', 'lien-he' ) ) || is_page_template( array( 'template-contact.php', 'fit-pages/templates/fit-pages-contact.php' ) ) ) {
+		return;
+	}
+	$styles = array( 'edition' );
+	if ( is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
+		$styles[] = 'edition-shop';
+	}
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$styles[] = 'edition-product';
+	} elseif ( ! is_front_page() ) {
+		$styles[] = 'edition-editorial';
+	}
+	foreach ( $styles as $style ) {
+		$path = '/assets/css/' . $style . '.css';
+		if ( is_file( get_template_directory() . $path ) ) {
+			wp_enqueue_style( 'fit-' . $style, get_template_directory_uri() . $path, array(), (string) filemtime( get_template_directory() . $path ) );
+		}
+	}
+}, 120 );

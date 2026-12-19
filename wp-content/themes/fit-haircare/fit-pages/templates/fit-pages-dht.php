@@ -89,7 +89,7 @@ $fsc_steps = array(
 	),
 );
 ?>
-<main id="main-content" class="fit-main fit-pages fit-dht-page">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-pages fit-dht-page">
 	<?php while ( have_posts() ) : the_post(); ?>
 
 	<!-- 1 · Hero: light editorial masthead + quick answer -------------- -->

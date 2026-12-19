@@ -3,7 +3,7 @@
 
 get_header();
 ?>
-<main id="main-content" class="fit-main fit-archive">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-archive">
 	<div class="fit-container">
 		<header class="fit-page-hero fit-page-hero--plain">
 			<?php fit_breadcrumbs( array( array( 'Kiến thức', fit_page_url( 'kien-thuc' ) ), array( wp_strip_all_tags( get_the_archive_title() ), null ) ) ); ?>

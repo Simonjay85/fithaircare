@@ -59,7 +59,7 @@ $fite_topics   = get_categories(
 );
 $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_action', '' );
 ?>
-<main id="main-content" class="fit-main fite fite-journal">
+<main id="main-content" class="fit-main fit-editorial-v2 fite fite-journal">
 	<header class="fite-journal-head">
 		<div class="fite-wrap">
 			<?php

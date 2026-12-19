@@ -16,7 +16,7 @@
 
 get_header();
 ?>
-<main id="main-content" class="fit-main fit-pages fit-ingredient-page">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-pages fit-ingredient-page">
 	<?php while ( have_posts() ) : the_post(); ?>
 		<?php
 		$fid_slug      = (string) get_post_field( 'post_name', get_queried_object_id() );

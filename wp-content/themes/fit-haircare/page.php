@@ -24,7 +24,7 @@ $fit_is_commerce = ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout(
 			</div>
 		</main>
 	<?php else : ?>
-		<main id="main-content" class="fit-main fit-edition fit-editorial-page">
+		<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-editorial-page">
 			<div class="fe-progress" aria-hidden="true"></div>
 			<article <?php post_class( 'fit-container' ); ?>>
 				<header class="fit-page-hero<?php echo has_post_thumbnail() ? ' fit-page-hero--media' : ''; ?>">

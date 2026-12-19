@@ -236,7 +236,7 @@ $fmx_faq = array(
 	),
 );
 ?>
-<main id="main-content" class="fit-main fit-pages fit-minoxidil-page">
+<main id="main-content" class="fit-main fit-editorial-v2 fit-pages fit-minoxidil-page">
 	<?php while ( have_posts() ) : the_post(); ?>
 
 		<!-- ======================= hero ======================= -->

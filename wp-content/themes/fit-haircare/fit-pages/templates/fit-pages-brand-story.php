@@ -26,7 +26,7 @@ while ( have_posts() ) :
 	$fite_content = trim( wp_strip_all_tags( (string) get_the_content() ) );
 	$fite_lead    = has_excerpt() ? get_the_excerpt() : 'Hành trình tạo nên một thương hiệu chăm sóc tóc nam — từ tinh thần grooming chỉn chu, nền tảng khoa học hiện đại và sự thấu hiểu nhu cầu của nam giới Việt Nam.';
 	?>
-<main id="main-content" class="fit-main fite fite-brand">
+<main id="main-content" class="fit-main fit-editorial-v2 fite fite-brand">
 	<section class="fite-hero fite-hero--mono">
 		<div class="fite-hero__bg" aria-hidden="true">
 			<?php if ( has_post_thumbnail() ) : ?>
