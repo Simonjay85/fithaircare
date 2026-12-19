@@ -458,7 +458,7 @@
 }
 .fitx.fitx-guide .fitx-opt input {z-index:1}
 .fitx.fitx-guide .fitx-opt .fitx-opt__art {padding:12px;max-width:204px;align-self:center}
-.fitx.fitx-guide .fitx-opt .fitx-opt__art img {display:block;width:100%;height:auto;object-fit:contain;box-shadow:none;transform:none;border-radius:5px;mix-blend-mode:multiply}
+.fitx.fitx-guide .fitx-opt .fitx-opt__art img {display:block;width:100%;height:auto;object-fit:contain;box-shadow:none;transform:none;border-radius:5px;filter:brightness(1.035);mix-blend-mode:multiply}
 .fitx.fitx-guide .fitx-opt__choice {width:100%;min-height:54px;padding:10px 8px;border-top:1px solid #e5ebe7;gap:10px}
 .fitx.fitx-guide .fitx-opt__label {font:600 17px/1.45 "Be Vietnam Pro",sans-serif;color:var(--quiz-ink)}
 .fitx.fitx-guide .fitx-opt__dot {width:21px;height:21px;border:1.5px solid #788d83;background:white}
