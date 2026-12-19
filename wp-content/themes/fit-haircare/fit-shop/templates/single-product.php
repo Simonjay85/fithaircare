@@ -246,7 +246,22 @@ while ( have_posts() ) :
 	$fit_shop_hero_facts = array_slice( array_unique( $fit_shop_hero_facts ), 0, 3 );
 	?>
 	<div class="fs-container">
-		<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( fit_shop_product_category_label( $product, $fit_shop_key ), fit_shop_category_url( fit_shop_product_filter_key( $product, $fit_shop_key ) ) ) ) ); ?>
+		<?php
+		$fit_crumb_title = $fit_shop_display_name;
+		if ( $fit_shop_scent_label ) {
+			$fit_crumb_title .= ' · ' . $fit_shop_scent_label;
+		}
+		fit_shop_breadcrumbs(
+			array(
+				array( 'Cửa hàng', fit_shop_url() ),
+				array(
+					fit_shop_product_category_label( $product, $fit_shop_key ),
+					fit_shop_category_url( fit_shop_product_filter_key( $product, $fit_shop_key ) ),
+				),
+				array( $fit_crumb_title, null ),
+			)
+		);
+		?>
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
 		<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'fs-pdp', $product ); ?>>
 			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
