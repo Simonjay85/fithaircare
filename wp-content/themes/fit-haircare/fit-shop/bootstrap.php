@@ -60,6 +60,7 @@ require_once FIT_SHOP_DIR . 'inc/cart.php';
 require_once FIT_SHOP_DIR . 'inc/woocommerce.php';
 require_once FIT_SHOP_DIR . 'inc/block-products.php';
 require_once FIT_SHOP_DIR . 'inc/templates.php';
+require_once FIT_SHOP_DIR . 'inc/product-search.php';
 
 if ( ! function_exists( 'fit_shop_editor_style' ) ) {
 	/**

@@ -2136,3 +2136,42 @@ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-f
  body .fit-site-footer .fit-site-footer__col li a {font-size:14px}
  .fit-site-footer .fit-site-footer__brand .fh-zalo-btn {padding-inline:10px;gap:6px}
 }
+
+/* Search stays inside the header width on narrow screens. */
+.fit-site-header .fit-search-form {
+ width:min(470px,92vw);max-height:calc(100dvh - 118px);overflow:auto;overscroll-behavior:contain;
+ padding:22px;border-radius:10px;background:#faf9f5;color:#082b25;z-index:10;
+ font:400 16px/1.45 "Be Vietnam Pro",sans-serif
+}
+.fit-site-header .fit-search-form label {font:700 23px/1.3 Manrope,sans-serif;text-transform:none;letter-spacing:-.02em;color:#082b25;margin-bottom:14px}
+.fit-search-form__row input[type=search] {flex:1;min-width:0;width:100%;border:1px solid #99afa7;background:#fff;color:#082b25;min-height:50px;font-size:17px;border-radius:6px;padding:10px 12px}
+.fit-search-form__row button,.fit-search-answers button {width:auto;background:#082b25;color:white;padding:10px 18px;min-height:48px;font:600 16px/1.3 "Be Vietnam Pro",sans-serif;border-radius:6px;cursor:pointer}
+.fit-search-quick {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fit-search-quick a {display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border:1px solid #bbcac3;border-radius:6px;font-size:14px;text-decoration:none}
+.fit-site-header .fit-search-quick a,.fit-site-header .fit-search-answers a {color:#082b25}
+.fit-search-status:not(:empty) {padding:18px 0 10px;font-size:15px;color:#435a52}
+.fit-search-answers a {display:flex;align-items:center;gap:14px;border-top:1px solid #d3dad6;padding:10px 0;text-decoration:none}
+.fit-search-answers img {width:62px;height:68px;object-fit:contain;background:#ebe9e2;border-radius:6px}
+.fit-search-answers strong {display:block;color:#22604e;font-size:15px;margin-top:3px}
+.fit-search-answers a:hover,.fit-search-quick a:hover {background:#e4eee8;color:#082b25}
+.fit-results .fit-results-head {background:#082b25;color:white;padding:32px 0}
+.fit-results-head>div {width:var(--fit-banner-width);margin:auto}
+.fit-results-head .fs-breadcrumbs :is(a,li,span),.fit-results-head .fit-search-quick a {color:white}
+.fit-results .fit-results-head h1 {font-size:clamp(32px,4vw,52px);margin:16px 0;color:white}
+.fit-results-head form {max-width:680px}
+.fit-results-head .fit-search-form__row button {background:#d7c49e;color:#082b25}
+.fit-results-head .fit-search-quick a:hover {color:#082b25}
+.fit-results .fit-edition-shop__content h2 {font-size:clamp(23px,2.5vw,32px);overflow-wrap:anywhere;margin-bottom:24px}
+.fit-results .fit-edition-shop__hero-link {margin-top:26px}
+@media(max-width:700px) {
+ .fit-site-header .fit-search-toggle {position:static}
+ .fit-site-header .fit-search-form {position:fixed;left:4vw;right:auto;top:calc(74px + var(--wp-admin--admin-bar--height,0px));padding:16px;max-height:calc(100dvh - 128px)}
+ .fit-search-form__row button {padding-inline:12px}
+}
+.fit-site-header .fit-search-toggle[open]>summary {background:#205549;color:white}
+.fit-site-header .fit-search-form__row input:focus-visible {outline:2px solid #267764;outline-offset:1px;box-shadow:none}
+.fit-results .fit-edition-shop__grid:has(>:nth-child(2):last-child) {max-width:940px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fit-results .fit-edition-shop__grid:has(>:only-child) {max-width:460px;grid-template-columns:1fr}
+@media(max-width:680px){
+ .fit-results .fit-edition-shop__grid:has(>:nth-child(2):last-child) {grid-template-columns:1fr}
+}

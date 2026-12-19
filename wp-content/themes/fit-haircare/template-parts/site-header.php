@@ -56,13 +56,16 @@ $fit_contact = fit_contact_details();
 		<div class="fit-site-actions">
 			<details class="fit-search-toggle">
 				<summary aria-label="Mở tìm kiếm"><?php echo fit_icon( 'search' ); ?><span class="screen-reader-text">Tìm kiếm</span></summary>
-				<form class="fit-search-form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<form class="fit-search-form" data-catalog="<?php echo esc_url( rest_url( 'fit/v1/catalog-search' ) ); ?>" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<label for="fit-site-search">Tìm sản phẩm</label>
 					<div class="fit-search-form__row">
-						<input id="fit-site-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Dầu gội, dầu xả, serum…">
+						<input id="fit-site-search" type="search" name="s" required maxlength="100" autocomplete="off" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="Dầu gội, dầu xả, serum…">
 						<input type="hidden" name="post_type" value="product">
-						<button type="submit" aria-label="Tìm kiếm"><?php echo fit_icon( 'arrow' ); ?></button>
+						<button type="submit" aria-label="Tìm kiếm">Tìm</button>
 					</div>
+					<?php get_template_part( 'template-parts/search-suggestions' ); ?>
+					<div class="fit-search-status" role="status"></div>
+					<div class="fit-search-answers"></div>
 				</form>
 			</details>
 			<a class="fit-account-trigger" href="<?php echo esc_url( fit_account_url() ); ?>" aria-label="Tài khoản của bạn">
