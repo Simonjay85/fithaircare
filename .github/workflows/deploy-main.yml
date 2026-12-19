@@ -70,7 +70,7 @@ jobs:
           for part in plugins/fit-commerce plugins/fit-motohub-connector plugins/fit-gutenberg themes/fit-haircare; do
             name="${part##*/}"; dest="/www/wwwroot/fithaircare.vn/wp-content/$part"
             cp -a "$dest" "$B/$name"
-            rsync -rt --checksum --omit-dir-times --no-owner --no-group --delete --exclude="tests/" "wp-content/$part/" "$dest/"
+            rsync -r --checksum --omit-dir-times --no-owner --no-group --delete --exclude="tests/" "wp-content/$part/" "$dest/"
           done
           $WPCLI rewrite flush >/dev/null
           $WPCLI cache flush >/dev/null || true
