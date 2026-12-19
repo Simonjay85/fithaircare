@@ -165,7 +165,7 @@ if ( ! function_exists( 'fit_shop_hide_skincare_from_hair_shop' ) ) {
 		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'product' ) ) {
 			return;
 		}
-		$slugs = apply_filters( 'fit_shop_skincare_category_slugs', array( 'skincare', 'skin-care', 'cham-soc-da', 'da-mat', 'cham-soc-da-mat' ) );
+		$slugs = apply_filters( 'fit_shop_skincare_category_slugs', array( 'skincare', 'skin-care', 'cham-soc-da', 'cham-soc-co-the', 'da-mat', 'cham-soc-da-mat' ) );
 		$tax   = (array) $query->get( 'tax_query' );
 		$tax[] = array(
 			'taxonomy' => 'product_cat',

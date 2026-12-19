@@ -1987,3 +1987,7 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 		margin-bottom: 86px;
 	}
 }
+
+/* Mega panel links: header nav color outranks .fit-mega__col a on specificity; re-assert ink at header specificity. */
+.fit-site-header .fit-mega__col a { color: var(--fit-ink); }
+.fit-site-header .fit-mega__col a:hover { color: var(--fit-sapphire); }

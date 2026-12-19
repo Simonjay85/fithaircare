@@ -15,14 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 function fit_contract_catalog() {
 	return array(
 		'shampoo' => array(
-			'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
+			'skus'   => array( 'FIT-AS-G', 'FIT-AS-O', 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
 			'slug'   => 'active-shampoo',
 			'label'  => 'Dầu gội',
 			'filter' => 'dau-goi',
 			'image'  => 'product-shampoo.webp',
 		),
 		'conditioner' => array(
-			'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
+			'skus'   => array( 'FIT-AC-G', 'FIT-AC-O', 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
 			'slug'   => 'active-conditioner',
 			'label'  => 'Dầu xả',
 			'filter' => 'dau-xa',
@@ -43,14 +43,14 @@ function fit_contract_catalog() {
 			'image'  => 'product-serum.webp',
 		),
 		'duo' => array(
-			'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
+			'skus'   => array( 'FIT-CH2-G', 'FIT-CH2-O', 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
 			'slug'   => 'duo',
 			'label'  => 'Combo',
 			'filter' => 'combo',
 			'image'  => '15.webp',
 		),
 		'trio' => array(
-			'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
+			'skus'   => array( 'FIT-CH3-G', 'FIT-CH3-O', 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
 			'slug'   => 'trio',
 			'label'  => 'Combo',
 			'filter' => 'combo',
