@@ -27,31 +27,29 @@ $fit_policies = fit_policy_links();
 		<div class="fit-site-footer__col">
 			<h2>Sản phẩm</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Phyto Boost</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'keep-thick' ) ); ?>">FIT Keep-Thick</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Dầu gội Active · Gừng</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Dầu gội Active · Trầm Hương</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Gội + Xả</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc</a></li>
+				<?php foreach ( array( 'dau-goi' => 'Dầu gội Active', 'dau-xa' => 'Dầu xả Active', 'serum' => 'Serum da đầu', 'combo' => 'Bộ sản phẩm' ) as $filter => $label ) : ?>
+					<li><a href="<?php echo esc_url( add_query_arg( 'danh-muc', $filter, fit_shop_url() ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+				<?php endforeach; ?>
 			</ul>
 		</div>
 
 		<div class="fit-site-footer__col">
 			<h2>Liệu trình</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Tìm liệu trình phù hợp</a></li>
-				<li><a href="<?php echo esc_url( home_url( '/#quy-trinh' ) ); ?>">01 · Gội</a></li>
-				<li><a href="<?php echo esc_url( home_url( '/#quy-trinh' ) ); ?>">02 · Xả</a></li>
-				<li><a href="<?php echo esc_url( home_url( '/#quy-trinh' ) ); ?>">03 · Dưỡng</a></li>
+				<li><a href="<?php echo esc_url( home_url( '/#quy-trinh' ) ); ?>">Gội, xả và dưỡng</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai hương</a></li>
+				<li><a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi gội và xả</a></li>
+				<li><a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc</a></li>
+				<li class="fit-footer-quiz-mobile"><a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Trắc nghiệm tóc</a></li>
 			</ul>
 		</div>
 
 		<div class="fit-site-footer__col">
 			<h2>Kiến thức</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Tóc thưa ở nam giới</a></li>
-				<li><a href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Tóc dễ gãy rụng</a></li>
-				<li><a href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Chăm sóc da đầu</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Tóc và da đầu</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'cham-soc-toc-thua' ) ); ?>">Chăm sóc tóc thưa</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'khoa-hoc' ) ); ?>">Khoa học của FIT</a></li>
 				<li><a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Thành phần FIT</a></li>
 			</ul>
 		</div>
@@ -67,6 +65,13 @@ $fit_policies = fit_policy_links();
 				<?php endforeach; ?>
 			</ul>
 		</div>
+		<a class="fit-footer-quiz" href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">
+			<span class="fit-footer-quiz__copy">
+				<strong>Tìm quy trình phù hợp với mái tóc của bạn</strong>
+				<span>Trả lời 3 câu hỏi để nhận gợi ý từ FIT.</span>
+			</span>
+			<span class="fit-footer-quiz__action">Làm trắc nghiệm <?php echo fit_icon( 'arrow' ); ?></span>
+		</a>
 	</div>
 	<div class="fit-container fit-site-footer__bottom">
 		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> FIT Haircare Việt Nam</p>

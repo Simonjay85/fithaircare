@@ -2081,3 +2081,58 @@ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-f
  body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward)::before {align-self:start;margin-top:2px}
  body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-forward {grid-area:2/1/3/-1;width:100%}
 }
+
+/* A single desktop grid keeps the guide aligned to the four link columns. */
+.fit-site-footer .fit-footer-quiz {display:none}
+@media (min-width:961px) {
+ body .fit-site-footer .fit-site-footer__main--mock {
+   grid-template-columns:minmax(0,1.45fr) repeat(4,minmax(0,1fr));
+   column-gap:clamp(18px,2.3vw,42px);row-gap:24px;
+   grid-template-rows:auto 1fr;
+   padding-block:clamp(38px,3.7vw,60px) clamp(32px,3.2vw,55px)
+ }
+ .fit-site-footer .fit-site-footer__brand {grid-row:1/3;grid-column:1}
+ .fit-site-footer .fit-site-footer__brand .fit-brand {margin:0 0 12px}
+ .fit-site-footer .fit-site-footer__brand p {margin:0;max-width:30ch}
+ .fit-site-footer .fit-site-footer__brand .fh-zalo-btn {margin:18px 0 8px;padding:10px 16px;font-weight:500}
+ .fit-site-footer .fit-site-footer__brand ul {gap:5px}
+ .fit-site-footer .fit-site-footer__brand .fit-social {margin-top:14px}
+ .fit-site-footer .fit-site-footer__mini li>a {align-items:center}
+ body .fit-site-footer .fit-site-footer__col h2 {
+   font:600 15px/1.5 "Be Vietnam Pro",sans-serif;letter-spacing:.085em;
+   margin:4px 0 12px;color:#e6d7ba
+ }
+ .fit-site-footer .fit-site-footer__col ul {gap:3px}
+ body .fit-site-footer .fit-site-footer__col li a {
+   display:inline-flex;align-items:center;min-height:36px;font-size:15px;
+   line-height:1.4;color:#f8faf6;padding-block:5px
+ }
+ .fit-footer-quiz-mobile {display:none}
+ body .fit-site-footer .fit-footer-quiz {
+   display:flex;grid-column:2/-1;grid-row:2;
+   align-items:center;justify-content:space-between;gap:18px;
+   padding:24px clamp(22px,2.2vw,38px);min-height:120px;
+   background:#103e34;border:1px solid #ffffff2b;border-radius:6px;
+   color:white;text-decoration:none
+ }
+ .fit-footer-quiz__copy {display:grid;gap:6px}
+ .fit-footer-quiz__copy strong {
+   font:700 clamp(21px,1.8vw,29px)/1.25 Manrope,sans-serif;
+   letter-spacing:-.02em;text-wrap:balance
+ }
+ .fit-footer-quiz__copy>span {font-size:15px;color:#dae7e0;line-height:1.5}
+ .fit-footer-quiz__action {
+   display:inline-flex;flex:none;align-items:center;gap:16px;
+   padding:12px 18px;min-height:48px;border-radius:4px;background:#dfcfae;
+   color:#082b25;font:600 15px/1.45 "Be Vietnam Pro",sans-serif
+ }
+ .fit-footer-quiz__action svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none}
+ .fit-footer-quiz:hover .fit-footer-quiz__action {background:#f1e1c0}
+ .fit-site-footer .fit-footer-quiz:focus-visible {outline:2px solid #dfcfae;outline-offset:4px}
+ body .fit-site-footer .fit-site-footer__bottom {padding-block:18px}
+}
+@media(min-width:961px) and (max-width:1140px){
+ body .fit-site-footer .fit-site-footer__main--mock {width:94%;column-gap:16px;grid-template-columns:1.38fr .92fr 1.12fr 1.08fr 1fr}
+ body .fit-site-footer .fit-site-footer__col li a {font-size:14px}
+ .fit-site-footer .fit-site-footer__brand .fh-zalo-btn {padding-inline:10px;gap:6px}
+}
