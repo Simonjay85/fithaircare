@@ -43,6 +43,7 @@
 .fhm-product__media{width:calc(100% + 5.2cqw);margin-inline:-2.6cqw;background:#efeeeb}
 .fhm-product__media{overflow:hidden}
 .fhm-product img{transform:scale(1.14);width:100%;aspect-ratio: .865;object-fit:contain;mix-blend-mode:multiply}
+.fhm-product:nth-child(2) img{transform:scale(.93)}
 .fhm-product:nth-child(n+3) img{filter:grayscale(1) brightness(1.14)}
 .fhm-product__price{margin-top:auto;font-weight:700}
 .fhm-product .fhm-btn{margin-top:0;padding-block:.9cqw}
@@ -53,7 +54,7 @@
 .fhm-science__points,.fhm-trust__grid{display:flex;margin:2.7cqw 0 0}
 .fhm-science__points div,.fhm-trust__grid div{display:flex;align-items:center;gap:1.25cqw;padding-inline:2.5cqw;border-left:1px solid #aaa;font-size:max(12px,1.25cqw);line-height:1.3;font-weight:600}
 .fhm-science__points div:first-child,.fhm-trust__grid div:first-child{border:0;padding-left:0}
-.fhm svg{width:3.5cqw}
+.fhm :is(.fhm-science__points,.fhm-trust__grid) svg{width:max(30px,3.5cqw);height:auto;flex:none}
 .fhm-quiz-banner{--offset:-202.9cqw;min-height:27.15cqw;background:#f6f5f1;margin-top:.45cqw}
 .fhm-quiz-banner::before{mask-image:linear-gradient(90deg,transparent 43%,black 50%)}
 .fhm-quiz-banner .fhm-lead{max-width:39cqw}
@@ -104,6 +105,6 @@
  .fhm-science__points div,.fhm-trust__grid div{font-size:13px;gap:10px;border:0;padding:0}
  .fhm-science__points br{display:none}
 
- .fhm svg{width:30px}
+
  .fhm-article :is(p,h3){margin:10px 0}
 }
