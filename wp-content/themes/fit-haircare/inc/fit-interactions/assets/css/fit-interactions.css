@@ -415,3 +415,95 @@
 	margin: 0;
 }
 
+
+/* FIT questionnaire. Keep the choices, navigation and results in one reading order. */
+.fitx.fitx-guide {
+  --quiz-ink:#082b25;
+  --quiz-rule:#d3ddd6;
+  --quiz-soft:#edf4ef;
+  container-type:inline-size;
+  width:min(100%,960px);margin:0 auto;padding:0;
+  color:var(--quiz-ink);background:white;border:1px solid var(--quiz-rule);
+  border-radius:12px;overflow:hidden;scroll-margin-top:100px;
+  box-shadow:0 10px 36px #18372d0a;
+  font:400 17px/1.55 "Be Vietnam Pro",system-ui,sans-serif
+}
+.fitx.fitx-guide .fitx-quiz__grid {display:block;width:100%;margin:0;max-width:none}
+.fitx.fitx-guide .fitx-quiz__aside {background:var(--quiz-ink);border:0}
+.fitx.fitx-guide .fitx-quiz__aside-copy {
+  display:grid;grid-template-columns:1fr minmax(150px,24%);gap:7px 22px;
+  align-items:center;margin:0;padding:22px clamp(22px,5cqw,52px);border:0
+}
+.fitx.fitx-guide .fitx-quiz__title {
+  grid-row:1/3;color:#fff;margin:0;font:650 clamp(22px,3.1cqw,30px)/1.22 Manrope,sans-serif;
+  letter-spacing:-.025em;text-wrap:balance
+}
+.fitx.fitx-guide .fitx-quiz__progress {grid-area:2/2;gap:6px;margin:0}
+.fitx.fitx-guide .fitx-quiz__progress span {height:4px;border-radius:2px;background:#ffffff38}
+.fitx.fitx-guide .fitx-quiz__progress .is-on {background:#e7d0a5}
+.fitx.fitx-guide .fitx-quiz__step-label {grid-area:1/2;color:#f6e5c6;margin:0;text-align:right;font:500 15px/1.4 "Be Vietnam Pro",sans-serif}
+.fitx.fitx-guide .fitx-quiz__main {display:block;padding:clamp(24px,3.8cqw,40px) clamp(22px,5cqw,52px) 24px;background:white}
+.fitx.fitx-guide .fitx-quiz__form {padding:0;border:none;margin:0}
+.fitx.fitx-guide .fitx-quiz__step {min-width:0;width:100%;margin:0;padding:0}
+.fitx.fitx-guide .fitx-quiz__step legend {
+  float:none;display:block;width:100%;margin:0;text-align:center;text-wrap:balance;
+  font:750 clamp(25px,3.65cqw,36px)/1.23 Manrope,sans-serif;letter-spacing:-.025em;color:var(--quiz-ink)
+}
+.fitx.fitx-guide .fitx-quiz__hint-text {margin:9px auto 0;text-align:center;color:#53665d;font-size:16px;line-height:1.55}
+.fitx.fitx-guide .fitx-quiz__options {display:grid;gap:18px;margin-top:25px}
+.fitx.fitx-guide .fitx-quiz__options--illustrated {grid-template-columns:repeat(3,minmax(0,1fr))}
+.fitx.fitx-guide .fitx-opt {
+  border:1px solid #c9d3ce;border-radius:9px;background:#fff;gap:0;
+  transition:background-color .16s,border-color .16s;min-width:0
+}
+.fitx.fitx-guide .fitx-opt input {z-index:1}
+.fitx.fitx-guide .fitx-opt .fitx-opt__art {padding:12px;max-width:204px;align-self:center}
+.fitx.fitx-guide .fitx-opt .fitx-opt__art img {display:block;width:100%;height:auto;object-fit:contain;box-shadow:none;transform:none;border-radius:5px;mix-blend-mode:multiply}
+.fitx.fitx-guide .fitx-opt__choice {width:100%;min-height:54px;padding:10px 8px;border-top:1px solid #e5ebe7;gap:10px}
+.fitx.fitx-guide .fitx-opt__label {font:600 17px/1.45 "Be Vietnam Pro",sans-serif;color:var(--quiz-ink)}
+.fitx.fitx-guide .fitx-opt__dot {width:21px;height:21px;border:1.5px solid #788d83;background:white}
+.fitx.fitx-guide .fitx-opt:hover {border-color:#518675;background:#f8faf8}
+.fitx.fitx-guide .fitx-opt--illustrated:has(input:checked) .fitx-opt__art img {box-shadow:none}
+.fitx.fitx-guide .fitx-opt:has(input:checked) {background:var(--quiz-soft);border-color:#12604a;box-shadow:inset 0 0 0 1px #12604a}
+.fitx.fitx-guide .fitx-opt:has(input:checked) .fitx-opt__dot {background:#105442;border-color:#105442}
+.fitx.fitx-guide .fitx-opt:has(input:checked) .fitx-opt__dot::after {
+  content:"";display:block;position:absolute;inset:3px auto auto 6px;width:6px;height:10px;
+  border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);border-radius:0;background:none
+}
+.fitx.fitx-guide .fitx-opt:has(input:focus-visible) {outline:2px solid #9a7235;outline-offset:3px}
+.fitx.fitx-guide .fitx-quiz__options--rows {max-width:680px;margin-inline:auto;gap:12px}
+.fitx.fitx-guide .fitx-quiz__options--rows .fitx-opt {padding:16px 20px;gap:15px;min-height:64px}
+.fitx.fitx-guide .fitx-quiz__controls {margin:26px 0 0;border-top:1px solid #dce3de;padding-top:20px;gap:12px}
+.fitx.fitx-guide .fitx-quiz__help {margin-right:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1.4 "Be Vietnam Pro",sans-serif;color:#215847;text-decoration:underline;text-underline-offset:4px}
+.fitx.fitx-guide .fitx-btn {display:inline-flex;gap:12px;flex:0 1 auto;min-width:0;min-height:50px;border-radius:5px;padding:12px 22px;text-transform:none;font-size:16px;letter-spacing:0}
+.fitx.fitx-guide .fitx-btn--green {min-width:165px;color:white;background:var(--quiz-ink);border:0;margin:0}
+.fitx.fitx-guide .fitx-btn--green:disabled {background:#e2e8e4;color:#52645b;opacity:1;cursor:not-allowed}
+.fitx.fitx-guide .fitx-btn--green:enabled:hover {background:#195e4b}
+.fitx.fitx-guide .fitx-quiz__controls:has([data-fit-quiz-next][hidden]) {display:none}
+.fitx.fitx-guide .fitx-quiz__result {padding:0;background:none;border:0;max-width:680px;margin:auto}
+.fitx.fitx-guide .fitx-quiz__result p {margin:0 0 12px;max-width:none;line-height:1.6}
+.fitx.fitx-guide .fitx-quiz__outcome {padding:22px;background:var(--quiz-soft);margin:20px 0;border-radius:8px}
+.fitx.fitx-guide .fitx-quiz__outcome h3 {font:700 24px/1.3 Manrope,sans-serif;margin:0 0 12px}
+.fitx.fitx-guide .fitx-quiz__outcome .fitx-btn {background:#dfcda9;color:var(--quiz-ink);white-space:normal;text-align:center}
+.fitx.fitx-guide .fitx-quiz__price {font-size:20px}
+.fitx.fitx-guide .fitx-quiz__reset {min-height:44px;margin-top:0}
+@container (max-width:640px){
+ .fitx.fitx-guide .fitx-quiz__aside-copy {grid-template-columns:1fr auto;padding:18px;gap:12px}
+ .fitx.fitx-guide .fitx-quiz__title {grid-row:1;grid-column:1;font-size:20px;text-wrap:wrap}
+ .fitx.fitx-guide .fitx-quiz__progress {grid-area:2/1/3/-1}
+ .fitx.fitx-guide .fitx-quiz__step-label {font-size:14px;max-width:88px}
+ .fitx.fitx-guide .fitx-quiz__main {padding:22px 16px 18px}
+ .fitx.fitx-guide .fitx-quiz__step legend,.fitx.fitx-guide .fitx-quiz__hint-text {text-align:left}
+ .fitx.fitx-guide .fitx-quiz__hint-text {font-size:15px}
+ .fitx.fitx-guide .fitx-quiz__options {grid-template-columns:1fr;gap:10px;margin-top:18px}
+ .fitx.fitx-guide .fitx-opt--illustrated {display:grid;grid-template-columns:clamp(72px,22cqw,94px) 1fr}
+ .fitx.fitx-guide .fitx-opt .fitx-opt__art {padding:5px}
+ .fitx.fitx-guide .fitx-opt__choice {border:0;justify-content:space-between;flex-direction:row-reverse;padding:10px 14px 10px 8px;text-align:left}
+ .fitx.fitx-guide .fitx-opt__label {font-size:16px}
+ .fitx.fitx-guide .fitx-quiz__controls {margin-top:18px;padding-top:14px;gap:8px}
+ .fitx.fitx-guide .fitx-btn {padding:12px 15px}
+ .fitx.fitx-guide .fitx-btn--green {min-width:0;flex:1}
+ .fitx.fitx-guide .fitx-quiz__controls:has([data-fit-quiz-back]:not([hidden])) .fitx-quiz__help {display:none}
+ .fitx.fitx-guide .fitx-quiz__help {padding-right:14px}
+ .fitx.fitx-guide .fitx-quiz__outcome {padding:16px}
+}

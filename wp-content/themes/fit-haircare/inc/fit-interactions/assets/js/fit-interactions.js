@@ -32,33 +32,6 @@
 			return;
 		}
 
-		/* Stacked layout (<=1024px): Back/Next + hint must follow the choices
-		   in both visual order and keyboard/tab order, so relocate the nodes
-		   into the form; wide layout keeps them in the progress column. */
-		var controls = root.querySelector('.fitx-quiz__controls');
-		var asideCopy = root.querySelector('.fitx-quiz__aside-copy');
-		function placeControls() {
-			if (!controls || !asideCopy) {
-				return;
-			}
-			if (window.matchMedia('(max-width: 1024px)').matches) {
-				form.appendChild(controls);
-				if (hint) {
-					form.appendChild(hint);
-				}
-			} else {
-				asideCopy.appendChild(controls);
-				if (hint) {
-					asideCopy.appendChild(hint);
-				}
-			}
-		}
-		placeControls();
-		var quizMq = window.matchMedia('(max-width: 1024px)');
-		if (quizMq.addEventListener) {
-			quizMq.addEventListener('change', placeControls);
-		}
-
 		function nameFor(suffix) {
 			var input = form.querySelector('input[name$="-' + suffix + '"]');
 			return input ? input.getAttribute('name') : '';
@@ -102,7 +75,7 @@
 				back.hidden = idx === 0;
 			}
 			if (nextLabel) {
-				nextLabel.textContent = idx === 2 ? 'Xem lộ trình phù hợp' : 'Tiếp tục';
+				nextLabel.textContent = idx === 2 ? 'Xem kết quả' : 'Tiếp tục';
 			}
 			if (stepLabel) {
 				stepLabel.textContent = 'Bước ' + (idx + 1) + '/3';
@@ -117,9 +90,10 @@
 		}
 
 		function focusFirstInStep(i) {
-			var first = steps[i] ? steps[i].querySelector('input[type="radio"]') : null;
+			var first = steps[i] && (steps[i].querySelector('input:checked') || steps[i].querySelector('input[type="radio"]'));
 			if (first) {
-				first.focus();
+				first.focus({preventScroll:true});
+				if (root.getBoundingClientRect().top < 64) root.scrollIntoView({block:'start'});
 			}
 		}
 
@@ -200,7 +174,7 @@
 			}
 			hideAlert();
 			if (stepLabel) {
-				stepLabel.textContent = 'Kết quả của bạn';
+				stepLabel.textContent = 'Kết quả';
 			}
 			if (bar) {
 				bar.setAttribute('aria-valuenow', '3');
@@ -210,7 +184,8 @@
 				seg.classList.add('is-on');
 			});
 			if (visibleHeading) {
-				visibleHeading.focus();
+				visibleHeading.focus({preventScroll:true});
+				root.scrollIntoView({block:'start'});
 			}
 		}
 

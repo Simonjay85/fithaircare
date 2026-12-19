@@ -85,7 +85,6 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 	<section class="fhm-quiz" id="lieu-trinh" tabindex="-1">
 		<div class="fhm-wrap">
 			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<a href="#hoi-fit" class="fit-ed-link">Chưa rõ tình trạng tóc? Hỏi FIT</a>
 		</div>
 	</section>
 

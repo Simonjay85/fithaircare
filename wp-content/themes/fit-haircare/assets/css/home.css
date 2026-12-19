@@ -422,9 +422,6 @@ body.home .fit-quiz-banner>div,body.home .fit-home-footer__grid,
 body.home .fit-home-footer__bottom{width:94vw!important;max-width:none!important;margin-inline:auto!important}
 body.home .fhs-section,body.home .fit-c-section{padding-inline:0!important}
 body.home .fs-products__head{display:none!important}
-body.home .fitx-quiz__grid{display:grid!important;grid-template-columns:360px minmax(0,1fr)!important;gap:48px!important;width:94vw!important;max-width:none!important;margin-inline:auto!important}
-body.home .fitx-quiz__title{white-space:normal!important;word-break:normal!important}
-body.home .fitx-quiz__options--illustrated{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;width:100%!important}
 body.home .fit-home-section--ritual,body.home .fit-home-section--faq{display:none!important}
 body.home .fhs-articles .wp-block-post-template{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px!important;list-style:none!important;padding:0!important}
 body.home .fhs-articles .wp-block-post-template>li:nth-child(n+4){display:none!important}
@@ -435,14 +432,11 @@ body.home .fhs-articles .wp-block-post-template>li:nth-child(3):not(:has(.wp-blo
 body.home .fit-home-footer__grid{display:grid!important;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))!important;gap:40px!important;align-items:start!important}
 body.home .fit-home-footer__col,body.home .fit-home-footer__brand{align-self:start!important;margin-top:0!important}
 @media(max-width:1024px){
- body.home .fitx-quiz__grid{grid-template-columns:1fr!important}
  body.home .fhs-articles .wp-block-post-template{grid-template-columns:1fr!important}
  body.home .fit-home-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:700px){
  body.home .fhs-section>*,body.home .fit-c-section>*,body.home .fit-home-section>*,
  body.home .fs-products,body.home .fhs-concern__cards,body.home .fit-home-header__inner,
- body.home .fitx-quiz__grid{width:calc(100vw - 32px)!important}
- body.home .fitx-quiz__options--illustrated{grid-template-columns:1fr!important}
  body.home .fit-home-footer__grid{grid-template-columns:1fr!important}
 }
