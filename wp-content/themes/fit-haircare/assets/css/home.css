@@ -392,3 +392,57 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 @media (min-width: 1101px) {
 	.fit-home-hero__pack { left: 50%; }
 }
+
+/* Science points full width 2026-12-19 */
+body.home .fhs-science__points { display: grid !important; grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 40px !important; width: min(94vw, 1280px) !important; max-width: 1280px !important; margin-inline: 0 !important; }
+body.home .fhs-science__points > .wp-block-column { flex: none !important; width: auto !important; min-width: 0 !important; }
+body.home .fhs-science__point { padding: 24px !important; }
+body.home .fhs-science__point p { font-size: 15px; line-height: 1.65; }
+@media (max-width: 860px) { body.home .fhs-science__points { grid-template-columns: 1fr !important; width: calc(100vw - 32px) !important; } }
+
+/* Science media overlap fix 2026-12-19 */
+body.home .fhs-science { background: linear-gradient(90deg, rgba(6,30,25,.96), rgba(6,30,25,.82)), url("../images/follicle-science.webp") right center/cover no-repeat !important; }
+body.home .fhs-science__media { display: none !important; }
+body.home .fhs-science__points { position: relative; z-index: 2; }
+
+/* FINAL homepage override 2026-12-19 */
+body.home .wp-site-blocks{gap:0!important}
+body.home .wp-site-blocks>*{margin-top:0!important;margin-bottom:0!important}
+body.home .wp-block-template-part{margin:0!important;padding:0!important}
+body.home .fit-home-header{margin:0!important;padding:0!important;border:0!important}
+body.home .fit-c-hero{margin:0!important}
+body.home .fit-home-header__inner{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;width:94vw!important;max-width:none!important;margin-inline:auto!important;gap:32px!important}
+body.home .fit-home-nav{justify-self:center!important;min-width:0!important}
+body.home .fit-home-nav .wp-block-navigation__container{flex-wrap:nowrap!important;justify-content:center!important;gap:28px!important}
+body.home .fit-home-nav .wp-block-navigation-item__content,body.home .fit-home-nav .wp-block-navigation-item__label{white-space:nowrap!important;font-size:15px!important}
+body.home .fhs-section>*,body.home .fit-c-section>*,body.home .fit-home-section>*,
+body.home .fitx__container,body.home .fs-products,body.home .fhs-concern__cards,
+body.home .fhs-articles__query,body.home .fhs-articles .wp-block-post-template,
+body.home .fit-quiz-banner>div,body.home .fit-home-footer__grid,
+body.home .fit-home-footer__bottom{width:94vw!important;max-width:none!important;margin-inline:auto!important}
+body.home .fhs-section,body.home .fit-c-section{padding-inline:0!important}
+body.home .fs-products__head{display:none!important}
+body.home .fitx-quiz__grid{display:grid!important;grid-template-columns:360px minmax(0,1fr)!important;gap:48px!important;width:94vw!important;max-width:none!important;margin-inline:auto!important}
+body.home .fitx-quiz__title{white-space:normal!important;word-break:normal!important}
+body.home .fitx-quiz__options--illustrated{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;width:100%!important}
+body.home .fit-home-section--ritual,body.home .fit-home-section--faq{display:none!important}
+body.home .fhs-articles .wp-block-post-template{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px!important;list-style:none!important;padding:0!important}
+body.home .fhs-articles .wp-block-post-template>li:nth-child(n+4){display:none!important}
+body.home .fhs-articles .wp-block-post-featured-image img{width:100%!important;height:300px!important;object-fit:cover!important;display:block!important}
+body.home .fhs-articles .wp-block-post-template>li:first-child .wp-block-post-featured-image img{content:url("../images/follicle-light.webp")}
+body.home .fhs-articles .wp-block-post-template>li:not(:has(.wp-block-post-featured-image))::before{content:"";display:block;height:300px;background:url("../images/journal-textures.webp") center/cover no-repeat;margin-bottom:18px}
+body.home .fhs-articles .wp-block-post-template>li:nth-child(3):not(:has(.wp-block-post-featured-image))::before{background-image:url("../images/journal-pair.webp")}
+body.home .fit-home-footer__grid{display:grid!important;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))!important;gap:40px!important;align-items:start!important}
+body.home .fit-home-footer__col,body.home .fit-home-footer__brand{align-self:start!important;margin-top:0!important}
+@media(max-width:1024px){
+ body.home .fitx-quiz__grid{grid-template-columns:1fr!important}
+ body.home .fhs-articles .wp-block-post-template{grid-template-columns:1fr!important}
+ body.home .fit-home-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ body.home .fhs-section>*,body.home .fit-c-section>*,body.home .fit-home-section>*,
+ body.home .fs-products,body.home .fhs-concern__cards,body.home .fit-home-header__inner,
+ body.home .fitx-quiz__grid{width:calc(100vw - 32px)!important}
+ body.home .fitx-quiz__options--illustrated{grid-template-columns:1fr!important}
+ body.home .fit-home-footer__grid{grid-template-columns:1fr!important}
+}

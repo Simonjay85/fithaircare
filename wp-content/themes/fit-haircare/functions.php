@@ -749,3 +749,17 @@ function fit_clean_excerpt_text( $excerpt ) {
 }
 add_filter( 'get_the_excerpt', 'fit_clean_excerpt_text', 20 );
 add_filter( 'the_excerpt_rss', 'fit_clean_excerpt_text', 20 );
+
+/** Homepage mockup rebuild 2026-12-19: clean template route. */
+add_filter( "template_include", static function ( $template ) {
+	if ( is_front_page() ) {
+		$custom = get_template_directory() . "/templates/homepage-mockup.php";
+		if ( file_exists( $custom ) ) { return $custom; }
+	}
+	return $template;
+}, 99 );
+add_action( "wp_enqueue_scripts", static function () {
+	if ( is_front_page() ) {
+		wp_enqueue_style( "fit-homepage-mockup", get_template_directory_uri() . "/assets/css/homepage-mockup.css", array(), filemtime( get_template_directory() . "/assets/css/homepage-mockup.css" ) );
+	}
+}, 99 );
