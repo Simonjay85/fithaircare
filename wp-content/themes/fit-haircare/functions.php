@@ -797,7 +797,7 @@ add_action( 'wp_enqueue_scripts', static function () {
 	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() || is_page( 'tra-cuu-don-hang' ) ) ) {
 		$styles[] = 'edition-commerce';
 	}
-	if ( is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
+	if ( is_front_page() || is_page( 'so-sanh' ) || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
 		$styles[] = 'edition-shop';
 	}
 	if ( function_exists( 'is_product' ) && is_product() ) {

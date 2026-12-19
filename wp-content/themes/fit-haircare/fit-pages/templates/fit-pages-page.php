@@ -14,6 +14,10 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$fp_slug   = (string) get_post_field( 'post_name', get_the_ID() );
+	if ( 'so-sanh' === $fp_slug && ! post_password_required() ) {
+		require __DIR__ . '/scent-comparison.php';
+		continue;
+	}
 	$fp_blocks = function_exists( 'do_blocks' );
 	?>
 	<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-editorial-page fit-pages<?php echo 'tra-cuu-don-hang' === $fp_slug ? ' fit-commerce-page' : ''; ?>">
@@ -33,20 +37,6 @@ while ( have_posts() ) :
 			<figure class="fp-bleed-media">
 				<?php the_post_thumbnail( 'full' ); ?>
 			</figure>
-		<?php endif; ?>
-		<?php if ( 'so-sanh' === $fp_slug ) : ?>
-			<div class="fit-container">
-				<div class="fit-ingr-scents">
-					<figure>
-						<img src="<?php echo esc_url( fit_asset_url( 'images/duet-ginger.webp' ) ); ?>" alt="Dầu gội FIT hương Gừng cùng củ gừng tươi" loading="lazy" decoding="async">
-						<figcaption><strong>Hương Gừng</strong><span>Cay ấm, tươi mới</span><a class="fit-scent-link" href="<?php echo esc_url( add_query_arg( 'huong', 'ginger', fit_shop_url() ) ); ?>">Xem sản phẩm →</a></figcaption>
-					</figure>
-					<figure>
-						<img src="<?php echo esc_url( fit_asset_url( 'images/duet-oudwood.webp' ) ); ?>" alt="Chai FIT và gỗ trầm" loading="lazy" decoding="async">
-						<figcaption><strong>Trầm Hương</strong><span>Gỗ trầm lắng, thư thái</span><a class="fit-scent-link" href="<?php echo esc_url( add_query_arg( 'huong', 'oudwood', fit_shop_url() ) ); ?>">Xem sản phẩm →</a></figcaption>
-					</figure>
-				</div>
-			</div>
 		<?php endif; ?>
 		<article <?php post_class( 'fit-container' ); ?>>
 			<div class="fe-story">

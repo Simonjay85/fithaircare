@@ -357,8 +357,11 @@ with sync_playwright() as pw:
     check(counts["quizzes"] == 1 and counts["tabs"] == 3, "chon-san-pham inserts quiz once + ritual", str(counts))
 
     p = body_text("page-so-sanh")
-    imgs = p.evaluate("""() => Array.from(document.querySelectorAll('.fit-ingr-scents img')).map(i => i.getAttribute('src'))""")
-    check(len(imgs) == 2 and all("aroma-" in s for s in imgs), "so-sanh scent figures rendered", str(imgs))
+    check(p.locator(".compare-prices tbody tr").count() == 4, "four comparison rows")
+    for scent in ("ginger", "oudwood"):
+        check(p.locator(f'.compare-pair a[href*="huong={scent}"]').count() == 1, f"comparison links to {scent}")
+    imgs = p.evaluate("""() => Array.from(document.querySelectorAll('.compare-pair img')).map(i => i.getAttribute('src'))""")
+    check(len(imgs) == 2 and all("duet-" in s for s in imgs), "so-sanh scent figures rendered", str(imgs))
 
     p = body_text("home")
     home_state = p.evaluate("""() => ({ feature: !!document.querySelector('.fj-hub-card--lead'),
