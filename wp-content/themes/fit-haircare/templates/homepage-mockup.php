@@ -7,21 +7,20 @@ $img = static function ( $file ) {
 $keep_url = function_exists( 'fit_group_product_url' ) ? fit_group_product_url( 'keep-thick' ) : home_url( '/cua-hang/' );
 $shop_url = function_exists( 'fit_shop_url' ) ? fit_shop_url() : home_url( '/cua-hang/' );
 $cards = array(
-	array( 'serum', '', 'FIT Phyto Boost', 'Serum sức khỏe tóc & da đầu, dùng sáng và tối.', 'card-serum.webp' ),
-	array( 'keep-thick', '', 'FIT Keep-Thick', 'Serum chuyên sâu cho tóc thưa, rụng.', 'ritual-serum.webp' ),
-	array( 'shampoo', 'ginger', 'FIT Active Shampoo Ginger', 'Dầu gội hoạt tính ngăn rụng, chiết xuất gừng già.', 'card-shampoo-ginger.webp' ),
-	array( 'conditioner', 'ginger', 'FIT Active Conditioner Ginger', 'Dầu xả hoạt tính dày tóc, chiết xuất gừng già.', 'card-art-ginger.webp' ),
+	array( 'serum', '', 'Phyto Boost', 'Serum sức khỏe tóc & da đầu, dùng sáng và tối.', 'fit-phyto-boost-serum.png' ),
+	array( 'keep-thick', '', 'Keep-Thick', 'Serum chuyên sâu cho tóc thưa, rụng.', 'serum-cutout.png' ),
+	array( 'shampoo', 'ginger', 'Active Shampoo', 'Dầu gội hoạt tính ngăn rụng, chiết xuất gừng già.', 'product-shampoo.webp' ),
+	array( 'conditioner', 'ginger', 'Active Conditioner', 'Dầu xả hoạt tính dày tóc, chiết xuất gừng già.', 'product-conditioner.webp' ),
 );
 ?>
-<main class="fhm">
-	<section class="fhm-hero" style="background-image:url('<?php echo esc_url( $img( 'hero-campaign-product.webp' ) ); ?>')">
+<main class="fhm" id="main-content">
+	<section class="fhm-hero">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow fhm-eyebrow--gold">FIT Haircare Vietnam</p>
 			<h1>Chăm sóc tóc<br>từ gốc</h1>
 			<p class="fhm-hero__lead">Giải pháp chăm sóc tóc nam dựa trên khoa học, giúp tóc dày khỏe hơn, giảm rụng và duy trì phong độ dài lâu.</p>
 			<div class="fhm-actions">
 				<a class="fhm-btn fhm-btn--gold" href="<?php echo esc_url( $keep_url ); ?>">Khám phá Keep-Thick →</a>
-				<a class="fhm-btn fhm-btn--ghost" href="<?php echo esc_url( $shop_url ); ?>">Xem sản phẩm</a>
 			</div>
 		</div>
 	</section>
@@ -32,25 +31,24 @@ $cards = array(
 			<h2>Bạn đang gặp vấn đề gì với tóc?</h2>
 			<p class="fhm-lead">Giải pháp chuyên biệt cho những mối quan tâm phổ biến của nam giới.</p>
 			<div class="fhm-concern">
-				<a class="fhm-concern__card" href="#lieu-trinh" style="background-image:url('<?php echo esc_url( $img( 'quiz-hairline.webp' ) ); ?>')">
-					<span><strong>Tóc rụng,<br>thưa dần</strong><small>Tìm hiểu quy trình chăm sóc da đầu đều đặn và bước dưỡng phù hợp với tình trạng tóc của bạn.</small><em>Làm trắc nghiệm gợi ý →</em></span>
+				<a class="fhm-concern__card" href="#lieu-trinh">
+					<span><strong>Tóc rụng,<br>thưa dần</strong><small>Chăm sóc chân tóc và da đầu mỗi ngày →</small></span>
 				</a>
-				<a class="fhm-concern__card" href="<?php echo esc_url( $shop_url ); ?>" style="background-image:url('<?php echo esc_url( $img( 'journal-textures.webp' ) ); ?>')">
-					<span><strong>Tóc mỏng,<br>thiếu độ dày</strong><small>Chọn đúng bước gội, xả và dưỡng để tóc trông đầy đặn và dễ tạo kiểu hơn mỗi ngày.</small><em>Xem sản phẩm →</em></span>
+				<a class="fhm-concern__card" href="<?php echo esc_url( $shop_url ); ?>">
+					<span><strong>Tóc mỏng,<br>thiếu độ dày</strong><small>Chọn sản phẩm giúp tóc trông dày hơn →</small></span>
 				</a>
-				<a class="fhm-concern__card" href="<?php echo esc_url( home_url( '/khoa-hoc/' ) ); ?>" style="background-image:url('<?php echo esc_url( $img( 'follicle-light.webp' ) ); ?>')">
-					<span><strong>Da đầu dầu,<br>dễ bết</strong><small>Ưu tiên bước làm sạch đều đặn, đúng tần suất và theo hướng dẫn sử dụng trên nhãn.</small><em>Đọc kiến thức chăm sóc →</em></span>
+				<a class="fhm-concern__card" href="<?php echo esc_url( home_url( '/khoa-hoc/' ) ); ?>">
+					<span><strong>Da đầu dầu,<br>dễ bết</strong><small>Làm sạch dầu thừa trên da đầu →</small></span>
 				</a>
 			</div>
-			<p class="fhm-note">Gợi ý dựa trên nhu cầu tự mô tả, chỉ mang tính tham khảo cho thói quen chăm sóc tóc hằng ngày và không thay thế tư vấn y tế.</p>
 		</div>
 	</section>
 
-	<section class="fhm-section fhm-section--ivory">
+	<section id="quy-trinh" class="fhm-section fhm-section--ivory">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow">Sản phẩm nổi bật</p>
 			<h2>Bộ giải pháp chăm sóc tóc toàn diện cho nam</h2>
-			<p class="fhm-lead">Serum Phyto Boost, dầu gội và dầu xả Active hương Gừng hoặc Trầm Hương, dung tích 250 ml — chọn từng bước hoặc theo bộ. Giá và tình trạng hàng luôn cập nhật trực tiếp từ cửa hàng.</p>
+			<p class="fhm-lead">Từ làm sạch, nuôi dưỡng đến chăm sóc da đầu nam giới.</p>
 			<div class="fhm-products">
 				<?php foreach ( $cards as $card ) :
 					$product = false;
@@ -61,16 +59,17 @@ $cards = array(
 					}
 					$url   = $product ? get_permalink( $product->get_id() ) : $shop_url;
 					$price = $product ? $product->get_price_html() : '';
-					$pimg  = $product ? wp_get_attachment_image_url( $product->get_image_id(), 'large' ) : '';
-					if ( ! $pimg ) { $pimg = $img( $card[4] ); }
+					$pimg = $img( $card[4] );
 					?>
 					<article class="fhm-product">
 						<a class="fhm-product__media" href="<?php echo esc_url( $url ); ?>"><img src="<?php echo esc_url( $pimg ); ?>" alt="<?php echo esc_attr( $card[2] ); ?>" loading="lazy"></a>
-						<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $card[2] ); ?> 250ml</a></h3>
+						<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $card[2] ); ?></a></h3>
 						<p><?php echo esc_html( $card[3] ); ?></p>
 						<div class="fhm-product__price"><?php echo wp_kses_post( $price ); ?></div>
-						<?php if ( $product ) : ?>
+						<?php if ( $product && $product->is_type( 'simple' ) && $product->is_in_stock() && $product->is_purchasable() ) : ?>
 							<a class="fhm-btn fhm-btn--gold fhm-btn--sm add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" rel="nofollow">Thêm vào giỏ</a>
+						<?php else : ?>
+							<a class="fhm-btn" href="<?php echo esc_url( $url ); ?>">Xem sản phẩm</a>
 						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>
@@ -78,18 +77,17 @@ $cards = array(
 		</div>
 	</section>
 
-	<section class="fhm-science" style="background-image:linear-gradient(90deg,rgba(6,30,25,.97) 0%,rgba(6,30,25,.88) 52%,rgba(6,30,25,.55) 100%),url('<?php echo esc_url( $img( 'follicle-science.webp' ) ); ?>')">
+	<section class="fhm-science">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow fhm-eyebrow--gold">Khoa học của FIT</p>
 			<h2>Hiệu quả dựa trên<br>nền tảng khoa học</h2>
-			<p class="fhm-lead fhm-lead--light">Tìm hiểu chu kỳ phát triển của tóc, vai trò của da đầu và cách xây dựng thói quen chăm sóc đều đặn dựa trên thông tin sản phẩm đã công bố.</p>
+			<p class="fhm-lead fhm-lead--light">Tìm hiểu các hoạt chất trong công thức FIT và cách kết hợp từng bước gội, xả, dưỡng theo nhu cầu của tóc và da đầu.</p>
 			<div class="fhm-science__points">
-				<div><h3>PhytoSpherix® từ ngô ngọt</h3><p>Thành phần glycogen trong serum Phyto Boost. Nghiên cứu về thành phần ở nồng độ 0,5% ghi nhận mật độ tóc tăng 3% sau 45 ngày và 6% sau 90 ngày; kết quả nghiên cứu thành phần, không phải cam kết cho từng người.</p></div>
-				<div><h3>Seveov™ từ maca</h3><p>Có trong Active Shampoo và Active Conditioner. Thử nghiệm phòng thí nghiệm 8 ngày ghi nhận các chỉ số tăng sinh tế bào củ tóc và bao bảo vệ; bối cảnh phòng thí nghiệm, không đồng nghĩa kết quả sử dụng thực tế.</p></div>
-				<div><h3>OXY-FIT-10</h3><p>Phức hợp đặc trưng của FIT, kết hợp caffeine, vitamin B5 và chiết xuất gừng trong các bước chăm sóc hằng ngày. Đối chiếu thành phần đầy đủ trên nhãn.</p></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 2h8M9 2v8L2 21h20L15 10V2M6 15h12M10 18h2"/></svg><span>Hoạt chất <br>trong công thức</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Ba bước <br>chăm sóc tóc</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M13 2Q7 11 8 17a4 4 0 0 0 8 0Q12 9 13 2ZM1 13h5M18 13h5"/></svg><span>Chu kỳ phát triển <br>của tóc</span></div>
 			</div>
 			<a class="fhm-btn fhm-btn--gold" href="<?php echo esc_url( home_url( '/khoa-hoc/' ) ); ?>">Tìm hiểu thêm về khoa học →</a>
-			<p class="fhm-note fhm-note--light">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
 		</div>
 	</section>
 
@@ -101,11 +99,10 @@ $cards = array(
 				<p class="fhm-lead">Chỉ 2 phút để hiểu rõ tình trạng tóc và nhận gợi ý liệu trình cá nhân hóa từ FIT.</p>
 				<a class="fhm-btn fhm-btn--gold" href="#lieu-trinh">Làm bài trắc nghiệm ngay →</a>
 			</div>
-			<img src="<?php echo esc_url( $img( 'about-ritual-20261217.webp' ) ); ?>" alt="Nam giới chăm sóc tóc" loading="lazy">
 		</div>
 	</section>
 
-	<section class="fhm-quiz" id="lieu-trinh">
+	<section class="fhm-quiz" id="lieu-trinh" tabindex="-1">
 		<div class="fhm-wrap">
 			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>
@@ -122,7 +119,7 @@ $cards = array(
 				$fallbacks = array( 'follicle-light.webp', 'journal-textures.webp', 'journal-pair.webp' );
 				foreach ( $posts as $i => $post ) :
 					$thumb = get_the_post_thumbnail_url( $post, 'large' );
-					if ( ! $thumb || 0 === $i ) { $thumb = $img( $fallbacks[ $i % 3 ] ); }
+					if ( ! $thumb ) { $thumb = $img( $fallbacks[ $i % 3 ] ); }
 					$cats = get_the_category( $post->ID );
 					$words = str_word_count( wp_strip_all_tags( $post->post_content ) );
 					$mins = max( 1, (int) ceil( $words / 200 ) );
@@ -140,10 +137,10 @@ $cards = array(
 
 	<section class="fhm-trust">
 		<div class="fhm-wrap fhm-trust__grid">
-			<div><strong>Sản xuất tại Anh</strong><span>Theo catalogue FIT Haircare 2027; phân phối tại Việt Nam bởi Genstone Beauty.</span></div>
-			<div><strong>Không SLS, không paraben</strong><span>Thông tin công thức theo catalogue 2027; luôn đối chiếu thành phần trên nhãn sản phẩm.</span></div>
-			<div><strong>Giá từ cửa hàng</strong><span>Giá, khuyến mãi và tồn kho hiển thị trực tiếp từ dữ liệu cửa hàng.</span></div>
-			<div><strong>Tư vấn chọn sản phẩm</strong><span>Chưa chắc bước nào phù hợp? Nhắn FIT để được đối chiếu trước khi chọn.</span></div>
+							<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 5L12 2l9 3v7q0 7-9 10-9-3-9-10z"/></svg><span>Sản xuất<br>tại Anh</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M5 22Q5 2 22 3Q22 20 6 17L18 7M6 15Q1 13 1 5L8 9"/></svg><span>Không SLS,<br>không paraben</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 5h13v12H8M4 17H1M14 8h5l4 5v4h-2M14 17h3M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg><span>Giao hàng<br>toàn quốc</span></div>
+				<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 14V11a9 9 0 0 1 18 0v6q0 5-9 5M2 12h4v6H2zM18 12h4v6h-4z"/></svg><span>Tư vấn chọn<br>sản phẩm</span></div>
 		</div>
 	</section>
 </main>

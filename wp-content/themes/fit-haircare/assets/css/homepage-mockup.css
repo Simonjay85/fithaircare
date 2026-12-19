@@ -1,90 +1,109 @@
-/* Homepage mockup rebuild 2026-12-19 — clean template, scoped .fhm */
-body.home .wp-site-blocks{gap:0!important}
-body.home .wp-site-blocks>*{margin-top:0!important;margin-bottom:0!important}
-.fhm{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#101416;background:#fff}
-.fhm-wrap{width:min(94vw,1760px);margin-inline:auto}
-.fhm h1,.fhm h2,.fhm h3{font-family:Manrope,"Be Vietnam Pro",sans-serif;margin:0}
-.fhm h2{font-size:clamp(28px,3vw,44px);line-height:1.15;font-weight:750;letter-spacing:-.01em}
-.fhm-eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#276A5B}
-.fhm-eyebrow--gold{color:#D7C49E}
-.fhm-lead{margin:16px 0 0;font-size:17px;line-height:1.65;color:#3d4a4f;max-width:760px}
-.fhm-lead--light{color:#d7e2dc}
-.fhm-note{margin:18px 0 0;font-size:13px;color:#7a8489}
-.fhm-note--light{color:#aebbb4}
-.fhm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 28px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid transparent}
-.fhm-btn--gold{background:#D7C49E;color:#101416}
-.fhm-btn--gold:hover{background:#C5A06A;color:#101416}
-.fhm-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
-.fhm-btn--sm{min-height:44px;padding:11px 22px}
-.fhm-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.fhm-hero{min-height:78vh;display:flex;align-items:center;background-size:cover;background-position:center right;color:#fff;position:relative}
-.fhm-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,25,.94) 0%,rgba(6,30,25,.72) 42%,rgba(6,30,25,.08) 75%)}
-.fhm-hero .fhm-wrap{position:relative;padding-block:72px}
-.fhm-hero h1{font-size:clamp(44px,5.2vw,76px);line-height:1.05;font-weight:800}
-.fhm-hero__lead{margin:22px 0 0;font-size:18px;line-height:1.65;color:#e6ede9;max-width:520px}
-.fhm-section{padding:72px 0}
-.fhm-section--ivory{background:#F5F5F2}
-.fhm-concern{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:36px}
-.fhm-concern__card{height:460px;background-size:cover;background-position:center;display:flex;align-items:flex-end;text-decoration:none;color:#fff;position:relative}
-.fhm-concern__card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(6,30,25,.88))}
-.fhm-concern__card span{position:relative;padding:28px;display:grid;gap:8px}
-.fhm-concern__card strong{font-family:Manrope,sans-serif;font-size:28px;line-height:1.2}
-.fhm-concern__card small{font-size:14px;line-height:1.55;color:#e6ede9}
-.fhm-concern__card em{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.04em;color:#D7C49E}
-.fhm-products{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
-.fhm-product__media{display:grid;place-items:center;background:#EFE9DC;aspect-ratio:1/1;overflow:hidden}
-.fhm-product__media img{width:100%;height:100%;object-fit:cover}
-.fhm-product h3{margin:18px 0 8px;font-size:17px;line-height:1.4}
-.fhm-product h3 a{color:#101416;text-decoration:none}
-.fhm-product p{margin:0;font-size:14px;line-height:1.6;color:#626B70;min-height:3.2em}
-.fhm-product__price{margin:14px 0;font-weight:800;font-size:17px}
-.fhm-science{background-size:cover;background-position:center right;color:#fff;padding:84px 0}
-.fhm-science__points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1180px;margin:44px 0 36px}
-.fhm-science__points>div{padding:4px 28px;border-left:1px solid rgba(215,196,158,.45)}
-.fhm-science__points>div:first-child{border-left:0;padding-left:0}
-.fhm-science__points h3{font-size:18px;color:#D7C49E;margin-bottom:12px}
-.fhm-science__points p{margin:0;font-size:15px;line-height:1.65;color:#e6ede9}
-.fhm-quiz-banner{background:#fff;padding:0}
-.fhm-quiz-banner__grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.fhm-quiz-banner img{width:100%;height:480px;object-fit:cover;object-position:center 20%;display:block}
-.fhm-quiz-banner .fhm-btn{margin-top:28px}
-.fhm-quiz{background:#F5F5F2;padding:56px 0}
-.fhm-articles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
-.fhm-article img{width:100%;height:300px;object-fit:cover;display:block}
-.fhm-article__cat{margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#276A5B}
-.fhm-article h3{font-size:19px;line-height:1.4}
-.fhm-article h3 a{color:#101416;text-decoration:none}
-.fhm-article__meta{margin:10px 0 0;font-size:13px;color:#7a8489}
-.fhm-trust{border-top:1px solid #DFE3E2;padding:30px 0}
-.fhm-trust__grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.fhm-trust__grid>div{padding:4px 28px;border-left:1px solid #DFE3E2;display:grid;gap:6px}
-.fhm-trust__grid>div:first-child{border-left:0;padding-left:0}
-.fhm-trust strong{font-size:15px}
-.fhm-trust span{font-size:13px;line-height:1.55;color:#626B70}
-@media(max-width:1024px){
-.fhm-concern,.fhm-articles{grid-template-columns:1fr}
-.fhm-products{grid-template-columns:repeat(2,1fr)}
-.fhm-science__points{grid-template-columns:1fr;gap:24px}
-.fhm-science__points>div{border-left:0;padding:0}
-.fhm-quiz-banner__grid{grid-template-columns:1fr;gap:32px;padding-block:48px}
-.fhm-quiz-banner img{height:320px}
-.fhm-trust__grid{grid-template-columns:repeat(2,1fr);gap:24px}
-.fhm-trust__grid>div{border-left:0;padding:0}
-.fhm-concern__card{height:380px}
+/* FIT Rooted in Science. The supplied 724 × 2172 artwork is a sprite.
+   Only photographic regions are exposed. Content and controls remain HTML. */
+.home .fit-site-header,.home .fit-site-footer{background:#002c25!important;color:white}
+.home .fit-brand__image,.home .fit-brand__name span,.home .fit-nav__mega-trigger svg{display:none!important}
+.home .fit-brand__name{display:block!important;color:white!important;font:800 clamp(32px,4vw,66px)/1 Manrope,sans-serif!important;letter-spacing:-.04em}
+.home .fit-site-header__inner{width:92%;max-width:none;min-height:5.4vw}
+.home .fit-site-actions{gap:1.5vw}
+.home .fit-desktop-nav .fit-nav__list>li>:is(a,button){font-size:clamp(14px,1.32vw,22px);font-weight:500}
+.fhm{container-type:inline-size;background:#f7f6f2;color:#101011;font-family:Manrope,"Be Vietnam Pro",sans-serif}
+.fhm-wrap{margin:auto;width:90.4%}
+.fhm :is(h1,h2,h3,p){margin:0;color:inherit;font-family:inherit}
+.fhm :is(h1,h2,h3){font-weight:800;letter-spacing:-.035em;line-height:1.12;text-transform:none}
+.fhm h1{font-size:5.75cqw;line-height:1.04}
+.fhm h2{font-size:3.25cqw}
+.fhm h3{font-size:1.57cqw}
+.fhm a{color:inherit;text-decoration:none}
+.fhm :is(.fhm-eyebrow){font-size:max(11px,1.17cqw);letter-spacing:.115em;text-transform:uppercase;font-weight:800;margin-bottom:.9cqw}
+.fhm .fhm-lead,.fhm .fhm-hero__lead{font-size:max(14px,1.42cqw);line-height:1.32;margin-top:1.15cqw}
+.fhm .fhm-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#dbceaf,#e8ddc7,#dbceaf);color:#11100d;padding:1.12cqw 2.4cqw;font-size:max(12px,1.26cqw);font-weight:800;letter-spacing:.035em;text-transform:uppercase;line-height:1.3;margin-top:2.35cqw}
+.fhm .fhm-btn:hover{background:#cbb78f;color:#080808}
+.fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner,.fhm-concern__card){position:relative;isolation:isolate;display:flex;overflow:hidden}
+.fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner,.fhm-concern__card)::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:url(../images/rooted.png) no-repeat 0 var(--offset)/100cqw auto;
 }
-@media(max-width:640px){
-.fhm-wrap{width:calc(100vw - 32px)}
-.fhm-products{grid-template-columns:1fr}
-.fhm-hero{min-height:70vh}
-.fhm-section{padding:48px 0}
-.fhm-btn{width:100%}
+.fhm-hero{--offset:-5.4cqw;background:#0c1721;min-height:49cqw;color:white}
+.fhm-hero::before{mask-image:linear-gradient(90deg,transparent 42.4%,black 49%),linear-gradient(transparent 78%,black 89%),linear-gradient(black,transparent 17%)}
+.fhm-hero .fhm-wrap{padding-bottom:2.3cqw}
+.fhm-hero .fhm-eyebrow{font-size:1.4cqw}
+.fhm .fhm-hero__lead{font-size:1.56cqw;max-width:35cqw;margin-top:1.65cqw}
+.fhm-hero .fhm-btn{margin-top:2.75cqw}
+.fhm-section{padding-top:3.65cqw}
+.fhm-concern,.fhm-products,.fhm-articles,.fhm-trust__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55cqw;margin:2.35cqw -3.35cqw 0}
+.fhm .fhm-concern__card{align-items:end;padding:2.1cqw;min-height:34.4cqw;background:#171614;color:white;--offset:-69.65cqw}
+.fhm .fhm-concern__card::before{background-position-x:-1.5cqw;mask-image:linear-gradient(black 45%,transparent 67%);transition:transform .35s}
+.fhm .fhm-concern__card:nth-child(2)::before{background-position-x:-34.1cqw}
+.fhm .fhm-concern__card:nth-child(3)::before{background-position-x:-66.7cqw}
+.fhm-concern__card:hover::before{transform:scale(1.03)}
+.fhm-concern strong{font-size:2.27cqw;line-height:1.1;display:block;letter-spacing:-.03em}
+.fhm-concern small{display:block;font-size:max(13px,1.3cqw);line-height:1.35;margin-top:1cqw;max-width:21cqw}
+.fhm-products,.fhm-trust__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fhm-products{margin-inline:-2.3cqw;margin-bottom:3.9cqw}
+.fhm-product{display:flex;flex-direction:column;align-items:start;gap:1cqw;padding:0 2.6cqw;font-size:max(13px,1.25cqw);line-height:1.35}
+.fhm-product__media{width:calc(100% + 5.2cqw);margin-inline:-2.6cqw;background:#efeeeb}
+.fhm-product__media{overflow:hidden}
+.fhm-product img{transform:scale(1.14);width:100%;aspect-ratio: .865;object-fit:contain;mix-blend-mode:multiply}
+.fhm-product:nth-child(n+3) img{filter:grayscale(1) brightness(1.14)}
+.fhm-product__price{margin-top:auto;font-weight:700}
+.fhm-product .fhm-btn{margin-top:0;padding-block:.9cqw}
+.fhm-science{--offset:-165.05cqw;min-height:37.2cqw;background:linear-gradient(100deg,#0b2128,#365664 57%);color:white}
+.fhm-science::before{mask-image:linear-gradient(90deg,transparent 46%,black 58%),linear-gradient(black 49%,transparent 61%,transparent 73%,black 86%),linear-gradient(90deg,transparent 63%,black 69%);mask-composite:intersect,add}
+.fhm-science h2{font-size:3.7cqw}
+.fhm-science .fhm-lead{max-width:41cqw;font-size:1.48cqw}
+.fhm-science__points,.fhm-trust__grid{display:flex;margin:2.7cqw 0 0}
+.fhm-science__points div,.fhm-trust__grid div{display:flex;align-items:center;gap:1.25cqw;padding-inline:2.5cqw;border-left:1px solid #aaa;font-size:max(12px,1.25cqw);line-height:1.3;font-weight:600}
+.fhm-science__points div:first-child,.fhm-trust__grid div:first-child{border:0;padding-left:0}
+.fhm svg{width:3.5cqw}
+.fhm-quiz-banner{--offset:-202.9cqw;min-height:27.15cqw;background:#f6f5f1;margin-top:.45cqw}
+.fhm-quiz-banner::before{mask-image:linear-gradient(90deg,transparent 43%,black 50%)}
+.fhm-quiz-banner .fhm-lead{max-width:39cqw}
+.fhm-quiz{display:none;scroll-margin-top:100px;padding-block:3rem}
+.fhm-quiz:target,.fhm-quiz:focus-within{display:block}
+.fhm-quiz+.fhm-section{padding-top:2.2cqw}
+.fhm-quiz+.fhm-section .fhm-lead{max-width:53cqw}
+.fhm-articles{margin:2cqw -1.1cqw 2.6cqw;gap:1.35cqw}
+.fhm-article img{width:100%;aspect-ratio:2.06;object-fit:cover}
+.fhm-article :is(p,h3){margin:.85cqw 1cqw 0;line-height:1.24}
+.fhm-article__cat{text-transform:uppercase;font-size:max(10px,.9cqw);letter-spacing:.08em;font-weight:800}
+.fhm-article__meta{font-size:max(12px,1.1cqw)}
+.fhm-trust{border-top:1px solid #ddd}
+.fhm-trust__grid{margin:auto;justify-content:space-around;padding-block:2.6cqw}
+.home .fit-site-footer__main{padding-block:2.5vw}
+.home .fit-site-footer__col a{font-size:max(13px,1.1vw);line-height:1.5}
+@media(max-width:900px){
+ .fhm .fhm-hero__lead,.fhm-science .fhm-lead,.fhm-quiz-banner .fhm-lead{font-size:1.6cqw}
+ .fhm .fhm-eyebrow{font-size:1.35cqw}
+ .fhm .fhm-btn{font-size:1.38cqw}
+ .fhm-concern small,.fhm-science__points div,.fhm-trust__grid div{font-size:1.4cqw}
+ .fhm-product{padding-inline:1cqw}
+ .fhm-product__media{width:calc(100% + 2cqw);margin-inline:-1cqw}
 }
+@media(max-width:680px){
+ .fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner){padding:0 0 30px;display:block;min-height:0}
+ .fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner)::before{display:block;position:static;height:78cqw;background-size:180cqw auto;background-position:right -9.8cqw;mask-image:linear-gradient(black 76%,transparent);clip-path:none}
+ .fhm .fhm-science::before{height:44cqw;background-position:right -297.2cqw;mask-image:linear-gradient(90deg,transparent 9%,black 29%),linear-gradient(black 60%,transparent);mask-composite:intersect}
+ .fhm .fhm-quiz-banner::before{height:47cqw;background-position:right -365.25cqw;background-size:180cqw auto;mask-image:linear-gradient(90deg,transparent 4%,black 15%),linear-gradient(black 65%,transparent);mask-composite:intersect}
+ .fhm .fhm-eyebrow{font-size:11px;margin-bottom:9px}
+ .fhm h1{font-size:11vw}
+ .fhm h2,.fhm-science h2{font-size:7vw}
+ .fhm h3{font-size:17px}
+ .fhm .fhm-lead,.fhm .fhm-hero__lead,.fhm-concern small{max-width:none;font-size:15px;margin-top:12px}
+ .fhm .fhm-btn{font-size:12px;min-height:44px;padding:12px 18px;margin-top:20px}
+ .fhm-section,.fhm-quiz+.fhm-section{padding-top:32px}
+ .fhm-concern,.fhm-articles{grid-template-columns:1fr;gap:16px;margin:22px 0}
+ .fhm .fhm-concern__card{min-height:82cqw;padding:22px;--offset:-197.1cqw}
+ .fhm .fhm-concern__card::before{background-size:283cqw auto;background-position-x:-4.2cqw;mask-image:linear-gradient(black 44%,transparent 78%)}
+ .fhm .fhm-concern__card:nth-child(2)::before{background-position-x:-96.6cqw}
+ .fhm .fhm-concern__card:nth-child(3)::before{background-position-x:-188.6cqw}
+ .fhm-concern strong{font-size:24px}
+ .fhm-products,.fhm-trust__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;margin:20px auto 32px}
+ .fhm-product{gap:10px;padding:0}
+ .fhm-product__media{width:100%;margin:0}
+ .fhm-product .fhm-btn{margin:0;width:100%;padding-inline:3px}
+ .fhm-science__points{display:grid;gap:12px;margin-top:22px}
+ .fhm-science__points div,.fhm-trust__grid div{font-size:13px;gap:10px;border:0;padding:0}
+ .fhm-science__points br{display:none}
 
-/* Contrast fixes 2026-12-19 */
-.fhm-hero h1, .fhm-science h2, .fhm-hero .fhm-title, .fhm-science .fhm-title { color: #FFFFFF !important; }
-.fhm .fitx-quiz__progress, .fhm [class*="progress"] { margin-top: 20px !important; }
-@media (max-width: 860px) {
-	.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content,
-	.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__label { color: #101416 !important; }
-	.fit-mobile-menu nav a { color: #101416 !important; }
+ .fhm svg{width:30px}
+ .fhm-article :is(p,h3){margin:10px 0}
 }
