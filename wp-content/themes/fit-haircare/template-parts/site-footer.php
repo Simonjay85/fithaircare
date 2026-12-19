@@ -38,8 +38,8 @@ $fit_policies = fit_policy_links();
 			<ul>
 				<li><a href="<?php echo esc_url( home_url( '/#quy-trinh' ) ); ?>">Gội, xả và dưỡng</a></li>
 				<li><a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai hương</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi gội và xả</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc</a></li>
+				<li><a href="<?php echo esc_url( add_query_arg( array( 'danh-muc' => 'combo', 'bo' => 'duo' ), fit_shop_url() ) ); ?>">Bộ đôi gội và xả</a></li>
+				<li><a href="<?php echo esc_url( add_query_arg( array( 'danh-muc' => 'combo', 'bo' => 'trio' ), fit_shop_url() ) ); ?>">Bộ ba chăm sóc tóc</a></li>
 				<li class="fit-footer-quiz-mobile"><a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Trắc nghiệm tóc</a></li>
 			</ul>
 		</div>

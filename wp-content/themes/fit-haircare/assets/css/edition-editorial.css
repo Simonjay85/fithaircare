@@ -451,3 +451,6 @@
 .fite-article .fit-observe figcaption {margin-top:10px;font-size:15px;line-height:1.6;color:#46574e}
 .fite-article .fit-references {font-size:16px;overflow-wrap:anywhere}
 @media(max-width:660px){.fite-article .fit-strands {grid-template-columns:1fr}}
+.fit-editorial-page .fit-ingr-scents:has(.fit-scent-link) figure {border-radius:10px}
+.fit-editorial-page .fit-scent-link {display:inline-flex;align-items:center;min-height:44px;color:#105343;font-size:16px;font-weight:600;text-underline-offset:4px}
+.fit-editorial-page .fit-ingr-scents:has(.fit-scent-link) img {aspect-ratio:2/1}

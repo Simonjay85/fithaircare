@@ -38,12 +38,12 @@ while ( have_posts() ) :
 			<div class="fit-container">
 				<div class="fit-ingr-scents">
 					<figure>
-						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-ginger.webp' ) ); ?>" alt="Dầu gội FIT hương Gừng cùng củ gừng tươi" loading="lazy" decoding="async">
-						<figcaption><strong>Hương Gừng</strong><span>Cay ấm, tươi mới</span></figcaption>
+						<img src="<?php echo esc_url( fit_asset_url( 'images/duet-ginger.webp' ) ); ?>" alt="Dầu gội FIT hương Gừng cùng củ gừng tươi" loading="lazy" decoding="async">
+						<figcaption><strong>Hương Gừng</strong><span>Cay ấm, tươi mới</span><a class="fit-scent-link" href="<?php echo esc_url( add_query_arg( 'huong', 'ginger', fit_shop_url() ) ); ?>">Xem sản phẩm →</a></figcaption>
 					</figure>
 					<figure>
-						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-oudwood.webp' ) ); ?>" alt="Bộ gội xả FIT hương Trầm và gỗ trầm" loading="lazy" decoding="async">
-						<figcaption><strong>Trầm Hương</strong><span>Gỗ trầm lắng, thư thái</span></figcaption>
+						<img src="<?php echo esc_url( fit_asset_url( 'images/duet-oudwood.webp' ) ); ?>" alt="Chai FIT và gỗ trầm" loading="lazy" decoding="async">
+						<figcaption><strong>Trầm Hương</strong><span>Gỗ trầm lắng, thư thái</span><a class="fit-scent-link" href="<?php echo esc_url( add_query_arg( 'huong', 'oudwood', fit_shop_url() ) ); ?>">Xem sản phẩm →</a></figcaption>
 					</figure>
 				</div>
 			</div>

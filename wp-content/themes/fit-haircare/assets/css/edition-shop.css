@@ -331,3 +331,58 @@
  .fit-edition-shop .fit-edition-card__actions {flex-direction:row}
  .fit-edition-shop .fit-edition-card__actions a {flex:1 1 110px}
 }
+
+/* Category and fragrance landings. */
+.collection-banner {position:relative;isolation:isolate;background:#082b25;color:white}
+.collection-banner img {position:absolute;inset:0 0 0 auto;z-index:-2;width:54%;height:100%;object-fit:cover;object-position:50% 42%}
+.collection-banner::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082b25 46%,transparent 74%)}
+.collection-banner__inner {width:var(--fit-banner-width);margin:auto;padding-block:clamp(28px,3.5vw,56px)}
+.collection-banner .fs-breadcrumbs :is(a,span,[aria-current]) {color:#f8f7f0}
+.collection-banner .fs-breadcrumbs ol {margin:0}
+.collection-banner .fit-edition-shop__eyebrow {margin:26px 0 10px;font-size:14px}
+.collection-banner__inner h1 {font:700 clamp(36px,4vw,64px)/1.13 Manrope,sans-serif;letter-spacing:-.035em;color:white;margin:0;max-width:52%;text-wrap:balance}
+.collection-banner__inner p:last-child {font-size:clamp(17px,1.3vw,20px);line-height:1.65;max-width:min(49%,54ch);margin:16px 0 0;color:#edf3ee}
+.fit-collection .fit-edition-shop__content {padding-block:26px 44px}
+.fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.fit-collection .fit-edition-shop__grid:has(>:only-child) {grid-template-columns:minmax(0,1fr);max-width:810px}
+.fit-collection .fit-edition-shop__section h2 {font-size:clamp(24px,2vw,32px)}
+.fit-collection .fit-edition-shop__scents a[aria-current] {background:#e8ddc6;border-color:#b9a781}
+.fit-collection .fit-edition-shop__tools {padding-block:16px}
+.fit-collection-next {background:#e8eee9;padding:36px max(4%,(100% - 1440px)/2);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.fit-collection-next h2 {font-size:clamp(25px,2.2vw,34px);margin:0 0 8px}
+.fit-collection-next p {margin:0;font-size:17px}
+.fit-collection-next .fit-edition-shop__hero-link {border-radius:6px}
+.fit-collection-help {color:#165342;font-weight:600;padding-block:10px}
+@media(min-width:1100px), (min-width:601px) and (max-width:800px) {
+ .fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) .fit-edition-card {display:grid;grid-template-columns:43% 1fr;align-items:center;gap:clamp(16px,1.6vw,26px);padding:16px;background:white;border:1px solid #dce2dc;border-radius:12px}
+ .fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) .fit-edition-card__body {padding:0;min-width:0}
+ .fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) .fit-edition-card__title {font-size:clamp(21px,1.7vw,26px)}
+ .fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) .fit-edition-card__description {margin-bottom:2px}
+ .fit-collection .fit-edition-card__actions a {font-size:15px;padding-inline:6px}
+}
+@media(max-width:800px) {
+ .fit-collection .fit-edition-shop__grid:has(>:last-child:nth-child(-n+2)) {grid-template-columns:1fr;gap:20px}
+ .collection-banner__inner h1 {max-width:60%}
+ .collection-banner__inner p:last-child {max-width:58%}
+ .collection-banner::before {background:linear-gradient(90deg,#082b25 46%,transparent 89%)}
+ .fit-collection-next {padding:28px 5%}
+}
+@media(max-width:600px) {
+ .collection-banner img {position:static;width:100%;height:clamp(148px,48vw,240px);display:block}
+ .collection-banner::before {display:none}
+ .collection-banner__inner {padding-block:20px 24px}
+ .collection-banner .fit-edition-shop__eyebrow {margin-top:16px;font-size:13px}
+ .collection-banner__inner h1,.collection-banner__inner p:last-child {max-width:none}
+ .collection-banner__inner h1 {font-size:32px}
+ .collection-banner__inner p:last-child {margin-top:10px}
+ .fit-collection .fit-edition-shop__scents {gap:6px}
+ .fit-collection .fit-edition-shop__scents>span {width:100%}
+ .fit-collection .fit-edition-shop__tools select {font-size:16px}
+}
+.collection-banner--scent img {object-fit:contain;object-position:right center;background:#082b25;mask-image:linear-gradient(90deg,transparent,#000 34%)}
+@media(min-width:761px){
+ .collection-banner--scent img {width:auto;max-width:62%;object-fit:contain}
+}
+@media(max-width:600px){
+ .collection-banner--scent img {height:auto;mask-image:none}
+}
