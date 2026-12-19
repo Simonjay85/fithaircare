@@ -17,6 +17,7 @@
 .fite-eyebrow--center { justify-content: center; }
 .fite-eyebrow--center::before { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .55; }
 .fite-eyebrow--light { color: var(--fit-gold, #D7C49E); }
+.fite .fite-cat { display: inline-flex; align-items: center; min-height: 24px; }
 .fite h1, .fite h2, .fite h3 { font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", sans-serif); line-height: 1.14; margin: 0; }
 .fite-lead { font-size: 1.125rem; line-height: 1.75; color: var(--fit-text-muted, #626B70); margin: 18px 0 0; max-width: 62ch; }
 .fite-btn {
@@ -193,6 +194,13 @@
 .fite-article-body { min-width: 0; }
 .fite-article-body .fit-prose h2, .fite-article-body .fit-prose h3 { scroll-margin-top: calc(var(--fit-header-h, 72px) + 24px); }
 .fite-article-body .fit-prose img { width: 100%; height: auto; border-radius: var(--fit-radius-card, 8px); }
+.fite-article-body .fit-prose > p:first-child {
+	margin-top: 0; padding: clamp(18px, 2.4vw, 26px);
+	border-left: 3px solid var(--fit-botanical, #276A5B);
+	border-radius: 0 var(--fit-radius-card, 8px) var(--fit-radius-card, 8px) 0;
+	background: var(--fit-white, #FFFFFF); color: var(--fit-primary, #082B25);
+	font-size: clamp(1.04rem, .98rem + .28vw, 1.2rem); font-weight: 500; line-height: 1.75;
+}
 
 /* Numbered steps + tip box: usable in post content / patterns via class. */
 .fite .fite-steps { list-style: none; counter-reset: fite-step; padding: 0; }
@@ -215,6 +223,21 @@
 .fite-related__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
 .fite-related__head a { color: var(--fit-botanical, #276A5B); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .fite-related .fite-grid { padding-bottom: 0; }
+.fite-related .fite-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fite-related .fite-grid--two,
+.fite-related .fite-grid--single { margin-inline: auto; }
+.fite-related .fite-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 940px; }
+.fite-related .fite-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 940px; }
+.fite-related .fite-grid--single .fite-card {
+	display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	gap: clamp(20px, 3vw, 40px); align-items: center; overflow: hidden;
+	border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px);
+	background: var(--fit-ivory, #F5F5F2);
+}
+.fite-related .fite-grid--single .fite-media { aspect-ratio: 16 / 10; margin: 0; border-radius: 0; }
+.fite-related .fite-grid--single .fite-card__copy { padding: clamp(22px, 4vw, 44px); }
+.fite-related .fite-grid--single .fite-card h3 { font-size: clamp(1.45rem, 1.2rem + .8vw, 2rem); margin-top: 14px; }
+.fite-related .fite-grid--single .fite-card .fite-meta { margin-top: 16px; padding-top: 0; border-top: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
@@ -231,12 +254,15 @@
 	.fite-article-layout, .fite-article-layout--no-toc { grid-template-columns: minmax(0, 1fr); }
 	.fite-toc { position: static; background: var(--fit-white, #FFFFFF); border: 1px solid var(--fit-border, #DFE3E2); border-radius: var(--fit-radius-card, 8px); padding: 20px; }
 	.fite-article-cover img { aspect-ratio: 4 / 3; }
+	.fite-related .fite-grid--single .fite-card { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.fite-related .fite-grid--single .fite-card__copy { padding: 22px; }
 	.fite-hero::after, .fite-hero--science::after {
 		background: linear-gradient(180deg, rgba(8, 43, 37, .55) 0%, rgba(8, 43, 37, .92) 78%);
 	}
 }
 @media (max-width: 560px) {
 	.fite-grid, .fite-values { grid-template-columns: minmax(0, 1fr); }
+	.fite-related .fite-grid--two { grid-template-columns: minmax(0, 1fr); }
 	.fite-newsletter__form .fite-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
