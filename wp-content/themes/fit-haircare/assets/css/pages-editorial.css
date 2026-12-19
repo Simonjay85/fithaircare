@@ -259,3 +259,6 @@
 .fite-standards li { border: 1px solid var(--fit-border, #DFE3E2); background: var(--fit-white, #FFFFFF); border-radius: 999px; padding: 8px 16px; font-size: .9rem; font-weight: 600; color: var(--fit-primary, #082B25); }
 @media (max-width: 1024px) { .fite-actives { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .fite-actives { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hero titles sit on dark image heroes: override base h1 ink color. */
+.fite-hero h1 { color: var(--fit-white, #FFFFFF); }
