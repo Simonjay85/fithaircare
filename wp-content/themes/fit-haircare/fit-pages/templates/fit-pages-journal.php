@@ -32,6 +32,11 @@ $fite_is_paged = (int) get_query_var( 'paged' ) > 1;
 $fite_category = is_category() ? get_queried_object() : null;
 $fite_journal  = get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/kien-thuc/' );
 $fite_featured = ( ! $fite_is_paged && $fite_posts ) ? array_shift( $fite_posts ) : null;
+// Preview two more stories without changing the paginated archive.
+$fite_slides = $fite_featured ? array_merge( array( $fite_featured ), array_slice( $fite_posts, 0, 2 ) ) : array();
+if ( count( $fite_slides ) > 1 ) {
+	wp_enqueue_script( 'fit-journal-slider', fit_asset_url( 'js/journal-slider.js' ), array(), filemtime( FIT_HAIRCARE_DIR . 'assets/js/journal-slider.js' ), true );
+}
 $fite_topics   = get_categories(
 	array(
 		'hide_empty' => true,
@@ -69,7 +74,7 @@ $fite_covers = array(
 	'fit-skincare-la-gi-my-pham-fit-skincare-co-tot-khong' => array( 'product-gallery/cream', 'FIT Skincare là gì?', 'Tìm hiểu các dòng chăm sóc da và cách FIT tiếp cận việc chăm sóc cá nhân.' ),
 	'nhung-thuong-hieu-lon-noi-ve-fit-the-nao' => array( 'story/london', 'Báo chí viết gì về FIT?', 'Những chia sẻ về FIT trên các ấn phẩm thời trang và phong cách sống.' ),
 );
-$fite_story = static function ( $story, $featured = false ) use ( $fite_covers, $fite_title ) {
+$fite_story = static function ( $story, $featured = false, $first = false ) use ( $fite_covers, $fite_title ) {
 	$cover = $fite_covers[ $story->post_name ] ?? array();
 	$url = get_permalink( $story );
 	$cats = get_the_category( $story->ID );
@@ -79,9 +84,9 @@ $fite_story = static function ( $story, $featured = false ) use ( $fite_covers, 
 	<article class="<?php echo $featured ? 'journal-feature' : 'journal-card'; ?>">
 		<a class="journal-image" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>" tabindex="-1">
 			<?php if ( $cover ) : ?>
-				<img src="<?php echo esc_url( fit_asset_url( 'images/' . $cover[0] . '.webp' ) ); ?>" alt="" loading="<?php echo $featured ? 'eager' : 'lazy'; ?>" decoding="async" <?php if ( $featured ) : ?>fetchpriority="high"<?php endif; ?>>
+				<img src="<?php echo esc_url( fit_asset_url( 'images/' . $cover[0] . '.webp' ) ); ?>" alt="" loading="<?php echo $first ? 'eager' : 'lazy'; ?>" decoding="async" <?php if ( $first ) : ?>fetchpriority="high"<?php endif; ?>>
 			<?php else : ?>
-				<?php echo fit_journal_photo( $story, $featured ); ?>
+				<?php echo fit_journal_photo( $story, $first ); ?>
 			<?php endif; ?>
 		</a>
 		<div class="journal-copy">
@@ -116,7 +121,20 @@ $fite_story = static function ( $story, $featured = false ) use ( $fite_covers, 
 		</div>
 	</header>
 	<div class="journal-width">
-		<?php if ( $fite_featured ) { $fite_story( $fite_featured, true ); } ?>
+		<?php if ( count( $fite_slides ) > 1 ) : ?>
+			<section class="journal-slider" aria-label="Bài viết nổi bật" aria-roledescription="Trình chiếu">
+				<div class="journal-controls" hidden>
+					<button type="button" aria-label="Bài trước" aria-controls="journal-track"><?php echo fit_icon( 'arrow' ); ?></button>
+					<span aria-live="polite" aria-atomic="true">1 / <?php echo count( $fite_slides ); ?></span>
+					<button type="button" aria-label="Bài tiếp theo" aria-controls="journal-track"><?php echo fit_icon( 'arrow' ); ?></button>
+				</div>
+				<div class="journal-track" id="journal-track">
+					<?php foreach ( $fite_slides as $index => $slide ) { $fite_story( $slide, true, 0 === $index ); } ?>
+				</div>
+			</section>
+		<?php elseif ( $fite_featured ) : ?>
+			<?php $fite_story( $fite_featured, true, true ); ?>
+		<?php endif; ?>
 		<nav class="journal-topics" aria-label="Khám phá theo chủ đề" id="chu-de">
 			<p class="journal-label">Khám phá theo chủ đề</p>
 			<ul>

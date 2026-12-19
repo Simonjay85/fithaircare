@@ -101,3 +101,32 @@
  .journal-grid:has(>.journal-card:nth-child(7):last-child)>.journal-card:first-child .journal-copy{border:0}
  .journal-grid:has(>.journal-card:nth-child(7):last-child)>.journal-card:first-child h2{font-size:clamp(28px,2.4vw,36px)}
 }
+
+/* Native horizontal scrolling remains available without scripts. */
+.journal-slider{position:relative;margin-top:clamp(24px,3vw,48px);container-type:inline-size}
+.journal-track{
+ display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;
+ scroll-snap-type:x mandatory;overscroll-behavior-x:contain;border-radius:10px
+}
+.journal-track .journal-feature{margin:0;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.journal-controls:not([hidden]) + .journal-track{scrollbar-width:none}
+.journal-controls:not([hidden]){
+ display:flex;align-items:center;position:absolute;z-index:2;left:24px;bottom:24px;
+ padding:3px;background:#082b25f5;color:#fff;border-radius:32px;font-size:15px;
+ font-variant-numeric:tabular-nums;border:1px solid #ffffff50
+}
+.journal-controls span{min-width:54px;text-align:center}
+.journal-controls button{
+ display:grid;place-items:center;width:46px;height:46px;min-height:46px;
+ background:none;color:white;border:0;border-radius:50%;padding:0;cursor:pointer
+}
+.journal-controls svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.journal-controls button:first-child svg{transform:rotate(180deg)}
+.journal-controls button:is(:hover,:focus-visible){background:var(--gold);color:var(--ink)}
+.journal-controls button:focus-visible{outline:2px solid white;outline-offset:1px}
+@media(max-width:760px){
+ .journal-controls:not([hidden]){left:14px;bottom:auto;top:calc(100cqw / 1.38 - 68px)}
+ .journal-track .journal-feature{display:flex;flex-direction:column}
+ .journal-track .journal-copy{flex:1;display:flex;flex-direction:column;align-items:stretch;width:100%}
+ .journal-track .journal-button{margin-top:auto}
+}
