@@ -232,7 +232,6 @@ while ( have_posts() ) :
 	}
 	if ( 'serum' === $fit_shop_key ) {
 		$fit_shop_hero_facts[] = 'Bước serum riêng, không thay thế dầu gội và dầu xả';
-		$fit_shop_hero_facts[] = 'PhytoSpherix™, collagen và hyaluronic acid theo catalogue FIT';
 	} elseif ( 'keep-thick' === $fit_shop_key ) {
 		$fit_shop_hero_facts[] = 'Bioenergizer™ với chiết xuất rong biển';
 		$fit_shop_hero_facts[] = 'Dùng sáng và tối theo hướng dẫn trên nhãn';
@@ -347,55 +346,50 @@ while ( have_posts() ) :
 						<?php if ( ! $fit_shop_in_stock ) : ?>Sản phẩm đang tạm hết hàng. <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn FIT qua Zalo</a> để được báo khi có hàng.<?php endif; ?>
 					</p>
 				</div>
+			</section>
 
-				<div class="fit-order-info" role="group" aria-label="Giao hàng và hỗ trợ">
-					<div class="fit-order-row">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H9m-7 0h2m10-9h4l4 5v4h-2m-6 0h2m-2-4h8"/><circle cx="6.5" cy="17.5" r="2.25"/><circle cx="18" cy="17.5" r="2.25"/></svg>
-						<div>
-							<strong>Giao hàng toàn quốc</strong>
-							<p>Phí giao hàng <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['fee'] ) ); ?></span></p>
-							<p>Miễn phí từ <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['free_over'] ) ); ?></span></p>
-						</div>
-					</div>
-					<div class="fit-order-row fit-order-support">
-						<?php echo fit_shop_icon( 'chat' ); ?>
-						<div>
-							<strong>Tư vấn sản phẩm</strong>
-							<a class="fit-order-phone" href="<?php echo esc_url( $fit_shop_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a>
-						</div>
-						<a class="fit-order-zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn Zalo <span aria-hidden="true">↗</span></a>
-					</div>
-					<div class="fit-order-row">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.2 3.5 8.8 8.5 11 5-2.2 8.5-5.8 8.5-11V5.5Z"/><path d="m8 11.5 2.7 2.7 5.5-5.6"/></svg>
-						<div>
-							<strong>Công ty Genstone Beauty</strong>
-							<p>Nhập khẩu và phân phối độc quyền tại Việt Nam</p>
-						</div>
+			<div class="fit-order-info" role="group" aria-label="Giao hàng và hỗ trợ">
+				<div class="fit-order-row">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H9m-7 0h2m10-9h4l4 5v4h-2m-6 0h2m-2-4h8"/><circle cx="6.5" cy="17.5" r="2.25"/><circle cx="18" cy="17.5" r="2.25"/></svg>
+					<div>
+						<strong>Giao hàng toàn quốc</strong>
+						<p>Phí giao hàng <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['fee'] ) ); ?></span></p>
+						<p>Miễn phí từ <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['free_over'] ) ); ?></span></p>
 					</div>
 				</div>
-			</section>
+				<div class="fit-order-row fit-order-support">
+					<?php echo fit_shop_icon( 'chat' ); ?>
+					<div>
+						<strong>Tư vấn sản phẩm</strong>
+						<a class="fit-order-phone" href="<?php echo esc_url( $fit_shop_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a>
+					</div>
+					<a class="fit-order-zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn Zalo <span aria-hidden="true">↗</span></a>
+				</div>
+				<div class="fit-order-row">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.2 3.5 8.8 8.5 11 5-2.2 8.5-5.8 8.5-11V5.5Z"/><path d="m8 11.5 2.7 2.7 5.5-5.6"/></svg>
+					<div>
+						<strong>Công ty Genstone Beauty</strong>
+						<p>Nhập khẩu và phân phối độc quyền tại Việt Nam</p>
+					</div>
+				</div>
+			</div>
+
+			<?php if ( ! empty( $fit_shop_content['highlights'] ) ) : ?>
+				<section class="fit-feature-summary" aria-labelledby="fs-pdp-highlights-title">
+					<h2 id="fs-pdp-highlights-title">Điểm nổi bật</h2>
+					<ul class="fs-pdp-highlights__grid">
+						<?php foreach ( $fit_shop_content['highlights'] as $fit_shop_highlight ) : ?>
+							<li class="fs-pdp-highlight">
+								<span class="fs-pdp-highlight__icon" aria-hidden="true"><?php echo fit_shop_icon( isset( $fit_shop_highlight['icon'] ) ? $fit_shop_highlight['icon'] : 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								<h3><?php echo esc_html( $fit_shop_highlight['title'] ); ?></h3>
+								<p><?php echo esc_html( $fit_shop_highlight['text'] ); ?></p>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+			<?php endif; ?>
 		</article>
 	</div>
-
-	<?php if ( ! empty( $fit_shop_content['highlights'] ) ) : ?>
-		<section class="fs-section fs-pdp-highlights" aria-labelledby="fs-pdp-highlights-title">
-			<div class="fs-container">
-				<header class="fs-pdp-section-head fs-pdp-section-head--center">
-					<p class="fs-pdp-kicker">Điểm nổi bật của sản phẩm</p>
-					<h2 id="fs-pdp-highlights-title">Đơn giản trong cách dùng. Rõ ràng trong công thức.</h2>
-				</header>
-				<ul class="fs-pdp-highlights__grid">
-					<?php foreach ( $fit_shop_content['highlights'] as $fit_shop_highlight ) : ?>
-						<li class="fs-pdp-highlight">
-							<span class="fs-pdp-highlight__icon" aria-hidden="true"><?php echo fit_shop_icon( isset( $fit_shop_highlight['icon'] ) ? $fit_shop_highlight['icon'] : 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-							<h3><?php echo esc_html( $fit_shop_highlight['title'] ); ?></h3>
-							<p><?php echo esc_html( $fit_shop_highlight['text'] ); ?></p>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-		</section>
-	<?php endif; ?>
 
 	<?php if ( ! empty( $fit_shop_content['science'] ) ) : ?>
 		<?php $fit_shop_science = $fit_shop_content['science']; ?>
