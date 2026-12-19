@@ -50,7 +50,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 				<?php foreach ( $cards as $group ) :
 					$item = in_array( $group, array( 'shampoo', 'conditioner' ), true ) ? fit_contract_variant( $group, 'ginger' ) : fit_catalog_product( $group );
 					if ( $item && 'publish' === $item->get_status() && defined( 'FIT_SHOP_DIR' ) ) {
-						$args = array( 'product' => $item );
+						$args = array( 'product' => $item, 'context' => 'featured' );
 						include FIT_SHOP_DIR . 'template-parts/product-card.php';
 					}
 				endforeach; ?>
