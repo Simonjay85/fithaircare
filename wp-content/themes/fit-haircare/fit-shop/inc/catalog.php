@@ -797,3 +797,20 @@ if ( ! function_exists( 'fit_shop_group_product_url' ) ) {
 		return $url;
 	}
 }
+
+/** Resolve category members once per SKU via the shared WooCommerce lookup. */
+function fit_shop_filter_product_ids( $filter ) {
+	$ids = array();
+	foreach ( fit_shop_contract_catalog() as $group ) {
+		if ( $filter !== $group['filter'] ) {
+			continue;
+		}
+		foreach ( $group['skus'] as $sku ) {
+			$item = fit_shop_product_parent_for_sku( $sku );
+			if ( $item ) {
+				$ids[] = $item->get_id();
+			}
+		}
+	}
+	return array_values( array_unique( $ids ) );
+}

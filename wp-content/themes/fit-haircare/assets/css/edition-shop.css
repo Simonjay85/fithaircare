@@ -253,3 +253,4 @@
  .fit-edition-shop .fit-edition-shop__filters {flex-wrap:wrap;gap:6px}
  .fit-edition-shop__filters a {padding-inline:12px}
 }
+.fit-edition-shop .fit-edition-shop__hero .fs-breadcrumbs [aria-current="page"] {color:white}

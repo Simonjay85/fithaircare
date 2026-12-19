@@ -94,34 +94,25 @@ if ( ! function_exists( 'fit_shop_proceed_to_checkout_label' ) ) {
 }
 
 if ( ! function_exists( 'fit_shop_catalog_danh_muc_query' ) ) {
-	/**
-	 * Server-side ?danh-muc= filtering for the shop archive.
-	 * Header/category links use this route (e.g. /cua-hang/?danh-muc=serum);
-	 * the contract filter keys map to the seeded product_cat slugs.
-	 * Only the `serum` filter may narrow to a single group whose category
-	 * slug differs from its filter key in older seeds; all other keys are
-	 * already category slugs (dau-goi, dau-xa, combo).
-	 */
+	/** Match the same SKUs as the storefront cards, even when imported categories use different slugs. */
 	function fit_shop_catalog_danh_muc_query( $query ) {
-		if ( is_admin() || ! $query->is_post_type_archive( 'product' ) ) {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'product' ) ) {
 			return;
 		}
-		if ( ! isset( $_GET['danh-muc'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public catalog filter, read-only.
+		$filter = isset( $_GET['danh-muc'] ) && is_string( $_GET['danh-muc'] ) ? sanitize_title( wp_unslash( $_GET['danh-muc'] ) ) : '';
+		if ( ! in_array( $filter, array( 'serum', 'dau-goi', 'dau-xa', 'combo' ), true ) ) {
 			return;
 		}
-		$filter = sanitize_title( wp_unslash( $_GET['danh-muc'] ) );
-		$map    = array(
-			'all'         => '',
-			'dau-goi'     => 'dau-goi',
-			'dau-xa'      => 'dau-xa',
-			'serum'       => 'serum',
-			'combo'       => 'combo',
-			'khac'        => '',
-		);
-		if ( ! isset( $map[ $filter ] ) || '' === $map[ $filter ] ) {
+		$ids = fit_shop_filter_product_ids( $filter );
+		if ( ! $ids ) {
+			$query->set( 'product_cat', $filter );
 			return;
 		}
-		$query->set( 'product_cat', $map[ $filter ] );
+		$allowed = $query->get( 'post__in' );
+		if ( $allowed ) {
+			$ids = array_values( array_intersect( $ids, $allowed ) );
+		}
+		$query->set( 'post__in', $ids ?: array( 0 ) );
 	}
 	add_action( 'pre_get_posts', 'fit_shop_catalog_danh_muc_query' );
 }

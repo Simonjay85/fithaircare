@@ -22,6 +22,10 @@ class Edition_Test_Product {
 require FIT_SHOP_DIR . 'inc/catalog.php';
 require FIT_SHOP_DIR . 'inc/edition-catalog.php';
 $cases = array(
+	'FIT-AS-O' => array( 'shampoo', 'oudwood' ),
+	'FIT-AC-G' => array( 'conditioner', 'ginger' ),
+	'FIT-CH2-G' => array( 'duo', 'ginger' ),
+	'FIT-CH3-O' => array( 'trio', 'oudwood' ),
 	'FIT-KT-250' => array( 'serum', '' ),
 	'FIT-KT' => array( 'keep-thick', '' ),
 	'FIT-SH-GIN-250' => array( 'shampoo', 'ginger' ),
@@ -52,4 +56,14 @@ foreach ( $cases as $sku => $expected ) {
 		throw new RuntimeException( 'Incorrect storefront mapping for ' . $sku . ': ' . json_encode( $data ) );
 	}
 	echo "PASS $sku\n";
+}
+
+foreach ( array( 'dau-goi' => 'shampoo', 'dau-xa' => 'conditioner' ) as $filter => $group ) {
+	$ids = fit_shop_filter_product_ids( $filter );
+	foreach ( $cases as $sku => $expected ) {
+		if ( in_array( wc_get_product_id_by_sku( $sku ), $ids, true ) !== ( $group === $expected[0] ) ) {
+			throw new RuntimeException( 'Incorrect category for ' . $sku );
+		}
+	}
+	echo "PASS category $filter without taxonomy terms\n";
 }
