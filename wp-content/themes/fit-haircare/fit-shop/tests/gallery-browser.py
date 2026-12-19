@@ -20,9 +20,20 @@ with sync_playwright() as playwright:
         for width in (390, 1440):
             page.set_viewport_size({"width": width, "height": 860})
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+            frame = stage.bounding_box()
+            assert abs(frame["width"] - frame["height"]) < 1
+            bounds = [thumb.bounding_box() for thumb in thumbs.all()]
+            assert max(abs(box["width"] - box["height"]) for box in bounds) < 1
+            assert max(box["width"] for box in bounds) - min(box["width"] for box in bounds) < 1
+            if width > 900:
+                assert max(box["x"] + box["width"] for box in bounds) < frame["x"]
+            else:
+                assert min(box["y"] for box in bounds) >= frame["y"] + frame["height"]
             for index, thumb in enumerate(thumbs.all(), 1):
                 thumb.click()
                 page.locator(".fs-pdp__photo-img").evaluate("e => e.decode()")
+                assert page.locator(".fs-pdp__photo-img").evaluate("e => getComputedStyle(e).objectFit") == "contain"
+                assert thumb.locator("img").evaluate("e => getComputedStyle(e).objectFit") == "contain"
                 assert thumb.get_attribute("aria-pressed") == "true"
                 assert page.locator(".fs-gallery-nav [data-gallery-count]").inner_text() == f"{index} / 10"
                 stage.click()
