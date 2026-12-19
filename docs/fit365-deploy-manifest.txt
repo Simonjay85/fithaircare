@@ -2,9 +2,8 @@
 # Release branch: release/full-20261219 (base origin/fix/pattern-printf-assets 3b33de0 + live reconciliation)
 # Excludes: all tests/ files. Deploy ONLY the paths below via tools/stage-install.sh,
 # which rsyncs wp-content/themes/fit-haircare + plugins/fit-commerce +
-# plugins/fit-motohub-connector with --delete after a sha256 + backup gate.
-# Regenerate: git ls-files wp-content/themes/fit-haircare wp-content/plugins/fit-commerce wp-content/plugins/fit-motohub-connector | grep -v '/tests/'
-# Note: plugin fit-gutenberg is active on live but not tracked in this repo; the release script does not touch it.
+# plugins/fit-motohub-connector + plugins/fit-gutenberg with --delete after a sha256 + backup gate.
+# Regenerate: git ls-files wp-content/themes/fit-haircare wp-content/plugins/fit-commerce wp-content/plugins/fit-motohub-connector wp-content/plugins/fit-gutenberg | grep -v '/tests/'
 
 wp-content/plugins/fit-commerce/README.md
 wp-content/plugins/fit-commerce/assets/products/duo.webp
@@ -15,6 +14,39 @@ wp-content/plugins/fit-commerce/includes/catalog.php
 wp-content/plugins/fit-commerce/includes/cli.php
 wp-content/plugins/fit-commerce/includes/seed.php
 wp-content/plugins/fit-commerce/includes/stock.php
+wp-content/plugins/fit-gutenberg/dna/fit-dna.css
+wp-content/plugins/fit-gutenberg/dna/fit-dna.js
+wp-content/plugins/fit-gutenberg/dna/fit-dna.php
+wp-content/plugins/fit-gutenberg/dna/home.php
+wp-content/plugins/fit-gutenberg/dna/media/campaign.webp
+wp-content/plugins/fit-gutenberg/dna/media/follicles.webp
+wp-content/plugins/fit-gutenberg/dna/media/quiz.webp
+wp-content/plugins/fit-gutenberg/dna/media/routine.webp
+wp-content/plugins/fit-gutenberg/dna/patterns/chon-san-pham-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/chon-san-pham-next.html
+wp-content/plugins/fit-gutenberg/dna/patterns/homepage.html
+wp-content/plugins/fit-gutenberg/dna/patterns/kien-thuc-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/kien-thuc-next.html
+wp-content/plugins/fit-gutenberg/dna/patterns/lien-he-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/lien-he-next.html
+wp-content/plugins/fit-gutenberg/dna/patterns/so-sanh-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/so-sanh-next.html
+wp-content/plugins/fit-gutenberg/dna/patterns/thanh-phan-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/thanh-phan-next.html
+wp-content/plugins/fit-gutenberg/dna/patterns/ve-fit-intro.html
+wp-content/plugins/fit-gutenberg/dna/patterns/ve-fit-next.html
+wp-content/plugins/fit-gutenberg/editorial.php
+wp-content/plugins/fit-gutenberg/fit-gutenberg.php
+wp-content/plugins/fit-gutenberg/patterns.css
+wp-content/plugins/fit-gutenberg/patterns/catalog.html
+wp-content/plugins/fit-gutenberg/patterns/compare.html
+wp-content/plugins/fit-gutenberg/patterns/faq.html
+wp-content/plugins/fit-gutenberg/patterns/guide-page.html
+wp-content/plugins/fit-gutenberg/patterns/hero.html
+wp-content/plugins/fit-gutenberg/patterns/homepage.html
+wp-content/plugins/fit-gutenberg/patterns/journal.html
+wp-content/plugins/fit-gutenberg/patterns/routine.html
+wp-content/plugins/fit-gutenberg/patterns/support.html
 wp-content/plugins/fit-motohub-connector/README.md
 wp-content/plugins/fit-motohub-connector/fit-motohub-connector.php
 wp-content/plugins/fit-motohub-connector/includes/cli.php
