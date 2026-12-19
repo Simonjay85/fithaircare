@@ -85,13 +85,24 @@ while ( have_posts() ) :
 			<?php if ( count( $fite_toc ) >= 2 ) : ?>
 				<aside class="fite-toc">
 					<nav aria-label="Mục lục">
-						<h2>Mục lục</h2>
+						<h2>
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg>
+							Mục lục
+							<span class="fit-read-progress" hidden></span>
+						</h2>
+						<div class="fit-read-line" hidden><span></span></div>
 						<ol>
 							<?php foreach ( $fite_toc as $fite_item ) : ?>
-								<li<?php echo 3 === $fite_item['level'] ? ' class="fite-toc__sub"' : ''; ?>><a href="#<?php echo esc_attr( $fite_item['id'] ); ?>"><?php echo esc_html( $fite_item['label'] ); ?></a></li>
+								<?php $fite_label = preg_replace( '/^\d+[.)]\s+/u', '', $fite_item['label'] ) ?: $fite_item['label']; ?>
+								<li<?php echo 3 === $fite_item['level'] ? ' class="fite-toc__sub"' : ''; ?>><a href="#<?php echo esc_attr( $fite_item['id'] ); ?>"><?php echo esc_html( html_entity_decode( $fite_label, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ); ?></a></li>
 							<?php endforeach; ?>
 						</ol>
 					</nav>
+					<div class="fit-toc-help">
+						<strong>Tóc bạn cần gì?</strong>
+						<p>Trả lời 3 câu hỏi để tìm liệu trình phù hợp.</p>
+						<a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Làm trắc nghiệm <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
 				</aside>
 			<?php endif; ?>
 			<div class="fite-article-body">
