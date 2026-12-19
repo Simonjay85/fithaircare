@@ -108,12 +108,32 @@ while ( have_posts() ) :
 	if ( $fite_categories ) {
 		$fite_related_args['category__in'] = wp_list_pluck( $fite_categories, 'term_id' );
 	}
-	$fite_related = new WP_Query( $fite_related_args );
-	if ( ! $fite_related->have_posts() && $fite_categories ) {
-		unset( $fite_related_args['category__in'] );
-		$fite_related = new WP_Query( $fite_related_args );
+	$fite_related_query = new WP_Query( $fite_related_args );
+	$fite_related_posts = $fite_related_query->posts;
+	if ( count( $fite_related_posts ) < 3 ) {
+		$fite_related_excluded = array_map(
+			'absint',
+			array_merge( array( get_the_ID() ), wp_list_pluck( $fite_related_posts, 'ID' ) )
+		);
+		$fite_related_fallback = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'post__not_in'        => $fite_related_excluded,
+				'posts_per_page'      => 3 - count( $fite_related_posts ),
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			)
+		);
+		$fite_related_posts = array_merge( $fite_related_posts, $fite_related_fallback->posts );
 	}
-	if ( $fite_related->have_posts() ) :
+	$fite_related_grid_modifier = '';
+	if ( 1 === count( $fite_related_posts ) ) {
+		$fite_related_grid_modifier = ' fite-grid--single';
+	} elseif ( 2 === count( $fite_related_posts ) ) {
+		$fite_related_grid_modifier = ' fite-grid--two';
+	}
+	if ( ! empty( $fite_related_posts ) ) :
 		?>
 		<section class="fite-section fite-related" aria-labelledby="fite-related-title">
 			<div class="fite-wrap">
@@ -121,21 +141,26 @@ while ( have_posts() ) :
 					<h2 class="fite-h2" id="fite-related-title">Bài viết liên quan</h2>
 					<a href="<?php echo esc_url( $fite_journal ); ?>">Xem tất cả <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				</header>
-				<div class="fite-grid">
+				<div class="fite-grid<?php echo esc_attr( $fite_related_grid_modifier ); ?>">
 					<?php
-					while ( $fite_related->have_posts() ) :
-						$fite_related->the_post();
+					global $post;
+					foreach ( $fite_related_posts as $fite_related_post ) :
+						$post = $fite_related_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+						setup_postdata( $post );
 						$fite_rel_cats = get_the_category();
 						?>
 						<article class="fite-card">
 							<figure class="fite-media">
 								<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 							</figure>
-							<?php if ( $fite_rel_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_rel_cats[0] ) ); ?>"><?php echo esc_html( $fite_rel_cats[0]->name ); ?></a><?php endif; ?>
-							<h3><a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a></h3>
-							<p class="fite-meta"><span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span></p>
+							<div class="fite-card__copy">
+								<?php if ( $fite_rel_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_rel_cats[0] ) ); ?>"><?php echo esc_html( $fite_rel_cats[0]->name ); ?></a><?php endif; ?>
+								<h3><a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a></h3>
+								<p class="fite-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22 ) ); ?></p>
+								<p class="fite-meta"><span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span></p>
+							</div>
 						</article>
-					<?php endwhile; ?>
+					<?php endforeach; ?>
 					<?php wp_reset_postdata(); ?>
 				</div>
 			</div>

@@ -213,23 +213,31 @@ with sync_playwright() as pw:
     check(result["visible"] and len(result["variant"]) == 1, "quiz result shows one variant", str(result))
     check("hai bên trán" in result["note"] and "da đầu dầu" in result["note"], "quiz result note echoes choices", result["note"])
 
-    # Article TOC + copy-link become available through the existing scripts.
+    # Editorial article TOC, highlighted summary and related-post layout.
     page.goto(f"{BASE}?route=article", wait_until="domcontentloaded")
     page.wait_for_timeout(500)
-    toc = page.evaluate("""() => ({
-      links: document.querySelectorAll('.fe-aside nav a').length,
-      copyVisible: !document.querySelector('.fe-copy').hidden,
-      minutes: document.querySelector('.fj-meta').textContent,
-      related: document.querySelectorAll('.fe-read .fj-story').length,
-      commentForm: !!document.querySelector('.comment-form textarea'),
-      hasToc: document.querySelector('.fe-story').classList.contains('has-toc'),
-    })""")
+    toc = page.evaluate("""() => {
+      const grid = document.querySelector('.fite-related .fite-grid');
+      const lead = document.querySelector('.fite-article-body .fit-prose > p:first-child');
+      return {
+        title: document.querySelector('h1')?.textContent.trim(),
+        links: document.querySelectorAll('.fite-toc nav a').length,
+        minutes: document.querySelector('.fite-meta')?.textContent || '',
+        related: document.querySelectorAll('.fite-related .fite-card').length,
+        excerpts: document.querySelectorAll('.fite-related .fite-card__excerpt').length,
+        twoCardLayout: !!grid?.classList.contains('fite-grid--two'),
+        leadBackground: lead ? getComputedStyle(lead).backgroundColor : '',
+        commentForm: !!document.querySelector('.comment-form textarea'),
+      };
+    }""")
     results["keyboard"]["article"] = toc
-    check(toc["links"] >= 2 and toc["hasToc"], "article TOC built from h2s", str(toc))
-    check(toc["copyVisible"], "article copy-link enabled by script", str(toc))
-    check(toc["related"] >= 1, "article related posts render", str(toc))
+    check("Có gì trong bộ ba" in toc["title"], "editorial article route renders", str(toc))
+    check(toc["links"] >= 2, "editorial article TOC built from headings", str(toc))
+    check(toc["related"] >= 2 and toc["twoCardLayout"], "editorial related posts fill available grid", str(toc))
+    check(toc["excerpts"] == toc["related"], "editorial related cards have preview copy", str(toc))
+    check(toc["leadBackground"] == "rgb(255, 255, 255)", "editorial article summary lead is highlighted", str(toc))
     check(toc["commentForm"], "article comment form preserved", str(toc))
-    check("phút đọc" in toc["minutes"], "article reading time preserved", toc["minutes"])
+    check("Đọc trong" in toc["minutes"], "article reading time preserved", toc["minutes"])
     if kb_errs:
         failures.append(f"js-errors keyboard flows: {kb_errs[:2]}")
     ctx.close()
@@ -379,7 +387,7 @@ with sync_playwright() as pw:
     page.goto(f"{BASE}?route=article", wait_until="domcontentloaded")
     page.wait_for_timeout(400)
     dur = page.evaluate("""() => {
-      const el = document.querySelector('.fj-frame img') || document.querySelector('.fit-article__cover img');
+      const el = document.querySelector('.fj-frame img') || document.querySelector('.fit-article__cover img') || document.querySelector('.fite-article-cover img');
       return el ? getComputedStyle(el).transitionDuration : 'none';
     }""")
     results["reduced_motion"]["article_img_transition"] = dur

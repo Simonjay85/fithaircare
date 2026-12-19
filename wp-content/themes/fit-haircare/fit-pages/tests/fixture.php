@@ -137,6 +137,7 @@ function get_the_date( $fmt = '', $post = null ) {
 	if ( 'd.m.Y' === $fmt ) return '17.12.2026';
 	return '17/12/2026';
 }
+function get_the_modified_date( $fmt = '', $post = null ) { return get_the_date( $fmt, $post ); }
 function get_the_category( $id = null ) {
 	$p = fp_post_obj( $id );
 	$slug = $p ? (string) $p->post_name : '';
@@ -190,6 +191,7 @@ function the_posts_pagination( $args = array() ) {
 	echo '<span class="screen-reader-text">' . esc_html( $args['prev_text'] ?? '' ) . '</span>';
 }
 function wp_link_pages( $args = array() ) { return ''; }
+function setup_postdata( $post ) { $GLOBALS['fp_current'] = fp_post_obj( $post ); return true; }
 function wp_reset_postdata() { $GLOBALS['fp_current'] = $GLOBALS['fp_main_posts'][ max( 0, $GLOBALS['fp_main_index'] - 1 ) ] ?? null; }
 function have_posts() { return $GLOBALS['fp_main_index'] < count( $GLOBALS['fp_main_posts'] ); }
 function the_post() { $GLOBALS['fp_current'] = $GLOBALS['fp_main_posts'][ $GLOBALS['fp_main_index'] ]; $GLOBALS['fp_main_index']++; }
@@ -322,7 +324,7 @@ function get_template_part( $slug, $name = null, $args = array() ) {
 function get_header() {
 	$cls = 'fit-haircare-site' . ( fit_pages_enabled() && fit_pages_is_context() ? ' fit-pages' : '' );
 	echo '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title>';
-	echo '<link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/fit-shop/assets/css/shop.css"><link rel="stylesheet" href="/fit-pages/assets/css/fit-pages.css">';
+	echo '<link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/fit-shop/assets/css/shop.css"><link rel="stylesheet" href="/fit-pages/assets/css/fit-pages.css"><link rel="stylesheet" href="/assets/css/pages-editorial.css">';
 	echo '</head><body class="' . esc_attr( $cls ) . '">';
 	echo '<a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>';
 	echo '<header class="fit-site-header"><div class="fit-container" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap">';
@@ -549,7 +551,7 @@ $template = '';
 switch ( $route ) {
 	case 'article':
 		$GLOBALS['fp_ctx'] = array( 'singular' => 'post' );
-		$GLOBALS['fp_main_posts'] = array( fp_by_slug( 'gung-hay-tram-cho-lan-goi-dau-ngay' ) );
+		$GLOBALS['fp_main_posts'] = array( fp_by_slug( 'co-gi-trong-bo-ba-fit-haircare' ) );
 		$template = 'article';
 		break;
 	case 'home':
