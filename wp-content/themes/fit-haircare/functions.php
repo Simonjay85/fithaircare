@@ -380,3 +380,359 @@ function fit_back_to_top_button() {
 	echo '<button type="button" class="fit-back-to-top" data-fit-back-to-top aria-label="' . esc_attr__( 'Lên đầu trang', 'fit-haircare' ) . '" title="' . esc_attr__( 'Lên đầu trang', 'fit-haircare' ) . '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 add_action( 'wp_footer', 'fit_back_to_top_button' );
+
+/**
+ * Phase 4 additive Gutenberg components (DESIGN.md): component stylesheet,
+ * pattern category and reusable patterns in patterns/*.php.
+ * Appended as one self-contained block so it can be deployed or rolled back
+ * surgically without touching existing theme behavior. Pattern files return
+ * their block markup string, following patterns/fit-home-*.php.
+ */
+function fit_haircare_component_assets() {
+	$components_file = FIT_HAIRCARE_DIR . 'assets/css/components.css';
+	if ( ! file_exists( $components_file ) ) {
+		return;
+	}
+	wp_enqueue_style(
+		'fit-haircare-components',
+		FIT_HAIRCARE_URI . 'assets/css/components.css',
+		array( 'fit-haircare-theme' ),
+		(string) filemtime( $components_file )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'fit_haircare_component_assets', 20 );
+
+function fit_haircare_component_editor_style() {
+	add_editor_style( 'assets/css/components.css' );
+}
+add_action( 'after_setup_theme', 'fit_haircare_component_editor_style', 20 );
+
+function fit_haircare_register_component_patterns() {
+	if ( function_exists( 'register_block_pattern_category' ) ) {
+		register_block_pattern_category(
+			'fit-components',
+			array(
+				'label'       => 'FIT — Thành phần',
+				'description' => 'Các khối Gutenberg tái sử dụng của FIT theo DESIGN.md (hero, quy trình, thành phần, FAQ, CTA).',
+			)
+		);
+	}
+	if ( ! function_exists( 'register_block_pattern' ) ) {
+		return;
+	}
+	$patterns = array(
+		'fit-haircare/hero-collection'         => array( 'FIT — Hero bộ sưu tập', 'patterns/hero-collection.php' ),
+		'fit-haircare/value-props'             => array( 'FIT — Giá trị cốt lõi', 'patterns/value-props.php' ),
+		'fit-haircare/shop-by-concern'         => array( 'FIT — Chọn theo nhu cầu', 'patterns/shop-by-concern.php' ),
+		'fit-haircare/routine-3-steps'         => array( 'FIT — Quy trình 3 bước', 'patterns/routine-3-steps.php' ),
+		'fit-haircare/science-section'         => array( 'FIT — Khoa học FIT', 'patterns/science-section.php' ),
+		'fit-haircare/ingredient-cards'        => array( 'FIT — Thẻ thành phần', 'patterns/ingredient-cards.php' ),
+		'fit-haircare/comparison-table'        => array( 'FIT — Bảng so sánh quy trình', 'patterns/comparison-table.php' ),
+		'fit-haircare/faq-section'             => array( 'FIT — Câu hỏi thường gặp', 'patterns/faq-section.php' ),
+		'fit-haircare/final-cta'               => array( 'FIT — Kêu gọi cuối trang', 'patterns/final-cta.php' ),
+		'fit-haircare/product-collection-grid' => array( 'FIT — Lưới sản phẩm bộ sưu tập', 'patterns/product-collection-grid.php' ),
+		'fit-haircare/questionnaire'           => array( 'FIT — Trắc nghiệm gợi ý liệu trình', 'patterns/questionnaire.php' ),
+	);
+	foreach ( $patterns as $slug => $pattern ) {
+		$file = FIT_HAIRCARE_DIR . $pattern[1];
+		if ( ! file_exists( $file ) ) {
+			continue;
+		}
+		$content = include $file;
+		if ( ! is_string( $content ) || '' === $content ) {
+			continue;
+		}
+		register_block_pattern(
+			$slug,
+			array(
+				'title'      => $pattern[0],
+				'content'    => $content,
+				'categories' => array( 'fit-components' ),
+				'blockTypes' => array( 'core/post-content' ),
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_haircare_register_component_patterns' );
+
+/**
+ * Homepage + Shop mockup sections (additive, DESIGN.md).
+ * Self-contained append block: pages-home-shop.css + seven patterns in
+ * patterns/{concern-selector,featured-products,science-band,articles-latest,
+ * trust-row,shop-routine-band,shop-faq}.php. Classic templates render them
+ * via do_blocks( '<!-- wp:pattern ... -->' ); editors can insert them too.
+ * Rollback: remove this block + the do_blocks lines in front-page.php and
+ * fit-shop/templates/archive-product.php.
+ */
+function fit_haircare_home_shop_assets() {
+	$home_shop_file = FIT_HAIRCARE_DIR . 'assets/css/pages-home-shop.css';
+	if ( ! file_exists( $home_shop_file ) ) {
+		return;
+	}
+	wp_enqueue_style(
+		'fit-haircare-home-shop',
+		FIT_HAIRCARE_URI . 'assets/css/pages-home-shop.css',
+		array( 'fit-haircare-theme' ),
+		(string) filemtime( $home_shop_file )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'fit_haircare_home_shop_assets', 30 );
+
+function fit_haircare_home_shop_editor_style() {
+	add_editor_style( 'assets/css/pages-home-shop.css' );
+}
+add_action( 'after_setup_theme', 'fit_haircare_home_shop_editor_style', 30 );
+
+function fit_haircare_register_home_shop_patterns() {
+	if ( ! function_exists( 'register_block_pattern' ) ) {
+		return;
+	}
+	if ( function_exists( 'register_block_pattern_category' ) && class_exists( 'WP_Block_Pattern_Categories_Registry' ) && ! WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'fit-components' ) ) {
+		register_block_pattern_category(
+			'fit-components',
+			array(
+				'label'       => 'FIT — Thành phần',
+				'description' => 'Các khối Gutenberg tái sử dụng của FIT theo DESIGN.md.',
+			)
+		);
+	}
+	$patterns = array(
+		'fit-haircare/concern-selector'  => array( 'FIT — Chọn theo vấn đề tóc', 'patterns/concern-selector.php' ),
+		'fit-haircare/featured-products' => array( 'FIT — Sản phẩm nổi bật 4 thẻ', 'patterns/featured-products.php' ),
+		'fit-haircare/science-band'      => array( 'FIT — Dải khoa học nền tối', 'patterns/science-band.php' ),
+		'fit-haircare/articles-latest'   => array( 'FIT — Bài viết mới nhất', 'patterns/articles-latest.php' ),
+		'fit-haircare/trust-row'         => array( 'FIT — Hàng tin cậy', 'patterns/trust-row.php' ),
+		'fit-haircare/shop-routine-band' => array( 'FIT — Dải liệu trình cửa hàng', 'patterns/shop-routine-band.php' ),
+		'fit-haircare/shop-faq'          => array( 'FIT — FAQ cửa hàng', 'patterns/shop-faq.php' ),
+	);
+	foreach ( $patterns as $slug => $pattern ) {
+		$file = FIT_HAIRCARE_DIR . $pattern[1];
+		if ( ! file_exists( $file ) ) {
+			continue;
+		}
+		$content = include $file;
+		if ( ! is_string( $content ) || '' === $content ) {
+			continue;
+		}
+		register_block_pattern(
+			$slug,
+			array(
+				'title'      => $pattern[0],
+				'content'    => $content,
+				'categories' => array( 'fit-components' ),
+				'blockTypes' => array( 'core/post-content' ),
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_haircare_register_home_shop_patterns' );
+
+/* ==========================================================================
+ * FIT Editorial pages (brand story / science / knowledge journal / article)
+ * Additive block appended 2026-12-19 from owner mockups + Catalogue FIT
+ * Haircare 2027 (VI). Self-contained: routing, enqueue, helpers and pattern
+ * registration live here so fit-pages/bootstrap.php and the contact page
+ * stay untouched. Rollback = delete this block + the four
+ * fit-pages/templates/fit-pages-{brand-story,science,journal,article-editorial}.php
+ * templates, assets/css/pages-editorial.css and patterns/editorial-*.php.
+ * Kill switch: filter 'fit_editorial_enabled' to false.
+ * ========================================================================== */
+
+function fit_editorial_enabled() {
+	return (bool) apply_filters( 'fit_editorial_enabled', true );
+}
+
+/**
+ * Which editorial template serves this request, or '' to leave routing to
+ * fit-pages / the classic hierarchy. Runs at template_include priority 20,
+ * after fit-pages (9), and never touches front page, shop or contact.
+ */
+function fit_editorial_template_key() {
+	if ( ! fit_editorial_enabled() || is_front_page() ) {
+		return '';
+	}
+	if ( function_exists( 'fit_pages_is_commerce_context' ) && fit_pages_is_commerce_context() ) {
+		return '';
+	}
+	if ( is_singular( 'post' ) ) {
+		return 'article';
+	}
+	if ( is_home() || is_category() ) {
+		return 'journal';
+	}
+	if ( is_page() ) {
+		$slug     = (string) get_post_field( 'post_name', get_queried_object_id() );
+		$template = (string) get_post_meta( get_queried_object_id(), '_wp_page_template', true );
+		if ( 'lien-he' === $slug ) {
+			return '';
+		}
+		if ( 've-fit' === $slug || 'fit-pages/templates/fit-pages-brand-story.php' === $template ) {
+			return 'brand';
+		}
+		if ( in_array( $slug, array( 'khoa-hoc', 'khoa-hoc-fit' ), true ) || 'fit-pages/templates/fit-pages-science.php' === $template ) {
+			return 'science';
+		}
+		if ( 'kien-thuc' === $slug || 'fit-pages/templates/fit-pages-journal.php' === $template ) {
+			return 'journal';
+		}
+	}
+	return '';
+}
+
+function fit_editorial_template_include( $template ) {
+	$map = array(
+		'brand'   => 'fit-pages/templates/fit-pages-brand-story.php',
+		'science' => 'fit-pages/templates/fit-pages-science.php',
+		'journal' => 'fit-pages/templates/fit-pages-journal.php',
+		'article' => 'fit-pages/templates/fit-pages-article-editorial.php',
+	);
+	$key = fit_editorial_template_key();
+	if ( '' === $key || ! isset( $map[ $key ] ) ) {
+		return $template;
+	}
+	$path = FIT_HAIRCARE_DIR . $map[ $key ];
+	return file_exists( $path ) ? $path : $template;
+}
+add_filter( 'template_include', 'fit_editorial_template_include', 20 );
+
+/** Make the three page templates selectable in WP admin. */
+function fit_editorial_page_templates( $templates ) {
+	$templates['fit-pages/templates/fit-pages-brand-story.php'] = 'FIT Editorial — Câu chuyện thương hiệu';
+	$templates['fit-pages/templates/fit-pages-science.php']     = 'FIT Editorial — Khoa học FIT';
+	$templates['fit-pages/templates/fit-pages-journal.php']     = 'FIT Editorial — Kiến thức (Journal)';
+	return $templates;
+}
+add_filter( 'theme_page_templates', 'fit_editorial_page_templates' );
+
+/**
+ * Editorial stylesheet, only on editorial contexts.
+ * (Function name required by the editorial workstream brief.)
+ */
+function fit_haircare_editorial_assets() {
+	if ( '' === fit_editorial_template_key() ) {
+		return;
+	}
+	$file = FIT_HAIRCARE_DIR . 'assets/css/pages-editorial.css';
+	if ( ! file_exists( $file ) ) {
+		return;
+	}
+	wp_enqueue_style(
+		'fit-haircare-pages-editorial',
+		FIT_HAIRCARE_URI . 'assets/css/pages-editorial.css',
+		array( 'fit-haircare-theme' ),
+		(string) filemtime( $file )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'fit_haircare_editorial_assets', 30 );
+
+function fit_editorial_editor_style() {
+	add_editor_style( 'assets/css/pages-editorial.css' );
+}
+add_action( 'after_setup_theme', 'fit_editorial_editor_style', 30 );
+
+/** Journal grid = featured + 6 cards on page 1 (mockup), so 7 per page. */
+function fit_editorial_posts_per_page( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! fit_editorial_enabled() ) {
+		return;
+	}
+	if ( $query->is_home() || $query->is_category() ) {
+		$query->set( 'posts_per_page', 7 );
+	}
+}
+add_action( 'pre_get_posts', 'fit_editorial_posts_per_page' );
+
+/** Reading time in whole minutes (~220 words/min, mirrors single.php). */
+function fit_editorial_reading_minutes( $post ) {
+	$text  = wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) );
+	$words = preg_split( '/\s+/u', trim( $text ) );
+	return max( 1, (int) ceil( ( $words ? count( $words ) : 0 ) / 220 ) );
+}
+
+/**
+ * Inject ids into h2/h3 headings and return a table of contents.
+ * Existing heading ids are kept; duplicates get a numeric suffix.
+ *
+ * @param string $html Rendered post content (the_content output).
+ * @return array{html:string,toc:array<int,array{level:int,id:string,label:string}>}
+ */
+function fit_editorial_content_with_toc( $html ) {
+	$toc  = array();
+	$used = array();
+	$html = preg_replace_callback(
+		'/<h([23])(\s[^>]*)?>(.*?)<\/h\1>/is',
+		static function ( $m ) use ( &$toc, &$used ) {
+			$level = (int) $m[1];
+			$attrs = isset( $m[2] ) ? (string) $m[2] : '';
+			$label = trim( wp_strip_all_tags( $m[3] ) );
+			if ( '' === $label ) {
+				return $m[0];
+			}
+			if ( preg_match( '/\sid=(["\'])(.*?)\1/i', $attrs, $id_match ) && '' !== $id_match[2] ) {
+				$id = $id_match[2];
+			} else {
+				$base = sanitize_title( $label );
+				$id   = $base ? $base : 'muc';
+				$n    = 2;
+				while ( isset( $used[ $id ] ) ) {
+					$id = $base . '-' . $n;
+					$n++;
+				}
+				$attrs .= ' id="' . esc_attr( $id ) . '"';
+			}
+			$used[ $id ] = true;
+			$toc[]       = array(
+				'level' => $level,
+				'id'    => $id,
+				'label' => $label,
+			);
+			return '<h' . $level . $attrs . '>' . $m[3] . '</h' . $level . '>';
+		},
+		(string) $html
+	);
+	return array(
+		'html' => (string) $html,
+		'toc'  => $toc,
+	);
+}
+
+/** Register the editorial patterns (patterns/editorial-*.php). */
+function fit_editorial_register_patterns() {
+	if ( function_exists( 'register_block_pattern_category' ) ) {
+		register_block_pattern_category(
+			'fit-editorial',
+			array(
+				'label'       => 'FIT — Editorial',
+				'description' => 'Khối editorial FIT: câu chuyện thương hiệu, khoa học, kiến thức và bài viết (theo DESIGN.md + Catalogue 2027).',
+			)
+		);
+	}
+	if ( ! function_exists( 'register_block_pattern' ) ) {
+		return;
+	}
+	$patterns = array(
+		'fit-haircare/editorial-brand-chapters'    => array( 'FIT Editorial — Chương câu chuyện thương hiệu', 'patterns/editorial-brand-chapters.php' ),
+		'fit-haircare/editorial-science-principles' => array( 'FIT Editorial — Ba nguyên tắc khoa học', 'patterns/editorial-science-principles.php' ),
+		'fit-haircare/editorial-journal-intro'     => array( 'FIT Editorial — Đầu trang Kiến thức + bản tin', 'patterns/editorial-journal-intro.php' ),
+		'fit-haircare/editorial-article-tip'       => array( 'FIT Editorial — Hộp mẹo + bước đánh số (bài viết)', 'patterns/editorial-article-tip.php' ),
+	);
+	foreach ( $patterns as $slug => $pattern ) {
+		$file = FIT_HAIRCARE_DIR . $pattern[1];
+		if ( ! file_exists( $file ) ) {
+			continue;
+		}
+		$content = include $file;
+		if ( ! is_string( $content ) || '' === $content ) {
+			continue;
+		}
+		register_block_pattern(
+			$slug,
+			array(
+				'title'      => $pattern[0],
+				'content'    => $content,
+				'categories' => array( 'fit-editorial' ),
+				'blockTypes' => array( 'core/post-content' ),
+			)
+		);
+	}
+}
+add_action( 'init', 'fit_editorial_register_patterns' );

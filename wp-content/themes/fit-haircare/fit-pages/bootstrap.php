@@ -493,3 +493,172 @@ function fit_pages_contact_request() {
 }
 add_action( 'admin_post_fit_contact_request', 'fit_pages_contact_request' );
 add_action( 'admin_post_nopriv_fit_contact_request', 'fit_pages_contact_request' );
+
+/* ==========================================================================
+ * Guide + Return policy pages (appended block, 2026-12-19).
+ * Additive only: routing, asset enqueue, FAQ markup helper and the return
+ * request handler for fit-pages-thinning-guide.php (slug cham-soc-toc-thua)
+ * and fit-pages-return-policy.php (slug doi-tra). Nothing above this block
+ * is modified; deleting this block rolls the two pages back to the generic
+ * fit-pages template. Return-policy terms in the template are marked
+ * [Cần xác nhận: …] placeholders until the owner confirms official terms.
+ * ========================================================================== */
+
+/**
+ * Which guide/policy template (if any) serves the current request.
+ * Returns 'thinning-guide', 'return-policy' or ''.
+ */
+function fit_gp_template_key() {
+	if ( ! fit_pages_enabled() || fit_pages_is_commerce_context() || ! is_page() ) {
+		return '';
+	}
+	$slug     = (string) get_post_field( 'post_name', get_queried_object_id() );
+	$template = (string) get_post_meta( get_queried_object_id(), '_wp_page_template', true );
+	if ( 'cham-soc-toc-thua' === $slug || 'fit-pages/templates/fit-pages-thinning-guide.php' === $template ) {
+		return 'thinning-guide';
+	}
+	if ( 'doi-tra' === $slug || 'fit-pages/templates/fit-pages-return-policy.php' === $template ) {
+		return 'return-policy';
+	}
+	return '';
+}
+
+/**
+ * Route the two pages to their templates. Priority 10 runs after
+ * fit_pages_template_include() (9), so doi-tra wins over the generic
+ * editorial template without editing the existing routing above.
+ */
+function fit_gp_template_include( $template ) {
+	$key = fit_gp_template_key();
+	if ( '' === $key ) {
+		return $template;
+	}
+	$path = FIT_PAGES_DIR . 'templates/fit-pages-' . $key . '.php';
+	return file_exists( $path ) ? $path : $template;
+}
+add_filter( 'template_include', 'fit_gp_template_include', 10 );
+
+/**
+ * Advertise the two selectable page templates in the editor.
+ */
+function fit_gp_page_templates( $templates ) {
+	$templates['fit-pages/templates/fit-pages-thinning-guide.php'] = 'FIT Pages — Chăm sóc tóc thưa';
+	$templates['fit-pages/templates/fit-pages-return-policy.php']  = 'FIT Pages — Chính sách đổi trả';
+	return $templates;
+}
+add_filter( 'theme_page_templates', 'fit_gp_page_templates' );
+
+/**
+ * Scoped stylesheet for the guide + return policy pages only.
+ */
+function fit_haircare_guide_policy_assets() {
+	if ( '' === fit_gp_template_key() ) {
+		return;
+	}
+	$css = trailingslashit( get_template_directory() ) . 'assets/css/pages-guide-policy.css';
+	if ( ! file_exists( $css ) ) {
+		return;
+	}
+	wp_enqueue_style(
+		'fit-haircare-guide-policy',
+		trailingslashit( get_template_directory_uri() ) . 'assets/css/pages-guide-policy.css',
+		array( 'fit-haircare-theme' ),
+		(string) filemtime( $css )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'fit_haircare_guide_policy_assets', 21 );
+
+/**
+ * Block markup for a fit/faq with editable fit/faq-item children.
+ * $items: array of array( question, answer ) plain-text pairs.
+ */
+function fit_gp_faq_markup( $heading, $items ) {
+	$markup = '<!-- wp:fit/faq {"heading":' . wp_json_encode( (string) $heading, JSON_UNESCAPED_UNICODE )
+		. ',"intro":"Chưa thấy câu trả lời bạn cần? Đội ngũ FIT sẽ hỗ trợ bạn.","contactLabel":"Liên hệ FIT","contactUrl":"/lien-he/"} -->';
+	foreach ( (array) $items as $item ) {
+		$markup .= '<!-- wp:fit/faq-item {"question":' . wp_json_encode( (string) $item[0], JSON_UNESCAPED_UNICODE ) . '} -->'
+			. '<!-- wp:paragraph --><p>' . esc_html( (string) $item[1] ) . '</p><!-- /wp:paragraph -->'
+			. '<!-- /wp:fit/faq-item -->';
+	}
+	$markup .= '<!-- /wp:fit/faq -->';
+	return $markup;
+}
+
+/**
+ * Return request form handler (fit-pages-return-policy.php, #gui-yeu-cau-doi-tra).
+ *
+ * Mirrors fit_pages_contact_request(): validates nonce + honeypot + fields,
+ * then wp_mail()s the site admin with Reply-To set to the customer. Nothing
+ * is stored in the database. Always redirects back with a
+ * fit_return=sent|error flag. A dedicated handler (instead of reusing the
+ * contact one) keeps the order code as a first-class field and lets support
+ * filter return mail by subject.
+ */
+function fit_gp_return_request() {
+	$redirect = wp_get_referer();
+	if ( ! $redirect ) {
+		$redirect = function_exists( 'fit_page_url' ) ? fit_page_url( 'doi-tra' ) : home_url( '/doi-tra/' );
+	}
+	$redirect = remove_query_arg( 'fit_return', $redirect );
+
+	$fail = static function () use ( $redirect ) {
+		wp_safe_redirect( add_query_arg( 'fit_return', 'error', $redirect ) . '#gui-yeu-cau-doi-tra' );
+		exit;
+	};
+
+	if ( ! isset( $_POST['fit_return_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['fit_return_nonce'] ) ), 'fit_return_request' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified after sanitize_key.
+		$fail();
+	}
+
+	// Honeypot: bots fill the hidden "website" field; pretend success.
+	if ( ! empty( $_POST['fit_return_website'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+		wp_safe_redirect( add_query_arg( 'fit_return', 'sent', $redirect ) . '#gui-yeu-cau-doi-tra' );
+		exit;
+	}
+
+	$name    = isset( $_POST['fit_return_name'] ) ? sanitize_text_field( wp_unslash( $_POST['fit_return_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$email   = isset( $_POST['fit_return_email'] ) ? sanitize_email( wp_unslash( $_POST['fit_return_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$order   = isset( $_POST['fit_return_order'] ) ? sanitize_text_field( wp_unslash( $_POST['fit_return_order'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+	$message = isset( $_POST['fit_return_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['fit_return_message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified above.
+
+	if ( '' === $name || '' === $order || '' === $message || ! is_email( $email ) ) {
+		$fail();
+	}
+	$name    = mb_substr( $name, 0, 120 );
+	$order   = mb_substr( $order, 0, 60 );
+	$message = mb_substr( $message, 0, 4000 );
+
+	$admin_email = get_option( 'admin_email' );
+	if ( ! $admin_email || ! is_email( $admin_email ) ) {
+		$fail();
+	}
+
+	$subject = sprintf( '[FIT Haircare] Yêu cầu đổi trả — đơn %s', $order );
+	$body    = implode(
+		"\n",
+		array(
+			'Khách hàng gửi yêu cầu đổi trả từ trang Chính sách đổi trả (fithaircare.vn/doi-tra/):',
+			'',
+			'Họ và tên: ' . $name,
+			'Email: ' . $email,
+			'Mã đơn hàng: ' . $order,
+			'',
+			'Nội dung yêu cầu:',
+			$message,
+		)
+	);
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		sprintf( 'Reply-To: %s <%s>', $name, $email ),
+	);
+
+	if ( ! wp_mail( $admin_email, $subject, $body, $headers ) ) {
+		$fail();
+	}
+
+	wp_safe_redirect( add_query_arg( 'fit_return', 'sent', $redirect ) . '#gui-yeu-cau-doi-tra' );
+	exit;
+}
+add_action( 'admin_post_fit_return_request', 'fit_gp_return_request' );
+add_action( 'admin_post_nopriv_fit_return_request', 'fit_gp_return_request' );
+/* ===== End guide + return policy appended block ===== */

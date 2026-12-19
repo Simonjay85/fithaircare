@@ -1,21 +1,26 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-<!-- wp:pattern {"slug":"fit-haircare/home-hero"} /-->
+<!-- Homepage mockup composition (DESIGN.md). NOTE: this is a classic theme
+     (no templates/index.html), so the rendered homepage is front-page.php,
+     which inserts the same patterns via do_blocks(). This file mirrors the
+     mockup order for a future block-template migration / editor pages:
+     hero, concern selector, featured products, science band, questionnaire,
+     routine, articles, trust row, FAQ. -->
+<!-- wp:pattern {"slug":"fit-haircare/hero-collection"} /-->
+<!-- wp:pattern {"slug":"fit-haircare/concern-selector"} /-->
+<!-- wp:pattern {"slug":"fit-haircare/featured-products"} /-->
+<!-- wp:pattern {"slug":"fit-haircare/science-band"} /-->
 <!-- wp:group {"anchor":"lieu-trinh","align":"full","className":"fit-home-section fit-home-section--quiz","layout":{"type":"constrained"}} -->
 <div id="lieu-trinh" class="wp-block-group alignfull fit-home-section fit-home-section--quiz">
 <!-- wp:fit/hair-quiz /-->
 </div>
 <!-- /wp:group -->
-<!-- wp:pattern {"slug":"fit-haircare/home-follicle"} /-->
 <!-- wp:group {"anchor":"quy-trinh","align":"full","className":"fit-home-section fit-home-section--ritual","layout":{"type":"constrained"}} -->
 <div id="quy-trinh" class="wp-block-group alignfull fit-home-section fit-home-section--ritual">
 <!-- wp:fit/ritual /-->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"anchor":"san-pham","align":"full","className":"fit-home-section fit-home-section--products","layout":{"type":"constrained"}} -->
-<div id="san-pham" class="wp-block-group alignfull fit-home-section fit-home-section--products">
-<!-- wp:fit/products {"limit":3} /-->
-</div>
-<!-- /wp:group -->
+<!-- wp:pattern {"slug":"fit-haircare/articles-latest"} /-->
+<!-- wp:pattern {"slug":"fit-haircare/trust-row"} /-->
 <!-- wp:group {"align":"full","className":"fit-home-section fit-home-section--faq","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull fit-home-section fit-home-section--faq">
 <!-- wp:fit/faq -->

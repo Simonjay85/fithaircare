@@ -27,11 +27,11 @@ $fit_step_panels = array(
 	<section class="fh-hero" aria-label="FIT Haircare cho tóc thưa ở nam giới">
 		<div class="fit-container fh-hero__inner">
 			<div class="fh-hero__copy">
-				<p class="fh-eyebrow">FIT Haircare</p>
-				<h1>Chăm sóc tóc thưa ở nam giới</h1>
-				<p class="fh-hero__lead">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
+				<p class="fh-eyebrow">FIT Haircare Vietnam</p>
+				<h1>Chăm sóc tóc từ gốc</h1>
+				<p class="fh-hero__lead">Giải pháp chăm sóc tóc nam theo quy trình rõ ràng: làm sạch, dưỡng thân tóc và chăm sóc da đầu đều đặn mỗi ngày.</p>
 				<div class="fh-hero__actions">
-					<a class="fh-button fh-button--gold" href="#lieu-trinh">Tìm liệu trình <?php echo fit_icon( 'arrow' ); ?></a>
+					<a class="fh-button fh-button--gold" href="#lieu-trinh">Khám phá liệu trình <?php echo fit_icon( 'arrow' ); ?></a>
 					<a class="fh-button fh-button--ghost" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm</a>
 				</div>
 			</div>
@@ -40,6 +40,8 @@ $fit_step_panels = array(
 			</div>
 		</div>
 	</section>
+
+	<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/concern-selector"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
 
 	<section class="fh-quiz" id="lieu-trinh" aria-labelledby="fh-quiz-title">
 		<div class="fit-container fh-quiz__grid">
@@ -164,7 +166,7 @@ $fit_step_panels = array(
 	<section class="fh-products" aria-labelledby="fh-products-title">
 		<div class="fit-container">
 			<header class="fh-products__head">
-				<h2 id="fh-products-title">Sản phẩm FIT</h2>
+				<h2 id="fh-products-title">Bộ giải pháp chăm sóc tóc toàn diện cho nam</h2>
 				<a class="fh-textlink" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm <?php echo fit_icon( 'arrow' ); ?></a>
 			</header>
 			<div class="fh-products__grid">
@@ -204,9 +206,25 @@ $fit_step_panels = array(
 					</div>
 				</article>
 				<?php endforeach; ?>
+				<?php $fit_conditioner = fit_catalog_product( 'conditioner' ); ?>
+				<article class="fh-card">
+					<a class="fh-card__media" href="<?php echo esc_url( fit_group_product_url( 'conditioner' ) ); ?>" tabindex="-1" aria-hidden="true">
+						<img src="<?php echo esc_url( fit_asset_url( 'images/product-conditioner.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
+					</a>
+					<div class="fh-card__body">
+						<h3><a href="<?php echo esc_url( fit_group_product_url( 'conditioner' ) ); ?>"><?php echo esc_html( $fit_conditioner ? $fit_conditioner->get_name() : 'Active Conditioner' ); ?></a></h3>
+						<p class="fh-card__meta">250 ml</p>
+						<?php if ( $fit_conditioner && $fit_conditioner->get_price_html() ) : ?><p class="fh-card__price fit-price"><?php echo wp_kses_post( $fit_conditioner->get_price_html() ); ?></p><?php endif; ?>
+						<a class="fh-button fh-button--green fh-button--full" href="<?php echo esc_url( fit_group_product_url( 'conditioner' ) ); ?>">Chọn hương này <?php echo fit_icon( 'arrow' ); ?></a>
+					</div>
+				</article>
 			</div>
 		</div>
 	</section>
+
+	<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/science-band"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
+	<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/articles-latest"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
+	<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/trust-row"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
 
 	<section class="fh-faq" aria-labelledby="fh-faq-title">
 		<div class="fit-container fh-faq__grid">

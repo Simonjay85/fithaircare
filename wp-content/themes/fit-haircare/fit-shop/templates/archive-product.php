@@ -52,7 +52,7 @@ $fit_shop_filters  = array(
 	'combo'     => 'Combo',
 );
 ?>
-<main id="main-content" class="fs-main fs-shop-archive">
+<main id="main-content" class="fs-main fs-shop-archive fhs-shop">
 	<header class="fs-shop-hero">
 		<div class="fs-container fs-shop-hero__inner">
 			<div class="fs-shop-hero__copy">
@@ -67,7 +67,7 @@ $fit_shop_filters  = array(
 				<?php if ( is_product_category() && term_description() ) : ?>
 					<div class="fs-shop-hero__lead"><?php echo wp_kses_post( term_description() ); ?></div>
 				<?php else : ?>
-					<p class="fs-shop-hero__lead">Serum Phyto Boost, dầu gội Active Shampoo và dầu xả Active Conditioner — chọn từng chai 250 ml hoặc theo bộ, với hai hương Gừng và Trầm.</p>
+					<p class="fs-shop-hero__lead">Chăm sóc tóc và da đầu cho nam giới theo quy trình rõ ràng — chọn từng chai 250 ml hoặc theo bộ, với hai hương Gừng và Trầm. Giá và tồn kho cập nhật trực tiếp tại cửa hàng.</p>
 				<?php endif; ?>
 			</div>
 			<figure class="fs-shop-hero__media">
@@ -120,5 +120,9 @@ $fit_shop_filters  = array(
 			</div>
 		<?php endif; ?>
 	</div>
+	<?php if ( function_exists( 'is_shop' ) && is_shop() ) : ?>
+		<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/shop-routine-band"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
+		<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/shop-faq"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
+	<?php endif; ?>
 </main>
 <?php get_footer(); ?>
