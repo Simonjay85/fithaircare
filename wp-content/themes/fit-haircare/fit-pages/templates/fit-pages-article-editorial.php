@@ -28,6 +28,24 @@ while ( have_posts() ) :
 	$fite_journal    = get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/kien-thuc/' );
 	$fite_categories = get_the_category();
 	$fite_rendered   = fit_editorial_content_with_toc( apply_filters( 'the_content', get_the_content() ) );
+	// Keep the FIT mark on the rendered photo, never on the original evidence file.
+	$fite_rendered['html'] = preg_replace_callback(
+		'~<img\b[^>]*>~i',
+		static function ( $match ) {
+			if ( preg_match( '~\b(emoji|wp-smiley|avatar)\b~i', $match[0] ) ) {
+				return $match[0];
+			}
+			// The imported awards strip references a missing derivative of attachment 422.
+			if ( false !== strpos( $match[0], '/2019/11/Awards_1024x1024-1024x200.png' ) && false !== strpos( $match[0], 'wp-image-422' ) ) {
+				$strip = wp_get_attachment_image( 422, 'full', false, array( 'alt' => 'GQ, Financial Times How to Spend It, Men’s Fitness, Attitude và ShortList Men’s Grooming Awards 2014' ) );
+				if ( $strip ) {
+					return '<span class="fit-photo-frame fit-press-strip">' . $strip . '</span>';
+				}
+			}
+			return '<span class="fit-photo-frame">' . $match[0] . '</span>';
+		},
+		$fite_rendered['html']
+	);
 	$fite_toc        = $fite_rendered['toc'];
 	$fite_tip_text   = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_text', true ) );
 	$fite_tip_title  = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_title', true ) );

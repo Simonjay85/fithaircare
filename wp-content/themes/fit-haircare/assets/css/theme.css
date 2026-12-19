@@ -2175,3 +2175,16 @@ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-f
 @media(max-width:680px){
  .fit-results .fit-edition-shop__grid:has(>:nth-child(2):last-child) {grid-template-columns:1fr}
 }
+
+/* Journal photo signature. Decorative, so it does not duplicate the alt text. */
+:is(.fit-photo-frame,.fit-read__photo,.journal-image,.fhm-article > a,.fj-frame) {position:relative}
+.fit-photo-frame,.fhm-article > a:has(img) {display:block}
+.fit-photo-frame img {display:block;margin-inline:auto}
+:is(.fite-article-cover,.fit-photo-frame,.fit-read__photo,.journal-image,.fhm-article > a:has(img),.fj-frame)::before {
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ right:clamp(8px,2.5%,18px);bottom:clamp(8px,4%,18px);
+ width:clamp(32px,7%,48px);aspect-ratio:1;
+ background:#fff url(../images/logo.jpg) center/104% no-repeat;
+ border-radius:3px;box-shadow:0 1px 5px #001c1930;opacity:.9
+}
+.fit-read__photo::before {width:clamp(19px,9%,32px);right:6px;bottom:6px}

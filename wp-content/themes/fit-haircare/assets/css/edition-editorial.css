@@ -451,3 +451,39 @@
 .fite-article .fit-observe figcaption {margin-top:10px;font-size:15px;line-height:1.6;color:#46574e}
 .fite-article .fit-references {font-size:16px;overflow-wrap:anywhere}
 @media(max-width:660px){.fite-article .fit-strands {grid-template-columns:1fr}}
+
+/* Vietnamese hair-cycle guide */
+.fite-article .fit-prose .dht-cycle {
+ display:grid;grid-template-columns:1fr 1fr;gap:1px;list-style:none;
+ background:#c5d8cd;border:1px solid #c5d8cd;border-radius:10px;overflow:hidden;
+ padding:0;margin:24px 0;counter-reset:phase
+}
+.fite-article .fit-prose .dht-cycle li {
+ position:relative;padding:22px;margin:0;counter-increment:phase;background:#f2f7f3
+}
+.fite-article .fit-prose .dht-cycle li::before {
+ content:counter(phase,decimal-leading-zero);display:block;position:static;
+ font:700 15px/1.4 Manrope,sans-serif;letter-spacing:.08em;color:#316855;
+ background:none;width:auto;height:auto;margin:0 0 10px
+}
+.dht-cycle strong {font:750 22px/1.3 Manrope,sans-serif;color:#082b25}
+.dht-cycle span {display:block;font-size:15px;color:#456056}
+.fite-article .fit-prose .dht-cycle p {font-size:17px;line-height:1.6;margin:10px 0 0}
+.fite-article .fit-prose .dht-products a {
+ display:grid;grid-template-columns:1fr auto;gap:5px 18px;align-items:center;
+ padding:18px 0;border-top:1px solid #c1d3ca;color:#082b25;text-decoration:none
+}
+.dht-products a::after {content:"→";grid-area:1/2/3/3;font-size:24px}
+.dht-products span {grid-column:1;color:#41564e;font-size:17px}
+.dht-products a:hover strong {text-decoration:underline}
+.dht-material {padding:16px 20px;border-radius:10px;background:#e4ecef;margin:14px 0 26px}
+.dht-material summary {cursor:pointer;font-weight:600;color:#092e28;line-height:1.5}
+.fite-article:has(.dht-cycle) .fit-prose h2 {scroll-margin-top:110px;margin-top:1.5em}
+@media(max-width:560px){
+ .fite-article .fit-prose .dht-cycle {grid-template-columns:1fr}
+ .fite-article .fit-prose .dht-cycle li {padding:16px 16px 16px 56px}
+ .fite-article .fit-prose .dht-cycle li::before {position:absolute;top:20px;left:16px}
+}
+.fit-photo-frame.fit-press-strip {background:#082b25;padding:18px 68px 18px 16px;border-radius:10px}
+.fit-photo-frame.fit-press-strip::before {width:32px;bottom:50%;transform:translateY(50%)}
+.fite-article .fit-photo-frame.fit-press-strip img {margin:0}

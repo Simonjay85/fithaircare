@@ -57,7 +57,6 @@ $fite_title = static function ( $term ) {
 };
 // Index-only cover selection. New articles use their own WordPress cover.
 $fite_covers = array(
-	'dht-va-dht-blocker-giai-phap-khoa-hoc-cho-toc-khoe-manh-tu-fit-hair-care' => array( 'journal-men', 'DHT và tình trạng tóc thưa ở nam giới', 'DHT là gì, vì sao một số nang tóc nhạy cảm với hormone này và nên hiểu thế nào về cụm từ “DHT Blocker” trên sản phẩm chăm sóc tóc?' ),
 	'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => array( 'campaign/duo', 'Mua lẻ hay chọn bộ đôi, bộ ba FIT?', 'Đối chiếu giá từng chai với giá trọn bộ để chọn đúng những bước bạn cần.' ),
 	'co-gi-trong-bo-ba-fit-haircare' => array( 'campaign/trio', 'Có gì trong bộ ba FIT Haircare?', 'Tìm hiểu vai trò của dầu gội, dầu xả và serum trong một lần chăm sóc tóc.' ),
 	'gung-hay-tram-cho-lan-goi-dau-ngay' => array( 'campaign/ginger', 'Gừng hay Trầm cho lần gội đầu ngày?', 'Hai sắc hương, hai trải nghiệm. Bắt đầu từ mùi hương bạn muốn lưu lại trên tóc.' ),
