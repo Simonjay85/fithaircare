@@ -13,7 +13,9 @@ get_header();
 ?>
 <?php while ( have_posts() ) : the_post(); ?>
 <main id="main-content" class="fs-main fs-commerce-page fit-basket">
+<?php fit_native_cut( '+commerce' ); ?>
 	<div class="fs-container">
+<?php fit_native_cut( 'hero' ); ?>
 		<header class="fs-page-head fs-page-head--compact">
 			<?php fit_shop_breadcrumbs( array( array( 'Giỏ hàng', null ) ) ); ?>
 			<div class="fit-basket-heading">
@@ -21,6 +23,7 @@ get_header();
 				<a href="<?php echo esc_url( fit_shop_url() ); ?>"><span aria-hidden="true">←</span> Tiếp tục mua sắm</a>
 			</div>
 		</header>
+<?php fit_native_cut( 'transaction' ); ?>
 		<?php woocommerce_output_all_notices(); ?>
 		<article <?php post_class( 'fs-commerce-body' ); ?>>
 			<?php
@@ -32,6 +35,7 @@ get_header();
 			}
 			?>
 		</article>
+<?php fit_native_cut( '-commerce' ); ?>
 	</div>
 </main>
 <?php endwhile; ?>

@@ -22,10 +22,10 @@
  content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;background-repeat:no-repeat;
 }
 .fhm-hero{background:#0c1721;min-height:49cqw;color:white}
-.fhm-hero::before{background-image:linear-gradient(90deg,#03131f66,transparent 52%),url(../images/campaign/hero.webp)}
+.fhm-hero::before{background-image:linear-gradient(90deg,#03131f66,transparent 52%),var(--fit-art-hero,url(../images/campaign/hero.webp))}
 .fhm-hero::after{
  content:"";position:absolute;pointer-events:none;left:54%;top:1.1cqw;width:44cqw;height:44cqw;transform:translateX(-50%);
- background:url(../images/campaign/keep.webp) center/contain no-repeat,radial-gradient(ellipse 14% 2% at 50% 91%,#000e,transparent);
+ background:var(--fit-art-keep,url(../images/campaign/keep.webp)) center/contain no-repeat,radial-gradient(ellipse 14% 2% at 50% 91%,#000e,transparent);
  filter:drop-shadow(.5cqw .4cqw .55cqw #0007)
 }
 .fhm-hero .fhm-wrap{padding-bottom:2.3cqw}
@@ -36,9 +36,9 @@
 .fhm-concern,.fhm-products,.fhm-articles,.fhm-trust__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55cqw;margin:2.35cqw -3.35cqw 0}
 .fhm .fhm-concern__card{align-items:end;padding:2.1cqw;min-height:34.4cqw;background:#171614;color:white;}
 .fhm .fhm-concern__card::before{background-image:linear-gradient(transparent 32%,#050608ee),var(--photo);transition:transform .35s}
-.fhm-concern__card:first-child{--photo:url(../images/campaign/hairline.webp)}
-.fhm-concern__card:nth-child(2){--photo:url(../images/campaign/fine.webp)}
-.fhm-concern__card:nth-child(3){--photo:url(../images/campaign/scalp.webp)}
+.fhm-concern__card:first-child{--photo:var(--fit-art-hairline,url(../images/campaign/hairline.webp))}
+.fhm-concern__card:nth-child(2){--photo:var(--fit-art-fine,url(../images/campaign/fine.webp))}
+.fhm-concern__card:nth-child(3){--photo:var(--fit-art-scalp,url(../images/campaign/scalp.webp))}
 .fhm-concern__card:hover::before{transform:scale(1.03)}
 .fhm-concern strong{font-size:2.27cqw;line-height:1.1;display:block;letter-spacing:-.03em}
 .fhm-concern small{display:block;font-size:max(13px,1.3cqw);line-height:1.35;margin-top:1cqw;max-width:21cqw}
@@ -46,12 +46,12 @@
 .fhm-products{margin-inline:-2.3cqw;margin-bottom:3.9cqw}
 .fhm-product{display:flex;flex-direction:column;align-items:start;gap:1cqw;padding:0 2.6cqw;font-size:max(13px,1.25cqw);line-height:1.35}
 .fhm-product__media{width:calc(100% + 5.2cqw);margin-inline:-2.6cqw;background:#efeeeb}
-.fhm-product__media{overflow:hidden;background:radial-gradient(ellipse 20% 2% at 53% 94%,#231e1966,transparent),#efeeeb url(../images/campaign/studio.webp) center/cover}
+.fhm-product__media{overflow:hidden;background:radial-gradient(ellipse 20% 2% at 53% 94%,#231e1966,transparent),#efeeeb var(--fit-art-studio,url(../images/campaign/studio.webp)) center/cover}
 .fhm-product img{display:block;transform:scale(1.23);width:100%;aspect-ratio:.865;object-fit:contain;filter:drop-shadow(4px 4px 5px #29201622)}
 .fhm-product__price{margin-top:auto;font-weight:700}
 .fhm-product .fhm-btn{margin-top:0;padding-block:.9cqw}
 .fhm-science{min-height:37.2cqw;background:linear-gradient(100deg,#0b2128,#365664 57%);color:white}
-.fhm-science::before{background-image:linear-gradient(90deg,#001926cc 43%,#00192699 55%,transparent 74%),url(../images/campaign/science.webp)}
+.fhm-science::before{background-image:linear-gradient(90deg,#001926cc 43%,#00192699 55%,transparent 74%),var(--fit-art-science,url(../images/campaign/science.webp))}
 .fhm-science h2{font-size:3.7cqw}
 .fhm-science .fhm-lead{max-width:41cqw;font-size:1.48cqw}
 .fhm-science__points,.fhm-trust__grid{display:flex;margin:2.7cqw 0 0}
@@ -59,7 +59,7 @@
 .fhm-science__points div:first-child,.fhm-trust__grid div:first-child{border:0;padding-left:0}
 .fhm :is(.fhm-science__points,.fhm-trust__grid) svg{width:max(30px,3.5cqw);height:auto;flex:none}
 .fhm-quiz-banner{min-height:27.15cqw;background:#f6f5f1;margin-top:.45cqw}
-.fhm-quiz-banner::before{background-image:url(../images/campaign/quiz.webp);background-position:right top}
+.fhm-quiz-banner::before{background-image:var(--fit-art-quiz,url(../images/campaign/quiz.webp));background-position:right top}
 .fhm-quiz-banner .fhm-lead{max-width:39cqw}
 .fhm-quiz{display:none;scroll-margin-top:100px;padding-block:3rem}
 .fhm-quiz:target,.fhm-quiz:focus-within{display:block}
@@ -86,7 +86,7 @@
  .fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner){padding:0 0 30px;display:block;min-height:0}
  .fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner)::before{display:block;position:static;height:79cqw;background-position:right top;mask-image:linear-gradient(black 86%,transparent)}
  .fhm .fhm-hero::after{left:25.5%;width:71cqw;height:71cqw;top:2cqw}
- .fhm .fhm-science::before{height:48cqw;background-image:url(../images/campaign/science.webp)}
+ .fhm .fhm-science::before{height:48cqw;background-image:var(--fit-art-science,url(../images/campaign/science.webp))}
  .fhm .fhm-quiz-banner::before{height:57cqw}
  .fhm .fhm-eyebrow{font-size:11px;margin-bottom:9px}
  .fhm h1{font-size:11vw}

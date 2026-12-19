@@ -111,6 +111,7 @@ $fite_story = static function ( $story, $featured = false, $first = false ) use 
 };
 ?>
 <main id="main-content" class="fit-journal-index">
+<?php fit_native_cut( 'hero' ); ?>
 	<header class="journal-head">
 		<div class="journal-width">
 			<p class="journal-label">FIT Haircare Việt Nam</p>
@@ -118,7 +119,9 @@ $fite_story = static function ( $story, $featured = false, $first = false ) use 
 			<p><?php echo $fite_category && $fite_category->description ? esc_html( wp_strip_all_tags( $fite_category->description ) ) : 'Từ cách gội đầu đến việc đọc bảng thành phần, tìm hiểu từng bước chăm sóc tóc phù hợp với bạn.'; ?></p>
 		</div>
 	</header>
+<?php fit_native_cut( '+feed' ); ?>
 	<div class="journal-width">
+<?php fit_native_cut( 'slider' ); ?>
 		<?php if ( count( $fite_slides ) > 1 ) : ?>
 			<section class="journal-slider" aria-label="Bài viết nổi bật" aria-roledescription="Trình chiếu">
 				<div class="journal-controls" hidden>
@@ -133,6 +136,7 @@ $fite_story = static function ( $story, $featured = false, $first = false ) use 
 		<?php elseif ( $fite_featured ) : ?>
 			<?php $fite_story( $fite_featured, true, true ); ?>
 		<?php endif; ?>
+<?php fit_native_cut( 'topics' ); ?>
 		<nav class="journal-topics" aria-label="Khám phá theo chủ đề" id="chu-de">
 			<p class="journal-label">Khám phá theo chủ đề</p>
 			<ul>
@@ -142,6 +146,7 @@ $fite_story = static function ( $story, $featured = false, $first = false ) use 
 				<?php endforeach; ?>
 			</ul>
 		</nav>
+<?php fit_native_cut( 'posts' ); ?>
 		<?php if ( $fite_posts ) : ?>
 			<div class="journal-grid">
 				<?php foreach ( $fite_posts as $story ) { $fite_story( $story ); } ?>
@@ -154,7 +159,9 @@ $fite_story = static function ( $story, $featured = false, $first = false ) use 
 				<?php echo paginate_links( array( 'mid_size' => 1, 'prev_text' => '← Trước', 'next_text' => 'Sau →', 'total' => $fite_total_pages, 'current' => max( 1, (int) get_query_var( 'paged' ) ) ) ); ?>
 			</nav>
 		<?php endif; ?>
+<?php fit_native_cut( '-feed' ); ?>
 	</div>
+<?php fit_native_cut( 'end' ); ?>
 	<section class="journal-end">
 		<div class="journal-width">
 		<?php if ( shortcode_exists( 'fit_newsletter' ) || $fite_newsletter_action ) : ?>

@@ -51,7 +51,9 @@ while ( have_posts() ) :
 	$fite_tip_title  = trim( (string) get_post_meta( get_the_ID(), 'fit_tip_title', true ) );
 	?>
 <main id="main-content" class="fit-main fit-editorial-v2 fite fite-article">
+<?php fit_native_cut( '+post' ); ?>
 	<article <?php post_class(); ?>>
+<?php fit_native_cut( 'hero' ); ?>
 		<header class="fite-article-head">
 			<div class="fite-wrap fite-article-hero">
 				<div class="fite-article-copy">
@@ -78,6 +80,7 @@ while ( have_posts() ) :
 			</div>
 		</header>
 
+<?php fit_native_cut( 'content' ); ?>
 		<div class="fite-wrap fite-article-layout<?php echo count( $fite_toc ) >= 2 ? '' : ' fite-article-layout--no-toc'; ?>">
 			<?php if ( count( $fite_toc ) >= 2 ) : ?>
 				<aside class="fite-toc">
@@ -112,6 +115,7 @@ while ( have_posts() ) :
 				?>
 			</div>
 		</div>
+<?php fit_native_cut( '-post' ); ?>
 	</article>
 
 	<?php
@@ -153,6 +157,7 @@ while ( have_posts() ) :
 	}
 	if ( ! empty( $fite_related_posts ) ) :
 		?>
+<?php fit_native_cut( 'related' ); ?>
 		<section class="fite-section fite-related" aria-labelledby="fite-related-title">
 			<div class="fite-wrap">
 				<header class="fite-related__head">

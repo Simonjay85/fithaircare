@@ -25,7 +25,9 @@ $fp_topics  = array(
 );
 $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'FIT Haircare, ' . $fp_contact['address'] );
 ?>
+<?php fit_native_cut( '+contact' ); ?>
 <div class="fpc">
+<?php fit_native_cut( 'hero' ); ?>
 	<section class="fpc-hero" aria-labelledby="fpc-hero-title">
 		<div class="fit-container fpc-hero__inner">
 			<div class="fpc-hero__copy">
@@ -43,6 +45,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'methods' ); ?>
 	<section class="fpc-section fit-container" aria-labelledby="fpc-methods-title">
 		<div class="fit-contact-grid fpc-grid">
 			<div class="fpc-methods">
@@ -137,6 +140,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'message' ); ?>
 	<section class="fpc-message-section" aria-labelledby="fpc-message-title">
 		<div class="fpc-message-section__intro">
 			<p class="fpc-eyebrow">Nhắn cho FIT</p>
@@ -151,6 +155,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'map' ); ?>
 	<section class="fpc-section fit-container" id="ban-do" aria-labelledby="fpc-map-title">
 		<p class="fpc-eyebrow">Địa chỉ của FIT</p>
 		<h2 id="fpc-map-title">Tìm thấy FIT trên bản đồ</h2>
@@ -203,6 +208,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'faq' ); ?>
 	<section class="fpc-section fit-container" aria-labelledby="fpc-faq-title">
 		<p class="fpc-eyebrow">Câu hỏi thường gặp</p>
 		<h2 id="fpc-faq-title">Bạn có thắc mắc?</h2>
@@ -232,6 +238,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'band' ); ?>
 	<section class="fpc-band" aria-labelledby="fpc-band-title">
 		<div class="fit-container fpc-band__inner">
 			<div class="fpc-band__copy">
@@ -250,6 +257,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		</div>
 	</section>
 
+<?php fit_native_cut( 'trust' ); ?>
 	<section class="fpc-trust fit-container" aria-label="Cam kết của FIT">
 		<div class="fpc-trust__item">
 			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4M10 3v5.2L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 8.2V3"/><path d="M7.5 14h9"/></svg>
@@ -267,4 +275,5 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 			<p>Đồng hành trước, trong và sau khi bạn sử dụng sản phẩm.</p>
 		</div>
 	</section>
+<?php fit_native_cut( '-contact' ); ?>
 </div>

@@ -26,7 +26,9 @@ $fit_is_commerce = ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout(
 	<?php else : ?>
 		<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-editorial-page">
 			<div class="fe-progress" aria-hidden="true"></div>
+			<?php fit_native_cut( '+document' ); ?>
 			<article <?php post_class( 'fit-container' ); ?>>
+				<?php fit_native_cut( 'hero' ); ?>
 				<header class="fit-page-hero<?php echo has_post_thumbnail() ? ' fit-page-hero--media' : ''; ?>">
 					<?php fit_breadcrumbs( array( array( get_the_title(), null ) ) ); ?>
 					<h1><?php the_title(); ?></h1>
@@ -34,14 +36,18 @@ $fit_is_commerce = ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout(
 						<figure class="fit-page-hero__media"><?php the_post_thumbnail( 'large' ); ?></figure>
 					<?php endif; ?>
 				</header>
+				<?php fit_native_cut( '+body' ); ?>
 				<div class="fe-story">
 					<aside class="fe-aside"><nav aria-label="Mục lục"></nav></aside>
 					<div class="fe-text fit-prose">
-						<?php the_content(); ?>
+						<?php if ( empty( $GLOBALS['fit_native_boundary'] ) ) { the_content(); } ?>
+						<?php fit_native_cut( '-body' ); ?>
 						<?php wp_link_pages( array( 'before' => '<nav class="fit-page-links" aria-label="' . esc_attr__( 'Trang', 'fit-haircare' ) . '">', 'after' => '</nav>' ) ); ?>
 					</div>
 				</div>
+				<?php fit_native_cut( '-document' ); ?>
 			</article>
+			<?php fit_native_cut( 'help' ); ?>
 			<?php get_template_part( 'template-parts/help-band' ); ?>
 		</main>
 	<?php endif; ?>

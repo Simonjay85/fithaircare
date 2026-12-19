@@ -14,11 +14,14 @@ get_header();
 ?>
 <?php while ( have_posts() ) : the_post(); ?>
 <main id="main-content" class="fs-main fs-commerce-page">
+<?php fit_native_cut( '+commerce' ); ?>
 	<div class="fs-container">
+<?php fit_native_cut( 'hero' ); ?>
 		<header class="fs-page-head fs-page-head--compact">
 			<?php fit_shop_breadcrumbs( array( array( 'Thanh toán', null ) ) ); ?>
 			<h1><?php the_title(); ?></h1>
 		</header>
+<?php fit_native_cut( 'transaction' ); ?>
 		<?php woocommerce_output_all_notices(); ?>
 		<article <?php post_class( 'fs-commerce-body' ); ?>>
 			<?php
@@ -30,6 +33,7 @@ get_header();
 			}
 			?>
 		</article>
+<?php fit_native_cut( '-commerce' ); ?>
 	</div>
 </main>
 <?php endwhile; ?>

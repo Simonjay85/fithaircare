@@ -26,6 +26,7 @@ $fia_total   = count( $fia_library );
 ?>
 <main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-ingredients-page fit-pages">
 	<?php while ( have_posts() ) : the_post(); ?>
+<?php fit_native_cut( 'hero' ); ?>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner">
 				<div>
@@ -39,11 +40,14 @@ $fia_total   = count( $fia_library );
 				</figure>
 			</div>
 		</section>
+<?php fit_native_cut( '+body' ); ?>
 		<article <?php post_class( 'fit-container' ); ?>>
 
+<?php fit_native_cut( 'intro' ); ?>
 			<p class="fit-ingr-hero-caption" style="color:var(--fp-muted);font-size:var(--fit-fs-sm);max-width:68ch;margin:var(--fit-space-5) 0 0">Ba kết cấu trong một quy trình: dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost — mỗi chai đọc nhãn riêng.</p>
 
 			<?php if ( $fia_total ) : ?>
+<?php fit_native_cut( 'atlas' ); ?>
 			<section class="fia-atlas" aria-labelledby="fia-atlas-title" data-fia-atlas>
 				<header class="fia-head">
 					<p class="fia-eyebrow">Thư viện bằng chứng</p>
@@ -228,6 +232,7 @@ $fia_total   = count( $fia_library );
 			</section>
 			<?php endif; ?>
 
+<?php fit_native_cut( 'steps' ); ?>
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-steps-title">
 				<h2 id="fit-ingr-steps-title">Đọc nhãn theo ba bước</h2>
 				<ol class="fit-ingr-steps">
@@ -246,6 +251,7 @@ $fia_total   = count( $fia_library );
 				</ol>
 			</section>
 
+<?php fit_native_cut( 'lines' ); ?>
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-lines-title">
 				<h2 id="fit-ingr-lines-title">Điểm thành phần theo từng bước chăm sóc</h2>
 				<div class="fit-ingr-lines">
@@ -276,6 +282,7 @@ $fia_total   = count( $fia_library );
 				</div>
 			</section>
 
+<?php fit_native_cut( 'scent' ); ?>
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-scent-title">
 				<h2 id="fit-ingr-scent-title">Gừng và Trầm: khác hương, cùng quy trình</h2>
 				<p>Gừng và Trầm Hương là hai phiên bản hương của cùng một quy trình gội — xả — dưỡng. Tên hương cho biết mùi bạn sẽ ngửi thấy, không thay cho bảng INCI; hãy đọc thành phần trên đúng chai của từng phiên bản.</p>
@@ -292,6 +299,7 @@ $fia_total   = count( $fia_library );
 				<p><a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh Gừng và Trầm <?php echo fit_icon( 'arrow' ); ?></a></p>
 			</section>
 
+<?php fit_native_cut( 'notes' ); ?>
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-notes-title">
 				<h2 id="fit-ingr-notes-title">Lưu ý khi sử dụng và bảo quản</h2>
 				<ul class="fit-ingr-notes">
@@ -303,6 +311,7 @@ $fia_total   = count( $fia_library );
 				</ul>
 			</section>
 
+<?php fit_native_cut( 'faq' ); ?>
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-faq-title">
 				<h2 id="fit-ingr-faq-title">Câu hỏi thường gặp</h2>
 				<div class="fit-accordion">
@@ -332,12 +341,15 @@ $fia_total   = count( $fia_library );
 			<p class="fit-ingr-disclaimer">Thông tin trên trang này chỉ để tham khảo cách đọc nhãn. Danh sách thành phần, hướng dẫn dùng và lưu ý in trên chai tại thời điểm mua là thông tin chuẩn cuối cùng.</p>
 
 			<?php if ( trim( (string) get_the_content() ) ) : ?>
+<?php fit_native_cut( 'content' ); ?>
 				<div class="fe-story fe-story--contact">
 					<aside class="fe-aside"><nav aria-label="Mục lục"></nav></aside>
 					<div class="fe-text fit-prose"><?php the_content(); ?></div>
 				</div>
 			<?php endif; ?>
+<?php fit_native_cut( '-body' ); ?>
 		</article>
+<?php fit_native_cut( 'help' ); ?>
 		<?php get_template_part( 'template-parts/help-band' ); ?>
 	<?php endwhile; ?>
 </main>

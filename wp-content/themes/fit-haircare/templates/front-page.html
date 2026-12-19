@@ -1,45 +1,16 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-<!-- Homepage mockup composition (DESIGN.md). NOTE: this is a classic theme
-     (no templates/index.html), so the rendered homepage is front-page.php,
-     which inserts the same patterns via do_blocks(). This file mirrors the
-     mockup order for a future block-template migration / editor pages:
-     hero, concern selector, featured products, science band, questionnaire,
-     routine, articles, trust row, FAQ. -->
-<!-- wp:pattern {"slug":"fit-haircare/hero-collection"} /-->
-<!-- wp:pattern {"slug":"fit-haircare/concern-selector"} /-->
-<!-- wp:pattern {"slug":"fit-haircare/featured-products"} /-->
-<!-- wp:pattern {"slug":"fit-haircare/science-band"} /-->
-<!-- wp:group {"anchor":"lieu-trinh","align":"full","className":"fit-home-section fit-home-section--quiz","layout":{"type":"constrained"}} -->
-<div id="lieu-trinh" class="wp-block-group alignfull fit-home-section fit-home-section--quiz">
-<!-- wp:fit/hair-quiz /-->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"anchor":"quy-trinh","align":"full","className":"fit-home-section fit-home-section--ritual","layout":{"type":"constrained"}} -->
-<div id="quy-trinh" class="wp-block-group alignfull fit-home-section fit-home-section--ritual">
-<!-- wp:fit/ritual /-->
-</div>
-<!-- /wp:group -->
-<!-- wp:pattern {"slug":"fit-haircare/articles-latest"} /-->
-<!-- wp:pattern {"slug":"fit-haircare/trust-row"} /-->
-<!-- wp:group {"align":"full","className":"fit-home-section fit-home-section--faq","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull fit-home-section fit-home-section--faq">
-<!-- wp:fit/faq -->
-<!-- wp:fit/faq-item {"question":"Phyto Boost dùng khi nào?"} -->
-<!-- wp:paragraph -->
-<p>Serum Phyto Boost dùng sáng và tối, massage nhẹ nhàng lên da đầu sau bước gội và xả. Đây là bước thứ ba trong quy trình, không thay thế dầu gội và dầu xả.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:fit/faq-item -->
-<!-- wp:fit/faq-item {"question":"Dùng cho tóc dầu được không?"} -->
-<!-- wp:paragraph -->
-<p>Được. Dầu gội và dầu xả Active có công thức tự điều chỉnh theo mọi loại tóc và dùng hằng ngày được. Serum Phyto Boost thoa trực tiếp lên da đầu, không cần xả lại. Nếu da đầu đang ngứa rát hoặc kích ứng, hãy nhắn FIT tư vấn trước khi dùng.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:fit/faq-item -->
-<!-- wp:fit/faq-item {"question":"Nên kết hợp những sản phẩm nào?"} -->
-<!-- wp:paragraph -->
-<p>Quy trình đầy đủ gồm ba bước: dầu gội Active để làm sạch, dầu xả Active để dưỡng thân tóc và serum Phyto Boost để chăm sóc da đầu. Bạn có thể bổ sung đúng bước còn thiếu, hoặc chọn bộ ba để dùng đủ ba bước với giá tiết kiệm hơn mua lẻ.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:fit/faq-item -->
-<!-- /wp:fit/faq -->
-</div>
-<!-- /wp:group -->
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+<!-- wp:fit/frame {"area":"main","metadata":{"name":"Trang chủ FIT"}} -->
+<!-- wp:fit/section {"area":"hero","route":"front-page","metadata":{"name":"Banner chính"}} /-->
+<!-- wp:fit/section {"area":"concerns","route":"front-page","metadata":{"name":"Vấn đề tóc"}} /-->
+<!-- wp:fit/section {"area":"products","route":"front-page","metadata":{"name":"Sản phẩm nổi bật"}} /-->
+<!-- wp:fit/section {"area":"ritual","route":"front-page","metadata":{"name":"Quy trình ba bước"}} /-->
+<!-- wp:fit/section {"area":"invitation","route":"front-page","metadata":{"name":"Mời trắc nghiệm"}} /-->
+<!-- wp:fit/frame {"area":"quiz","metadata":{"name":"Trắc nghiệm tóc"}} -->
+<!-- wp:fit/hair-quiz {"step2Question":"Bạn nhận thấy tóc rụng như thế nào?"} /-->
+<!-- /wp:fit/frame -->
+<!-- wp:fit/section {"area":"science","route":"front-page","metadata":{"name":"Khoa học FIT"}} /-->
+<!-- wp:fit/section {"area":"news","route":"front-page","metadata":{"name":"Bài mới"}} /-->
+<!-- wp:fit/section {"area":"guide","route":"front-page","metadata":{"name":"Tư vấn và hỏi đáp"}} /-->
+<!-- wp:fit/section {"area":"trust","route":"front-page","metadata":{"name":"Cam kết dịch vụ"}} /-->
+<!-- /wp:fit/frame -->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

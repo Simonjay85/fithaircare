@@ -5,7 +5,9 @@ $fit_contact  = fit_contact_details();
 $fit_policies = fit_policy_links();
 ?>
 <footer class="fit-site-footer">
+<?php fit_native_cut( '+columns' ); ?>
 	<div class="fit-container fit-site-footer__main fit-site-footer__main--mock">
+<?php fit_native_cut( 'company' ); ?>
 		<div class="fit-site-footer__brand">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="fit-brand fit-brand--footer" aria-label="FIT Haircare – Trang chủ">
 				<img class="fit-brand__image" src="<?php echo esc_url( fit_asset_url( 'images/logo.jpg' ) ); ?>" width="54" height="54" alt="" loading="lazy" decoding="async">
@@ -24,6 +26,7 @@ $fit_policies = fit_policy_links();
 			</div>
 		</div>
 
+<?php fit_native_cut( 'products' ); ?>
 		<div class="fit-site-footer__col">
 			<h2>Sản phẩm</h2>
 			<ul>
@@ -33,6 +36,7 @@ $fit_policies = fit_policy_links();
 			</ul>
 		</div>
 
+<?php fit_native_cut( 'steps' ); ?>
 		<div class="fit-site-footer__col">
 			<h2>Liệu trình</h2>
 			<ul>
@@ -44,6 +48,7 @@ $fit_policies = fit_policy_links();
 			</ul>
 		</div>
 
+<?php fit_native_cut( 'learn' ); ?>
 		<div class="fit-site-footer__col">
 			<h2>Kiến thức</h2>
 			<ul>
@@ -54,6 +59,7 @@ $fit_policies = fit_policy_links();
 			</ul>
 		</div>
 
+<?php fit_native_cut( 'about' ); ?>
 		<div class="fit-site-footer__col">
 			<h2>Về FIT</h2>
 			<ul>
@@ -65,6 +71,7 @@ $fit_policies = fit_policy_links();
 				<?php endforeach; ?>
 			</ul>
 		</div>
+<?php fit_native_cut( 'quiz' ); ?>
 		<a class="fit-footer-quiz" href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">
 			<span class="fit-footer-quiz__copy">
 				<strong>Tìm quy trình phù hợp với mái tóc của bạn</strong>
@@ -72,9 +79,12 @@ $fit_policies = fit_policy_links();
 			</span>
 			<span class="fit-footer-quiz__action">Làm trắc nghiệm <?php echo fit_icon( 'arrow' ); ?></span>
 		</a>
+<?php fit_native_cut( '-columns' ); ?>
 	</div>
+<?php fit_native_cut( 'copyright' ); ?>
 	<div class="fit-container fit-site-footer__bottom">
 		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> FIT Haircare Việt Nam</p>
 		<p><a href="<?php echo esc_url( fit_shop_url() ); ?>">Cửa hàng</a><a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">Liên hệ</a></p>
 	</div>
+<?php fit_native_cut( '-footer' ); ?>
 </footer>

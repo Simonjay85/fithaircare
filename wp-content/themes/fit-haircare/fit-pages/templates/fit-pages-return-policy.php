@@ -53,6 +53,7 @@ $fit_gp_faq = array(
 ?>
 <main id="main-content" class="fit-main fit-editorial-v2 fit-gp fit-gp--policy">
 	<?php while ( have_posts() ) : the_post(); ?>
+<?php fit_native_cut( 'hero' ); ?>
 		<section class="fit-gp-hero fit-gp-hero--policy" aria-labelledby="fit-gp-policy-title">
 			<div class="fit-gp__wrap fit-gp-hero__grid">
 				<div>
@@ -67,6 +68,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'terms' ); ?>
 		<div class="fit-gp__wrap fit-gp__section">
 			<div class="fit-gp-policy">
 				<aside class="fit-gp-side" aria-label="Trung tâm hỗ trợ">
@@ -170,6 +172,7 @@ $fit_gp_faq = array(
 				</div>
 			</div>
 
+<?php fit_native_cut( 'request' ); ?>
 			<section class="fit-gp__section fit-gp-request" id="gui-yeu-cau-doi-tra" aria-labelledby="fit-gp-request-title">
 				<div class="fit-gp-form-card">
 					<figure class="fit-gp-form-card__media">

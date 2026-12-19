@@ -10,6 +10,7 @@
 get_header();
 ?>
 <main id="main-content" class="fit-main fit-not-found fit-pages">
+<?php fit_native_cut( 'missing' ); ?>
 	<div class="fit-container fp-notfound">
 		<div class="fit-not-found__inner">
 			<p class="fit-not-found__code" aria-hidden="true">404</p>

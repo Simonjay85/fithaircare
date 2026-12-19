@@ -10,6 +10,7 @@ $contact = fit_contact_details();
 $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 ?>
 <main class="fhm" id="main-content">
+<?php fit_native_cut( 'hero' ); ?>
 	<section class="fhm-hero">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow fhm-eyebrow--gold">FIT Haircare Vietnam</p>
@@ -22,6 +23,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 		</div>
 	</section>
 
+<?php fit_native_cut( 'concerns' ); ?>
 	<section class="fhm-section">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow">Chọn giải pháp theo vấn đề của bạn</p>
@@ -41,24 +43,26 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 		</div>
 	</section>
 
+<?php fit_native_cut( 'products' ); ?>
 	<section id="san-pham" class="fhm-section fhm-section--ivory">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow">Sản phẩm nổi bật</p>
 			<h2>Bộ giải pháp chăm sóc tóc toàn diện cho nam</h2>
 			<p class="fhm-lead">Từ làm sạch, nuôi dưỡng đến chăm sóc da đầu nam giới.</p>
-			<div class="fit-ed-shelf">
+			<div class="fit-ed-shelf"><!--fit-shelf-open-->
 				<?php foreach ( $cards as $group ) :
 					$item = in_array( $group, array( 'shampoo', 'conditioner' ), true ) ? fit_contract_variant( $group, 'ginger' ) : fit_catalog_product( $group );
 					if ( $item && 'publish' === $item->get_status() && defined( 'FIT_SHOP_DIR' ) ) {
 						$args = array( 'product' => $item, 'context' => 'featured' );
 						include FIT_SHOP_DIR . 'template-parts/product-card.php';
 					}
-				endforeach; ?>
+				endforeach; ?><!--fit-shelf-close-->
 			</div>
 			<a class="fit-ed-link" href="<?php echo esc_url( $shop_url ); ?>">Xem tất cả sản phẩm và bộ chăm sóc →</a>
 		</div>
 	</section>
 
+<?php fit_native_cut( 'ritual' ); ?>
 	<section id="quy-trinh" class="fit-ed-ritual fhm-wrap">
 		<img src="<?php echo esc_url( $img( 'campaign/ritual-man.webp' ) ); ?>" width="1536" height="1024" loading="lazy" alt="Người đàn ông chỉnh tóc trước gương">
 		<div>
@@ -71,6 +75,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 			</ol>
 		</div>
 	</section>
+<?php fit_native_cut( 'invitation' ); ?>
 	<section class="fhm-quiz-banner">
 		<div class="fhm-wrap fhm-quiz-banner__grid">
 			<div>
@@ -82,12 +87,15 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 		</div>
 	</section>
 
+<?php fit_native_cut( '+quiz' ); ?>
 	<section class="fhm-quiz" id="lieu-trinh" tabindex="-1">
 		<div class="fhm-wrap">
-			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php if ( empty( $GLOBALS['fit_native_boundary'] ) ) { echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); }
+			fit_native_cut( '-quiz' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>
 	</section>
 
+<?php fit_native_cut( 'science' ); ?>
 	<section class="fhm-science">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow fhm-eyebrow--gold">Khoa học của FIT</p>
@@ -102,6 +110,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 		</div>
 	</section>
 
+<?php fit_native_cut( 'news' ); ?>
 	<section class="fhm-section">
 		<div class="fhm-wrap">
 			<p class="fhm-eyebrow">Kiến thức &amp; câu chuyện</p>
@@ -134,6 +143,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 		</div>
 	</section>
 
+<?php fit_native_cut( 'guide' ); ?>
 	<section id="hoi-fit" class="fit-ed-guide fhm-wrap">
 		<div>
 			<p class="fhm-eyebrow">Tư vấn chọn sản phẩm</p>
@@ -152,6 +162,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 			</details>
 		</div>
 	</section>
+<?php fit_native_cut( 'trust' ); ?>
 	<section class="fhm-trust">
 		<div class="fhm-wrap fhm-trust__grid">
 							<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 5L12 2l9 3v7q0 7-9 10-9-3-9-10z"/></svg><span>Sản xuất<br>tại Anh</span></div>

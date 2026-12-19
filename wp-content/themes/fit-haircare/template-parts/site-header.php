@@ -7,6 +7,7 @@ $fit_contact = fit_contact_details();
 <a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>
 <header class="fit-site-header" data-fit-header>
 	<div class="fit-container fit-site-header__inner">
+<?php fit_native_cut( 'mobile' ); ?>
 		<details class="fit-mobile-menu">
 			<summary aria-label="Mở menu điều hướng"><?php echo fit_icon( 'menu' ); ?><span class="screen-reader-text">Menu</span></summary>
 			<div class="fit-mobile-menu__panel">
@@ -30,6 +31,7 @@ $fit_contact = fit_contact_details();
 			</div>
 		</details>
 
+<?php fit_native_cut( 'identity' ); ?>
 		<a class="fit-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="FIT Haircare — Trang chủ">
 			<?php if ( $fit_logo ) : ?>
 				<?php echo wp_get_attachment_image( $fit_logo, 'thumbnail', false, array( 'class' => 'fit-brand__image', 'alt' => 'FIT Haircare' ) ); ?>
@@ -39,6 +41,7 @@ $fit_contact = fit_contact_details();
 			<span class="fit-brand__name">FIT <span>Haircare</span></span>
 		</a>
 
+<?php fit_native_cut( 'links' ); ?>
 		<nav class="fit-desktop-nav" aria-label="Điều hướng chính">
 			<ul class="fit-nav__list">
 				<li class="fit-nav__item--mega" data-fit-mega>
@@ -53,6 +56,7 @@ $fit_contact = fit_contact_details();
 			</ul>
 		</nav>
 
+<?php fit_native_cut( 'tools' ); ?>
 		<div class="fit-site-actions">
 			<details class="fit-search-toggle">
 				<summary aria-label="Mở tìm kiếm"><?php echo fit_icon( 'search' ); ?><span class="screen-reader-text">Tìm kiếm</span></summary>
@@ -75,6 +79,7 @@ $fit_contact = fit_contact_details();
 				<?php echo fit_icon( 'bag' ); ?><span class="screen-reader-text">Giỏ hàng</span><?php echo fit_cart_count_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</a>
 		</div>
+<?php fit_native_cut( '-header' ); ?>
 	</div>
 </header>
 <?php get_template_part( 'template-parts/cart-drawer' ); ?>

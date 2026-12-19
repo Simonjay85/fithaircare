@@ -52,7 +52,7 @@
 .fit-story .story-content details h3 {font-size:21px;margin:20px 0 10px}
 .fit-story .story-content .fit-about-steps {display:block}
 .fit-story .story-end {background:#052d25;color:white;position:relative;overflow:hidden;isolation:isolate}
-.fit-story .story-end::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#052d25 38%,transparent 83%),url(../images/campaign/forest.webp) right 79%/60% auto no-repeat}
+.fit-story .story-end::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#052d25 38%,transparent 83%),var(--fit-art-forest,url(../images/campaign/forest.webp)) right 79%/60% auto no-repeat}
 .fit-story .story-end .story-wrap {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
 .fit-story .story-end .story-wrap>div {padding:60px 0}
 .fit-story .story-end h2 {color:white}
@@ -89,5 +89,5 @@
  .fit-story .story-guide h2 {margin-bottom:6px}
  .fit-story .story-end .story-wrap>div {padding:42px 0 0}
  .fit-story .story-end figure {height:min(80vw,380px)}
- .fit-story .story-end::before {background:linear-gradient(180deg,#052d25 43%,transparent 82%),url(../images/campaign/forest.webp) center 89%/cover}
+ .fit-story .story-end::before {background:linear-gradient(180deg,#052d25 43%,transparent 82%),var(--fit-art-forest,url(../images/campaign/forest.webp)) center 89%/cover}
 }

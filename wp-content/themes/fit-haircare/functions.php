@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FIT_HAIRCARE_VERSION', '2.0.0' );
+define( 'FIT_HAIRCARE_VERSION', '3.0.0' );
 define( 'FIT_HAIRCARE_DIR', trailingslashit( get_template_directory() ) );
 define( 'FIT_HAIRCARE_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -823,3 +823,5 @@ add_action( 'wp_head', static function () {
 		printf( '<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="%s">' . "\n", esc_url( fit_asset_url( 'images/campaign/' . $photo . '.webp' ) ) );
 	}
 }, 2 );
+
+require_once FIT_HAIRCARE_DIR . 'inc/native/bootstrap.php';

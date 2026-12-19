@@ -1,0 +1,114 @@
+{
+  "header": {
+    "title": "Đầu trang",
+    "file": "template-parts/site-header.php"
+  },
+  "footer": {
+    "title": "Chân trang",
+    "file": "template-parts/site-footer.php"
+  },
+  "front-page": {
+    "title": "Trang chủ FIT",
+    "file": "templates/homepage-mockup.php"
+  },
+  "page-khoa-hoc": {
+    "title": "Khoa học",
+    "file": "fit-pages/templates/fit-pages-science.php"
+  },
+  "page-ve-fit": {
+    "title": "Về FIT",
+    "file": "fit-pages/templates/fit-pages-brand-story.php"
+  },
+  "page-lien-he": {
+    "title": "Liên hệ",
+    "file": "fit-pages/templates/fit-pages-contact.php"
+  },
+  "page-so-sanh": {
+    "title": "So sánh hương",
+    "file": "fit-pages/templates/fit-pages-page.php"
+  },
+  "page-thanh-phan": {
+    "title": "Thành phần",
+    "file": "fit-pages/templates/fit-pages-ingredients.php"
+  },
+  "page-cham-soc-toc-thua": {
+    "title": "Chăm sóc tóc thưa",
+    "file": "fit-pages/templates/fit-pages-thinning-guide.php"
+  },
+  "home": {
+    "title": "Kiến thức",
+    "file": "fit-pages/templates/fit-pages-journal.php"
+  },
+  "single": {
+    "title": "Bài viết",
+    "file": "fit-pages/templates/fit-pages-article-editorial.php"
+  },
+  "fit-guide": {
+    "title": "Trang hướng dẫn",
+    "file": "fit-pages/templates/fit-pages-page.php"
+  },
+  "archive-product": {
+    "title": "Cửa hàng",
+    "file": "fit-shop/templates/archive-product.php"
+  },
+  "single-product": {
+    "title": "Chi tiết sản phẩm",
+    "file": "fit-shop/templates/single-product.php"
+  },
+  "fit-cart": {
+    "title": "Giỏ hàng",
+    "file": "fit-shop/templates/cart.php"
+  },
+  "fit-checkout": {
+    "title": "Thanh toán",
+    "file": "fit-shop/templates/checkout.php"
+  },
+  "fit-account": {
+    "title": "Tài khoản",
+    "file": "fit-shop/templates/account.php"
+  },
+  "fit-product-search": {
+    "title": "Tìm sản phẩm",
+    "file": "fit-shop/templates/product-search.php"
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "file": "fit-pages/templates/fit-pages-search.php"
+  },
+  "archive": {
+    "title": "Lưu trữ",
+    "file": "fit-pages/templates/fit-pages-archive.php"
+  },
+  "404": {
+    "title": "Không tìm thấy",
+    "file": "fit-pages/templates/fit-pages-404.php"
+  },
+  "page": {
+    "title": "Trang mặc định",
+    "file": "page.php"
+  },
+  "fit-ritual": {
+    "title": "Liệu trình",
+    "file": "fit-pages/templates/fit-pages-ritual.php"
+  },
+  "page-doi-tra": {
+    "title": "Đổi trả",
+    "file": "fit-pages/templates/fit-pages-return-policy.php"
+  },
+  "fit-minoxidil": {
+    "title": "Minoxidil",
+    "file": "fit-pages/templates/fit-pages-minoxidil.php"
+  },
+  "fit-minoxidil-compare": {
+    "title": "Đối chiếu Minoxidil",
+    "file": "fit-pages/templates/fit-pages-minoxidil-compare.php"
+  },
+  "fit-dht": {
+    "title": "DHT",
+    "file": "fit-pages/templates/fit-pages-dht.php"
+  },
+  "fit-ingredient": {
+    "title": "Chi tiết thành phần",
+    "file": "fit-pages/templates/fit-pages-ingredient.php"
+  }
+}

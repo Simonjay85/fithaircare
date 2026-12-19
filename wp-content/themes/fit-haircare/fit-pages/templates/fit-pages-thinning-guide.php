@@ -78,6 +78,7 @@ $fit_gp_faq = array(
 ?>
 <main id="main-content" class="fit-main fit-editorial-v2 fit-gp fit-gp--guide">
 	<?php while ( have_posts() ) : the_post(); ?>
+<?php fit_native_cut( 'hero' ); ?>
 		<section class="fit-gp-hero fit-gp-hero--guide" aria-labelledby="fit-gp-guide-title">
 			<div class="fit-gp__wrap fit-gp-hero__grid">
 				<div>
@@ -92,6 +93,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'concerns' ); ?>
 		<section class="fit-gp__section" aria-labelledby="fit-gp-concerns-title">
 			<div class="fit-gp__wrap">
 				<h2 class="fit-gp__title" id="fit-gp-concerns-title">Những băn khoăn thường gặp khi tóc bắt đầu thưa</h2>
@@ -110,6 +112,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'steps' ); ?>
 		<section class="fit-gp__section fit-gp__section--white" id="quy-trinh" aria-labelledby="fit-gp-routine-title">
 			<div class="fit-gp__wrap">
 				<p class="fit-gp__eyebrow">Quy trình chăm sóc</p>
@@ -140,6 +143,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'science' ); ?>
 		<section class="fit-gp__section fit-gp-science" aria-labelledby="fit-gp-science-title">
 			<div class="fit-gp__wrap fit-gp-science__grid">
 				<img src="<?php echo esc_url( fit_asset_url( 'images/follicle-science.webp' ) ); ?>" alt="Minh họa nang tóc dưới da đầu" width="1536" height="1024" loading="lazy" decoding="async">
@@ -154,6 +158,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'quiz' ); ?>
 		<section class="fit-gp__section fit-gp-quiz" aria-labelledby="fit-gp-quiz-title">
 			<div class="fit-gp__wrap">
 				<p class="fit-gp__eyebrow">Khám phá ngay</p>
@@ -166,6 +171,7 @@ $fit_gp_faq = array(
 			</div>
 		</section>
 
+<?php fit_native_cut( 'faq' ); ?>
 		<section class="fit-gp__section" aria-labelledby="fit-gp-faq-title">
 			<div class="fit-gp__wrap">
 				<p class="fit-gp__eyebrow">Câu hỏi thường gặp</p>
@@ -180,6 +186,7 @@ $fit_gp_faq = array(
 		$fit_gp_related = function_exists( 'fit_pages_related_posts_query' ) ? fit_pages_related_posts_query() : null;
 		if ( $fit_gp_related && $fit_gp_related->have_posts() ) :
 			?>
+<?php fit_native_cut( 'related' ); ?>
 			<section class="fit-gp__section fit-gp__section--white" aria-labelledby="fit-gp-related-title">
 				<div class="fit-gp__wrap">
 					<p class="fit-gp__eyebrow">Bài viết liên quan</p>
@@ -203,6 +210,7 @@ $fit_gp_faq = array(
 		<?php endif; ?>
 
 		<?php if ( trim( (string) get_the_content() ) ) : ?>
+<?php fit_native_cut( 'content' ); ?>
 			<section class="fit-gp__section">
 				<div class="fit-gp__wrap fit-prose">
 					<?php the_content(); ?>

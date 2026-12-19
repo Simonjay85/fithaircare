@@ -93,6 +93,7 @@ $fsc_steps = array(
 	<?php while ( have_posts() ) : the_post(); ?>
 
 	<!-- 1 · Hero: light editorial masthead + quick answer -------------- -->
+<?php fit_native_cut( 'section96' ); ?>
 	<section class="fsc-hero" aria-labelledby="fsc-hero-title">
 		<div class="fit-container fsc-hero__grid">
 			<div class="fsc-hero__intro">
@@ -109,6 +110,7 @@ $fsc_steps = array(
 	</section>
 
 	<!-- 2 · Interactive pathway diagram -------------------------------- -->
+<?php fit_native_cut( 'section112' ); ?>
 	<section class="fit-container fsc-section fsc-pathway" aria-labelledby="fsc-pathway-title" data-fsc-pathway>
 		<header class="fsc-section-head">
 			<p class="fit-eyebrow fsc-eyebrow">Con đường sinh học</p>
@@ -317,6 +319,7 @@ $fsc_steps = array(
 	</section>
 
 	<!-- 3 · Not every hair loss is DHT ---------------------------------- -->
+<?php fit_native_cut( 'section320' ); ?>
 	<section class="fit-container fsc-section" aria-labelledby="fsc-causes-title">
 		<header class="fsc-section-head">
 			<p class="fit-eyebrow fsc-eyebrow">Nhìn rộng hơn DHT</p>
@@ -358,6 +361,7 @@ $fsc_steps = array(
 
 	<!-- 4 · Evidence ladder ---------------------------------------------- -->
 	<?php if ( $fsc_entries ) : ?>
+<?php fit_native_cut( 'section361' ); ?>
 		<section class="fit-container fsc-section" aria-labelledby="fsc-ladder-title">
 			<header class="fsc-section-head">
 				<p class="fit-eyebrow fsc-eyebrow">Bằng chứng theo từng nhóm chất</p>
@@ -412,6 +416,7 @@ $fsc_steps = array(
 	<?php endif; ?>
 
 	<!-- 5 · FIT positioning ---------------------------------------------- -->
+<?php fit_native_cut( 'section415' ); ?>
 	<section class="fit-container fsc-section" aria-labelledby="fsc-fit-title">
 		<div class="fsc-fit">
 			<figure class="fsc-fit__media">
@@ -445,6 +450,7 @@ $fsc_steps = array(
 	</section>
 
 	<!-- 6 · FAQ ----------------------------------------------------------- -->
+<?php fit_native_cut( 'section448' ); ?>
 	<section class="fit-container fsc-section" aria-labelledby="fsc-faq-title">
 		<header class="fsc-section-head">
 			<p class="fit-eyebrow fsc-eyebrow">Hỏi — đáp thẳng</p>
@@ -486,6 +492,7 @@ $fsc_steps = array(
 
 	<!-- 7 · Sources -------------------------------------------------------- -->
 	<?php if ( $fsc_sources ) : ?>
+<?php fit_native_cut( 'section489' ); ?>
 		<section class="fit-container fsc-section fsc-sources" aria-labelledby="fsc-sources-title">
 			<div class="fsc-sources__box">
 				<header class="fsc-section-head">
@@ -509,6 +516,7 @@ $fsc_steps = array(
 	<?php endif; ?>
 
 	<!-- 8 · Soft CTA band --------------------------------------------------- -->
+<?php fit_native_cut( 'section512' ); ?>
 	<section class="fsc-path" aria-labelledby="fsc-path-title">
 		<div class="fit-container fsc-path__grid">
 			<div class="fsc-path__intro">

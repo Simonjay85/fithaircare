@@ -10,6 +10,7 @@
 get_header();
 ?>
 <main id="main-content" class="fit-main fit-editorial-v2 fit-archive fit-pages">
+<?php fit_native_cut( 'hero' ); ?>
 	<section class="fp-hero" aria-label="<?php echo esc_attr( wp_strip_all_tags( get_the_archive_title() ) ); ?>">
 		<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 			<div>
@@ -20,6 +21,7 @@ get_header();
 			</div>
 		</div>
 	</section>
+<?php fit_native_cut( 'posts' ); ?>
 	<div class="fit-container">
 		<?php if ( have_posts() ) : ?>
 			<div class="fj-grid fit-post-grid" style="margin-top:clamp(32px,4vw,56px)">

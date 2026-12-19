@@ -22,6 +22,7 @@ while ( have_posts() ) :
 	?>
 	<main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-editorial-page fit-pages<?php echo 'tra-cuu-don-hang' === $fp_slug ? ' fit-commerce-page' : ''; ?>">
 		<div class="fe-progress" aria-hidden="true"></div>
+<?php fit_native_cut( 'hero' ); ?>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 				<div>
@@ -38,11 +39,13 @@ while ( have_posts() ) :
 				<?php the_post_thumbnail( 'full' ); ?>
 			</figure>
 		<?php endif; ?>
+<?php fit_native_cut( '+reading' ); ?>
 		<article <?php post_class( 'fit-container' ); ?>>
 			<div class="fe-story">
 				<aside class="fe-aside"><nav aria-label="Mục lục"></nav></aside>
 				<div class="fe-text fit-prose">
-					<?php the_content(); ?>
+					<?php if ( empty( $GLOBALS['fit_native_boundary'] ) ) { the_content(); } ?>
+					<?php fit_native_cut( '-reading' ); ?>
 					<?php wp_link_pages( array( 'before' => '<nav class="fit-page-links" aria-label="' . esc_attr__( 'Trang', 'fit-haircare' ) . '">', 'after' => '</nav>' ) ); ?>
 				</div>
 			</div>
@@ -54,12 +57,15 @@ while ( have_posts() ) :
 			<?php echo do_blocks( fit_pages_faq_block_markup() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 		<?php if ( $fp_blocks && 'chon-san-pham' === $fp_slug && ! fit_pages_content_has_block( get_the_ID(), 'fit/hair-quiz' ) ) : ?>
+<?php fit_native_cut( 'quiz' ); ?>
 			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 		<?php if ( $fp_blocks && 'chon-san-pham' === $fp_slug && ! fit_pages_content_has_block( get_the_ID(), 'fit/ritual' ) ) : ?>
+<?php fit_native_cut( 'ritual' ); ?>
 			<?php echo do_blocks( '<!-- wp:fit/ritual /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 		<?php if ( $fp_blocks && in_array( $fp_slug, fit_pages_legal_slugs(), true ) ) : ?>
+<?php fit_native_cut( 'policy' ); ?>
 			<div class="fit-container">
 				<?php
 				$fp_legal = include FIT_PAGES_DIR . 'patterns/legal-note.php';
@@ -69,6 +75,7 @@ while ( have_posts() ) :
 				?>
 			</div>
 		<?php endif; ?>
+<?php fit_native_cut( 'help' ); ?>
 		<?php get_template_part( 'template-parts/help-band' ); ?>
 	</main>
 <?php endwhile; ?>

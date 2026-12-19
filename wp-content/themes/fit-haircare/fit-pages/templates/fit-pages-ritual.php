@@ -15,6 +15,7 @@ get_header();
 ?>
 <main id="main-content" class="fit-main fit-editorial-v2 fit-edition fit-pages">
 	<?php while ( have_posts() ) : the_post(); ?>
+<?php fit_native_cut( 'hero' ); ?>
 		<section class="fp-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fit-container fp-hero__inner">
 				<div>
@@ -29,13 +30,16 @@ get_header();
 		</section>
 
 		<?php if ( function_exists( 'do_blocks' ) && ! fit_pages_content_has_block( get_the_ID(), 'fit/hair-quiz' ) ) : ?>
+<?php fit_native_cut( 'quiz' ); ?>
 			<?php echo do_blocks( '<!-- wp:fit/hair-quiz /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 
 		<?php if ( function_exists( 'do_blocks' ) && ! fit_pages_content_has_block( get_the_ID(), 'fit/ritual' ) ) : ?>
+<?php fit_native_cut( 'ritual' ); ?>
 			<?php echo do_blocks( '<!-- wp:fit/ritual /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 
+<?php fit_native_cut( 'guide' ); ?>
 		<section class="fh-article" aria-labelledby="fp-follicle-title">
 			<div class="fit-container">
 				<div class="fh-article__grid">
@@ -53,10 +57,12 @@ get_header();
 		</section>
 
 		<?php if ( function_exists( 'do_blocks' ) && ! fit_pages_content_has_block( get_the_ID(), 'fit/faq' ) ) : ?>
+<?php fit_native_cut( 'faq' ); ?>
 			<?php echo do_blocks( fit_pages_faq_block_markup() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 
 		<?php if ( trim( (string) get_the_content() ) ) : ?>
+<?php fit_native_cut( 'content' ); ?>
 			<article <?php post_class( 'fit-container' ); ?>>
 				<div class="fe-story">
 					<aside class="fe-aside"><nav aria-label="Mục lục"></nav></aside>
@@ -67,6 +73,7 @@ get_header();
 				</div>
 			</article>
 		<?php endif; ?>
+<?php fit_native_cut( 'help' ); ?>
 		<?php get_template_part( 'template-parts/help-band' ); ?>
 	<?php endwhile; ?>
 </main>

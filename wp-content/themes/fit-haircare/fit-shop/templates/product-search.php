@@ -5,6 +5,7 @@ $matches = fit_product_matches( $phrase );
 get_header();
 ?>
 <main id="main-content" class="fit-edition-shop fit-results">
+<?php fit_native_cut( 'hero' ); ?>
 	<header class="fit-results-head">
 		<div>
 			<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', fit_shop_url() ), array( 'Tìm kiếm', null ) ) ); ?>
@@ -19,6 +20,7 @@ get_header();
 			<?php get_template_part( 'template-parts/search-suggestions' ); ?>
 		</div>
 	</header>
+<?php fit_native_cut( 'products' ); ?>
 	<div class="fit-edition-shop__content">
 		<?php woocommerce_output_all_notices(); ?>
 		<?php if ( $matches ) : ?>

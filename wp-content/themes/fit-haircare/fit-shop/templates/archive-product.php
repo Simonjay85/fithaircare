@@ -84,6 +84,7 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 };
 ?>
 <main id="main-content" class="fit-edition-shop fhs-shop<?php echo $edition_collection ? ' fit-collection' : ''; ?>">
+<?php fit_native_cut( 'hero' ); ?>
 	<?php if ( $edition_collection ) : ?>
 		<?php require FIT_SHOP_DIR . 'template-parts/collection-banner.php'; ?>
 	<?php else : ?>
@@ -102,7 +103,9 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 		</div>
 	</header>
 	<?php endif; ?>
+<?php fit_native_cut( '+catalog' ); ?>
 	<div class="fit-edition-shop__content" id="fit-edition-catalog">
+<?php fit_native_cut( 'filters' ); ?>
 		<?php woocommerce_output_all_notices(); ?>
 		<?php if ( ! $edition_collection && $edition_bundles && $edition_singles ) : ?>
 			<nav class="catalog-jump" aria-label="Xem nhanh">
@@ -137,6 +140,7 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 			<?php endif; ?>
 			<?php woocommerce_catalog_ordering(); ?>
 		</div>
+<?php fit_native_cut( 'products' ); ?>
 		<?php if ( $edition_singles || $edition_bundles ) : ?>
 			<?php foreach ( array( 'singles' => array( 'all' === $edition_filter ? 'Sản phẩm lẻ' : $edition_filters[ $edition_filter ] . ' FIT', $edition_singles ), 'bundles' => array( 'all' === $edition_set ? 'Bộ sản phẩm' : $edition_sets[ $edition_set ] . ' FIT', $edition_bundles ) ) as $edition_section => $edition_section_data ) : ?>
 				<?php if ( ! $edition_section_data[1] ) { continue; } ?>
@@ -153,8 +157,10 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 		<?php else : ?>
 			<p>Chưa có sản phẩm phù hợp với lựa chọn này. <a href="<?php echo esc_url( fit_shop_url() ); ?>">Xem tất cả sản phẩm</a></p>
 		<?php endif; ?>
+<?php fit_native_cut( '-catalog' ); ?>
 	</div>
 	<?php if ( $edition_collection ) : ?>
+<?php fit_native_cut( 'next' ); ?>
 		<div class="fit-collection-next">
 			<div>
 				<h2><?php echo 'serum' === $edition_filter ? 'Bạn muốn bắt đầu từ đâu?' : 'Gừng hay Trầm Hương?'; ?></h2>
@@ -163,7 +169,9 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 			<a class="fit-edition-shop__hero-link" href="<?php echo esc_url( 'serum' === $edition_filter ? home_url( '/#lieu-trinh' ) : fit_page_url( 'so-sanh' ) ); ?>"><?php echo 'serum' === $edition_filter ? 'Tìm liệu trình' : 'So sánh hai hương'; ?> →</a>
 		</div>
 	<?php elseif ( function_exists( 'is_shop' ) && is_shop() ) : ?>
+<?php fit_native_cut( 'kits' ); ?>
 		<?php require FIT_SHOP_DIR . 'template-parts/kit-selector.php'; ?>
+<?php fit_native_cut( 'faq' ); ?>
 		<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/shop-faq"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
 	<?php endif; ?>
 </main>

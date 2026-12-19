@@ -100,6 +100,7 @@ $fmx_situations = array(
 	<?php while ( have_posts() ) : the_post(); ?>
 
 		<!-- ======================= hero ======================= -->
+<?php fit_native_cut( 'section103' ); ?>
 		<section class="fmx-hero" aria-labelledby="fmx-hero-title">
 			<div class="fit-container fmx-hero__grid">
 				<div class="fmx-hero__intro">
@@ -127,6 +128,7 @@ $fmx_situations = array(
 		</section>
 
 		<!-- ======================= 3 lanes ======================= -->
+<?php fit_native_cut( 'section130' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-lanes-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -198,6 +200,7 @@ $fmx_situations = array(
 		</section>
 
 		<!-- ======================= comparison table ======================= -->
+<?php fit_native_cut( 'section201' ); ?>
 		<section class="fmx-section fmx-section--soft" aria-labelledby="fmx-table-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -231,6 +234,7 @@ $fmx_situations = array(
 		</section>
 
 		<!-- ======================= decision guide ======================= -->
+<?php fit_native_cut( 'section234' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-guide-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -265,6 +269,7 @@ $fmx_situations = array(
 		</section>
 
 		<!-- ======================= FIT philosophy ======================= -->
+<?php fit_native_cut( 'section268' ); ?>
 		<section class="fmx-section fmx-section--soft" aria-labelledby="fmx-fit-title">
 			<div class="fit-container fmx-philosophy">
 				<div class="fmx-philosophy__intro">
@@ -296,6 +301,7 @@ $fmx_situations = array(
 		</section>
 
 		<!-- ======================= CTA band ======================= -->
+<?php fit_native_cut( 'section299' ); ?>
 		<section class="fmx-section fmx-section--tight" aria-labelledby="fmx-cta-title">
 			<div class="fit-container">
 				<div class="fmx-cta">

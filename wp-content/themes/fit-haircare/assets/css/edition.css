@@ -89,19 +89,19 @@ body :focus-visible {outline:3px solid #906934;outline-offset:4px;box-shadow:0 0
 .home .fhm .fhm-article :is(p,h3) {margin:12px 0 0}
 .home .fhm .fhm-article img {border-radius:5px}
 .home .fhm .fhm-quiz-banner,.home .fhm .fhm-science {padding-block:40px}
-.home .fhm .fhm-science::before {background-image:linear-gradient(90deg,#001926ec 38%,#001926a8 62%,transparent 83%),url(../images/campaign/science.webp)}
+.home .fhm .fhm-science::before {background-image:linear-gradient(90deg,#001926ec 38%,#001926a8 62%,transparent 83%),var(--fit-art-science,url(../images/campaign/science.webp))}
 @media(min-width:681px){
  .home .fhm .fhm-hero .fhm-wrap {padding-block:40px}
  .home .fhm .fhm-hero .fhm-wrap>* {max-width:min(41vw,600px)}
  .home .fhm .fhm-hero::after {top:auto;bottom:calc(50% - 21cqw)}
- .home .fhm .fhm-quiz-banner::before {background-image:linear-gradient(90deg,#f7f3ed 35%,transparent 67%),url(../images/campaign/quiz.webp)}
+ .home .fhm .fhm-quiz-banner::before {background-image:linear-gradient(90deg,#f7f3ed 35%,transparent 67%),var(--fit-art-quiz,url(../images/campaign/quiz.webp))}
 }
 @media(max-width:1150px){.fit-ed-shelf {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:681px) and (max-width:970px){
  .home .fhm .fhm-hero::before {background-size:100% auto;background-position:center bottom;mask-image:linear-gradient(transparent,black 28%)}
  .home .fhm .fhm-hero::after {bottom:4cqw}
  .home .fhm .fhm-science__points div {padding-inline:12px}
- .home .fhm .fhm-quiz-banner::before {background-size:auto 100%;background-position:70% center;background-image:linear-gradient(90deg,#f7f3ed 40%,transparent 65%),url(../images/campaign/quiz.webp)}
+ .home .fhm .fhm-quiz-banner::before {background-size:auto 100%;background-position:70% center;background-image:linear-gradient(90deg,#f7f3ed 40%,transparent 65%),var(--fit-art-quiz,url(../images/campaign/quiz.webp))}
 }
 @media(max-width:850px){
  .fit-ed-ritual,.fit-ed-guide {grid-template-columns:1fr;gap:24px}
@@ -113,7 +113,7 @@ body :focus-visible {outline:3px solid #906934;outline-offset:4px;box-shadow:0 0
  .home .fhm .fhm-btn {width:100%;margin-top:18px}
  .home .fhm .fhm-actions {justify-content:center}
  .home .fhm .fhm-quiz-banner,.home .fhm .fhm-science {padding:0 0 32px}
- .home .fhm .fhm-science::before {background-image:url(../images/campaign/science.webp)}
+ .home .fhm .fhm-science::before {background-image:var(--fit-art-science,url(../images/campaign/science.webp))}
  .home .fhm .fhm-science__points {gap:16px;margin-top:23px}
  .home .fhm .fhm-article__meta {margin-bottom:20px}
 }

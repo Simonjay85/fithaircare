@@ -239,6 +239,7 @@ while ( have_posts() ) :
 		$fit_swap = fit_contract_variant( $fit_swap_key, $fit_shop_is_oud ? 'ginger' : ( $fit_shop_scent_label ? 'oudwood' : '' ) );
 	}
 	?>
+<?php fit_native_cut( '+purchase' ); ?>
 	<div class="fs-container">
 		<?php
 		$fit_crumb_title = $fit_shop_display_name;
@@ -258,6 +259,7 @@ while ( have_posts() ) :
 		?>
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
 		<article id="product-<?php the_ID(); ?>" <?php wc_product_class( 'fs-pdp', $product ); ?>>
+<?php fit_native_cut( 'images' ); ?>
 			<section class="fs-pdp__gallery" aria-label="Ảnh sản phẩm">
 				<div class="fs-pdp__gallery-grid<?php echo $fit_shop_has_thumbs ? ' has-thumbs' : ''; ?>">
 					<button type="button" class="fs-pdp__photo<?php echo $fit_shop_campaign_src ? ' is-campaign' : ''; ?>" data-fit-shop-zoom data-campaign-group="<?php echo esc_attr( $fit_shop_key ); ?>" data-campaign-scent="<?php echo $fit_shop_is_oud ? 'oud' : 'ginger'; ?>" aria-label="Phóng to ảnh">
@@ -298,6 +300,7 @@ while ( have_posts() ) :
 				</dialog>
 			</section>
 
+<?php fit_native_cut( 'order' ); ?>
 			<section class="fs-pdp__info" id="fit-buy" tabindex="-1">
 				<p class="fs-pdp__meta"><?php echo esc_html( fit_shop_product_category_label( $product, $fit_shop_key ) . ' · ' . fit_shop_group_volume( $fit_shop_key ) ); ?></p>
 				<h1 class="product_title"><?php echo esc_html( $fit_shop_display_name ); ?></h1>
@@ -364,6 +367,7 @@ while ( have_posts() ) :
 				</nav>
 			</section>
 
+<?php fit_native_cut( 'support' ); ?>
 			<div class="fit-order-info" role="group" aria-label="Giao hàng và hỗ trợ">
 				<div class="fit-order-row">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H9m-7 0h2m10-9h4l4 5v4h-2m-6 0h2m-2-4h8"/><circle cx="6.5" cy="17.5" r="2.25"/><circle cx="18" cy="17.5" r="2.25"/></svg>
@@ -391,6 +395,7 @@ while ( have_posts() ) :
 			</div>
 
 			<?php if ( ! empty( $fit_shop_content['highlights'] ) ) : ?>
+<?php fit_native_cut( 'benefits' ); ?>
 				<section class="fit-feature-summary" aria-labelledby="fs-pdp-highlights-title">
 					<h2 id="fs-pdp-highlights-title">Điểm nổi bật</h2>
 					<ul class="fs-pdp-highlights__grid">
@@ -404,9 +409,11 @@ while ( have_posts() ) :
 					</ul>
 				</section>
 			<?php endif; ?>
+<?php fit_native_cut( '-purchase' ); ?>
 		</article>
 	</div>
 
+<?php fit_native_cut( 'compare' ); ?>
 	<?php if ( count( $fit_options ) > 1 ) { require FIT_SHOP_DIR . 'template-parts/purchase-guide.php'; } ?>
 
 	<?php if ( ! empty( $fit_shop_content['science'] ) ) : ?>
@@ -422,6 +429,7 @@ while ( have_posts() ) :
 			$fit_shop_science['media_alt'] = '';
 		}
 		?>
+<?php fit_native_cut( 'science' ); ?>
 		<section id="fit-formula" class="fs-section fs-pdp-science" aria-labelledby="fs-pdp-science-title">
 			<div class="fs-container">
 				<div class="fs-pdp-science__intro">
@@ -460,6 +468,7 @@ while ( have_posts() ) :
 
 	<?php if ( ! empty( $fit_shop_content['routine'] ) ) : ?>
 		<?php $fit_shop_routine = $fit_shop_content['routine']; ?>
+<?php fit_native_cut( 'routine' ); ?>
 		<section id="fit-use" class="fs-section fs-pdp-routine" aria-labelledby="fs-pdp-routine-title">
 			<div class="fs-container fs-pdp-routine__grid">
 				<div class="fs-pdp-routine__media" aria-hidden="true">
@@ -505,6 +514,7 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
+<?php fit_native_cut( 'faq' ); ?>
 	<section class="fs-section fs-pdp-faq" id="pdp-faq" aria-labelledby="fs-pdp-faq-title">
 		<div class="fs-container fs-pdp-faq__container">
 			<header class="fs-pdp-section-head fs-pdp-section-head--center">
@@ -575,6 +585,7 @@ while ( have_posts() ) :
 	}
 	if ( $fit_shop_related_ids ) {
 		?>
+<?php fit_native_cut( 'related' ); ?>
 		<section class="fs-section fs-pdp__related" aria-label="Sản phẩm kết hợp">
 			<div class="fs-container">
 				<?php
@@ -597,6 +608,7 @@ while ( have_posts() ) :
 	}
 	?>
 
+<?php fit_native_cut( 'reviews' ); ?>
 	<section class="fs-section fs-pdp__tabs" aria-label="Thông tin sản phẩm">
 		<div class="fs-container">
 			<?php
@@ -624,6 +636,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'bar' ); ?>
 	<div class="fs-buybar" data-fit-shop-buybar hidden>
 		<div class="fs-buybar__info"><strong><?php echo esc_html( isset( $guide_titles[ $fit_shop_key ] ) && $fit_shop_scent_label ? $guide_titles[ $fit_shop_key ] . ' · ' . $fit_shop_scent_label : $fit_shop_display_name ); ?></strong><span class="fs-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
 		<a class="fs-buybar__zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>">Zalo</a>

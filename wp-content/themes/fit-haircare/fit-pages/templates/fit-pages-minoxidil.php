@@ -240,6 +240,7 @@ $fmx_faq = array(
 	<?php while ( have_posts() ) : the_post(); ?>
 
 		<!-- ======================= hero ======================= -->
+<?php fit_native_cut( 'section243' ); ?>
 		<section class="fmx-hero" aria-labelledby="fmx-hero-title">
 			<div class="fit-container fmx-hero__grid">
 				<div class="fmx-hero__intro">
@@ -267,6 +268,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= mechanism ======================= -->
+<?php fit_native_cut( 'section270' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-mech-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -299,6 +301,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= shedding ======================= -->
+<?php fit_native_cut( 'section302' ); ?>
 		<section class="fmx-section fmx-section--soft" aria-labelledby="fmx-shed-title">
 			<div class="fit-container fmx-shed">
 				<div class="fmx-shed__copy">
@@ -321,6 +324,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= timeline ======================= -->
+<?php fit_native_cut( 'section324' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-tl-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -372,6 +376,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= dependence ======================= -->
+<?php fit_native_cut( 'section375' ); ?>
 		<section class="fmx-section fmx-section--soft" aria-labelledby="fmx-dep-title">
 			<div class="fit-container">
 				<header class="fmx-head">
@@ -399,6 +404,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= see a doctor ======================= -->
+<?php fit_native_cut( 'section402' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-doc-title">
 			<div class="fit-container fmx-doc">
 				<div class="fmx-doc__intro">
@@ -429,6 +435,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= FAQ ======================= -->
+<?php fit_native_cut( 'section432' ); ?>
 		<section class="fmx-section fmx-section--soft" aria-labelledby="fmx-faq-title">
 			<div class="fit-container fmx-faq">
 				<header class="fmx-head fmx-head--left">
@@ -447,6 +454,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= sources ======================= -->
+<?php fit_native_cut( 'section450' ); ?>
 		<section class="fmx-section" aria-labelledby="fmx-src-title">
 			<div class="fit-container">
 				<div class="fmx-sources">
@@ -470,6 +478,7 @@ $fmx_faq = array(
 		</section>
 
 		<!-- ======================= cross links ======================= -->
+<?php fit_native_cut( 'section473' ); ?>
 		<section class="fmx-section fmx-section--tight" aria-labelledby="fmx-next-title">
 			<div class="fit-container">
 				<header class="fmx-head fmx-head--left">

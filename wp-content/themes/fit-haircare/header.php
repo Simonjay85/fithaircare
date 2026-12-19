@@ -1,4 +1,5 @@
 <?php
+if ( ! empty( $GLOBALS['fit_native_boundary'] ) ) { return; }
 /** Theme document head and shared site navigation. */
 ?><!doctype html>
 <html <?php language_attributes(); ?>>

@@ -29,6 +29,7 @@ while ( have_posts() ) :
 	$fite_lead    = has_excerpt() ? get_the_excerpt() : 'FIT Haircare kết hợp kiến thức về tóc và da đầu với tinh hoa thực vật được chọn lọc, để xây dựng thói quen chăm sóc gọn gàng, đều đặn và bền vững cho nam giới Việt Nam.';
 	?>
 <main id="main-content" class="fit-main fit-editorial-v2 fite fite-science">
+<?php fit_native_cut( 'hero' ); ?>
 	<section class="fite-hero fite-hero--science">
 		<div class="fite-hero__bg" aria-hidden="true">
 			<?php if ( has_post_thumbnail() ) : ?>
@@ -46,6 +47,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'mission' ); ?>
 	<section class="fite-section fite-section--white">
 		<div class="fite-wrap fite-split">
 			<div class="fite-split__copy fite-copy">
@@ -59,6 +61,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'values' ); ?>
 	<section class="fite-section">
 		<div class="fite-wrap">
 			<div class="fite-center">
@@ -85,6 +88,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'scalp' ); ?>
 	<section class="fite-section fite-section--white">
 		<div class="fite-wrap fite-split fite-split--flip">
 			<div class="fite-split__copy fite-copy">
@@ -100,6 +104,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'nature' ); ?>
 	<section class="fite-section">
 		<div class="fite-wrap fite-split">
 			<div class="fite-split__copy fite-copy">
@@ -114,6 +119,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'study' ); ?>
 	<section class="fite-section fite-section--science" aria-labelledby="fite-actives-title">
 		<div class="fite-wrap">
 			<p class="fite-eyebrow">Hoạt chất tiêu biểu</p>
@@ -193,11 +199,13 @@ while ( have_posts() ) :
 	</section>
 
 	<?php if ( '' !== $fite_content ) : ?>
+<?php fit_native_cut( 'content' ); ?>
 		<section class="fite-section fite-section--white fite-editor-content" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<div class="fite-wrap"><div class="fit-prose"><?php the_content(); ?></div></div>
 		</section>
 	<?php endif; ?>
 
+<?php fit_native_cut( 'catalog' ); ?>
 	<section class="fite-section fite-section--dark">
 		<div class="fite-wrap fite-split">
 			<div class="fite-split__copy fite-copy">
@@ -218,6 +226,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+<?php fit_native_cut( 'story' ); ?>
 	<section class="fite-section fite-section--white">
 		<div class="fite-wrap fite-split fite-split--flip">
 			<div class="fite-split__copy fite-copy">

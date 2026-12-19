@@ -15,6 +15,7 @@ while ( have_posts() ) :
 	}
 	?>
 <main id="main-content" class="fit-story">
+<?php fit_native_cut( 'hero' ); ?>
 	<header class="story-hero">
 		<img src="<?php echo esc_url( fit_asset_url( 'images/story/london.webp' ) ); ?>" width="1881" height="836" fetchpriority="high" alt="">
 		<div class="story-wrap">
@@ -24,11 +25,14 @@ while ( have_posts() ) :
 			<a class="story-link" href="#khoi-nguon">Khám phá câu chuyện <span aria-hidden="true">↓</span></a>
 		</div>
 	</header>
+<?php fit_native_cut( '+story' ); ?>
 	<div class="story-wrap">
+<?php fit_native_cut( 'intro' ); ?>
 		<div class="story-intro">
 			<h2>Một thói quen của riêng bạn</h2>
 			<p>Có người chỉ cần vài phút gội đầu sau buổi tập. Có người dành thêm thời gian mỗi sáng để chăm sóc da đầu. Với FIT, một quy trình tốt bắt đầu từ việc hiểu mái tóc của mình và chọn những bước bạn có thể duy trì mỗi ngày.</p>
 		</div>
+<?php fit_native_cut( 'origin' ); ?>
 		<section class="story-row" id="khoi-nguon">
 			<div class="story-copy">
 				<p class="story-tag">Chương 01</p>
@@ -39,6 +43,7 @@ while ( have_posts() ) :
 			</div>
 			<img src="<?php echo esc_url( fit_asset_url( 'images/campaign/ritual-man.webp' ) ); ?>" width="1536" height="1024" alt="Người đàn ông chỉnh tóc trước gương vào buổi sáng" loading="lazy">
 		</section>
+<?php fit_native_cut( 'science' ); ?>
 		<section class="story-row story-reverse">
 			<div class="story-copy">
 				<p class="story-tag">Chương 02</p>
@@ -49,7 +54,9 @@ while ( have_posts() ) :
 			</div>
 			<img src="<?php echo esc_url( fit_asset_url( 'images/story/lab.webp' ) ); ?>" width="1448" height="1086" alt="Minh họa nghiên cứu thành phần thực vật với bình thủy tinh và ống nhỏ giọt" loading="lazy">
 		</section>
+<?php fit_native_cut( 'quote' ); ?>
 		<blockquote class="story-quote">Một mái tóc khỏe, gọn gàng và tự nhiên có thể thay đổi cách một người đàn ông xuất hiện, làm việc và cảm nhận về chính mình.</blockquote>
+<?php fit_native_cut( 'brand' ); ?>
 		<section class="story-row story-label">
 			<div class="story-copy">
 				<p class="story-tag">Chương 03</p>
@@ -61,6 +68,7 @@ while ( have_posts() ) :
 			<img src="<?php echo esc_url( fit_asset_url( 'images/product-gallery/hand.webp' ) ); ?>" width="1122" height="1402" alt="Cận cảnh nhãn và vòi bơm của chai FIT Phyto Boost trên tay" loading="lazy">
 		</section>
 		<?php if ( trim( get_the_content() ) ) : ?>
+<?php fit_native_cut( 'guide' ); ?>
 		<section class="story-guide">
 			<div>
 				<p class="story-tag">FIT tại Việt Nam</p>
@@ -70,7 +78,9 @@ while ( have_posts() ) :
 			<div class="story-content fit-prose"><?php the_content(); ?></div>
 		</section>
 		<?php endif; ?>
+<?php fit_native_cut( '-story' ); ?>
 	</div>
+<?php fit_native_cut( 'end' ); ?>
 	<section class="story-end">
 		<div class="story-wrap">
 			<div>

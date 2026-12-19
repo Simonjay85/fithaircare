@@ -60,7 +60,7 @@ if ( ! function_exists( 'fit_shop_template_include' ) ) {
 // can never win. Take over single-product rendering at template_redirect
 // (which fires before template-loader) when our template exists.
 add_action( 'template_redirect', static function () {
-	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+	if ( ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) || ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
 	}
 	$candidate = FIT_SHOP_DIR . 'templates/single-product.php';

@@ -12,6 +12,7 @@ get_header();
 $fp_product_search = 'product' === get_query_var( 'post_type' );
 ?>
 <main id="main-content" class="fit-main fit-archive fit-search-results fit-pages">
+<?php fit_native_cut( 'hero' ); ?>
 	<section class="fp-hero" aria-label="Tìm kiếm">
 		<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 			<div>
@@ -27,6 +28,7 @@ $fp_product_search = 'product' === get_query_var( 'post_type' );
 			</div>
 		</div>
 	</section>
+<?php fit_native_cut( 'results' ); ?>
 	<div class="fit-container">
 		<?php if ( have_posts() ) : ?>
 			<div class="<?php echo $fp_product_search ? 'fit-product-grid' : 'fj-grid fit-post-grid'; ?>"<?php echo $fp_product_search ? ' data-fit-product-grid' : ''; ?> style="margin-top:clamp(32px,4vw,56px)">

@@ -9,7 +9,7 @@ jQuery( function ( $ ) {
 			var box = this;
 			var input = box.querySelector( 'input.qty' );
 			/* FIT Shop owns the native cart-form stepper when its assets are active. */
-			var fitShopOwnsForm = window.FIT_SHOP && box.closest( 'form.cart' );
+			var fitShopOwnsForm = window.FIT_SHOP && box.closest( 'form.cart, .woocommerce-cart-form' );
 			if ( ! input || box.classList.contains( 'fit-qty' ) || input.dataset.fitShopStepper === '1' || fitShopOwnsForm || input.type === 'hidden' ) {
 				return;
 			}

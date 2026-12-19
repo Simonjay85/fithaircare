@@ -8,7 +8,7 @@
  *    once, from the interactive module's block.json metadata;
  *  - FIT Pages itself registers none of those blocks (its init callbacks
  *    only add patterns, block templates and theme support);
- *  - the 12 fit-pages/* patterns and 9 fit-pages/* block templates register;
+ *  - the 12 fit-pages/* patterns and native theme templates are present;
  *  - fit/faq renders populated with editable fit/faq-item children built by
  *    fit_pages_faq_block_markup(), and void fit/hair-quiz + fit/ritual
  *    render with their defaults.
@@ -71,6 +71,7 @@ function get_template_directory() { return $GLOBALS['rc_theme_dir']; }
 function get_template_directory_uri() { return 'http://127.0.0.1:8931'; }
 function get_theme_file_uri( $file = '' ) { return 'http://127.0.0.1:8931/wp-content/themes/fit-haircare/' . ltrim( (string) $file, '/' ); }
 function get_stylesheet() { return 'fit-haircare'; }
+function add_query_arg( $key, $value, $url ) { return $url . '?' . http_build_query( array( $key => $value ) ); }
 function home_url( $path = '' ) { return 'http://127.0.0.1:8931' . ( $path ? '/' . ltrim( (string) $path, '/' ) : '/' ); }
 function admin_url( $p = '' ) { return home_url( '/wp-admin/' . $p ); }
 function add_action( $hook, $cb, $prio = 10, $args = 1 ) { $GLOBALS['rc_hooks'][ $hook ][ $prio ][] = $cb; return true; }
@@ -172,15 +173,22 @@ foreach ( array( 'fit/hair-quiz', 'fit/ritual', 'fit/faq', 'fit/faq-item' ) as $
 $fit_blocks = array_keys( $GLOBALS['rc_blocks'] );
 sort( $fit_blocks );
 rc_check(
-	array( 'fit/faq', 'fit/faq-item', 'fit/hair-quiz', 'fit/products', 'fit/ritual' ) === $fit_blocks,
-	'interactive 4 + shop products registered exactly once, no pages duplicates',
+	array( 'fit/faq', 'fit/faq-item', 'fit/frame', 'fit/hair-quiz', 'fit/products', 'fit/ritual', 'fit/section' ) === $fit_blocks,
+	'Interactive, shop and native layout blocks registered once',
 	implode( ',', $fit_blocks )
 );
 $pages_patterns = array_filter( array_keys( $GLOBALS['rc_patterns'] ), function ( $slug ) {
 	return 0 === strpos( $slug, 'fit-pages/' );
 } );
 rc_check( 12 === count( $pages_patterns ), '12 fit-pages patterns registered', (string) count( $pages_patterns ) . ' of ' . count( $GLOBALS['rc_patterns'] ) . ' total patterns (incl. lead homepage patterns)' );
-rc_check( 9 === count( $GLOBALS['rc_tpls'] ), '9 fit-pages block templates registered', (string) count( $GLOBALS['rc_tpls'] ) );
+rc_check( empty( $GLOBALS['rc_tpls'] ), 'no duplicate legacy template registrations' );
+foreach ( fit_native_views() as $name => $view ) {
+	$part = in_array( $name, array( 'header', 'footer' ), true );
+	$path = get_template_directory() . ( $part ? '/parts/' : '/templates/' ) . $name . '.html';
+	rc_check( is_file( $path ) && is_file( get_template_directory() . '/' . $view['file'] ), 'View and template ' . $name );
+	$data = file_get_contents( $path );
+	rc_check( substr_count( $data, '<!-- wp:fit/frame ' ) === substr_count( $data, '<!-- /wp:fit/frame -->' ), 'Balanced frames in ' . $name );
+}
 
 /* Render FAQ with the exact children markup pages inserts. */
 $markup = fit_pages_faq_block_markup();

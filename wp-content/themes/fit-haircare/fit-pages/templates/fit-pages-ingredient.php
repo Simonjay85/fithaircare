@@ -46,6 +46,7 @@ get_header();
 			}
 			?>
 
+<?php fit_native_cut( 'section49' ); ?>
 			<section class="fid-hero" aria-labelledby="fid-title">
 				<div class="fit-container fid-hero__grid">
 					<div class="fid-hero__intro">
@@ -123,6 +124,7 @@ get_header();
 				</div>
 			</section>
 
+<?php fit_native_cut( 'section126' ); ?>
 			<section class="fid-section fid-infit" aria-labelledby="fid-infit-title">
 				<div class="fit-container">
 					<header class="fid-section-head">
@@ -158,6 +160,7 @@ get_header();
 				</div>
 			</section>
 
+<?php fit_native_cut( 'section161' ); ?>
 			<section class="fid-section fid-evidence" aria-labelledby="fid-evidence-title">
 				<div class="fit-container">
 					<header class="fid-section-head">
@@ -231,6 +234,7 @@ get_header();
 			</section>
 
 			<?php if ( ! empty( $fid_ing['say'] ) || ! empty( $fid_ing['avoid'] ) ) : ?>
+<?php fit_native_cut( 'section234' ); ?>
 				<section class="fid-section fid-honesty" aria-labelledby="fid-honesty-title">
 					<div class="fit-container">
 						<header class="fid-section-head">
@@ -266,6 +270,7 @@ get_header();
 			<?php endif; ?>
 
 			<?php if ( $fid_related ) : ?>
+<?php fit_native_cut( 'section269' ); ?>
 				<section class="fid-section fid-related" aria-labelledby="fid-related-title">
 					<div class="fit-container">
 						<header class="fid-section-head">
@@ -283,6 +288,7 @@ get_header();
 				</section>
 			<?php endif; ?>
 
+<?php fit_native_cut( 'section286' ); ?>
 			<section class="fid-next" aria-labelledby="fid-next-title">
 				<div class="fit-container">
 					<p class="fid-back"><a class="fid-textlink" href="<?php echo esc_url( $fid_atlas_url ); ?>"><span aria-hidden="true">←</span> Về bảng tra thành phần</a></p>
@@ -308,6 +314,7 @@ get_header();
 
 		<?php else : ?>
 
+<?php fit_native_cut( 'section311' ); ?>
 			<section class="fid-hero fid-hero--missing" aria-labelledby="fid-title">
 				<div class="fit-container fid-hero__intro">
 					<?php

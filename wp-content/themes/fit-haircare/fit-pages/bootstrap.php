@@ -458,7 +458,7 @@ function fit_pages_register_block_templates() {
 		);
 	}
 }
-add_action( 'init', 'fit_pages_register_block_templates', 22 );
+// Site Editor templates are provided by the theme's templates directory.
 
 /**
  * Contact request form handler (/lien-he/, template-parts/contact-experience.php).

@@ -2188,3 +2188,62 @@ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-f
  border-radius:3px;box-shadow:0 1px 5px #001c1930;opacity:.9
 }
 .fit-read__photo::before {width:clamp(19px,9%,32px);right:6px;bottom:6px}
+
+/* Preserve full-width FIT regions and the sticky masthead in the core canvas. */
+body .wp-site-blocks > .wp-block-template-part { display:contents }
+body .wp-site-blocks > :is(main,.wp-block-template-part) {margin-block:0;padding-inline:0}
+/* Preserve the theme's original page flow inside the WordPress block canvas. */
+body .wp-site-blocks {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 100vh;
+}
+body .wp-site-blocks > main { flex: 1 0 auto; width: 100%; }
+
+/* WooCommerce's block-theme stylesheet adds spacing to these theme controls. */
+body .fit-kits label { margin-bottom: 0; }
+body .fit-basket .wc-empty-cart-message .wc-block-components-notice-banner {
+  margin: 0;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+  min-height: 71px;
+  box-sizing: border-box;
+  padding: 16px 20px !important;
+  background: #f9f9f9;
+  border: 1px solid #c9d5d0;
+  border-radius: 6px;
+  color: #082b25;
+}
+body .fs-pdp__tabs .woocommerce-Reviews #comments { margin-bottom: 0; }
+body .fit-comments .comment-form .form-submit .submit {
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 50px;
+}
+
+/* The block-theme review form exposes the native rating select. */
+body .fs-pdp__tabs .comment-form-rating select {
+  height: 44px;
+  min-height: 44px;
+}
+
+body .fit-basket .wc-empty-cart-message .wc-block-components-notice-banner > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: #286457;
+}
+body .fit-basket .wc-empty-cart-message .wc-block-components-notice-banner__content {
+  width: auto !important;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+body .wp-site-blocks .fit-brand .fit-native-logo {display:block!important;object-fit:contain;width:auto;height:44px;max-width:145px}
+body .wp-site-blocks .fit-brand .fit-native-logo ~ .fit-brand__name {display:none!important}
+@media(max-width:700px){
+ body .wp-site-blocks .fit-brand .fit-native-logo {max-width:21vw;max-height:38px}
+}
+.wp-site-blocks .fe-text > .wp-block-post-content {display:contents}
