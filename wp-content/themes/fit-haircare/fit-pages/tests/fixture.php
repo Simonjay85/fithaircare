@@ -325,6 +325,9 @@ function get_header() {
 	$cls = 'fit-haircare-site' . ( fit_pages_enabled() && fit_pages_is_context() ? ' fit-pages' : '' );
 	echo '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title>';
 	echo '<link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/fit-shop/assets/css/shop.css"><link rel="stylesheet" href="/fit-pages/assets/css/fit-pages.css"><link rel="stylesheet" href="/assets/css/pages-editorial.css">';
+	if ( 'post' === ( $GLOBALS['fp_ctx']['singular'] ?? '' ) ) {
+		echo '<link rel="stylesheet" href="/assets/css/edition-editorial.css">';
+	}
 	echo '</head><body class="' . esc_attr( $cls ) . '">';
 	echo '<a class="fit-skip-link" href="#main-content">Chuyển tới nội dung</a>';
 	echo '<header class="fit-site-header"><div class="fit-container" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap">';
