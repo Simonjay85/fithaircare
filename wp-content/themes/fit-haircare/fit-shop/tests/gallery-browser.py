@@ -17,6 +17,21 @@ with sync_playwright() as playwright:
         assert thumbs.count() == 10, sku
         assert len(set(thumbs.evaluate_all("els => els.map(e=>e.dataset.fitShopFullSrc)"))) == 10, sku
         assert sku in page.locator("[data-fit-shop-sku]").inner_text()
+        # Switching the comparison preview must not switch the cart SKU.
+        tabs = page.locator(".fit-decide-controls button")
+        assert tabs.count() == (2 if sku.startswith("FIT-KT") else 4)
+        selected = page.locator(".fit-decide-controls [aria-selected=true]").get_attribute("id")
+        target = page.locator(".fs-pdp__cart form.cart").get_attribute("action")
+        for tab in tabs.all():
+            tab.click()
+            assert page.locator("#" + tab.get_attribute("aria-controls")).is_visible()
+            assert page.locator(".fit-choice:visible").count() == 1
+            assert page.locator(".fs-pdp__cart form.cart").get_attribute("action") == target
+        page.locator("#" + selected).click()
+        if sku.endswith(("-O", "-G")):
+            for item in page.locator(".fs-pdp__related [data-sku]").all():
+                other = item.get_attribute("data-sku")
+                assert other.startswith("FIT-KT") or other.endswith(sku[-2:]), (sku, other)
         for width in (390, 1440):
             page.set_viewport_size({"width": width, "height": 860})
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1

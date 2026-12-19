@@ -10,6 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 require_once FIT_SHOP_DIR . 'inc/gallery.php';
+require_once FIT_SHOP_DIR . 'inc/purchase-guide.php';
 get_header();
 $fit_shop_contact = fit_shop_contact_details();
 ?>
@@ -203,10 +204,18 @@ while ( have_posts() ) :
 			array( 'label' => 'Thành phần', 'title' => 'Bạch quả', 'text' => 'Ginkgo có trong danh sách thành phần của Keep-Thick.' ),
 		);
 	}
-	$fit_shop_short     = $product->get_short_description() ?: ( isset( $fit_shop_content['short_fallback'] ) ? $fit_shop_content['short_fallback'] : $product->get_description() );
-	if ( in_array( $fit_shop_key, array( 'serum', 'keep-thick' ), true ) ) {
-		$fit_shop_short = $fit_shop_content['short_fallback'];
-	}
+	$fit_scent = $fit_shop_is_oud ? 'oudwood' : 'ginger';
+	$fit_options = fit_purchase_choices( $product, $fit_shop_key, $fit_scent );
+	$fit_scent_copy = $fit_shop_is_oud ? 'Hương gỗ trầm dịu, ấm và sâu.' : 'Hương gừng cay nhẹ, tươi ấm.';
+	$fit_leads = array(
+		'serum' => 'Dưỡng da đầu với PhytoSpherix™ từ ngô ngọt, collagen và axit hyaluronic. Dùng sau bước gội và xả.',
+		'keep-thick' => 'Serum dành cho người quan tâm đến tóc thưa, với phức hợp rong biển Bioenergizer™ và chiết xuất bạch quả.',
+		'shampoo' => 'Làm sạch tóc và da đầu với dầu gội Active. ' . $fit_scent_copy,
+		'conditioner' => 'Làm mềm thân và ngọn tóc, giúp tóc dễ chải hơn sau khi gội. ' . $fit_scent_copy,
+		'duo' => 'Hai bước cho mỗi lần gội. Bạn có một chai dầu gội và một chai dầu xả Active cùng hương.',
+		'trio' => 'Dầu gội và dầu xả Active cùng hương, kèm serum Phyto Boost cho bước chăm sóc da đầu.',
+	);
+	$fit_shop_short = $fit_options ? $fit_leads[ $fit_shop_key ] : ( $fit_shop_content['short_fallback'] ?? $product->get_short_description() );
 	$fit_shop_locale    = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 	$fit_shop_is_vi      = 0 === strcasecmp( substr( (string) $fit_shop_locale, 0, 2 ), 'vi' );
 	$fit_shop_woo_label_fallback = static function ( $translation, $text, $domain ) use ( $fit_shop_is_vi ) {
@@ -224,25 +233,11 @@ while ( have_posts() ) :
 		return isset( $labels[ $text ] ) ? $labels[ $text ] : $translation;
 	};
 
-	$fit_shop_hero_facts = array(
-		count( $fit_shop_part_keys ) > 1 ? count( $fit_shop_part_keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml',
-	);
-	if ( $fit_shop_variable ) {
-		$fit_shop_hero_facts[] = 'Hai lựa chọn hương: Gừng cay ấm hoặc Trầm gỗ trầm lắng';
+	$fit_swap = null;
+	if ( $fit_options ) {
+		$fit_swap_key = $fit_shop_scent_label ? $fit_shop_key : ( 'serum' === $fit_shop_key ? 'keep-thick' : 'serum' );
+		$fit_swap = fit_contract_variant( $fit_swap_key, $fit_shop_is_oud ? 'ginger' : ( $fit_shop_scent_label ? 'oudwood' : '' ) );
 	}
-	if ( 'serum' === $fit_shop_key ) {
-		$fit_shop_hero_facts[] = 'Bước serum riêng, không thay thế dầu gội và dầu xả';
-	} elseif ( 'keep-thick' === $fit_shop_key ) {
-		$fit_shop_hero_facts[] = 'Bioenergizer™ với chiết xuất rong biển';
-		$fit_shop_hero_facts[] = 'Dùng sáng và tối theo hướng dẫn trên nhãn';
-	} elseif ( 'shampoo' === $fit_shop_key ) {
-		$fit_shop_hero_facts[] = 'Caffeine, panthenol và Seveov™ maca trong INCI công bố';
-	} elseif ( 'conditioner' === $fit_shop_key ) {
-		$fit_shop_hero_facts[] = 'Protein, keratin amino acids và panthenol trong INCI công bố';
-	} else {
-		$fit_shop_hero_facts[] = 'Mỗi bước dùng theo hướng dẫn trên nhãn từng chai';
-	}
-	$fit_shop_hero_facts = array_slice( array_unique( $fit_shop_hero_facts ), 0, 3 );
 	?>
 	<div class="fs-container">
 		<?php
@@ -303,13 +298,9 @@ while ( have_posts() ) :
 				</dialog>
 			</section>
 
-			<section class="fs-pdp__info">
+			<section class="fs-pdp__info" id="fit-buy" tabindex="-1">
 				<p class="fs-pdp__meta"><?php echo esc_html( fit_shop_product_category_label( $product, $fit_shop_key ) . ' · ' . fit_shop_group_volume( $fit_shop_key ) ); ?></p>
 				<h1 class="product_title"><?php echo esc_html( $fit_shop_display_name ); ?></h1>
-				<?php if ( $fit_shop_scent_label ) : ?><p class="fs-pdp__scent-label"><?php echo esc_html( 'Gừng' === $fit_shop_scent_label ? 'Hương Gừng' : $fit_shop_scent_label ); ?></p><?php endif; ?>
-				<?php if ( $product->get_sku() ) : ?>
-					<p class="fs-pdp__sku" data-fit-shop-sku>Mã sản phẩm · <?php echo esc_html( $product->get_sku() ); ?></p>
-				<?php endif; ?>
 				<div class="fs-pdp__price fs-price">
 					<?php echo wp_kses_post( $product->get_price_html() ); ?>
 					<?php if ( $fit_shop_saving ) : ?><span class="fs-badge"><?php echo esc_html( $fit_shop_saving ); ?></span><?php endif; ?>
@@ -317,28 +308,31 @@ while ( have_posts() ) :
 				<?php if ( $product->get_review_count() > 0 ) : ?>
 					<a class="fs-pdp__rating" href="#reviews"><?php echo esc_html( wc_format_decimal( $product->get_average_rating(), 1 ) . ' / 5 · ' . $product->get_review_count() . ' đánh giá' ); ?></a>
 				<?php endif; ?>
-				<?php if ( $fit_shop_short ) : ?>
-					<?php
-					$fit_summary_html = wpautop( $fit_shop_short );
-					// Keep imported long lists available without pushing the purchase row down.
-					if ( in_array( $fit_shop_key, array( 'shampoo', 'conditioner' ), true ) && substr_count( $fit_summary_html, '<li' ) >= 3 ) {
-						$fit_summary_html = preg_replace(
-							'~(<ul\b[^>]*>.*?</ul>)~is',
-							'<details class="fit-summary-more"><summary>Xem thêm thông tin</summary>$1</details>',
-							$fit_summary_html,
-							1
-						);
-					}
-					?>
-					<div class="fs-pdp__desc"><?php echo wp_kses_post( $fit_summary_html ); ?></div>
+				<?php if ( ! empty( $fit_options[ $fit_shop_key ]['saving'] ) ) : ?>
+					<a class="fit-saving" href="#chon-fit">Tiết kiệm <?php echo wp_kses_post( wc_price( $fit_options[ $fit_shop_key ]['saving'] ) ); ?> so với mua lẻ →</a>
 				<?php endif; ?>
-
-				<ul class="fs-pdp__facts">
-					<?php foreach ( $fit_shop_hero_facts as $fit_shop_fact ) : ?>
-						<li><?php echo fit_shop_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $fit_shop_fact ); ?></span></li>
-					<?php endforeach; ?>
-				</ul>
-
+				<div class="fs-pdp__desc"><?php echo wp_kses_post( wpautop( $fit_shop_short ) ); ?></div>
+				<?php if ( $fit_swap && $fit_swap->is_type( 'simple' ) && 'publish' === $fit_swap->get_status() && $fit_swap->is_visible() ) : ?>
+					<div class="fit-pick">
+						<div><strong><?php echo $fit_shop_scent_label ? 'Chọn hương' : 'Chọn serum'; ?></strong>
+						<a href="<?php echo $fit_shop_scent_label ? esc_url( home_url( '/so-sanh/' ) ) : '#chon-fit'; ?>">So sánh →</a></div>
+						<nav aria-label="<?php echo $fit_shop_scent_label ? 'Chọn hương' : 'Chọn serum'; ?>">
+							<?php
+							$fit_labels = $fit_shop_scent_label ? array( 'Gừng', 'Trầm Hương' ) : array( 'Phyto Boost', 'Keep-Thick' );
+							$fit_selected = $fit_shop_is_oud || 'keep-thick' === $fit_shop_key ? 1 : 0;
+							foreach ( $fit_labels as $index => $label ) :
+								if ( $index === $fit_selected ) :
+									?>
+									<span aria-current="page">✓ <?php echo esc_html( $label ); ?></span>
+								<?php else : ?>
+									<a href="<?php echo esc_url( get_permalink( $fit_swap->get_id() ) ); ?>"><?php echo esc_html( $label ); ?></a>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</nav>
+					</div>
+				<?php elseif ( $fit_shop_scent_label ) : ?>
+					<p class="fs-pdp__scent-label"><?php echo esc_html( $fit_shop_scent_label ); ?></p>
+				<?php endif; ?>
 				<?php if ( $fit_shop_variable ) : ?>
 					<div class="fs-pdp__choices">
 						<p class="fs-pdp__choices-head"><span>Chọn hương</span></p>
@@ -358,6 +352,16 @@ while ( have_posts() ) :
 						<?php if ( ! $fit_shop_in_stock ) : ?>Sản phẩm đang tạm hết hàng. <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn FIT qua Zalo</a> để được báo khi có hàng.<?php endif; ?>
 					</p>
 				</div>
+				<?php if ( $fit_options && 'VND' === get_woocommerce_currency() ) : ?>
+					<output class="fit-subtotal" data-unit="<?php echo esc_attr( $fit_options[ $fit_shop_key ]['price'] ); ?>" hidden></output>
+				<?php endif; ?>
+				<p class="fs-pdp__sku" data-fit-shop-sku>Mã sản phẩm · <?php echo esc_html( $product->get_sku() ); ?></p>
+				<nav class="fit-jumps" aria-label="Tìm hiểu sản phẩm">
+					<?php if ( count( $fit_options ) > 1 ) : ?><a href="#chon-fit"><?php echo $fit_shop_scent_label ? 'Mua lẻ hay bộ?' : 'So sánh serum'; ?></a><?php endif; ?>
+					<?php if ( ! empty( $fit_shop_content['routine'] ) ) : ?><a href="#fit-use">Cách dùng</a><?php endif; ?>
+					<?php if ( ! empty( $fit_shop_content['science'] ) ) : ?><a href="#fit-formula">Thành phần</a><?php endif; ?>
+					<a href="#pdp-faq">Hỏi đáp</a>
+				</nav>
 			</section>
 
 			<div class="fit-order-info" role="group" aria-label="Giao hàng và hỗ trợ">
@@ -403,9 +407,22 @@ while ( have_posts() ) :
 		</article>
 	</div>
 
+	<?php if ( count( $fit_options ) > 1 ) { require FIT_SHOP_DIR . 'template-parts/purchase-guide.php'; } ?>
+
 	<?php if ( ! empty( $fit_shop_content['science'] ) ) : ?>
-		<?php $fit_shop_science = $fit_shop_content['science']; ?>
-		<section class="fs-section fs-pdp-science" aria-labelledby="fs-pdp-science-title">
+		<?php
+		$fit_shop_science = $fit_shop_content['science'];
+		$fit_textures = array(
+			'serum' => 'serum', 'keep-thick' => 'marine', 'conditioner' => 'cream',
+			'shampoo' => 'lather', 'duo' => $fit_shop_is_oud ? 'oud' : 'ginger',
+			'trio' => $fit_shop_is_oud ? 'oud' : 'ginger',
+		);
+		if ( isset( $fit_textures[ $fit_shop_key ] ) ) {
+			$fit_shop_science['media'] = get_template_directory_uri() . '/assets/images/product-gallery/' . $fit_textures[ $fit_shop_key ] . '.webp';
+			$fit_shop_science['media_alt'] = '';
+		}
+		?>
+		<section id="fit-formula" class="fs-section fs-pdp-science" aria-labelledby="fs-pdp-science-title">
 			<div class="fs-container">
 				<div class="fs-pdp-science__intro">
 					<div class="fs-pdp-section-head">
@@ -422,16 +439,18 @@ while ( have_posts() ) :
 				<?php if ( ! empty( $fit_shop_science['cards'] ) ) : ?>
 					<div class="fs-pdp-science__cards">
 						<?php foreach ( $fit_shop_science['cards'] as $fit_shop_card ) : ?>
-							<article class="fs-pdp-evidence-card">
-								<p class="fs-pdp-evidence-card__label"><?php echo esc_html( $fit_shop_card['label'] ); ?></p>
-								<h3><?php echo esc_html( $fit_shop_card['title'] ); ?></h3>
+							<details class="fs-pdp-evidence-card">
+								<summary>
+								<span class="fs-pdp-evidence-card__label"><?php echo esc_html( $fit_shop_card['label'] ); ?></span>
+								<strong><?php echo esc_html( $fit_shop_card['title'] ); ?></strong>
+								</summary>
 								<?php if ( ! empty( $fit_shop_card['inci'] ) ) : ?><p class="fs-pdp-evidence-card__inci"><?php echo esc_html( $fit_shop_card['inci'] ); ?></p><?php endif; ?>
 								<p><?php echo esc_html( $fit_shop_card['text'] ); ?></p>
 								<?php if ( ! empty( $fit_shop_card['note'] ) ) : ?><p class="fs-pdp-evidence-card__note"><?php echo esc_html( $fit_shop_card['note'] ); ?></p><?php endif; ?>
 								<?php if ( ! empty( $fit_shop_card['url'] ) ) : ?>
 									<a class="fs-text-link" href="<?php echo esc_url( $fit_shop_card['url'] ); ?>" target="_blank" rel="noopener">Nguồn: <?php echo esc_html( $fit_shop_card['source'] ?: 'nghiên cứu' ); ?> <?php echo fit_shop_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 								<?php endif; ?>
-							</article>
+							</details>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
@@ -441,7 +460,7 @@ while ( have_posts() ) :
 
 	<?php if ( ! empty( $fit_shop_content['routine'] ) ) : ?>
 		<?php $fit_shop_routine = $fit_shop_content['routine']; ?>
-		<section class="fs-section fs-pdp-routine" aria-labelledby="fs-pdp-routine-title">
+		<section id="fit-use" class="fs-section fs-pdp-routine" aria-labelledby="fs-pdp-routine-title">
 			<div class="fs-container fs-pdp-routine__grid">
 				<div class="fs-pdp-routine__media" aria-hidden="true">
 					<?php if ( ! empty( $fit_shop_routine['media_main'] ) ) : ?>
@@ -544,7 +563,14 @@ while ( have_posts() ) :
 	$fit_shop_related_ids = array();
 	foreach ( fit_shop_catalog_groups() as $fit_shop_group_key => $fit_shop_group ) {
 		if ( $fit_shop_group_key !== $fit_shop_key && ! empty( $fit_shop_group['product'] ) ) {
-			$fit_shop_related_ids[] = (int) $fit_shop_group['product']->get_id();
+			$companion = $fit_shop_group['product'];
+			if ( $fit_shop_scent_label && in_array( $fit_shop_group_key, array( 'shampoo', 'conditioner', 'duo', 'trio' ), true ) && $fit_options ) {
+				if ( ! isset( $fit_options[ $fit_shop_group_key ] ) ) {
+					continue;
+				}
+				$companion = $fit_options[ $fit_shop_group_key ]['product'];
+			}
+			$fit_shop_related_ids[] = (int) $companion->get_id();
 		}
 	}
 	if ( $fit_shop_related_ids ) {
@@ -554,7 +580,7 @@ while ( have_posts() ) :
 				<?php
 				echo fit_shop_render_products_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					array(
-						'heading'         => 'Kết hợp cùng FIT',
+						'heading'         => 'Khám phá thêm từ FIT',
 						'source'          => 'manual',
 						'products'        => array_slice( $fit_shop_related_ids, 0, 4 ),
 						'columns'         => 4,
@@ -599,7 +625,7 @@ while ( have_posts() ) :
 	</section>
 
 	<div class="fs-buybar" data-fit-shop-buybar hidden>
-		<div class="fs-buybar__info"><strong><?php the_title(); ?></strong><span class="fs-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
+		<div class="fs-buybar__info"><strong><?php echo esc_html( isset( $guide_titles[ $fit_shop_key ] ) && $fit_shop_scent_label ? $guide_titles[ $fit_shop_key ] . ' · ' . $fit_shop_scent_label : $fit_shop_display_name ); ?></strong><span class="fs-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span></div>
 		<a class="fs-buybar__zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>">Zalo</a>
 		<button type="button" class="fs-button fs-buybar__action" data-fit-shop-buybar-action<?php echo $fit_shop_in_stock ? '' : ' disabled'; ?>><?php echo $fit_shop_in_stock ? ( $fit_shop_variable ? 'Chọn hương' : 'Thêm vào giỏ' ) : 'Tạm hết hàng'; ?></button>
 	</div>

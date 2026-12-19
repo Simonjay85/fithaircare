@@ -496,10 +496,79 @@
 		}
 	}
 
+	function initPurchaseGuide() {
+		var subtotal = document.querySelector('.fit-subtotal');
+		var qty = document.querySelector('.fs-pdp__cart form.cart input.qty');
+		if (subtotal && qty) {
+			var amount = new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'});
+			var barPrice = document.querySelector('.fs-buybar__info .fs-price');
+			var initialPrice = barPrice && barPrice.innerHTML;
+			function updateSubtotal() {
+				var count = qty.valueAsNumber;
+				subtotal.hidden = !qty.validity.valid || !Number.isSafeInteger(count) || count < 2;
+				var total = amount.format(count * Number(subtotal.dataset.unit));
+				subtotal.textContent = subtotal.hidden ? '' : 'Tạm tính cho ' + count + ' sản phẩm · ' + total;
+				if (barPrice) {
+					if (subtotal.hidden) { barPrice.innerHTML = initialPrice; }
+					else { barPrice.textContent = count + ' món · ' + total; }
+				}
+			}
+			qty.addEventListener('input', updateSubtotal);
+			qty.addEventListener('change', updateSubtotal);
+			updateSubtotal();
+		}
+		var controls = document.querySelector('.fit-decide-controls');
+		if (!controls) { return; }
+		var tabs = Array.from(controls.querySelectorAll('button'));
+		var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+		function show(index) {
+			tabs.forEach(function (tab, i) {
+				tab.tabIndex = i === index ? 0 : -1;
+				tab.setAttribute('aria-selected', String(i === index));
+				panels[i].hidden = i !== index;
+			});
+		}
+		tabs.forEach(function (tab, i) {
+			panels[i].setAttribute('role', 'tabpanel');
+			panels[i].setAttribute('aria-labelledby', tab.id);
+			tab.addEventListener('click', function () { show(i); });
+			tab.addEventListener('keydown', function (event) {
+				var target = {ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
+				if (typeof target !== 'number') { return; }
+				event.preventDefault();
+				show(target);
+				tabs[target].focus();
+			});
+		});
+		show(Math.max(0, tabs.findIndex(function (tab) { return tab.getAttribute('aria-selected') === 'true'; })));
+		controls.hidden = false;
+		// While comparing, use the selected panel's link rather than the page's cart action.
+		if ('IntersectionObserver' in window) {
+			var bar = document.querySelector('[data-fit-shop-buybar]');
+			if (bar) {
+				new IntersectionObserver(function (entries) {
+					bar.classList.toggle('is-comparing', entries[0].isIntersecting);
+				}).observe(controls.parentElement);
+			}
+		}
+
+		if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			var observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) { return; }
+					entry.target.classList.add('fit-revealed');
+					observer.unobserve(entry.target);
+				});
+			});
+			document.querySelectorAll('.fit-decision, .fs-pdp-science__media, .fs-pdp-routine__steps li').forEach(function (el) { observer.observe(el); });
+		}
+	}
+
 	onReady(function () {
 		initHeader();
 		initCart();
 		initProduct();
+		initPurchaseGuide();
 		enhanceSteppers(document);
 		if (window.jQuery && document.querySelector('.fit-basket')) {
 			window.jQuery(document.body).on('updated_wc_div.fitBasket', function () {

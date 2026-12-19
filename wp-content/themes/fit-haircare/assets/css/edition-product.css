@@ -400,3 +400,92 @@
 .fit-summary-more[open] summary::after {content:"−"}
 .fs-pdp .fit-summary-more ul {padding-left:22px;margin:0 0 12px}
 .fs-pdp .fit-summary-more li+li {margin-top:6px}
+
+/* Product choice and price comparison */
+.fs-product-page :is(#fit-buy,#fit-use,#fit-formula,#pdp-faq,#chon-fit) {scroll-margin-top:104px}
+.fs-product-page .fs-pdp__info .fs-pdp__price {margin:12px 0 8px}
+.fs-product-page .fs-pdp__info .fs-pdp__desc {margin:12px 0 18px}
+.fs-product-page .fs-pdp__info .fs-pdp__sku {font-size:14px;margin:12px 0}
+.fit-pick>div,.fit-pick nav,.fit-jumps {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fit-pick>div {justify-content:space-between;margin-bottom:8px}
+.fit-pick>div a,.fit-jumps a {color:#145446;font-weight:500;text-underline-offset:4px;font-size:15px}
+.fit-pick nav>* {display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;flex:1;border-radius:6px;text-decoration:none;font-weight:600;text-align:center;border:1px solid #a4b7af;font-size:16px;color:#10382d}
+.fit-pick nav span {background:#e0ebe4;border-color:#155643;box-shadow:inset 0 0 0 1px #155643}
+.fit-pick nav a:hover {background:white;border-color:#155643}
+.fit-jumps {border-top:1px solid #ced6d2;gap:0 20px}
+.fit-jumps a {display:flex;align-items:center;min-height:44px}
+.fit-saving {display:inline-block;background:#e1efe6;color:#124935;border-radius:5px;padding:7px 12px;font:600 15px/1.5 "Be Vietnam Pro",sans-serif;text-underline-offset:3px}
+.fs-product-page .fs-pdp__cart .single_add_to_cart_button {background:#082b25;color:#fff;border-color:#082b25}
+.fs-product-page .fs-pdp__cart .single_add_to_cart_button:hover {background:#21614e;border-color:#21614e}
+.fs-product-page .fit-decision {background:#082b25;color:white;padding:clamp(32px,4vw,64px) 0}
+.fit-decision .fit-decision-label {font-size:14px;letter-spacing:.13em;font-weight:600;color:#deca9f;text-transform:uppercase;margin:0 0 8px}
+.fs-product-page .fit-decision h2 {color:white;font-size:clamp(28px,3vw,44px);line-height:1.2;margin:0 0 22px}
+.fit-decide-controls:not([hidden]) {display:flex;flex-wrap:wrap;gap:8px}
+.fit-decide-controls button {font:600 16px/1.35 "Be Vietnam Pro",sans-serif;min-height:46px;border-radius:6px;border:1px solid #73938b;padding:10px 24px;color:white;background:none;cursor:pointer}
+.fit-decide-controls button[aria-selected=true] {background:#decaa4;border-color:#decaa4;color:#082b25}
+.fit-decide-controls button:hover {border-color:white}
+.fit-choice[hidden] {display:none}
+.fit-choice:not([hidden]) {display:grid;grid-template-columns:42% 1fr;align-items:stretch;margin-top:22px;background:#faf9f5;color:#183d34;border-radius:10px;overflow:hidden}
+.fit-choice-art {display:flex;align-items:center;justify-content:center;min-height:310px;position:relative;background:#ebe6da url(../images/campaign/studio.webp) center/cover;overflow:hidden}
+.fit-choice-art img {height:90%;width:auto;max-width:none;aspect-ratio:1;object-fit:contain;position:absolute;pointer-events:none}
+.fit-choice-copy {align-self:center;padding:clamp(24px,3vw,52px)}
+.fit-choice-copy h3 {font-size:clamp(25px,2.4vw,36px);margin:0;line-height:1.25}
+.fit-choice-copy p {margin:12px 0 0;max-width:55ch}
+.fit-choice-cost {font:750 25px/1.3 Manrope,sans-serif;margin:18px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fit-choice-cost small {font:500 16px/1.5 "Be Vietnam Pro",sans-serif;color:#486057}
+.fit-choice-copy a {display:flex;width:fit-content;align-items:center;min-height:48px;background:#082b25;color:#fff;border-radius:6px;font-weight:600;margin-top:20px;padding:10px 22px;text-decoration:none}
+.fit-choice-copy a:hover {background:#21614e}
+.fs-product-page .fs-pdp-science__cards {align-items:start}
+.fs-product-page details.fs-pdp-evidence-card {display:block;min-height:0;border-radius:10px;padding:0 22px 18px}
+.fs-pdp-evidence-card summary {position:relative;list-style:none;cursor:pointer;padding:18px 28px 0 0}
+.fs-pdp-evidence-card summary::-webkit-details-marker {display:none}
+.fs-pdp-evidence-card summary::after {content:'+';position:absolute;right:0;top:30%;font-size:26px}
+.fs-pdp-evidence-card[open] summary::after {content:'−'}
+.fs-pdp-evidence-card summary strong {display:block;font:700 21px/1.4 Manrope,sans-serif;margin-top:6px}
+.fs-pdp-evidence-card[open] summary {margin-bottom:12px}
+.fs-product-page .fs-pdp-science__media img {border-radius:10px;aspect-ratio:1.7;box-shadow:none}
+.fs-product-page .fs-pdp-science__media {width:100%}
+.fs-product-page .fs-pdp-routine__steps img {border-radius:10px}
+@keyframes fit-choice-appear {from{opacity:.45;transform:translateY(12px)}}
+@media(prefers-reduced-motion:no-preference){
+ .fit-revealed .fit-choice:not([hidden]) .fit-choice-copy,.fit-revealed .fit-choice-art,.fs-pdp-science__media.fit-revealed,.fs-pdp-routine__steps li.fit-revealed {animation:fit-choice-appear .4s ease-out}
+ .fit-pick nav a,.fit-decide-controls button {transition:background-color .18s ease,border-color .18s ease}
+}
+@media(max-width:760px){
+ .fit-choice:not([hidden]) {grid-template-columns:1fr}
+ .fit-choice-art {min-height:0;height:clamp(210px,60vw,275px)}
+ .fit-decide-controls:not([hidden]) {display:grid;grid-template-columns:1fr 1fr}
+ .fit-decide-controls button {padding:9px}
+ .fit-choice-copy {padding:22px 18px}
+ .fit-choice-copy a {width:100%;justify-content:center;font-size:16px}
+ .fit-pick nav>* {font-size:15px;padding:8px 5px}
+ .fit-jumps {display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+ .fs-product-page .fs-buybar__info .fs-price {font-size:16px}
+}
+.fit-subtotal:not([hidden]) {display:block;font-weight:600;margin-top:12px;color:#135443}
+.fs-product-page .fs-buybar.is-comparing {display:none!important}
+.fs-product-page .fs-buybar__info {min-width:0}
+.fs-product-page .fs-buybar__info strong {display:block;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#fff}
+@media(max-width:380px){
+ .fs-product-page .fs-buybar {gap:7px;padding-inline:8px}
+ .fs-product-page .fs-buybar__action {padding-inline:8px;font-size:14px}
+ .fs-product-page .fs-buybar__info .fs-price {font-size:14px}
+}
+@media(max-width:900px){
+ .fs-product-page .fs-pdp__cart form.cart {display:grid;grid-template-columns:auto 1fr;gap:10px}
+ .fs-product-page .fs-pdp__cart form.cart .single_add_to_cart_button {padding-inline:8px;min-width:0;font-size:16px;width:100%;margin:0}
+ .fs-product-page .fs-pdp__cart form.cart .quantity {margin:0}
+ .fs-product-page .fs-pdp__cart form.variations_form {display:block}
+}
+.fs-product-page .fs-buybar__action {background:#decaa4;color:#082b25;border-radius:6px;font-weight:700}
+.fs-product-page .fs-buybar__info .fs-price {white-space:normal;line-height:1.35}
+.fit-choice-art img:first-child:not(:last-child) {transform:translateX(-13%)}
+.fit-choice-art img:nth-child(2):last-child {transform:translateX(13%)}
+.fit-choice-art:has(img:nth-child(3)) img:first-child {transform:translateX(-25%)}
+.fit-choice-art img:nth-child(3) {transform:translateX(25%)}
+.fit-choice-art[data-tone] {background:linear-gradient(0deg,#051c1c60,#08161220),var(--fit-scene) center/cover no-repeat}
+.fit-choice-art[data-tone=ginger] {--fit-scene:url(../images/product-gallery/ginger.webp)}
+.fit-choice-art[data-tone=oudwood] {--fit-scene:url(../images/product-gallery/oud.webp)}
+.fit-choice-art[data-tone=serum] {--fit-scene:url(../images/product-gallery/serum.webp)}
+.fit-choice-art[data-tone=keep-thick] {--fit-scene:url(../images/product-gallery/marine.webp)}
+.fit-choice-art img {filter:drop-shadow(5px 8px 8px #03181370)}
