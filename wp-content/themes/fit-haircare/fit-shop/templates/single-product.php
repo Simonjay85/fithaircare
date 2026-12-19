@@ -333,12 +333,31 @@ while ( have_posts() ) :
 					</p>
 				</div>
 
-				<ul class="fs-pdp__assurance">
-					<li><?php echo fit_shop_icon( 'drop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( count( $fit_shop_part_keys ) > 1 ? count( $fit_shop_part_keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml' ); ?></span></li>
-					<li><?php echo fit_shop_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Giao toàn quốc · Phí giao hàng <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['fee'] ) ) ); ?>, miễn phí từ <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['free_over'] ) ) ); ?></span></li>
-					<li><?php echo fit_shop_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Tư vấn qua Zalo <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a></span></li>
-				</ul>
-				<p class="fs-pdp__importer">Nhập khẩu &amp; phân phối độc quyền tại Việt Nam bởi <strong>Công ty Genstone Beauty</strong>.</p>
+				<div class="fit-order-info" role="group" aria-label="Giao hàng và hỗ trợ">
+					<div class="fit-order-row">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h12v12H9m-7 0h2m10-9h4l4 5v4h-2m-6 0h2m-2-4h8"/><circle cx="6.5" cy="17.5" r="2.25"/><circle cx="18" cy="17.5" r="2.25"/></svg>
+						<div>
+							<strong>Giao hàng toàn quốc</strong>
+							<p>Phí giao hàng <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['fee'] ) ); ?></span></p>
+							<p>Miễn phí từ <span><?php echo wp_kses_post( wc_price( $fit_shop_ship['free_over'] ) ); ?></span></p>
+						</div>
+					</div>
+					<div class="fit-order-row fit-order-support">
+						<?php echo fit_shop_icon( 'chat' ); ?>
+						<div>
+							<strong>Tư vấn sản phẩm</strong>
+							<a class="fit-order-phone" href="<?php echo esc_url( $fit_shop_contact['phone_href'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a>
+						</div>
+						<a class="fit-order-zalo" href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn Zalo <span aria-hidden="true">↗</span></a>
+					</div>
+					<div class="fit-order-row">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5.2 3.5 8.8 8.5 11 5-2.2 8.5-5.8 8.5-11V5.5Z"/><path d="m8 11.5 2.7 2.7 5.5-5.6"/></svg>
+						<div>
+							<strong>Công ty Genstone Beauty</strong>
+							<p>Nhập khẩu và phân phối độc quyền tại Việt Nam</p>
+						</div>
+					</div>
+				</div>
 			</section>
 		</article>
 	</div>

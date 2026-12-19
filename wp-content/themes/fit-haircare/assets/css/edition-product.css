@@ -100,8 +100,6 @@
   border-radius: 6px;
 }
 .fs-product-page .fs-pdp__cart .single_add_to_cart_button:hover { background: #c8b18a; border-color: #c8b18a; }
-.fs-product-page .fs-pdp__assurance { border-top: 1px solid #d6dad1; padding-top: 16px; margin-top: 18px; }
-.fs-product-page .fs-pdp__assurance li { font-size: .88rem; }
 .fs-product-page .fs-pdp-highlights { padding-block: clamp(40px, 5vw, 76px); }
 .fs-product-page .fs-pdp-section-head h2 { font-size: clamp(1.85rem, 3.2vw, 3rem); line-height: 1.15; }
 .fs-product-page .fs-pdp-highlights__grid { gap: 0; }
@@ -221,8 +219,6 @@
 .fs-product-page .fs-pdp__info .fs-pdp__desc p {margin:0 0 .65em}
 .fs-product-page .fs-pdp__info .fs-pdp__desc p:last-child {margin-bottom:0}
 .fs-product-page .fs-pdp__info .fs-pdp__cart .single_add_to_cart_button {min-height:52px;font-size:17px}
-.fs-product-page .fs-pdp__info .fs-pdp__assurance a {display:inline-block;white-space:nowrap}
-.fs-product-page .fs-pdp__info .fs-pdp__assurance li {line-height:1.5}
 @media (max-width:900px) {
  .fs-product-page .fs-pdp__gallery .fs-pdp__thumbs {grid-auto-columns:clamp(48px,calc((100% - 50px)/6),78px)}
  .fs-product-page .fs-pdp__gallery .fs-pdp__thumbs:not(:has(button:nth-child(5))) {grid-auto-columns:clamp(55px,calc((100% - 30px)/4),80px)}
@@ -266,4 +262,50 @@
    grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:row;height:auto;gap:7px
  }
  .fs-product-page .fs-pdp__gallery .fs-pdp__thumbs:has(button:nth-child(10)) button {aspect-ratio:1;height:auto}
+}
+
+/* Order details follow the width of the product summary, including split layouts. */
+.fit-order-info {
+  container-type:inline-size;
+  margin-top:22px;
+  color:#082b25;
+  font:400 15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;
+  border-block:1px solid #d0d8d2;
+}
+.fit-order-row {
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr);
+  align-items:start;
+  gap:10px 14px;
+  padding:17px 0;
+}
+.fit-order-row + .fit-order-row {border-top:1px solid #dce1da}
+.fit-order-row>svg {
+  width:24px;height:24px;fill:none;stroke:#205547;
+  stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;
+}
+.fit-order-row strong {display:block;font-size:16px;font-weight:600;line-height:1.5}
+.fs-product-page .fit-order-row p {
+  margin:3px 0 0;color:#41564f;font:inherit;
+}
+.fit-order-row p span {white-space:nowrap;font-weight:500;color:#123d32}
+.fit-order-support {grid-template-columns:26px minmax(0,1fr) auto}
+.fit-order-info .fit-order-phone {
+  display:inline-block;color:#164d40;font-weight:500;font-size:16px;
+  line-height:1.6;text-decoration:underline;text-underline-offset:4px
+}
+.fit-order-info .fit-order-zalo {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;align-self:center;padding:9px 16px;border-radius:5px;
+  background:#e2ece6;color:#082b25;text-decoration:none;font-weight:600
+}
+.fit-order-info .fit-order-zalo span {font-size:19px;line-height:1}
+.fit-order-info .fit-order-zalo:is(:hover,:focus-visible) {background:#0b3c32;color:white}
+@container (min-width:420px) {
+  .fit-order-row:first-child p {display:inline-block}
+  .fit-order-row:first-child p+p::before {content:"·";margin:0 8px 0 5px;color:#597268}
+}
+@container (max-width:355px) {
+  .fit-order-support {grid-template-columns:26px minmax(0,1fr)}
+  .fit-order-info .fit-order-zalo {grid-column:2}
 }
