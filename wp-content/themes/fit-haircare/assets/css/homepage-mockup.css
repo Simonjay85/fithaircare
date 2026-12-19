@@ -1,6 +1,6 @@
 /* FIT campaign photography and original transparent product images. */
 .home .fit-site-header,.home .fit-site-footer{background:#002c25!important;color:white}
-.home .fit-brand__image,.home .fit-brand__name span,.home .fit-nav__mega-trigger svg{display:none!important}
+.home .fit-brand__image,.home .fit-brand__name span{display:none!important}
 .home .fit-brand__name{display:block!important;color:white!important;font:800 clamp(32px,4vw,66px)/1 Manrope,sans-serif!important;letter-spacing:-.04em}
 .home .fit-site-header__inner{width:92%;max-width:none;min-height:5.4vw}
 .home .fit-site-actions{gap:1.5vw}

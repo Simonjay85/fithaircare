@@ -26,13 +26,7 @@ $fit_contact = fit_contact_details();
 					<a href="<?php echo esc_url( $fit_contact['phone_href'] ); ?>"><?php echo fit_icon( 'phone' ); ?> <?php echo esc_html( $fit_contact['phone'] ); ?></a>
 					<a href="<?php echo esc_url( $fit_contact['zalo'] ); ?>" target="_blank" rel="noopener"><?php echo fit_icon( 'chat' ); ?> Nhắn Zalo</a>
 				</div>
-				<div class="fit-mobile-cats">
-					<span>Danh mục:</span>
-					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-goi', fit_shop_url() ) ); ?>">Dầu gội</a>
-					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-xa', fit_shop_url() ) ); ?>">Dầu xả</a>
-					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'serum', fit_shop_url() ) ); ?>">Serum</a>
-					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Bộ sản phẩm</a>
-				</div>
+
 			</div>
 		</details>
 
@@ -48,29 +42,8 @@ $fit_contact = fit_contact_details();
 		<nav class="fit-desktop-nav" aria-label="Điều hướng chính">
 			<ul class="fit-nav__list">
 				<li class="fit-nav__item--mega" data-fit-mega>
-					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || ( function_exists( 'is_product' ) && is_product() ) ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-haspopup="true">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
-					<div class="fit-mega">
-						<div class="fit-mega__col">
-							<p class="fit-mega__title">Danh mục sản phẩm</p>
-							<a href="<?php echo esc_url( fit_shop_url() ); ?>">Tất cả sản phẩm</a>
-							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-goi', fit_shop_url() ) ); ?>">Dầu gội</a>
-							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-xa', fit_shop_url() ) ); ?>">Dầu xả</a>
-							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'serum', fit_shop_url() ) ); ?>">Serum</a>
-							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Bộ sản phẩm</a>
-						</div>
-						<div class="fit-mega__col">
-							<p class="fit-mega__title">Theo hương</p>
-							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Hương Gừng</a>
-							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Trầm Hương</a>
-							<a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai phiên bản</a>
-						</div>
-						<div class="fit-mega__col">
-							<p class="fit-mega__title">Bộ sưu tập</p>
-							<a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc</a>
-							<a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ gội &amp; xả</a>
-							<a href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Thành phần FIT</a>
-						</div>
-					</div>
+					<button type="button" class="fit-nav__mega-trigger<?php echo ( is_post_type_archive( 'product' ) || ( function_exists( 'is_product' ) && is_product() ) ) ? ' is-current' : ''; ?>" aria-expanded="false" aria-controls="fit-product-menu">Sản phẩm <?php echo fit_icon( 'down' ); ?></button>
+					<?php get_template_part( 'template-parts/product-menu' ); ?>
 				</li>
 				<li><a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Liệu trình</a></li>
 				<li><a href="<?php echo esc_url( fit_page_url( 'khoa-hoc' ) ); ?>"<?php echo is_page( 'khoa-hoc' ) ? ' aria-current="page"' : ''; ?>>Khoa học</a></li>

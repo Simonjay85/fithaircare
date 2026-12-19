@@ -225,43 +225,101 @@
 		}
 		updateHeader();
 		window.addEventListener( 'scroll', updateHeader, { passive: true } );
-		var megaItems = header.querySelectorAll( '[data-fit-mega]' );
-		function closeMega( item ) {
-			item.classList.remove( 'is-open' );
-			var t = item.querySelector( '.fit-nav__mega-trigger' );
-			if ( t ) t.setAttribute( 'aria-expanded', 'false' );
+		var item = header.querySelector('[data-fit-mega]');
+		var panel = header.querySelector('#fit-product-menu');
+		var mobile = header.querySelector('.fit-mobile-menu');
+		if (!item || !panel || !mobile) return;
+		var trigger = item.querySelector('.fit-nav__mega-trigger');
+		var shopLink = Array.from(mobile.querySelectorAll('.fit-nav__list a')).find(function (a) {
+			return a.href.replace(/\/$/, '') === panel.dataset.shopUrl.replace(/\/$/, '');
+		});
+		var mobileItem = shopLink && shopLink.closest('li');
+		var toggle = document.createElement('button');
+		toggle.type = 'button';
+		toggle.setAttribute('aria-label', 'Danh mục sản phẩm');
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.setAttribute('aria-controls', panel.id);
+		if (trigger.querySelector('svg')) toggle.append(trigger.querySelector('svg').cloneNode(true));
+		if (mobileItem) {
+			mobileItem.classList.add('fit-mobile-products');
+			shopLink.after(toggle);
 		}
-		megaItems.forEach( function (item) {
-			var trigger = item.querySelector( '.fit-nav__mega-trigger' );
-			if ( ! trigger ) return;
-			trigger.addEventListener( 'click', function () {
-				var willOpen = ! item.classList.contains( 'is-open' );
-				megaItems.forEach( closeMega );
-				if ( willOpen ) {
-					item.classList.add( 'is-open' );
-					trigger.setAttribute( 'aria-expanded', 'true' );
-				}
-			} );
-			item.addEventListener( 'keydown', function (event) {
-				if ( event.key === 'Escape' ) {
-					closeMega( item );
-					trigger.focus();
-				}
-			} );
-		} );
-		document.addEventListener( 'click', function (event) {
-			megaItems.forEach( function (item) {
-				if ( ! item.contains( event.target ) ) closeMega( item );
-			} );
-		} );
-		header.querySelectorAll( '.fit-mobile-menu a' ).forEach( function (link) {
-			link.addEventListener( 'click', function () {
-				var menu = link.closest( '.fit-mobile-menu' );
-				if ( menu ) {
-					menu.open = false;
-				}
-			} );
-		} );
+		function setPanelTop() {
+			header.style.setProperty('--fit-mobile-panel-top', header.getBoundingClientRect().bottom + 'px');
+		}
+		if ('ResizeObserver' in window) new ResizeObserver(setPanelTop).observe(header);
+		mobile.addEventListener('toggle', function () {
+			if (mobile.open) setPanelTop();
+		});
+		var bp = window.matchMedia('(max-width: 900px)');
+		var active = trigger;
+		var timer;
+		var hoverOnly = false;
+		function expand(open, hover) {
+			clearTimeout(timer);
+			hoverOnly = open && hover;
+			active.setAttribute('aria-expanded', String(open));
+			active.parentElement.classList.toggle('is-open', open);
+			if (open) {
+				var search = header.querySelector('.fit-search-toggle');
+				if (search) search.open = false;
+			}
+		}
+		function layout() {
+			expand(false);
+			mobile.open = false;
+			active = bp.matches && mobileItem ? toggle : trigger;
+			active.after(panel);
+		}
+		layout();
+		bp.addEventListener('change', layout);
+		[trigger, toggle].forEach(function (button) {
+			button.addEventListener('click', function () {
+				expand(hoverOnly || button.getAttribute('aria-expanded') !== 'true');
+			});
+			button.addEventListener('keydown', function (e) {
+				if (e.key !== 'ArrowDown') return;
+				e.preventDefault();
+				expand(true);
+				panel.querySelector('a').focus();
+			});
+		});
+		item.addEventListener('pointerenter', function (e) {
+			if (e.pointerType !== 'mouse' || bp.matches) return;
+			clearTimeout(timer);
+			if (!item.classList.contains('is-open')) expand(true, true);
+		});
+		item.addEventListener('pointerleave', function (e) {
+			if (e.pointerType !== 'mouse' || bp.matches) return;
+			timer = setTimeout(function () {
+				if (!panel.contains(document.activeElement)) expand(false);
+			}, 220);
+		});
+		function outside(e) {
+			if (!active.parentElement.contains(e.target)) expand(false);
+			if (!mobile.contains(e.target)) mobile.open = false;
+		}
+		document.addEventListener('click', outside);
+		document.addEventListener('focusin', outside);
+		document.addEventListener('keydown', function (e) {
+			if (e.key !== 'Escape') return;
+			if (active.getAttribute('aria-expanded') === 'true') {
+				expand(false);
+				active.focus();
+			} else if (mobile.open) {
+				mobile.open = false;
+				mobile.querySelector('summary').focus();
+			}
+		});
+		mobile.addEventListener('toggle', function () {
+			if (!mobile.open && bp.matches) expand(false);
+		});
+		header.addEventListener('click', function (e) {
+			if (e.target.closest('a')) {
+				expand(false);
+				mobile.open = false;
+			}
+		});
 	}
 
 	function initFilters() {

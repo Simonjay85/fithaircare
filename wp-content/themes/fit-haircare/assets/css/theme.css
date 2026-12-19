@@ -1833,79 +1833,68 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 	transform: scaleX(1);
 }
 
-.fit-nav__item--mega:hover .fit-nav__mega-trigger svg,
 .fit-nav__item--mega.is-open .fit-nav__mega-trigger svg {
 	transform: rotate(180deg);
 }
 
-.fit-mega {
-	position: absolute;
-	top: calc(100% + 18px);
-	left: 50%;
-	display: grid;
-	grid-template-columns: 1.1fr 1fr 1fr;
-	gap: 38px;
-	width: min(940px, calc(100vw - 40px));
-	padding: 30px 36px 34px;
-	border: 1px solid var(--fit-line);
-	border-top: 3px solid var(--fit-sapphire);
-	background: var(--fit-paper);
-	box-shadow: 0 30px 70px #03192a30;
-	color: var(--fit-ink);
-	white-space: normal;
-	opacity: 0;
-	visibility: hidden;
-	transform: translate(-50%, 10px);
-	transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
+.fit-site-header .fit-mega {
+ position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:20;
+ width:min(1080px,calc(100vw - 48px));max-height:calc(100dvh - 130px);overflow:auto;
+ background:#faf9f6;color:#082b25;white-space:normal;
+ border-top:1px solid #ded5c2;box-shadow:0 22px 36px #001d1929;
+ border-radius:0 0 8px 8px;visibility:hidden;opacity:0;pointer-events:none;
+ transition:opacity .16s ease;
 }
-
-.fit-mega::before {
-	position: absolute;
-	right: 0;
-	left: 0;
-	top: -18px;
-	height: 18px;
-	content: "";
+.fit-nav__item--mega.is-open .fit-mega {visibility:visible;opacity:1;pointer-events:auto}
+.fit-mega__grid {display:grid;grid-template-columns:1fr 1.08fr 1.05fr;padding:30px 34px 26px;gap:32px}
+.fit-mega__group + .fit-mega__group {padding-left:32px;border-left:1px solid #dedfd7}
+.fit-site-header .fit-mega .fit-mega__title {
+ margin:0 0 12px;font:600 13px/1.5 "Be Vietnam Pro",sans-serif;letter-spacing:.095em;text-transform:uppercase;color:#486259
 }
-
-.fit-nav__item--mega.is-open .fit-mega,
-.fit-nav__item--mega:focus-within .fit-mega {
-	opacity: 1;
-	visibility: visible;
-	transform: translate(-50%, 0);
+.fit-site-header .fit-mega a {
+ display:flex;align-items:center;gap:10px;min-height:44px;
+ color:#082b25!important;background:transparent;padding:0;border:0;
+ font:500 16px/1.4 "Be Vietnam Pro",sans-serif;letter-spacing:0;text-decoration:none;
 }
-
-@media (hover: hover) {
-	.fit-nav__item--mega:hover .fit-mega {
-		opacity: 1;
-		visibility: visible;
-		transform: translate(-50%, 0);
-	}
+.fit-site-header .fit-mega a::after {display:none}
+.fit-mega a svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.fit-site-header .fit-mega a:hover,.fit-site-header .fit-mega a:focus-visible {color:#265e4d!important;text-decoration:underline;text-underline-offset:4px}
+.fit-site-header .fit-mega a:focus-visible {outline:2px solid #996e33;outline-offset:2px}
+.fit-site-header .fit-mega .fit-mega__category {justify-content:space-between;font-size:18px;min-height:47px;border-bottom:1px solid #e0e3da}
+.fit-mega__category svg {color:#68847a}
+.fit-site-header .fit-mega .fit-mega__scent {gap:15px;margin-bottom:12px;font-weight:600;font-size:18px}
+.fit-mega__scent img {width:86px;height:64px;border-radius:5px;object-fit:cover;object-position:75% center}
+.fit-mega__scent small {display:block;color:#53635e;font-size:14px;font-weight:400;margin-top:4px}
+.fit-site-header .fit-mega .fit-mega__compare {min-height:40px;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+.fit-mega__set {padding:6px 0 9px}
+.fit-mega__set + .fit-mega__set {border-top:1px solid #dedfd7;padding-top:15px}
+.fit-mega__set strong {display:block;font:750 19px/1.4 Manrope,sans-serif}
+.fit-site-header .fit-mega .fit-mega__set a {display:inline-flex;color:#2c584c!important;font-weight:400}
+.fit-site-header .fit-mega .fit-mega__set a+a::before {content:"";height:16px;border-left:1px solid #b5bdb7;margin-inline:11px 3px}
+.fit-mega__footer {background:#eeeee7;display:flex;align-items:center;padding:16px 34px;gap:28px}
+.fit-site-header .fit-mega .fit-mega__all {background:#082b25;color:white!important;padding:12px 20px;border-radius:4px;margin-right:auto}
+.fit-site-header .fit-mega .fit-mega__all:hover {background:#205547;color:white!important}
+@media(max-width:1020px){
+ .fit-mega__grid{padding:24px;gap:20px}
+ .fit-mega__group + .fit-mega__group{padding-left:20px}
 }
-
-.fit-mega__title {
-	margin: 0 0 12px;
-	color: var(--fit-subtle);
-	font-size: 12.5px;
-	font-weight: 600;
-}
-
-.fit-mega__col a {
-	display: block;
-	padding: 7px 0;
-	color: var(--fit-ink);
-	font-size: 15.5px;
-	font-weight: 500;
-	transition: color 180ms ease, transform 180ms ease;
-}
-
-.fit-mega__col a::after {
-	display: none;
-}
-
-.fit-mega__col a:hover {
-	color: var(--fit-sapphire);
-	transform: translateX(3px);
+@media(max-width:900px){
+ .fit-mobile-menu__panel .fit-mobile-products {display:grid;grid-template-columns:1fr 48px;align-items:center}
+ .fit-mobile-menu__panel .fit-nav__list .fit-mobile-products>a {border-bottom:none}
+ .fit-mobile-products {border-bottom:1px solid #d6dad4}
+ .fit-mobile-products button {display:grid;place-items:center;width:46px;height:46px;background:#edece4;color:#082b25;border:0;border-radius:4px}
+ .fit-mobile-products button svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none}
+ .fit-mobile-products button[aria-expanded=true] svg {transform:rotate(180deg)}
+ .fit-mobile-menu .fit-mega {position:static;transform:none;width:100%;max-height:none;grid-column:1/-1;box-shadow:none;border:none;display:none;transition:none}
+ .fit-mobile-products.is-open .fit-mega {display:block;visibility:visible;opacity:1;pointer-events:auto}
+ .fit-mega__grid {display:block;padding:16px}
+ .fit-mega__group + .fit-mega__group {border:none;padding:20px 0 0}
+ .fit-mega__set {padding:0}
+ .fit-mega__footer {display:grid;gap:0;padding:10px 16px}
+ .fit-site-header .fit-mega .fit-mega__all {margin:0 0 6px;justify-content:center}
+ .fit-mobile-menu__panel .fit-nav__list>li>a {font-size:21px}
+ .fit-mobile-menu__panel {overscroll-behavior:contain}
+ body:has(.fit-mobile-menu[open]) .fs-buybar {display:none}
 }
 
 .fit-page-hero {
@@ -1988,12 +1977,35 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 	}
 }
 
-/* Mega panel links: header nav color outranks .fit-mega__col a on specificity; re-assert ink at header specificity. */
-.fit-site-header .fit-mega__col a { color: var(--fit-ink); }
-.fit-site-header .fit-mega__col a:hover { color: var(--fit-sapphire); }
 
 /* Mobile menu panel contrast final 2026-12-19 */
 .fit-mobile-menu__panel, .fit-mobile-menu__panel a, .fit-mobile-menu nav a,
 .fit-mobile-menu .fit-nav__list a { color: #101416 !important; }
 .fit-mobile-menu summary { color: #F5F5F2; }
 .fit-site-footer .fit-site-footer__mini a[href^="tel:"] {display:inline-flex;align-items:center;min-height:44px}
+/* Keep the navigation drawer flush with the header even on short screens. */
+@media(max-width:900px) {
+ body .fit-site-header .fit-site-header__inner {min-height:66px}
+ .fit-site-header .fit-mobile-menu>summary:hover,
+ .fit-site-header .fit-mobile-menu[open]>summary {background:#ffffff19;color:white}
+ .fit-mobile-menu .fit-mobile-menu__panel {padding-top:12px}
+ .fit-mobile-products .fit-mega__grid {padding:12px}
+ .fit-mobile-products .fit-mega__group:first-child {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .fit-mobile-products .fit-mega__title {grid-column:1/-1}
+ .fit-mobile-products .fit-mega__group:first-child a.fit-mega__category {font-size:16px;line-height:1.3;border:1px solid #d6dbd3;border-radius:4px;padding:8px 10px;min-height:46px}
+ .fit-mobile-products .fit-mega__category svg {display:none}
+ .fit-mobile-products .fit-mega .fit-mega__scent {font-size:17px;gap:12px;margin-bottom:8px}
+ .fit-mobile-products .fit-mega__scent img {width:76px;height:54px}
+ .fit-mobile-products .fit-mega .fit-mega__title {margin-bottom:6px}
+ .fit-mobile-products .fit-mega__group + .fit-mega__group {padding-top:14px}
+ .fit-mobile-products .fit-mega__set + .fit-mega__set {padding-top:10px}
+ .fit-mobile-products .fit-mega__set strong {font-size:17px}
+ .fit-mobile-menu .fit-mega__footer {padding:10px 12px}
+ .fit-mobile-menu .fit-mega__footer a.fit-mega__all {color:white!important;background:#082b25}
+}
+@media(prefers-reduced-motion:reduce){.fit-site-header .fit-mega {transition:none}}
+@media(min-width:901px){
+ body .fit-site-header .fit-site-header__inner {min-height:clamp(68px,5.4vw,84px)}
+ .fit-site-header .fit-nav__mega-trigger {min-height:44px}
+ .fit-site-header .fit-nav__mega-trigger::after {bottom:0}
+}
