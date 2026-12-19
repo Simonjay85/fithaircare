@@ -501,5 +501,10 @@
 		initCart();
 		initProduct();
 		enhanceSteppers(document);
+		if (window.jQuery && document.querySelector('.fit-basket')) {
+			window.jQuery(document.body).on('updated_wc_div.fitBasket', function () {
+				enhanceSteppers(document);
+			});
+		}
 	});
 })();

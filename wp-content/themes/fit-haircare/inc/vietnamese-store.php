@@ -70,6 +70,9 @@ add_filter( 'woocommerce_product_add_to_cart_description', static function ( $la
 }, 20, 2 );
 
 add_filter( 'gettext_woocommerce', static function ( $translated, $source ) {
+	if ( 'Cart totals' === $source && ! is_admin() ) {
+		return 'Tóm tắt đơn hàng';
+	}
 	if ( ( is_admin() && ! wp_doing_ajax() ) || $source !== $translated ) {
 		return $translated;
 	}
@@ -117,3 +120,24 @@ function fit_vn_added_item_label( $title, $product_id ) {
 	return $label ? '“' . $label . '”' : $title;
 }
 add_filter( 'woocommerce_add_to_cart_item_name_in_quotes', 'fit_vn_added_item_label', 10, 2 );
+
+/** Use the corresponding FIT lifestyle photo only within the full cart. */
+add_filter( 'woocommerce_cart_item_thumbnail', static function ( $image, $item ) {
+	if ( ! is_cart() || empty( $item['data'] ) ) {
+		return $image;
+	}
+	$files = array(
+		'FIT-KT-250' => 'phyto', 'FIT-KT' => 'keep',
+		'FIT-AS-G' => 'shampoo', 'FIT-AS-O' => 'shampoo-oud',
+		'FIT-AC-G' => 'conditioner', 'FIT-AC-O' => 'conditioner-oud',
+	);
+	$file = $files[ $item['data']->get_sku() ] ?? '';
+	if ( ! $file ) {
+		return $image;
+	}
+	return sprintf(
+		'<img src="%s" alt="%s" width="120" height="120" decoding="async">',
+		esc_url( fit_asset_url( 'images/campaign/shelf-' . $file . '.webp' ) ),
+		esc_attr( fit_vn_cart_label( $item['data'] ) )
+	);
+}, 30, 2 );

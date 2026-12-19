@@ -12,11 +12,14 @@
 get_header();
 ?>
 <?php while ( have_posts() ) : the_post(); ?>
-<main id="main-content" class="fs-main fs-commerce-page">
+<main id="main-content" class="fs-main fs-commerce-page fit-basket">
 	<div class="fs-container">
 		<header class="fs-page-head fs-page-head--compact">
 			<?php fit_shop_breadcrumbs( array( array( 'Giỏ hàng', null ) ) ); ?>
-			<h1><?php the_title(); ?></h1>
+			<div class="fit-basket-heading">
+				<h1><?php the_title(); ?></h1>
+				<a href="<?php echo esc_url( fit_shop_url() ); ?>"><span aria-hidden="true">←</span> Tiếp tục mua sắm</a>
+			</div>
 		</header>
 		<?php woocommerce_output_all_notices(); ?>
 		<article <?php post_class( 'fs-commerce-body' ); ?>>
