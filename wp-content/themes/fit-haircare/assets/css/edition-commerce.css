@@ -244,15 +244,35 @@
   border-bottom: 1px solid var(--commerce-rule);
   list-style: none;
 }
-.fs-commerce-page .woocommerce #payment .payment_methods li { padding: 8px 0; }
-.fs-commerce-page .woocommerce #payment .payment_methods label { font-weight: 600; cursor: pointer; }
-.fs-commerce-page .woocommerce #payment .payment_box {
-  margin: 9px 0 0;
-  padding: 12px;
-  border-radius: 4px;
-  background: white;
+/* The payment panel already provides a border and padding. Keep the COD
+   label and description on the same inset, including after AJAX refresh. */
+.fs-commerce-page .woocommerce #payment ul.payment_methods > li.wc_payment_method {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+.fs-commerce-page .woocommerce #payment ul.payment_methods > li > label {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  color: var(--commerce-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.fs-commerce-page .woocommerce #payment div.payment_box.payment_method_cod {
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
   color: var(--commerce-muted);
+}
+.fs-commerce-page .woocommerce #payment .payment_method_cod .payment_box p {
+  margin: 0;
   font-size: 15px;
+  line-height: 1.6;
 }
 .fs-commerce-page .woocommerce #payment .payment_box::before { display: none; }
 .fs-commerce-page .woocommerce #payment .place-order { padding: 14px 0 0; margin: 0; }
