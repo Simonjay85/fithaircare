@@ -22,6 +22,7 @@ $fit_shop_show_badges = ! isset( $fit_shop_attrs['showBadges'] ) || $fit_shop_at
 $fit_shop_show_all    = ! isset( $fit_shop_attrs['showViewAll'] ) || $fit_shop_attrs['showViewAll'];
 $fit_shop_products    = fit_shop_resolve_block_products( $fit_shop_attrs );
 $fit_shop_align       = isset( $fit_shop_attrs['align'] ) && in_array( $fit_shop_attrs['align'], array( 'wide', 'full' ), true ) ? $fit_shop_attrs['align'] : 'wide';
+$fit_shop_compact_combos = ! empty( $fit_shop_attrs['compactCombos'] );
 $fit_shop_classes     = 'fs-products align' . $fit_shop_align;
 ?>
 <section class="<?php echo esc_attr( $fit_shop_classes ); ?>" data-fit-products data-columns="<?php echo esc_attr( (string) $fit_shop_columns ); ?>" aria-label="<?php echo esc_attr( $fit_shop_heading ?: 'Sản phẩm FIT' ); ?>">
@@ -47,7 +48,7 @@ $fit_shop_classes     = 'fs-products align' . $fit_shop_align;
 					'context'         => function_exists( 'is_front_page' ) && is_front_page() ? 'home' : 'block',
 					'showDescription' => $fit_shop_show_desc,
 					'showBadges'      => $fit_shop_show_badges,
-					'layout'          => in_array( $fit_shop_group, array( 'duo', 'trio' ), true ) ? 'wide' : '',
+					'layout'          => ! $fit_shop_compact_combos && in_array( $fit_shop_group, array( 'duo', 'trio' ), true ) ? 'wide' : '',
 				);
 				if ( file_exists( FIT_SHOP_DIR . 'template-parts/product-card.php' ) ) {
 					$args = $fit_shop_card_args; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- template-part convention.

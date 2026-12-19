@@ -389,7 +389,7 @@ assert_same( array( 101, 201, 202, 103, 104, 105 ), array_map( static function (
 assert_same( array( 101, 102, 103, 104, 105 ), array_map( static function ( $p ) { return $p->get_id(); }, fit_shop_resolve_block_products( array( 'source' => 'catalog', 'limit' => 6 ) ) ), 'catalog source still resolves the five parent products' );
 assert_same( 'ginger', fit_shop_product_scent_slug( wc_get_product( 201 ) ), 'variation scent slug read from its pa_dong attribute' );
 assert_same( 202, fit_shop_catalog_scent_variation( 'shampoo', 'oudwood' )->get_id(), 'scent variation resolves by contract SKU' );
-assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 101 ) ), 'card-art-serum.webp' ), 'serum card art maps to card-art-serum' );
+assert_same( '', fit_shop_card_art_url( wc_get_product( 101 ) ), 'serum card uses its WooCommerce image rather than legacy baked-label artwork' );
 assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 201 ) ), 'card-art-ginger.webp' ), 'shampoo ginger card art maps to card-art-ginger' );
 assert_true( false !== strpos( fit_shop_card_art_url( wc_get_product( 202 ) ), 'card-art-oudwood.webp' ), 'shampoo oudwood card art maps to card-art-oudwood' );
 assert_same( '', fit_shop_card_art_url( wc_get_product( 203 ) ), 'conditioner variation has no mapped art and falls back to WooCommerce media' );
@@ -408,7 +408,8 @@ assert_true( $pos_kt < $pos_sh, 'Phyto Boost card precedes shampoo card in marku
 /* --- Render: homepage shelf (limit=3) card contract --- */
 $home_html = fit_shop_render_products_block( array( 'heading' => 'Sản phẩm FIT', 'source' => 'featured', 'limit' => 3, 'columns' => 3 ) );
 assert_same( 3, substr_count( $home_html, 'data-fit-shop-product-card' ), 'homepage shelf renders exactly three cards' );
-assert_true( false !== strpos( $home_html, 'card-art-serum.webp' ), 'homepage serum card uses glassy card art' );
+assert_true( false === strpos( $home_html, 'card-art-serum.webp' ), 'homepage serum card does not use legacy baked-label artwork' );
+assert_true( false !== strpos( $home_html, 'fixture-FIT-KT-250.webp' ), 'homepage serum card uses its WooCommerce image' );
 assert_true( false !== strpos( $home_html, 'card-art-ginger.webp' ), 'homepage ginger card uses glassy card art' );
 assert_true( false !== strpos( $home_html, 'card-art-oudwood.webp' ), 'homepage oudwood card uses glassy card art' );
 assert_true( false === strpos( $home_html, 'Dầu xả Active Conditioner' ), 'homepage shelf excludes the conditioner' );
@@ -422,6 +423,24 @@ assert_true( false !== strpos( $home_html, 'Chọn hương này' ), 'in-stock sc
 assert_true( false !== strpos( $home_html, 'data-product_id="101"' ), 'serum card keeps direct add-to-cart product id' );
 assert_true( false !== strpos( $home_html, 'ajax_add_to_cart' ), 'serum card keeps ajax add-to-cart hook' );
 assert_true( false !== strpos( $home_html, 'Tạm hết hàng' ), 'out-of-stock oudwood stub renders the truthful stock state' );
+
+/* --- PDP editorial model: factual, evidence-bounded content --- */
+$serum_pdp = fit_shop_pdp_content( 'serum', array( 'serum' ), array() );
+assert_same( 4, count( $serum_pdp['highlights'] ), 'serum PDP exposes four concise highlights' );
+assert_same( 3, count( $serum_pdp['science']['cards'] ), 'serum PDP combines evidence-library cards with the Bioenergizer supplier note' );
+assert_true( false !== strpos( wp_json_encode( $serum_pdp['science'] ), 'Bioenergizer' ), 'serum science names Bioenergizer from the formula data' );
+assert_true( false !== strpos( wp_json_encode( $serum_pdp['science'] ), 'không phải thử nghiệm trên chính chai' ), 'science lead explicitly bounds ingredient evidence' );
+assert_true( false === strpos( wp_json_encode( $serum_pdp ), '+27%' ), 'PDP does not repeat supplier growth percentages as product promises' );
+assert_true( '' !== $serum_pdp['science']['media'], 'science texture media resolves only because the theme asset exists' );
+assert_true( '' !== $serum_pdp['routine']['media_main'], 'routine media resolves only because the theme asset exists' );
+assert_same( 3, count( $serum_pdp['routine']['steps'] ), 'single-product serum routine has three readable steps' );
+$duo_pdp = fit_shop_pdp_content( 'duo', array( 'shampoo', 'conditioner' ), array() );
+assert_same( 2, count( $duo_pdp['routine']['steps'] ), 'duo routine compresses into product-stage steps' );
+assert_same( 'Active Shampoo', $duo_pdp['routine']['steps'][0]['label'], 'duo routine starts with shampoo' );
+assert_same( 'Active Conditioner', $duo_pdp['routine']['steps'][1]['label'], 'duo routine continues with conditioner' );
+$trio_pdp = fit_shop_pdp_content( 'trio', array( 'shampoo', 'conditioner', 'serum' ), array() );
+assert_same( 3, count( $trio_pdp['routine']['steps'] ), 'trio routine keeps all three product stages' );
+assert_same( 'Phyto Boost', $trio_pdp['routine']['steps'][2]['label'], 'trio routine finishes with Phyto Boost serum' );
 
 /* --- Cart AJAX: add/update/remove + stock validation, no orders --- */
 function fit_test_cart_ajax( $key, $qty, $nonce_ok = true ) {

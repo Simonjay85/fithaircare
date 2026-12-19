@@ -55,6 +55,7 @@ if ( ! defined( 'FIT_SHOP_URI' ) ) {
 
 require_once FIT_SHOP_DIR . 'inc/catalog.php';
 require_once FIT_SHOP_DIR . 'inc/template-tags.php';
+require_once FIT_SHOP_DIR . 'inc/pdp-content.php';
 require_once FIT_SHOP_DIR . 'inc/cart.php';
 require_once FIT_SHOP_DIR . 'inc/woocommerce.php';
 require_once FIT_SHOP_DIR . 'inc/block-products.php';
