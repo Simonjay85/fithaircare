@@ -69,7 +69,7 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 				fit_breadcrumbs( array( array( 'Kiến thức', null ) ) );
 			}
 			?>
-			<p class="fite-eyebrow">FIT Haircare Vietnam</p>
+			<p class="fite-eyebrow">FIT Haircare Việt Nam</p>
 			<h1><?php echo $fite_category ? esc_html( $fite_category->name ) : 'Kiến thức tóc và da đầu'; ?></h1>
 			<?php if ( $fite_category && $fite_category->description ) : ?>
 				<p class="fite-lead"><?php echo esc_html( wp_strip_all_tags( $fite_category->description ) ); ?></p>

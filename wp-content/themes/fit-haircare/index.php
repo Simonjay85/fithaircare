@@ -6,7 +6,7 @@ get_header();
 <main id="main-content" class="fit-main fit-archive">
 	<div class="fit-container">
 		<header class="fit-page-hero fit-page-hero--plain">
-			<p class="fit-eyebrow">FIT Journal</p>
+			<p class="fit-eyebrow">Kiến thức FIT</p>
 			<h1><?php esc_html_e( 'Kiến thức chăm sóc tóc', 'fit-haircare' ); ?></h1>
 		</header>
 		<?php if ( have_posts() ) : ?>

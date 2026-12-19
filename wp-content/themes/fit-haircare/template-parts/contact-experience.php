@@ -29,7 +29,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 	<section class="fpc-hero" aria-labelledby="fpc-hero-title">
 		<div class="fit-container fpc-hero__inner">
 			<div class="fpc-hero__copy">
-				<p class="fpc-eyebrow">FIT Haircare Vietnam</p>
+				<p class="fpc-eyebrow">FIT Haircare Việt Nam</p>
 				<h1 id="fpc-hero-title">Liên hệ với FIT</h1>
 				<p class="fpc-hero__lead">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn trong hành trình chăm sóc tóc và da đầu khoa học.</p>
 				<div class="fpc-hero__actions" aria-label="Liên hệ nhanh với FIT">
@@ -106,7 +106,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 					<input type="hidden" name="action" value="fit_contact_request">
 					<?php wp_nonce_field( 'fit_contact_request', 'fit_contact_nonce' ); ?>
 					<p class="fpc-honeypot" aria-hidden="true">
-						<label for="fpc-website">Website</label>
+						<label for="fpc-website">Trang web</label>
 						<input type="text" id="fpc-website" name="fit_contact_website" tabindex="-1" autocomplete="off">
 					</p>
 
@@ -192,7 +192,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 				</svg>
 			</div>
 			<aside class="fpc-map-card">
-				<h3>FIT Haircare Vietnam</h3>
+				<h3>FIT Haircare Việt Nam</h3>
 				<p class="fpc-map-card__address">
 					<?php echo fit_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<span><?php echo esc_html( $fp_contact['address'] ); ?><br>MST: <?php echo esc_html( $fp_contact['tax_id'] ); ?></span>
@@ -214,8 +214,8 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 				<p>Có. Bạn nhắn FIT qua Zalo hoặc gọi <?php echo esc_html( $fp_contact['phone'] ); ?>, đội ngũ sẽ hỏi về tình trạng tóc và da đầu của bạn để gợi ý sản phẩm, liệu trình và cách dùng phù hợp.</p>
 			</details>
 			<details>
-				<summary>Tôi có thể nhận tư vấn sản phẩm phù hợp qua online không?</summary>
-				<p>Được. Bạn có thể nhận tư vấn online qua Zalo, Facebook hoặc gửi yêu cầu bằng biểu mẫu trên trang này — đội ngũ FIT sẽ giúp bạn đối chiếu sản phẩm và cách dùng trước khi mua.</p>
+				<summary>Tôi có thể nhận tư vấn sản phẩm phù hợp trực tuyến không?</summary>
+				<p>Được. Bạn có thể nhận tư vấn trực tuyến qua Zalo, Facebook hoặc gửi yêu cầu bằng biểu mẫu trên trang này — đội ngũ FIT sẽ giúp bạn đối chiếu sản phẩm và cách dùng trước khi mua.</p>
 			</details>
 			<details>
 				<summary>Thời gian phản hồi yêu cầu liên hệ là bao lâu?</summary>
@@ -237,7 +237,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 			<div class="fpc-band__copy">
 				<p class="fpc-eyebrow">Khám phá FIT</p>
 				<h2 id="fpc-band-title">Đang cân nhắc sản phẩm?</h2>
-				<p>Xem các sản phẩm đang có hoặc đối chiếu hai phiên bản Gừng và Trầm trước khi chọn routine chăm sóc tóc.</p>
+				<p>Xem các sản phẩm đang có hoặc đối chiếu hai phiên bản Gừng và Trầm trước khi chọn quy trình chăm sóc tóc.</p>
 				<div class="fpc-band__actions">
 					<a class="fpc-btn-gold" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem sản phẩm <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<a class="fpc-btn-outline" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh Gừng &amp; Trầm <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
@@ -259,7 +259,7 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 		<div class="fpc-trust__item">
 			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
 			<h3>Sản phẩm chính hãng</h3>
-			<p>Cam kết 100% từ FIT Haircare Vietnam.</p>
+			<p>Cam kết 100% từ FIT Haircare Việt Nam.</p>
 		</div>
 		<div class="fpc-trust__item">
 			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg>

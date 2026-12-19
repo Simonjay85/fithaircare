@@ -6,12 +6,12 @@
  * three principles, scalp-science split, botanical split, product
  * ecosystem band, brand-story teaser.
  *
- * Source of truth for product facts: Catalogue FIT Haircare 2027 (VI) —
+ * Source of truth for product facts: Danh mục sản phẩm FIT Haircare 2027 (VI) —
  * 6 products, all 250 ml (Phyto Boost serum, Keep-Thick serum, Active
  * Shampoo Gừng/Trầm Hương, Active Conditioner Gừng/Trầm Hương), made in
  * the UK, no SLS/paraben/strong preservatives, recyclable packaging,
  * OXY-FIT-10 throughout; exclusive Vietnam distributor Genstone Beauty.
- * Study figures are shown only with their catalogue context (0,5%
+ * Study figures are shown only with their danh mục sản phẩm context (0,5%
  * PhytoSpherix 90-day study; Seveov 8-day lab study) and softened for
  * Vietnamese advertising rules: no treatment/regrowth promises, no
  * invented R&D credentials. Mockup product names/volumes/prices are NOT
@@ -118,20 +118,20 @@ while ( have_posts() ) :
 		<div class="fite-wrap">
 			<p class="fite-eyebrow">Hoạt chất tiêu biểu</p>
 			<h2 class="fite-h2" id="fite-actives-title">Công nghệ và hoạt chất trong từng bước</h2>
-			<p class="fite-lead">Toàn bộ dòng sản phẩm dùng chung hệ thống OXY-FIT-10 và được sản xuất tại Anh. Thông tin dưới đây theo Catalogue FIT Haircare 2027 (bản tiếng Việt); hiệu quả thực tế có thể khác nhau tuỳ cơ địa và thói quen sử dụng, không phải cam kết điều trị.</p>
+			<p class="fite-lead">Toàn bộ dòng sản phẩm dùng chung hệ thống OXY-FIT-10 và được sản xuất tại Anh. Thông tin dưới đây theo Danh mục sản phẩm FIT Haircare 2027 (bản tiếng Việt); hiệu quả thực tế có thể khác nhau tuỳ cơ địa và thói quen sử dụng, không phải cam kết điều trị.</p>
 			<div class="fite-actives">
 				<article class="fite-active">
 					<h3>Phyto Boost — serum da đầu</h3>
-					<p>PhytoSpherix™ glycogen thực vật từ ngô ngọt, collagen, vitamin B5, gừng, hyaluronic acid và OXY-FIT-10. Massage nhẹ lên da đầu, dùng sáng và tối.</p>
+					<p>PhytoSpherix™ glycogen thực vật từ ngô ngọt, collagen, vitamin B5, gừng, axit hyaluronic và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
 					<div class="fite-stats">
 						<div class="fite-stat"><strong>+3%</strong><span>mật độ tóc trung bình sau 45 ngày*</span></div>
 						<div class="fite-stat"><strong>+6%</strong><span>mật độ tóc trung bình sau 90 ngày*</span></div>
 					</div>
-					<p class="fite-source">*Theo nghiên cứu 90 ngày trên serum da đầu chứa 0,5% PhytoSpherix™ được trích trong Catalogue FIT Haircare 2027, so với thời điểm ban đầu của người tham gia. Kết quả cá nhân có thể khác nhau.</p>
+					<p class="fite-source">*Theo nghiên cứu 90 ngày trên serum da đầu chứa 0,5% PhytoSpherix™ được trích trong Danh mục sản phẩm FIT Haircare 2027, so với thời điểm ban đầu của người tham gia. Kết quả cá nhân có thể khác nhau.</p>
 				</article>
 				<article class="fite-active">
 					<h3>Keep-Thick — serum da đầu</h3>
-					<p>Bioenergizer™ từ hai chiết xuất rong biển nâu Laminaria digitata và Pelvetia canaliculata, kết hợp acetyl tetrapeptide-3, collagen, caffeine, bạch quả (ginkgo) và OXY-FIT-10. Massage nhẹ lên da đầu, dùng sáng và tối.</p>
+					<p>Bioenergizer™ từ hai chiết xuất rong biển nâu Laminaria digitata và Pelvetia canaliculata, kết hợp acetyl tetrapeptide-3, collagen, caffeine, bạch quả (ginkgo) và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
 				</article>
 				<article class="fite-active">
 					<h3>Active Shampoo &amp; Conditioner</h3>
@@ -141,7 +141,7 @@ while ( have_posts() ) :
 						<div class="fite-stat"><strong>+169%</strong><span>tăng sinh tế bào ở củ tóc†</span></div>
 						<div class="fite-stat"><strong>+36%</strong><span>tăng sinh tế bào ở bao bảo vệ†</span></div>
 					</div>
-					<p class="fite-source">†Số liệu phòng thí nghiệm trên Seveov™ (nghiên cứu thực nghiệm 8 ngày, so với mẫu không xử lý) theo Catalogue FIT Haircare 2027. Đây là kết quả trong điều kiện thí nghiệm, không phải cam kết hiệu quả trên từng người dùng.</p>
+					<p class="fite-source">†Số liệu phòng thí nghiệm trên Seveov™ (nghiên cứu thực nghiệm 8 ngày, so với mẫu không xử lý) theo Danh mục sản phẩm FIT Haircare 2027. Đây là kết quả trong điều kiện thí nghiệm, không phải cam kết hiệu quả trên từng người dùng.</p>
 				</article>
 			</div>
 			<ul class="fite-standards">

@@ -118,3 +118,32 @@ body :focus-visible {outline:3px solid #906934;outline-offset:4px;box-shadow:0 0
  .home .fhm .fhm-article__meta {margin-bottom:20px}
 }
 @media(max-width:560px){.fit-ed-shelf {grid-template-columns:1fr}}
+/* Imported articles may include pixel widths and desktop-only tables. */
+.fit-editorial-v2 :is(.fit-prose,.fite-article-body,.fite-article-layout,.fe-text,.fe-story,.fite-wrap),
+.fs-product-page .fs-container :is(.product,.woocommerce-tabs,.woocommerce-Tabs-panel) {min-width:0;overflow-wrap:anywhere}
+.fit-editorial-v2 .fit-prose :is(figure,.wp-caption,img,iframe,video),
+.fs-product-page .woocommerce-Tabs-panel :is(figure,.wp-caption,img,iframe,video) {max-width:100%!important;height:auto}
+.fit-editorial-v2 .fit-prose table, .fs-product-page .woocommerce-Tabs-panel table {display:block;overflow-x:auto;max-width:100%}
+.fit-editorial-v2 .fit-prose :is(.wp-block-button__link,.wp-element-button) {background:#082b25!important;color:#fff!important;border-radius:4px;padding:14px 20px}
+.fit-editorial-v2 .fit-prose [style*="color: #ffffff"] {color:#082b25!important}
+.fit-editorial-v2 .fit-prose .gallery {display:flex;flex-wrap:wrap;gap:12px}
+.fit-editorial-v2 .fit-prose .gallery-item {flex:1 1 160px;margin:0}
+.fit-editorial-v2 .fit-prose .gallery img {width:100%;object-fit:cover}
+.fs-product-page .fs-container>.product:not(.fs-pdp) {max-width:100%;font:400 17px/1.65 var(--fit-reading)}
+.fs-product-page .fs-container>.product:not(.fs-pdp) .product_title {font-size:clamp(30px,3vw,46px);line-height:1.18}
+.fs-product-page .fs-container>.product:not(.fs-pdp) .woocommerce-product-gallery {max-width:100%;overflow:hidden}
+.fs-product-page .fs-container>.product:not(.fs-pdp) .woocommerce-tabs {clear:both;max-width:100%}
+.fs-product-page .fs-container>.product:not(.fs-pdp) ul.products {margin:0;padding:0}
+@media(max-width:768px) {
+ .fs-product-page .fs-container>.product:not(.fs-pdp) :is(.summary,.woocommerce-product-gallery,.related,.woocommerce-tabs) {width:100%;float:none}
+ .fs-product-page .fs-container>.product:not(.fs-pdp) ul.products li.product {width:47%;margin:0 0 16px}
+}
+.fs-product-page .fs-container>.product:not(.fs-pdp) ul.products li.product a.button {
+ max-width:100%;min-width:0;white-space:normal;text-align:center;line-height:1.4;
+ padding:12px 8px;font-size:16px;box-sizing:border-box
+}
+.fit-cart-item__image .fit-cart-photo {width:100%;height:100%;object-fit:contain}
+.fit-cart-drawer .fit-cart-item__name {font:600 16px/1.5 var(--fit-reading);color:var(--fit-forest);overflow-wrap:anywhere}
+.fit-cart-drawer .fit-cart-summary__row {font-size:18px}
+.fit-cart-drawer :is(.fit-cart-item__quantity button,.fit-cart-item__remove) {min-width:40px;min-height:44px}
+.fit-cart-drawer .fit-cart-summary a {font-size:16px;min-height:48px;display:flex;align-items:center;justify-content:center}

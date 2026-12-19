@@ -50,7 +50,7 @@ while ( have_posts() ) :
 				<h1><?php the_title(); ?></h1>
 				<p class="fite-meta">
 					<span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span>
-					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">Cập nhật: <?php echo esc_html( get_the_modified_date( 'd.m.Y' ) ); ?></time>
+					<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>">Cập nhật: <?php echo esc_html( get_the_modified_date( 'd.m.Y' ) ); ?></time>
 				</p>
 				<?php if ( has_excerpt() ) : ?><p class="fite-lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 			</div>

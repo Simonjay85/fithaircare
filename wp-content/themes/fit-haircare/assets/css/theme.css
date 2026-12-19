@@ -1996,3 +1996,4 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 .fit-mobile-menu__panel, .fit-mobile-menu__panel a, .fit-mobile-menu nav a,
 .fit-mobile-menu .fit-nav__list a { color: #101416 !important; }
 .fit-mobile-menu summary { color: #F5F5F2; }
+.fit-site-footer .fit-site-footer__mini a[href^="tel:"] {display:inline-flex;align-items:center;min-height:44px}

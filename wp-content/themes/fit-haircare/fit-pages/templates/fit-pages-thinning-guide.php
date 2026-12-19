@@ -7,8 +7,8 @@
  * WooCommerce via fit_catalog_product()/fit_group_product_url() and fall
  * back to the generic ritual names when a product is not published yet.
  * Product names, ingredients and usage follow the official FIT Haircare
- * Catalogue 2027 (VI) — 6 products, 250 ml, no prices in catalogue.
- * Study figures are attributed to that catalogue and softened (lab /
+ * Catalogue 2027 (VI) — 6 products, 250 ml, no prices in danh mục sản phẩm.
+ * Study figures are attributed to that danh mục sản phẩm and softened (lab /
  * study context, no individual promise). Quiz and FAQ reuse the
  * fit/hair-quiz and fit/faq blocks (fit-interactions).
  * Routed by the appended guide/policy block in fit-pages/bootstrap.php
@@ -48,7 +48,7 @@ $fit_gp_steps = array(
 		'alt'     => 'Dầu gội FIT Active Shampoo cùng làn nước',
 		'title'   => 'Làm sạch da đầu',
 		'generic' => 'Active Shampoo — Gừng / Trầm Hương (250 ml)',
-		'text'    => 'Làm ướt tóc, massage dầu gội nhẹ nhàng lên da đầu và thân tóc rồi xả sạch. Công thức chứa Seveov™ chiết xuất rễ maca, caffeine, vitamin B5 và OXY-FIT-10; chọn hương Gừng hoặc Trầm Hương. Da đầu sạch và thông thoáng là nền tảng để tóc trông tơi và gọn gàng hơn.',
+		'text'    => 'Làm ướt tóc, xoa bóp dầu gội nhẹ nhàng lên da đầu và thân tóc rồi xả sạch. Công thức chứa Seveov™ chiết xuất rễ maca, caffeine, vitamin B5 và OXY-FIT-10; chọn hương Gừng hoặc Trầm Hương. Da đầu sạch và thông thoáng là nền tảng để tóc trông tơi và gọn gàng hơn.',
 	),
 	array(
 		'group'   => 'conditioner',
@@ -64,7 +64,7 @@ $fit_gp_steps = array(
 		'alt'     => 'Serum FIT Phyto Boost trong phòng tắm',
 		'title'   => 'Chăm sóc da đầu mỗi ngày',
 		'generic' => 'Serum Phyto Boost / Keep-Thick (250 ml)',
-		'text'    => 'Sau bước gội và xả, massage serum nhẹ nhàng lên da đầu, dùng sáng và tối, không cần xả lại. Phyto Boost chứa PhytoSpherix™, collagen, vitamin B5, gừng, hyaluronic acid và OXY-FIT-10; Keep-Thick chứa Bioenergizer™, Acetyl Tetrapeptide-3, collagen, caffeine, ginkgo và OXY-FIT-10.',
+		'text'    => 'Sau bước gội và xả, xoa bóp serum nhẹ nhàng lên da đầu, dùng sáng và tối, không cần xả lại. Phyto Boost chứa PhytoSpherix™, collagen, vitamin B5, gừng, axit hyaluronic và OXY-FIT-10; Keep-Thick chứa Bioenergizer™, Acetyl Tetrapeptide-3, collagen, caffeine, ginkgo và OXY-FIT-10.',
 	),
 );
 
@@ -72,7 +72,7 @@ $fit_gp_faq = array(
 	array( 'Tóc thưa và hói đầu có giống nhau không?', 'Không hoàn toàn. Tóc thưa là tình trạng mật độ tóc giảm khiến da đầu lộ rõ hơn; hói đầu thường chỉ vùng da đầu không còn tóc. Trang này chỉ chia sẻ kiến thức chăm sóc hằng ngày, không chẩn đoán tình trạng của bạn. Nếu tóc rụng nhiều, nhanh hoặc kèm ngứa rát, bong vảy, hãy gặp bác sĩ da liễu để được thăm khám.' ),
 	array( 'Tôi nên bắt đầu chăm sóc tóc thưa từ khi nào?', 'Bạn có thể bắt đầu bất cứ lúc nào bằng thói quen chăm sóc đều đặn: làm sạch da đầu, dưỡng thân tóc và chăm sóc da đầu mỗi ngày. Đây là chăm sóc mỹ phẩm hằng ngày, không phải điều trị y tế.' ),
 	array( 'Bộ sản phẩm FIT có phù hợp cho tóc thưa không?', 'Quy trình ba bước của FIT gồm Active Shampoo, Active Conditioner (hương Gừng hoặc Trầm Hương) và serum Phyto Boost hoặc Keep-Thick, được thiết kế cho nhu cầu chăm sóc tóc và da đầu của nam giới, gồm cả mái tóc trông thưa và dễ xẹp. Bạn có thể làm trắc nghiệm gợi ý ở trên hoặc nhắn FIT để được tư vấn bước phù hợp.' ),
-	array( 'Tôi có thể dùng serum mỗi ngày không?', 'Cả hai serum Phyto Boost và Keep-Thick đều dùng sáng và tối theo hướng dẫn trên chai, massage nhẹ nhàng lên da đầu và không cần xả lại. Nếu da đầu đang kích ứng, hãy tạm ngưng và liên hệ FIT hoặc bác sĩ da liễu.' ),
+	array( 'Tôi có thể dùng serum mỗi ngày không?', 'Cả hai serum Phyto Boost và Keep-Thick đều dùng sáng và tối theo hướng dẫn trên chai, xoa bóp nhẹ nhàng lên da đầu và không cần xả lại. Nếu da đầu đang kích ứng, hãy tạm ngưng và liên hệ FIT hoặc bác sĩ da liễu.' ),
 	array( 'Ngoài sản phẩm, tôi nên lưu ý gì để giữ tóc khỏe?', 'Ngủ đủ, ăn uống cân bằng, hạn chế tạo kiểu bằng nhiệt quá nóng, không chà xát mạnh khi tóc ướt và tránh đội mũ quá chật trong thời gian dài. Những thói quen này hỗ trợ mái tóc trông khỏe và gọn gàng hơn mỗi ngày.' ),
 );
 ?>
@@ -113,7 +113,7 @@ $fit_gp_faq = array(
 		<section class="fit-gp__section fit-gp__section--white" id="quy-trinh" aria-labelledby="fit-gp-routine-title">
 			<div class="fit-gp__wrap">
 				<p class="fit-gp__eyebrow">Quy trình chăm sóc</p>
-				<h2 class="fit-gp__title" id="fit-gp-routine-title">Routine 3 bước cho nam giới có tóc thưa</h2>
+				<h2 class="fit-gp__title" id="fit-gp-routine-title">Quy trình 3 bước cho nam giới có tóc thưa</h2>
 				<p class="fit-gp__lead">Ba bước đơn giản mỗi ngày: làm sạch da đầu, chăm sóc thân tóc và chăm sóc da đầu, giúp mái tóc trông tơi, bồng bềnh và vào nếp hơn khi tạo kiểu.</p>
 				<div class="fit-gp-steps">
 					<?php foreach ( $fit_gp_steps as $fit_gp_i => $fit_gp_step ) : ?>
@@ -136,7 +136,7 @@ $fit_gp_faq = array(
 						</article>
 					<?php endforeach; ?>
 				</div>
-				<p class="fit-gp__note">Cách dùng tóm tắt theo Catalogue FIT Haircare 2027 (VI); luôn ưu tiên hướng dẫn đầy đủ trên nhãn sản phẩm. Sản xuất tại Anh, không chứa SLS/paraben, bao bì có thể tái chế. Giá và tình trạng hàng hiển thị tại trang sản phẩm.</p>
+				<p class="fit-gp__note">Cách dùng tóm tắt theo Danh mục sản phẩm FIT Haircare 2027 (VI); luôn ưu tiên hướng dẫn đầy đủ trên nhãn sản phẩm. Sản xuất tại Anh, không chứa SLS/paraben, bao bì có thể tái chế. Giá và tình trạng hàng hiển thị tại trang sản phẩm.</p>
 			</div>
 		</section>
 
@@ -146,8 +146,8 @@ $fit_gp_faq = array(
 				<div>
 					<p class="fit-gp__eyebrow">Khoa học đằng sau</p>
 					<h2 class="fit-gp__title" id="fit-gp-science-title">Chăm sóc tóc thưa từ nền tảng khoa học</h2>
-					<p>Serum Phyto Boost ứng dụng PhytoSpherix™ (glycogen thực vật) cùng collagen, vitamin B5 và OXY-FIT-10. Trong nghiên cứu được công bố trong Catalogue FIT Haircare 2027 (VI), nhóm người tham gia sử dụng serum chứa PhytoSpherix™ ghi nhận mật độ tóc tăng trung bình +3% sau 45 ngày và +6% sau 90 ngày. Đây là kết quả nghiên cứu trên nhóm tham gia, không phải cam kết hiệu quả cho từng cá nhân.</p>
-					<p>Dầu gội và dầu xả Active chứa Seveov™ chiết xuất rễ maca. Trong nghiên cứu phòng thí nghiệm (mô hình củ tóc, 8 ngày) được công bố trong cùng catalogue, Seveov™ ghi nhận +93% tốc độ mọc so với mẫu đối chứng, +169% tăng sinh tế bào ở củ tóc và +36% tăng sinh tế bào ở bao vệ. Số liệu phòng thí nghiệm không đồng nghĩa với kết quả khi sử dụng thực tế.</p>
+					<p>Serum Phyto Boost ứng dụng PhytoSpherix™ (glycogen thực vật) cùng collagen, vitamin B5 và OXY-FIT-10. Trong nghiên cứu được công bố trong Danh mục sản phẩm FIT Haircare 2027 (VI), nhóm người tham gia sử dụng serum chứa PhytoSpherix™ ghi nhận mật độ tóc tăng trung bình +3% sau 45 ngày và +6% sau 90 ngày. Đây là kết quả nghiên cứu trên nhóm tham gia, không phải cam kết hiệu quả cho từng cá nhân.</p>
+					<p>Dầu gội và dầu xả Active chứa Seveov™ chiết xuất rễ maca. Trong nghiên cứu phòng thí nghiệm (mô hình củ tóc, 8 ngày) được công bố trong cùng danh mục sản phẩm, Seveov™ ghi nhận +93% tốc độ mọc so với mẫu đối chứng, +169% tăng sinh tế bào ở củ tóc và +36% tăng sinh tế bào ở bao vệ. Số liệu phòng thí nghiệm không đồng nghĩa với kết quả khi sử dụng thực tế.</p>
 					<p class="fit-gp__note">Hình minh họa giáo dục về nang tóc, không phải bằng chứng hiệu quả của sản phẩm.</p>
 					<a class="fit-gp__btn" href="<?php echo esc_url( fit_page_url( 'thanh-phan' ) ); ?>">Tìm hiểu thêm về thành phần</a>
 				</div>

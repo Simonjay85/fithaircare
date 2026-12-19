@@ -53,7 +53,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 			),
 			'duo' => array(
 				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD', 'FIT-CH2-G', 'FIT-CH2-O' ),
-				'label'  => 'Combo',
+				'label'  => 'Bộ sản phẩm',
 				'filter' => 'combo',
 				'image'  => 'combo-duo.webp',
 				'alt'    => 'Bộ gội và xả FIT',
@@ -61,7 +61,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 			),
 			'trio' => array(
 				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD', 'FIT-CH3-G', 'FIT-CH3-O' ),
-				'label'  => 'Combo',
+				'label'  => 'Bộ sản phẩm',
 				'filter' => 'combo',
 				'image'  => '17.webp',
 				'alt'    => 'Bộ ba chăm sóc tóc FIT',

@@ -290,7 +290,7 @@ get_header();
 						<div class="fid-next__intro">
 							<p class="fid-eyebrow fid-eyebrow--light">Bước tiếp theo</p>
 							<h2 id="fid-next-title">Hiểu chất xong, chọn đúng bước chăm sóc</h2>
-							<p>Đọc thêm trong FIT Journal, hoặc trả lời ba câu hỏi ngắn để xem quy trình nào hợp với tóc và da đầu của bạn.</p>
+							<p>Đọc thêm trong Kiến thức FIT, hoặc trả lời ba câu hỏi ngắn để xem quy trình nào hợp với tóc và da đầu của bạn.</p>
 						</div>
 						<div class="fid-next__links">
 							<a class="fid-next__link" href="<?php echo esc_url( home_url( '/kien-thuc/' ) ); ?>">

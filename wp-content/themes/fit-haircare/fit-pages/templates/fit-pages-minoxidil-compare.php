@@ -5,7 +5,7 @@
  *
  * Honest side-by-side of two different paths: medication that acts
  * directly on the follicle cycle (minoxidil, reference drug — not in
- * FIT products) and a daily cosmetic scalp-care routine. Neither path
+ * FIT products) and a daily cosmetic scalp-care quy trình. Neither path
  * replaces the other; the page never disparages treatment, never
  * positions FIT as a drug alternative, and always routes significant
  * hair loss to a dermatologist.
@@ -28,7 +28,7 @@ $fmx_caf_level_txt  = isset( $fmx_levels[ $fmx_caffeine_level ] ) ? (string) $fm
 $fmx_rows = array(
 	array(
 		'label' => 'Vai trò',
-		'drug'  => 'Thuốc điều trị rụng tóc androgenetic — tác động trực tiếp lên chu kỳ của nang tóc, có chỉ định và nhãn thuốc rõ ràng.',
+		'drug'  => 'Thuốc điều trị rụng tóc do nội tiết tố androgen và di truyền — tác động trực tiếp lên chu kỳ của nang tóc, có chỉ định và nhãn thuốc rõ ràng.',
 		'care'  => 'Mỹ phẩm chăm sóc da đầu và môi trường nang tóc hằng ngày. Không phải thuốc, không điều trị rụng tóc — giữ nền da đầu khỏe để tóc có điều kiện tốt nhất.',
 	),
 	array(
@@ -39,16 +39,16 @@ $fmx_rows = array(
 	array(
 		'label' => 'Cam kết sử dụng',
 		'drug'  => 'Liên tục không ngừng — kết quả chỉ còn khi còn dùng. Đây là «phụ thuộc duy trì», cần cân nhắc trước khi bắt đầu.',
-		'care'  => 'Đều đặn như mọi routine chăm sóc: gội — xả — dưỡng mỗi ngày. Cũng là một cam kết dài hạn, nhưng nhẹ nhàng và không có ràng buộc y khoa.',
+		'care'  => 'Đều đặn như mọi quy trình chăm sóc: gội — xả — dưỡng mỗi ngày. Cũng là một cam kết dài hạn, nhưng nhẹ nhàng và không có ràng buộc y khoa.',
 	),
 	array(
 		'label' => 'Khi ngừng',
 		'drug'  => 'Tiến trình rụng tóc nền tiếp tục; phần tóc được thuốc hỗ trợ rất có thể mất trong khoảng 3–4 tháng theo nhãn thuốc.',
-		'care'  => 'Không có gì «mất» đột ngột — da đầu đơn giản trở về trạng thái ít được chăm sóc. Lợi ích của routine cũng cần duy trì thói quen, như mọi thói quen lành mạnh khác.',
+		'care'  => 'Không có gì «mất» đột ngột — da đầu đơn giản trở về trạng thái ít được chăm sóc. Lợi ích của quy trình cũng cần duy trì thói quen, như mọi thói quen lành mạnh khác.',
 	),
 	array(
 		'label' => 'Ai nên cân nhắc',
-		'drug'  => 'Người rụng tóc androgenetic rõ, đang tiến triển — quyết định cùng bác sĩ da liễu, kể cả quyết định ngừng.',
+		'drug'  => 'Người có tình trạng rụng tóc do nội tiết tố androgen và di truyền rõ rệt, đang tiến triển — quyết định cùng bác sĩ da liễu, kể cả quyết định ngừng.',
 		'care'  => 'Người mới thấy dấu hiệu đầu, chưa sẵn sàng dùng thuốc, muốn chăm sóc lâu dài — hoặc đang điều trị và muốn chăm sóc da đầu song song (nên hỏi bác sĩ khi kết hợp).',
 	),
 );
@@ -59,15 +59,15 @@ $fmx_situations = array(
 		'label'    => 'Rụng nhiều, thấy rõ da đầu, tiến triển nhanh',
 		'hint'     => 'Ưu tiên chẩn đoán',
 		'title'    => 'Đây là lúc cần bác sĩ da liễu — trước mọi sản phẩm',
-		'body'     => 'Khi rụng tóc đã rõ rệt và tiến triển, bạn đang ở vùng của y khoa chứ không của mỹ phẩm. Minoxidil hay các phương án điều trị khác là lựa chọn có bằng chứng — nhưng cần bác sĩ xác nhận đúng loại rụng tóc, cân nhắc chống chỉ định và theo dõi. FIT không thay thế con đường này; routine chăm sóc da đầu nếu dùng chỉ nên là phần hỗ trợ song song, và nên hỏi bác sĩ khi kết hợp.',
+		'body'     => 'Khi rụng tóc đã rõ rệt và tiến triển, bạn đang ở vùng của y khoa chứ không của mỹ phẩm. Minoxidil hay các phương án điều trị khác là lựa chọn có bằng chứng — nhưng cần bác sĩ xác nhận đúng loại rụng tóc, cân nhắc chống chỉ định và theo dõi. FIT không thay thế con đường này; quy trình chăm sóc da đầu nếu dùng chỉ nên là phần hỗ trợ song song, và nên hỏi bác sĩ khi kết hợp.',
 		'severity' => 3,
 	),
 	array(
 		'id'       => 'dau-hieu-dau',
 		'label'    => 'Mới thấy tóc thưa nhẹ hoặc rụng nhiều hơn thường ngày',
 		'hint'     => 'Quan sát + chăm sóc đúng',
-		'title'    => 'Giai đoạn vàng để xây routine — và để theo dõi khách quan',
-		'body'     => 'Ở dấu hiệu đầu, một routine chăm sóc da đầu đúng là điểm khởi đầu hợp lý: làm sạch dịu, dưỡng môi trường nang, kiên nhẫn 8–12 tuần. Chụp lại vùng tóc thưa mỗi tháng dưới cùng ánh sáng để theo dõi khách quan. Nếu tình trạng vẫn tiến triển — đó là tín hiệu nên khám bác sĩ, không phải lúc để chờ thêm.',
+		'title'    => 'Giai đoạn vàng để xây dựng quy trình chăm sóc — và để theo dõi khách quan',
+		'body'     => 'Ở dấu hiệu đầu, một quy trình chăm sóc da đầu đúng là điểm khởi đầu hợp lý: làm sạch dịu, dưỡng môi trường nang, kiên nhẫn 8–12 tuần. Chụp lại vùng tóc thưa mỗi tháng dưới cùng ánh sáng để theo dõi khách quan. Nếu tình trạng vẫn tiến triển — đó là tín hiệu nên khám bác sĩ, không phải lúc để chờ thêm.',
 		'severity' => 2,
 	),
 	array(
@@ -75,14 +75,14 @@ $fmx_situations = array(
 		'label'    => 'Đang dùng minoxidil hoặc đang điều trị',
 		'hint'     => 'Không tự ngừng thuốc',
 		'title'    => 'Giữ điều trị đúng chỉ định — chăm sóc da đầu đi cùng, không thay thế',
-		'body'     => 'Nếu bạn đang dùng minoxidil: đừng tự ngừng vì đọc được đâu đó hay vì muốn «chuyển sang mỹ phẩm» — phần tóc thuốc hỗ trợ rất có thể mất trong 3–4 tháng sau ngừng. Một routine gội — xả — dưỡng nhẹ nhàng có thể chăm sóc da đầu song song trong thời gian điều trị, nhưng hãy hỏi bác sĩ trước khi kết hợp để không ảnh hưởng hấp thu thuốc. Mọi thay đổi điều trị: quyết định cùng bác sĩ.',
+		'body'     => 'Nếu bạn đang dùng minoxidil: đừng tự ngừng vì đọc được đâu đó hay vì muốn «chuyển sang mỹ phẩm» — phần tóc thuốc hỗ trợ rất có thể mất trong 3–4 tháng sau ngừng. Một quy trình gội — xả — dưỡng nhẹ nhàng có thể chăm sóc da đầu song song trong thời gian điều trị, nhưng hãy hỏi bác sĩ trước khi kết hợp để không ảnh hưởng hấp thu thuốc. Mọi thay đổi điều trị: quyết định cùng bác sĩ.',
 		'severity' => 0,
 	),
 	array(
 		'id'       => 'khong-muon-thuoc',
 		'label'    => 'Chưa muốn dùng thuốc, muốn con đường nhẹ nhàng hơn',
 		'hint'     => 'Kỳ vọng thực tế',
-		'title'    => 'Routine mỹ phẩm là lựa chọn hợp lý — miễn là bạn hiểu đúng vai trò của nó',
+		'title'    => 'Quy trình mỹ phẩm là lựa chọn hợp lý — miễn là bạn hiểu đúng vai trò của nó',
 		'body'     => 'Không ai bắt buộc bạn dùng thuốc. Nếu chọn con đường chăm sóc, hãy đi với kỳ vọng thực tế: mỹ phẩm không điều trị rụng tóc, nhưng một da đầu khỏe, sạch đúng cách là nền tốt cho tóc và cho bất kỳ quyết định nào sau này. Kiên nhẫn ít nhất 8–12 tuần, theo dõi bằng ảnh, và giữ sẵn lựa chọn khám bác sĩ nếu rụng tóc tiến triển — đó là con đường nhẹ nhàng nhưng tỉnh táo.',
 		'severity' => 1,
 	),
@@ -90,8 +90,8 @@ $fmx_situations = array(
 		'id'       => 'chi-muon-toc-khoe',
 		'label'    => 'Tóc ổn — chỉ muốn chăm sóc khỏe hơn lâu dài',
 		'hint'     => 'Duy trì là đủ',
-		'title'    => 'Bạn là người routine FIT sinh ra để phục vụ',
-		'body'     => 'Không cần vấn đề nghiêm trọng mới đáng chăm sóc da đầu — giống như không cần sâu răng mới đánh răng. Một routine gội — xả — dưỡng đều đặn, công thức dịu và minh bạch thành phần là cách đơn giản nhất để giữ da đầu khỏe và tóc có điều kiện tốt nhất theo thời gian. Làm bài kiểm tra chọn sản phẩm nếu chưa biết bắt đầu từ đâu.',
+		'title'    => 'Bạn có thể cân nhắc quy trình FIT',
+		'body'     => 'Không cần vấn đề nghiêm trọng mới đáng chăm sóc da đầu — giống như không cần sâu răng mới đánh răng. Một quy trình gội — xả — dưỡng đều đặn, công thức dịu và minh bạch thành phần là cách đơn giản nhất để giữ da đầu khỏe và tóc có điều kiện tốt nhất theo thời gian. Làm bài kiểm tra chọn sản phẩm nếu chưa biết bắt đầu từ đâu.',
 		'severity' => 1,
 	),
 );
@@ -121,7 +121,7 @@ $fmx_situations = array(
 			<div class="fit-container">
 				<div class="fmx-answer">
 					<p class="fmx-answer__label">Trả lời nhanh</p>
-					<p class="fmx-answer__text"><strong>Minoxidil là thuốc tác động trực tiếp chu kỳ nang tóc</strong>, cần dùng liên tục để duy trì kết quả và nên quyết định cùng bác sĩ. <strong>Routine mỹ phẩm chăm sóc da đầu</strong> nuôi dưỡng môi trường nang tóc hằng ngày — nhẹ nhàng, lâu dài, nhưng không phải thuốc và không điều trị. <strong>Không con đường nào «thay» con đường kia.</strong></p>
+					<p class="fmx-answer__text"><strong>Minoxidil là thuốc tác động trực tiếp chu kỳ nang tóc</strong>, cần dùng liên tục để duy trì kết quả và nên quyết định cùng bác sĩ. <strong>Quy trình chăm sóc da đầu bằng mỹ phẩm</strong> nuôi dưỡng môi trường nang tóc hằng ngày — nhẹ nhàng, lâu dài, nhưng không phải thuốc và không điều trị. <strong>Không con đường nào «thay» con đường kia.</strong></p>
 				</div>
 			</div>
 		</section>
@@ -147,7 +147,7 @@ $fmx_situations = array(
 							<span class="fmx-pathway__edge"><i>làm nang teo nhỏ</i></span>
 							<span class="fmx-pathway__node">Nang tóc</span>
 						</div>
-						<p>Trong rụng tóc androgenetic, enzyme 5α-reductase chuyển testosterone thành DHT — yếu tố khiến nang nhạy cảm teo nhỏ dần. Thuốc kê đơn <strong>finasteride</strong> ức chế đúng enzyme này: đây mới là «DHT blocker» theo nghĩa y khoa, và hoàn toàn là quyết định của bác sĩ.</p>
+						<p>Trong rụng tóc do nội tiết tố androgen và di truyền, enzyme 5α-reductase chuyển testosterone thành DHT — yếu tố khiến nang nhạy cảm teo nhỏ dần. Thuốc kê đơn <strong>finasteride</strong> ức chế đúng enzyme này: đây mới là «chất ức chế DHT» theo nghĩa y khoa, và hoàn toàn là quyết định của bác sĩ.</p>
 						<p class="fmx-lane__tag">Thuốc kê đơn · bằng chứng lâm sàng mạnh</p>
 					</article>
 					<article class="fmx-lane">
@@ -207,12 +207,12 @@ $fmx_situations = array(
 				</header>
 				<div class="fmx-tablewrap">
 					<table class="fmx-table">
-						<caption class="fmx-sr-only">So sánh minoxidil và routine mỹ phẩm chăm sóc nang tóc theo vai trò, bằng chứng, cam kết sử dụng, điều xảy ra khi ngừng và đối tượng nên cân nhắc</caption>
+						<caption class="fmx-sr-only">So sánh minoxidil và quy trình chăm sóc nang tóc bằng mỹ phẩm theo vai trò, bằng chứng, cam kết sử dụng, điều xảy ra khi ngừng và đối tượng nên cân nhắc</caption>
 						<thead>
 							<tr>
 								<th scope="col"><span class="fmx-table__th-inner">Tiêu chí</span></th>
 								<th scope="col"><span class="fmx-table__th-inner">Minoxidil <small>thuốc — chất tham khảo</small></span></th>
-								<th scope="col"><span class="fmx-table__th-inner">Routine mỹ phẩm chăm sóc <small>như FIT</small></span></th>
+								<th scope="col"><span class="fmx-table__th-inner">Quy trình chăm sóc bằng mỹ phẩm <small>như FIT</small></span></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -220,7 +220,7 @@ $fmx_situations = array(
 								<tr>
 									<th scope="row" data-th="Tiêu chí"><?php echo esc_html( $fmx_row['label'] ); ?></th>
 									<td data-th="Minoxidil — thuốc"><?php echo esc_html( $fmx_row['drug'] ); ?></td>
-									<td data-th="Routine mỹ phẩm chăm sóc"><?php echo esc_html( $fmx_row['care'] ); ?></td>
+									<td data-th="Quy trình chăm sóc bằng mỹ phẩm"><?php echo esc_html( $fmx_row['care'] ); ?></td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>
@@ -270,12 +270,12 @@ $fmx_situations = array(
 				<div class="fmx-philosophy__intro">
 					<p class="fit-eyebrow fmx-eyebrow">Con đường của FIT</p>
 					<h2 id="fmx-fit-title">Nuôi dưỡng tận gốc — triết lý chăm sóc của FIT</h2>
-					<p>FIT chọn con đường thứ ba: không điều trị, không hứa hẹn — chỉ chăm sóc da đầu mỗi ngày bằng một routine đơn giản, minh bạch và bền bỉ. Vì chúng tôi tin <strong>da đầu khỏe thì tóc mới có điều kiện khỏe</strong> — và điều đó không đến từ một tuần dùng thử.</p>
+					<p>FIT chọn con đường thứ ba: không điều trị, không hứa hẹn — chỉ chăm sóc da đầu mỗi ngày bằng một quy trình đơn giản, minh bạch và bền bỉ. Vì chúng tôi tin <strong>da đầu khỏe thì tóc mới có điều kiện khỏe</strong> — và điều đó không đến từ một tuần dùng thử.</p>
 				</div>
 				<ul class="fmx-philosophy__list">
 					<li>
 						<strong>Không hứa kết quả nhanh.</strong>
-						<span>Chu kỳ tóc tính bằng tháng. FIT luôn nói rõ: hãy cho routine ít nhất 8–12 tuần như mọi thói quen chăm sóc nghiêm túc, và theo dõi thay đổi bằng chính ảnh của bạn.</span>
+						<span>Chu kỳ tóc tính bằng tháng. FIT luôn nói rõ: hãy cho quy trình ít nhất 8–12 tuần như mọi thói quen chăm sóc nghiêm túc, và theo dõi thay đổi bằng chính ảnh của bạn.</span>
 					</li>
 					<li>
 						<strong>Minh bạch đến từng chất.</strong>
@@ -290,7 +290,7 @@ $fmx_situations = array(
 					<a class="fmx-pill" href="<?php echo esc_url( home_url( '/thanh-phan/' ) ); ?>">Atlas thành phần <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<a class="fmx-pill" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Làm trắc nghiệm chọn sản phẩm <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<a class="fmx-pill" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai dòng hương <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-					<a class="fmx-pill" href="<?php echo esc_url( home_url( '/kien-thuc/' ) ); ?>">Đọc thêm trong Journal <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="fmx-pill" href="<?php echo esc_url( home_url( '/kien-thuc/' ) ); ?>">Đọc thêm trong mục Kiến thức <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				</nav>
 			</div>
 		</section>
@@ -302,7 +302,7 @@ $fmx_situations = array(
 					<div class="fmx-cta__copy">
 						<p class="fit-eyebrow fmx-eyebrow fmx-eyebrow--dark">Bắt đầu nhẹ nhàng</p>
 						<h2 id="fmx-cta-title">Nếu hôm nay bạn chọn con đường chăm sóc</h2>
-						<p>Ba câu hỏi ngắn về tóc và da đầu của bạn — FIT gợi ý routine phù hợp để bắt đầu, kèm lời nhắc trung thực: kiên nhẫn 8–12 tuần, và khám bác sĩ nếu rụng tóc đang tiến triển.</p>
+						<p>Ba câu hỏi ngắn về tóc và da đầu của bạn — FIT gợi ý quy trình phù hợp để bắt đầu, kèm lời nhắc trung thực: kiên nhẫn 8–12 tuần, và khám bác sĩ nếu rụng tóc đang tiến triển.</p>
 					</div>
 					<div class="fmx-cta__actions">
 						<a class="fmx-cta__btn" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Làm trắc nghiệm 1 phút <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>

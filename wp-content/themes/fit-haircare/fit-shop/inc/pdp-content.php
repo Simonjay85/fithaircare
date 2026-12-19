@@ -153,7 +153,7 @@ if ( ! function_exists( 'fit_shop_pdp_content' ) ) {
 				array( 'icon' => 'drop', 'title' => 'Bước serum riêng', 'text' => 'Thoa trực tiếp lên da đầu sau bước gội và xả.' ),
 				array( 'icon' => 'leaf', 'title' => 'Tổ hợp rong biển', 'text' => 'Bioenergizer™ với panthenol, Laminaria digitata và Pelvetia canaliculata trong INCI.' ),
 				array( 'icon' => 'check', 'title' => 'Peptide + cỏ ba lá', 'text' => 'Acetyl Tetrapeptide-3 và Trifolium pratense trong công thức công bố.' ),
-				array( 'icon' => 'box', 'title' => '250 ml', 'text' => 'Dung tích cho routine sáng và tối theo hướng dẫn trên nhãn.' ),
+				array( 'icon' => 'box', 'title' => '250 ml', 'text' => 'Dùng sáng và tối theo hướng dẫn trên nhãn.' ),
 			),
 			'shampoo' => array(
 				array( 'icon' => 'drop', 'title' => 'Bước làm sạch', 'text' => 'Massage lên tóc ướt, xả sạch và lặp lại khi cần.' ),
@@ -171,12 +171,12 @@ if ( ! function_exists( 'fit_shop_pdp_content' ) ) {
 				array( 'icon' => 'drop', 'title' => 'Đủ hai bước', 'text' => 'Một chai dầu gội và một chai dầu xả, mỗi chai 250 ml.' ),
 				array( 'icon' => 'check', 'title' => 'Cùng một hương', 'text' => 'Hai chai trong bộ dùng cùng lựa chọn Gừng hoặc Trầm.' ),
 				array( 'icon' => 'leaf', 'title' => 'Nền công thức Active', 'text' => 'Caffeine, panthenol và Seveov™ maca theo INCI công bố.' ),
-				array( 'icon' => 'box', 'title' => 'Routine rõ ràng', 'text' => 'Làm sạch trước, dưỡng sau gội; đọc nhãn từng chai để dùng đúng.' ),
+				array( 'icon' => 'box', 'title' => 'Quy trình hai bước', 'text' => 'Làm sạch trước, dưỡng sau gội; đọc nhãn từng chai để dùng đúng.' ),
 			),
 			'trio' => array(
 				array( 'icon' => 'drop', 'title' => 'Đủ ba bước', 'text' => 'Dầu gội, dầu xả và serum Phyto Boost, mỗi chai 250 ml.' ),
-				array( 'icon' => 'check', 'title' => 'Một routine liền mạch', 'text' => 'Làm sạch, dưỡng sau gội rồi serum trực tiếp lên da đầu.' ),
-				array( 'icon' => 'leaf', 'title' => 'Active + Phyto Boost', 'text' => 'Kết hợp nhóm caffeine/maca với tổ hợp rong biển trong serum.' ),
+				array( 'icon' => 'check', 'title' => 'Ba bước chăm sóc', 'text' => 'Làm sạch, dưỡng sau gội rồi serum trực tiếp lên da đầu.' ),
+				array( 'icon' => 'leaf', 'title' => 'Active + Phyto Boost', 'text' => 'Bộ ba kết hợp dầu gội, dầu xả Active và serum Phyto Boost.' ),
 				array( 'icon' => 'box', 'title' => 'Hai hương cho gội xả', 'text' => 'Dầu gội và dầu xả cùng Gừng hoặc Trầm theo lựa chọn.' ),
 			),
 		);
@@ -256,7 +256,7 @@ if ( ! function_exists( 'fit_shop_pdp_content' ) ) {
 			'highlights'     => isset( $highlights[ $group_key ] ) ? $highlights[ $group_key ] : array(),
 			'science'        => array(
 				'kicker'    => 'Công thức & bằng chứng',
-				'title'     => 'Thành phần nổi bật, nói đúng mức bằng chứng.',
+				'title'     => 'Thành phần và nghiên cứu liên quan',
 				'lead'      => $science_lead,
 				'media'     => fit_shop_theme_asset_url_if_exists( 'assets/images/journal-textures.webp' ),
 				'media_alt' => 'Kết cấu gel và kem dưỡng FIT',
@@ -264,7 +264,7 @@ if ( ! function_exists( 'fit_shop_pdp_content' ) ) {
 			),
 			'routine'        => array(
 				'kicker'     => 'Cách sử dụng',
-				'title'      => 'Một routine rõ ràng, dễ duy trì.',
+				'title'      => 'Các bước chăm sóc hằng ngày',
 				'lead'       => $routine_lead,
 				'steps'      => fit_shop_pdp_routine_steps( $part_keys ),
 				'media_main' => fit_shop_theme_asset_url_if_exists( $routine_media_main ),

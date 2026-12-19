@@ -14,7 +14,7 @@ get_header();
 		<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 			<div>
 				<?php fit_breadcrumbs( array( array( 'Kiến thức', fit_page_url( 'kien-thuc' ) ), array( wp_strip_all_tags( get_the_archive_title() ), null ) ) ); ?>
-				<p class="fit-eyebrow">FIT Journal</p>
+				<p class="fit-eyebrow">Kiến thức FIT</p>
 				<h1><?php the_archive_title(); ?></h1>
 				<?php the_archive_description( '<div class="fp-hero__lead">', '</div>' ); ?>
 			</div>

@@ -39,11 +39,11 @@ while ( have_posts() ) :
 				<div class="fit-ingr-scents">
 					<figure>
 						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-ginger.webp' ) ); ?>" alt="Dầu gội FIT hương Gừng cùng củ gừng tươi" loading="lazy" decoding="async">
-						<figcaption><strong>Ginger — Gừng</strong><span>Cay ấm, tươi mới</span></figcaption>
+						<figcaption><strong>Hương Gừng</strong><span>Cay ấm, tươi mới</span></figcaption>
 					</figure>
 					<figure>
 						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-oudwood.webp' ) ); ?>" alt="Bộ gội xả FIT hương Trầm và gỗ trầm" loading="lazy" decoding="async">
-						<figcaption><strong>Oudwood — Trầm</strong><span>Gỗ trầm lắng, thư thái</span></figcaption>
+						<figcaption><strong>Trầm Hương</strong><span>Gỗ trầm lắng, thư thái</span></figcaption>
 					</figure>
 				</div>
 			</div>

@@ -6,10 +6,10 @@
  * three numbered chapters, pull quote, emerald closing band.
  *
  * OWNER VERIFICATION NEEDED before publication: the mockup implies a London
- * heritage. Verified facts (Catalogue FIT Haircare 2027 VI): products are
+ * heritage. Verified facts (Danh mục sản phẩm FIT Haircare 2027 VI): products are
  * made in the UK; exclusive Vietnam distributor is Genstone Beauty
  * (fitvn@genstone.vn). Founding place/year/history is NOT verified, so the
- * copy below only claims *inspiration* from British grooming culture and
+ * copy below only claims *inspiration* from British chăm sóc diện mạo culture and
  * invents no dates or founder story. Confirm or replace the hero
  * image (a real London B&W photo is not in the repo; an existing campaign
  * photo is shown in grayscale) and approve chapter copy in WP admin.
@@ -24,7 +24,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$fite_content = trim( wp_strip_all_tags( (string) get_the_content() ) );
-	$fite_lead    = has_excerpt() ? get_the_excerpt() : 'Hành trình tạo nên một thương hiệu chăm sóc tóc nam — từ tinh thần grooming chỉn chu, nền tảng khoa học hiện đại và sự thấu hiểu nhu cầu của nam giới Việt Nam.';
+	$fite_lead    = has_excerpt() ? get_the_excerpt() : 'Hành trình tạo nên một thương hiệu chăm sóc tóc nam — từ tinh thần chăm sóc diện mạo chỉn chu, nền tảng khoa học hiện đại và sự thấu hiểu nhu cầu của nam giới Việt Nam.';
 	?>
 <main id="main-content" class="fit-main fit-editorial-v2 fite fite-brand">
 	<section class="fite-hero fite-hero--mono">
@@ -47,7 +47,7 @@ while ( have_posts() ) :
 		<div class="fite-wrap">
 			<div class="fite-center">
 				<h2 class="fite-h2">Câu chuyện thương hiệu</h2>
-				<p class="fite-lead">FIT Haircare Vietnam bắt đầu từ một niềm tin đơn giản: chăm sóc tóc cũng là một phần của phong thái nam giới. Chúng tôi kết hợp tinh thần grooming Anh Quốc, kiến thức chăm sóc tóc và da đầu, cùng sự thấu hiểu nhu cầu của nam giới Việt Nam để tạo nên những giải pháp gọn gàng, dễ duy trì và bền vững.</p>
+				<p class="fite-lead">FIT Haircare Việt Nam bắt đầu từ một niềm tin đơn giản: chăm sóc tóc cũng là một phần của phong thái nam giới. Chúng tôi kết hợp tinh thần chăm sóc diện mạo Anh Quốc, kiến thức chăm sóc tóc và da đầu, cùng sự thấu hiểu nhu cầu của nam giới Việt Nam để tạo nên những giải pháp gọn gàng, dễ duy trì và bền vững.</p>
 			</div>
 
 			<div class="fite-chapters" style="margin-top:clamp(48px,7vw,88px)">
@@ -55,9 +55,9 @@ while ( have_posts() ) :
 					<div class="fite-split__copy fite-copy">
 						<p class="fite-eyebrow">Chương 01</p>
 						<p class="fite-chapter-num" aria-hidden="true">01</p>
-						<h3 class="fite-h2">Khởi nguồn từ văn hoá grooming Anh Quốc</h3>
-						<p>FIT được truyền cảm hứng từ văn hoá grooming lâu đời tại Anh Quốc — nơi sự chỉn chu, gọn gàng và tinh tế được xem là một phần của bản lĩnh.</p>
-						<p>Ở đó, chăm sóc tóc không chỉ là thói quen, mà là một nghi thức thể hiện sự tôn trọng bản thân và thế giới xung quanh. Tinh thần ấy là nền tảng để FIT xây dựng trải nghiệm grooming hiện đại, phù hợp với nhịp sống của nam giới Việt Nam. Toàn bộ sản phẩm FIT được sản xuất tại Anh.</p>
+						<h3 class="fite-h2">Khởi nguồn từ văn hoá chăm sóc diện mạo Anh Quốc</h3>
+						<p>FIT được truyền cảm hứng từ văn hoá chăm sóc diện mạo lâu đời tại Anh Quốc — nơi sự chỉn chu, gọn gàng và tinh tế được xem là một phần của bản lĩnh.</p>
+						<p>Ở đó, chăm sóc tóc không chỉ là thói quen, mà là một nghi thức thể hiện sự tôn trọng bản thân và thế giới xung quanh. Tinh thần ấy là nền tảng để FIT xây dựng trải nghiệm chăm sóc diện mạo hiện đại, phù hợp với nhịp sống của nam giới Việt Nam. Toàn bộ sản phẩm FIT được sản xuất tại Anh.</p>
 						<a class="fite-btn" href="<?php echo esc_url( fit_page_url( 'khoa-hoc' ) ); ?>">Tìm hiểu thêm</a>
 					</div>
 					<figure class="fite-media">

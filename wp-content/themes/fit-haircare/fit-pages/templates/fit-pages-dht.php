@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: FIT Pages — DHT blocker
+ * Template Name: FIT Pages — chất ức chế DHT
  * DHT science pillar (/dht-blocker-la-gi/, also /dht-la-gi/).
  *
  * Interactive scientific explainer: what DHT is, how the testosterone
@@ -60,7 +60,7 @@ $fsc_steps = array(
 		'short'  => 'Testosterone',
 		'sub'    => 'hormone nền',
 		'title'  => 'Testosterone — hormone bình thường của cơ thể',
-		'body'   => 'Testosterone là hormone sinh lý cần thiết ở cả nam và nữ, tham gia nhiều chức năng của cơ thể. Bản thân nó không phải “thủ phạm” gây rụng tóc — nó chỉ là nguyên liệu đầu vào: một phần nhỏ testosterone được chuyển hóa thành DHT tại các mô nhạy cảm, trong đó có da đầu. Phần lớn người rụng tóc kiểu androgenetic có nồng độ hormone trong máu hoàn toàn bình thường.',
+		'body'   => 'Testosterone là hormone sinh lý cần thiết ở cả nam và nữ, tham gia nhiều chức năng của cơ thể. Bản thân nó không phải “thủ phạm” gây rụng tóc — nó chỉ là nguyên liệu đầu vào: một phần nhỏ testosterone được chuyển hóa thành DHT tại các mô nhạy cảm, trong đó có da đầu. Phần lớn người rụng tóc nội tiết tố androgen do di truyền có nồng độ hormone trong máu hoàn toàn bình thường.',
 		'note'   => 'Ghi nhớ: vấn đề không nằm ở việc cơ thể “có testosterone”.',
 	),
 	'enzyme'       => array(
@@ -68,7 +68,7 @@ $fsc_steps = array(
 		'short'  => 'Enzyme 5α-reductase',
 		'sub'    => 'khâu chuyển hóa',
 		'title'  => 'Enzyme 5α-reductase — khâu chuyển hóa then chốt',
-		'body'   => 'Enzyme 5α-reductase hiện diện trong nhiều mô, gồm cả nang tóc, và làm nhiệm vụ chuyển testosterone thành DHT. Trên sơ đồ, vòng trái của DHT mất đi một nốt đôi so với testosterone — đó chính là kết quả của bước khử này. Đây là khâu mà finasteride (thuốc kê đơn) ức chế trực tiếp. Các chất thực vật được gọi là “DHT blocker tự nhiên” như saw palmetto cũng được giả thuyết tác động khâu này, nhưng ở mức nhẹ hơn nhiều.',
+		'body'   => 'Enzyme 5α-reductase hiện diện trong nhiều mô, gồm cả nang tóc, và làm nhiệm vụ chuyển testosterone thành DHT. Trên sơ đồ, vòng trái của DHT mất đi một nốt đôi so với testosterone — đó chính là kết quả của bước khử này. Đây là khâu mà finasteride (thuốc kê đơn) ức chế trực tiếp. Các chất thực vật được gọi là “Chất ức chế DHT tự nhiên” như saw palmetto cũng được giả thuyết tác động khâu này, nhưng ở mức nhẹ hơn nhiều.',
 		'note'   => 'Ghi nhớ: “chặn DHT” theo nghĩa y khoa nghĩa là tác động vào khâu enzyme này.',
 	),
 	'dht'          => array(
@@ -99,11 +99,11 @@ $fsc_steps = array(
 				<?php fit_breadcrumbs( array( array( 'Kiến thức', home_url( '/kien-thuc/' ) ), array( get_the_title(), null ) ) ); ?>
 				<p class="fit-eyebrow fsc-eyebrow">Khoa học nang tóc</p>
 				<h1 id="fsc-hero-title"><?php the_title(); ?></h1>
-				<p class="fsc-hero__lead">DHT là hormone bình thường của cơ thể — nhưng với người có nang tóc nhạy cảm di truyền, nó là tâm điểm của rụng tóc kiểu androgenetic. Trang này dựng lại con đường sinh học của DHT, đặt “DHT blocker” vào đúng ngữ cảnh và xếp từng nhóm chất theo mức bằng chứng thật, để bạn đọc quảng cáo với con mắt tỉnh táo.</p>
+				<p class="fsc-hero__lead">DHT là hormone bình thường của cơ thể — nhưng với người có nang tóc nhạy cảm di truyền, nó là tâm điểm của rụng tóc nội tiết tố androgen do di truyền. Trang này dựng lại con đường sinh học của DHT, đặt “chất ức chế DHT” vào đúng ngữ cảnh và xếp từng nhóm chất theo mức bằng chứng thật, để bạn đọc quảng cáo với con mắt tỉnh táo.</p>
 			</div>
 			<aside class="fsc-answer" aria-label="Câu trả lời nhanh">
 				<p class="fsc-answer__label">Câu trả lời nhanh</p>
-				<p class="fsc-answer__text"><strong>DHT</strong> (dihydrotestosterone) là hormone chuyển hóa từ testosterone nhờ enzyme 5α-reductase. <strong>DHT blocker</strong> (chất chặn DHT) là nhóm chất cản trở con đường này — từ thuốc kê đơn ức chế enzyme cho tới các chiết xuất thực vật đang được nghiên cứu. Với người có nang tóc nhạy cảm di truyền, DHT gắn vào nang và khiến nang teo nhỏ dần qua từng chu kỳ mọc.</p>
+				<p class="fsc-answer__text"><strong>DHT</strong> (dihydrotestosterone) là hormone chuyển hóa từ testosterone nhờ enzyme 5α-reductase. <strong>chất ức chế DHT</strong> (chất chặn DHT) là nhóm chất cản trở con đường này — từ thuốc kê đơn ức chế enzyme cho tới các chiết xuất thực vật đang được nghiên cứu. Với người có nang tóc nhạy cảm di truyền, DHT gắn vào nang và khiến nang teo nhỏ dần qua từng chu kỳ mọc.</p>
 			</aside>
 		</div>
 	</section>
@@ -312,7 +312,7 @@ $fsc_steps = array(
 		</div>
 
 		<aside class="fsc-honest" aria-label="Lưu ý quan trọng về hormone">
-			<p><strong>Hormone không phải kẻ xấu.</strong> Testosterone và DHT đều là hormone bình thường, cần thiết cho cơ thể. Rụng tóc kiểu androgenetic không xảy ra vì hormone “quá cao” hay cơ thể “tiết sai” — khác biệt nằm ở <em>độ nhạy di truyền của chính nang tóc</em>. Đây là lý do hai người có cùng mức hormone vẫn có thể giữ tóc rất khác nhau.</p>
+			<p><strong>Hormone không phải kẻ xấu.</strong> Testosterone và DHT đều là hormone bình thường, cần thiết cho cơ thể. Rụng tóc kiểu nội tiết tố androgen và di truyền không xảy ra vì hormone “quá cao” hay cơ thể “tiết sai” — khác biệt nằm ở <em>độ nhạy di truyền của chính nang tóc</em>. Đây là lý do hai người có cùng mức hormone vẫn có thể giữ tóc rất khác nhau.</p>
 		</aside>
 	</section>
 
@@ -321,7 +321,7 @@ $fsc_steps = array(
 		<header class="fsc-section-head">
 			<p class="fit-eyebrow fsc-eyebrow">Nhìn rộng hơn DHT</p>
 			<h2 id="fsc-causes-title">Không phải rụng tóc nào cũng do DHT</h2>
-			<p class="fsc-section-intro">DHT chỉ liên quan tới rụng tóc kiểu androgenetic — một trong nhiều loại rụng tóc. Gắn mọi sự rụng vào DHT là cách nhanh nhất để mua sai giải pháp. Những nguyên nhân phổ biến khác:</p>
+			<p class="fsc-section-intro">DHT chỉ liên quan tới rụng tóc nội tiết tố androgen do di truyền — một trong nhiều loại rụng tóc. Gắn mọi sự rụng vào DHT là cách nhanh nhất để mua sai giải pháp. Những nguyên nhân phổ biến khác:</p>
 		</header>
 		<ul class="fsc-causes">
 			<li class="fsc-cause">
@@ -334,7 +334,7 @@ $fsc_steps = array(
 			</li>
 			<li class="fsc-cause">
 				<h3>Rối loạn tuyến giáp</h3>
-				<p>Cả cường giáp lẫn suy giáp đều có thể gây rụng tóc lan tỏa, thường đi kèm triệu chứng khác như thay đổi cân nặng, mệt mỏi, tim đập nhanh hay sợ lạnh. Rụng tóc do giáp không đáp ứng với bất kỳ “DHT blocker” nào — cần điều trị tuyến giáp.</p>
+				<p>Cả cường giáp lẫn suy giáp đều có thể gây rụng tóc lan tỏa, thường đi kèm triệu chứng khác như thay đổi cân nặng, mệt mỏi, tim đập nhanh hay sợ lạnh. Rụng tóc do giáp không đáp ứng với bất kỳ “chất ức chế DHT” nào — cần điều trị tuyến giáp.</p>
 			</li>
 			<li class="fsc-cause">
 				<h3>Rụng tóc từng mảng (alopecia areata)</h3>
@@ -362,7 +362,7 @@ $fsc_steps = array(
 			<header class="fsc-section-head">
 				<p class="fit-eyebrow fsc-eyebrow">Bằng chứng theo từng nhóm chất</p>
 				<h2 id="fsc-ladder-title">Các nhóm chất được nghiên cứu — xếp theo mức bằng chứng</h2>
-				<p class="fsc-section-intro">Cùng được gọi là “DHT blocker” trong quảng cáo, nhưng khoảng cách bằng chứng giữa một thuốc kê đơn và một chiết xuất thực vật là rất lớn. Đọc theo thang giảm dần: càng xuống dưới, bằng chứng càng sớm và càng cần thêm nghiên cứu.</p>
+				<p class="fsc-section-intro">Cùng được gọi là “chất ức chế DHT” trong quảng cáo, nhưng khoảng cách bằng chứng giữa một thuốc kê đơn và một chiết xuất thực vật là rất lớn. Đọc theo thang giảm dần: càng xuống dưới, bằng chứng càng sớm và càng cần thêm nghiên cứu.</p>
 			</header>
 			<ol class="fsc-ladder">
 				<?php
@@ -407,7 +407,7 @@ $fsc_steps = array(
 					<?php endforeach; ?>
 				</ul>
 			</div>
-			<p class="fsc-ladder__disclaimer"><strong>Mỹ phẩm không phải thuốc.</strong> Không chất mỹ phẩm nào — kể cả caffeine trong dầu gội — thay thế được điều trị khi bạn đã được chẩn đoán rụng tóc kiểu androgenetic. Quyết định dùng thuốc kê đơn thuộc về bác sĩ.</p>
+			<p class="fsc-ladder__disclaimer"><strong>Mỹ phẩm không phải thuốc.</strong> Không chất mỹ phẩm nào — kể cả caffeine trong dầu gội — thay thế được điều trị khi bạn đã được chẩn đoán rụng tóc nội tiết tố androgen do di truyền. Quyết định dùng thuốc kê đơn thuộc về bác sĩ.</p>
 		</section>
 	<?php endif; ?>
 
@@ -420,7 +420,7 @@ $fsc_steps = array(
 			<div class="fsc-fit__copy">
 				<p class="fit-eyebrow fsc-eyebrow">Cách FIT tiếp cận</p>
 				<h2 id="fsc-fit-title">FIT chăm sóc nang tóc theo cách nào</h2>
-				<p>FIT không làm thuốc và không gọi sản phẩm của mình là “DHT blocker”. Nếu rụng tóc của bạn thuộc kiểu androgenetic, đường điều trị thuộc về bác sĩ da liễu. Việc một routine mỹ phẩm làm được — và làm tử tế — là chăm sóc môi trường nang tóc sống:</p>
+				<p>FIT không làm thuốc và không gọi sản phẩm của mình là “chất ức chế DHT”. Nếu rụng tóc của bạn thuộc kiểu nội tiết tố androgen và di truyền, đường điều trị thuộc về bác sĩ da liễu. Việc một quy trình chăm sóc bằng mỹ phẩm làm được — và làm tử tế — là chăm sóc môi trường nang tóc sống:</p>
 				<ul class="fsc-fit__pillars">
 					<li>
 						<h3>Làm sạch đúng</h3>
@@ -432,7 +432,7 @@ $fsc_steps = array(
 					</li>
 					<li>
 						<h3>Kiên nhẫn đều đặn</h3>
-						<p>Chu kỳ tóc tính bằng tháng, không bằng ngày. Bất kỳ routine nào — kể cả điều trị y khoa — đều cần thời gian đều đặn mới đánh giá được.</p>
+						<p>Chu kỳ tóc tính bằng tháng, không bằng ngày. Bất kỳ quy trình nào — kể cả điều trị y khoa — đều cần thời gian đều đặn mới đánh giá được.</p>
 					</li>
 				</ul>
 				<p class="fsc-fit__honest">Caffeine là hoạt chất trong công thức Active Shampoo Ginger được nghiên cứu trong mô hình nang tóc người nuôi cấy (ex vivo) — nơi nó đối kháng tác động ức chế của testosterone lên nang tóc. FIT công khai cả bằng chứng lẫn giới hạn của nghiên cứu này, thay vì viết lại nó thành “chặn DHT”.</p>
@@ -452,7 +452,7 @@ $fsc_steps = array(
 		</header>
 		<div class="fit-accordion fsc-faq">
 			<details>
-				<summary>DHT blocker tự nhiên có hiệu quả không? <?php echo fit_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+				<summary>Chất ức chế DHT tự nhiên có hiệu quả không? <?php echo fit_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 				<div class="fsc-faq__answer">
 					<p>“Tự nhiên” có bằng chứng, nhưng ở mức nhỏ và sớm: saw palmetto có một số thử nghiệm trên người quy mô nhỏ với tín hiệu tích cực, tinh dầu hương thảo có một nghiên cứu nhỏ so với minoxidil 2% — cả hai đều chưa được lặp lại ở quy mô lớn và hiệu quả nếu có cũng thấp hơn nhiều so với thuốc kê đơn ức chế 5α-reductase. “Tự nhiên” không đồng nghĩa vô dụng, nhưng cũng không đồng nghĩa hiệu quả như thuốc — và không nên trì hoãn khám bác sĩ để chờ một chiết xuất.</p>
 				</div>
@@ -472,13 +472,13 @@ $fsc_steps = array(
 			<details>
 				<summary>Nữ có bị rụng tóc do DHT không? <?php echo fit_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 				<div class="fsc-faq__answer">
-					<p>Có — nữ cũng có testosterone và DHT, và cũng có thể rụng tóc kiểu androgenetic. Tuy nhiên biểu hiện thường khác: chủ yếu thưa lan tỏa vùng đỉnh và rãnh chia tóc rộng ra, thay vì hói hai bên trán như nam. Rụng tóc ở nữ cũng dễ chồng lấp với thiếu sắt, rối loạn giáp hay hormone sinh sản — vì vậy chẩn đoán của bác sĩ da liễu càng quan trọng trước khi chọn bất kỳ can thiệp nào.</p>
+					<p>Có — nữ cũng có testosterone và DHT, và cũng có thể rụng tóc nội tiết tố androgen do di truyền. Tuy nhiên biểu hiện thường khác: chủ yếu thưa lan tỏa vùng đỉnh và rãnh chia tóc rộng ra, thay vì hói hai bên trán như nam. Rụng tóc ở nữ cũng dễ chồng lấp với thiếu sắt, rối loạn giáp hay hormone sinh sản — vì vậy chẩn đoán của bác sĩ da liễu càng quan trọng trước khi chọn bất kỳ can thiệp nào.</p>
 				</div>
 			</details>
 			<details>
 				<summary>Khi nào cần xét nghiệm hormone? <?php echo fit_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 				<div class="fsc-faq__answer">
-					<p>Phần lớn người rụng tóc kiểu androgenetic có hormone hoàn toàn bình thường, nên xét nghiệm hormone không phải việc mặc định ai cũng cần. Bác sĩ thường cân nhắc xét nghiệm khi rụng tóc đi kèm dấu hiệu rối loạn hormone: kinh nguyệt không đều, mụn nặng bất thường, rậm lông, thay đổi cân nặng hay mệt mỏi kéo dài. Đó là quyết định cá nhân hóa — không nên tự xét nghiệm rồi tự suy luận.</p>
+					<p>Phần lớn người rụng tóc nội tiết tố androgen do di truyền có hormone hoàn toàn bình thường, nên xét nghiệm hormone không phải việc mặc định ai cũng cần. Bác sĩ thường cân nhắc xét nghiệm khi rụng tóc đi kèm dấu hiệu rối loạn hormone: kinh nguyệt không đều, mụn nặng bất thường, rậm lông, thay đổi cân nặng hay mệt mỏi kéo dài. Đó là quyết định cá nhân hóa — không nên tự xét nghiệm rồi tự suy luận.</p>
 				</div>
 			</details>
 		</div>
@@ -521,7 +521,7 @@ $fsc_steps = array(
 					<article class="fsc-path__step">
 						<span class="fsc-path__number">01</span>
 						<h3><a class="fsc-card-link" href="<?php echo esc_url( fit_page_url( 'chon-san-pham' ) ); ?>">Làm trắc nghiệm tóc</a></h3>
-						<p>Ba câu hỏi ngắn về vùng tóc thưa, mức độ rụng và loại da đầu để gợi ý routine phù hợp.</p>
+						<p>Ba câu hỏi ngắn về vùng tóc thưa, mức độ rụng và loại da đầu để gợi ý quy trình phù hợp.</p>
 						<span class="fsc-path__cta">Bắt đầu <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</article>
 				</li>
@@ -536,7 +536,7 @@ $fsc_steps = array(
 				<li>
 					<article class="fsc-path__step">
 						<span class="fsc-path__number">03</span>
-						<h3><a class="fsc-card-link" href="<?php echo esc_url( home_url( '/kien-thuc/' ) ); ?>">Đọc thêm trên Journal</a></h3>
+						<h3><a class="fsc-card-link" href="<?php echo esc_url( home_url( '/kien-thuc/' ) ); ?>">Đọc thêm trong mục Kiến thức</a></h3>
 						<p>Các bài viết ngắn về chăm sóc tóc, đọc nhãn và dùng bộ FIT đúng từng bước.</p>
 						<span class="fsc-path__cta">Tới kiến thức <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</article>

@@ -285,7 +285,7 @@ while ( have_posts() ) :
 			<section class="fs-pdp__info">
 				<p class="fs-pdp__meta"><?php echo esc_html( fit_shop_product_category_label( $product, $fit_shop_key ) . ' · ' . fit_shop_group_volume( $fit_shop_key ) ); ?></p>
 				<h1 class="product_title"><?php echo esc_html( $fit_shop_display_name ); ?></h1>
-				<?php if ( $fit_shop_scent_label ) : ?><p class="fs-pdp__scent-label">Hương <?php echo esc_html( $fit_shop_scent_label ); ?></p><?php endif; ?>
+				<?php if ( $fit_shop_scent_label ) : ?><p class="fs-pdp__scent-label"><?php echo esc_html( 'Gừng' === $fit_shop_scent_label ? 'Hương Gừng' : $fit_shop_scent_label ); ?></p><?php endif; ?>
 				<?php if ( $product->get_sku() ) : ?>
 					<p class="fs-pdp__sku" data-fit-shop-sku>Mã sản phẩm · <?php echo esc_html( $product->get_sku() ); ?></p>
 				<?php endif; ?>
@@ -328,7 +328,7 @@ while ( have_posts() ) :
 
 				<ul class="fs-pdp__assurance">
 					<li><?php echo fit_shop_icon( 'drop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( count( $fit_shop_part_keys ) > 1 ? count( $fit_shop_part_keys ) . ' chai, mỗi chai 250 ml' : 'Dung tích 250 ml' ); ?></span></li>
-					<li><?php echo fit_shop_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Giao toàn quốc · Phí ship <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['fee'] ) ) ); ?>, miễn phí từ <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['free_over'] ) ) ); ?></span></li>
+					<li><?php echo fit_shop_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Giao toàn quốc · Phí giao hàng <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['fee'] ) ) ); ?>, miễn phí từ <?php echo esc_html( wp_strip_all_tags( wc_price( $fit_shop_ship['free_over'] ) ) ); ?></span></li>
 					<li><?php echo fit_shop_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Tư vấn qua Zalo <a href="<?php echo esc_url( $fit_shop_contact['zalo'] ); ?>"><?php echo esc_html( $fit_shop_contact['phone'] ); ?></a></span></li>
 				</ul>
 				<p class="fs-pdp__importer">Nhập khẩu &amp; phân phối độc quyền tại Việt Nam bởi <strong>Công ty Genstone Beauty</strong>.</p>
@@ -468,7 +468,7 @@ while ( have_posts() ) :
 					<details>
 						<summary>Gừng hay Trầm khác nhau thế nào? <?php echo fit_shop_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 						<div class="fs-accordion__content">
-							<p>Gừng (Ginger) có sắc hương cay ấm. Trầm (Oudwood) mang hương gỗ trầm lắng.<?php echo count( $fit_shop_part_keys ) > 1 ? ' Dầu gội và dầu xả trong bộ cùng một hương.' : ''; ?> Hai hương dùng cùng công thức chăm sóc; hương chỉ khác ở tinh dầu tạo mùi.</p>
+							<p>Hương Gừng cay ấm. Trầm Hương mang mùi gỗ dịu và sâu.<?php echo count( $fit_shop_part_keys ) > 1 ? ' Dầu gội và dầu xả trong bộ cùng một hương.' : ''; ?> Hai hương dùng cùng công thức chăm sóc; hương chỉ khác ở tinh dầu tạo mùi.</p>
 						</div>
 					</details>
 				<?php endif; ?>

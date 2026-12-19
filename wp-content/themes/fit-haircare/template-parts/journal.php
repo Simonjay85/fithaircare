@@ -1,6 +1,6 @@
 <?php
 /**
- * FIT Journal block. Homepage teaser (3 equal cards) or posts-page listing
+ * Kiến thức FIT block. Homepage teaser (3 equal cards) or posts-page listing
  * (featured story + grid) when 'listing' is set.
  */
 defined( 'ABSPATH' ) || exit;
@@ -12,19 +12,19 @@ if ( false !== $cover ) {
 }
 $sub = $listing ? 'h2' : 'h3';
 ?>
-<section class="fit-section fj<?php echo $listing ? ' fj--listing' : ''; ?>" aria-label="FIT Journal">
+<section class="fit-section fj<?php echo $listing ? ' fj--listing' : ''; ?>" aria-label="Kiến thức FIT">
 	<div class="fit-container">
 		<?php if ( $listing ) : ?>
 			<header class="fit-page-hero fit-page-hero--plain">
 				<?php fit_breadcrumbs( array( array( 'Kiến thức', null ) ) ); ?>
-				<p class="fit-eyebrow">FIT Journal</p>
+				<p class="fit-eyebrow">Kiến thức FIT</p>
 				<h1>Kiến thức <em>chăm sóc tóc</em></h1>
 				<p class="fit-page-hero__lead">Hướng dẫn chọn sản phẩm, đọc nhãn và dùng bộ FIT Haircare đúng từng bước.</p>
 			</header>
 		<?php else : ?>
 			<header class="fit-section-heading fit-section-heading--split">
 				<div>
-					<p class="fit-eyebrow">FIT Journal</p>
+					<p class="fit-eyebrow">Kiến thức FIT</p>
 					<h2>Kiến thức <em>chăm sóc tóc</em></h2>
 				</div>
 				<a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>">Tất cả bài viết <?php echo fit_icon( 'arrow' ); ?></a>

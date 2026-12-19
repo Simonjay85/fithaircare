@@ -125,7 +125,7 @@ $cards = array( 'serum', 'keep-thick', 'shampoo', 'conditioner' );
 					$mins = max( 1, (int) ceil( $words / 200 ) );
 					?>
 					<article class="fhm-article">
-						<a href="<?php echo esc_url( get_permalink( $post ) ); ?>"><img src="<?php echo esc_url( $thumb ); ?>" alt="" loading="lazy"></a>
+						<a aria-label="<?php echo esc_attr( get_the_title( $post ) ); ?>" href="<?php echo esc_url( get_permalink( $post ) ); ?>"><img src="<?php echo esc_url( $thumb ); ?>" alt="" loading="lazy"></a>
 						<p class="fhm-article__cat"><?php echo esc_html( $cats ? $cats[0]->name : 'Kiến thức' ); ?></p>
 						<h3><a href="<?php echo esc_url( get_permalink( $post ) ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h3>
 						<p class="fhm-article__meta"><?php echo esc_html( get_the_date( 'd.m.Y', $post ) ); ?> · <?php echo esc_html( $mins ); ?> phút đọc →</p>

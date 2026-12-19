@@ -45,14 +45,14 @@ function fit_contract_catalog() {
 		'duo' => array(
 			'skus'   => array( 'FIT-CH2-G', 'FIT-CH2-O', 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
 			'slug'   => 'duo',
-			'label'  => 'Combo',
+			'label'  => 'Bộ sản phẩm',
 			'filter' => 'combo',
 			'image'  => '15.webp',
 		),
 		'trio' => array(
 			'skus'   => array( 'FIT-CH3-G', 'FIT-CH3-O', 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
 			'slug'   => 'trio',
-			'label'  => 'Combo',
+			'label'  => 'Bộ sản phẩm',
 			'filter' => 'combo',
 			'image'  => '17.webp',
 		),

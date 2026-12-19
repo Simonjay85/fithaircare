@@ -25,7 +25,7 @@ $fit_cart = function_exists( 'WC' ) ? WC()->cart : null;
 				<li class="fit-cart-item">
 					<div class="fit-cart-item__image"><?php echo fit_product_thumb( $fit_item_product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 					<div class="fit-cart-item__info">
-						<?php if ( $fit_item_url ) : ?><a class="fit-cart-item__name" href="<?php echo esc_url( $fit_item_url ); ?>"><?php echo esc_html( $fit_item_product->get_name() ); ?></a><?php else : ?><span class="fit-cart-item__name"><?php echo esc_html( $fit_item_product->get_name() ); ?></span><?php endif; ?>
+						<?php if ( $fit_item_url ) : ?><a class="fit-cart-item__name" href="<?php echo esc_url( $fit_item_url ); ?>"><?php echo esc_html( fit_vn_cart_label( $fit_item_product ) ?: $fit_item_product->get_name() ); ?></a><?php else : ?><span class="fit-cart-item__name"><?php echo esc_html( fit_vn_cart_label( $fit_item_product ) ?: $fit_item_product->get_name() ); ?></span><?php endif; ?>
 						<?php echo wc_get_formatted_cart_item_data( $fit_cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<div class="fit-cart-item__quantity" aria-label="Số lượng">
 							<button type="button" data-fit-cart-change data-cart-key="<?php echo esc_attr( $fit_cart_key ); ?>" data-quantity="<?php echo esc_attr( (string) max( 0, $fit_quantity - 1 ) ); ?>" aria-label="Giảm số lượng"><?php echo fit_icon( 'minus' ); ?></button>

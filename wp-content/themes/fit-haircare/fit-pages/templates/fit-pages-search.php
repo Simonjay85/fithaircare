@@ -16,7 +16,7 @@ $fp_product_search = 'product' === get_query_var( 'post_type' );
 		<div class="fit-container fp-hero__inner fp-hero__inner--solo">
 			<div>
 				<?php fit_breadcrumbs( array( array( 'Tìm kiếm', null ) ) ); ?>
-				<p class="fit-eyebrow"><?php echo $fp_product_search ? 'Cửa hàng' : 'FIT Journal'; ?></p>
+				<p class="fit-eyebrow"><?php echo $fp_product_search ? 'Cửa hàng' : 'Kiến thức FIT'; ?></p>
 				<h1><?php printf( esc_html__( 'Kết quả cho: %s', 'fit-haircare' ), '<em>' . esc_html( get_search_query() ) . '</em>' ); ?></h1>
 				<form class="fit-search-inline" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<label class="screen-reader-text" for="fit-search-again">Tìm lại</label>

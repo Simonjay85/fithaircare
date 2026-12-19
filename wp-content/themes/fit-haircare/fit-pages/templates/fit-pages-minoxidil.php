@@ -190,7 +190,7 @@ $fmx_stages = array(
 		'label'     => 'Dùng duy trì',
 		'time'      => 'Liên tục, không ngừng',
 		'title'     => 'Dùng duy trì — lợi ích chỉ còn khi còn dùng',
-		'body'      => 'Nghiên cứu trong thực hành lâm sàng ghi nhận rõ: để duy trì bất kỳ lợi ích nào, minoxidil cần được dùng liên tục không ngừng. Thuốc không «chữa khỏi» tiến trình rụng tóc androgenetic — nó hỗ trợ nang trong suốt thời gian còn dùng. Đây chính là bản chất của «phụ thuộc duy trì»: một cam kết dài hạn cần hiểu rõ trước khi bắt đầu.',
+		'body'      => 'Nghiên cứu trong thực hành lâm sàng ghi nhận rõ: để duy trì bất kỳ lợi ích nào, minoxidil cần được dùng liên tục không ngừng. Thuốc không «chữa khỏi» tiến trình rụng tóc do nội tiết tố androgen và di truyền — nó hỗ trợ nang trong suốt thời gian còn dùng. Đây chính là bản chất của «phụ thuộc duy trì»: một cam kết dài hạn cần hiểu rõ trước khi bắt đầu.',
 		'hairs'     => 20,
 		'fine'      => 3,
 		'shrinkage' => 8,
@@ -219,8 +219,8 @@ $fmx_stages = array(
 
 $fmx_faq = array(
 	array(
-		'q' => 'Minoxidil có phải DHT blocker không?',
-		'a' => 'Không. Minoxidil không ức chế enzyme 5α-reductase và không giảm DHT — thuốc hoạt động theo cơ chế khác: chuyển hóa thành minoxidil sulfate tại nang, mở kênh potassium và hỗ trợ kéo dài pha mọc (anagen). Khi nói «DHT blocker» theo nghĩa y khoa, chuẩn tham chiếu là nhóm thuốc ức chế 5α-reductase như finasteride — một con đường kê đơn hoàn toàn khác.',
+		'q' => 'Minoxidil có phải chất ức chế DHT không?',
+		'a' => 'Không. Minoxidil không ức chế enzyme 5α-reductase và không giảm DHT — thuốc hoạt động theo cơ chế khác: chuyển hóa thành minoxidil sulfate tại nang, mở kênh potassium và hỗ trợ kéo dài pha mọc (anagen). Khi nói «chất ức chế DHT» theo nghĩa y khoa, chuẩn tham chiếu là nhóm thuốc ức chế 5α-reductase như finasteride — một con đường kê đơn hoàn toàn khác.',
 	),
 	array(
 		'q' => 'Ngưng minoxidil có rụng hết không?',
@@ -261,7 +261,7 @@ $fmx_faq = array(
 			<div class="fit-container">
 				<div class="fmx-answer">
 					<p class="fmx-answer__label">Trả lời nhanh</p>
-					<p class="fmx-answer__text"><strong>Minoxidil là thuốc bôi điều trị rụng tóc kiểu androgenetic</strong> (hói kiểu nam — nữ). Thuốc hoạt động bằng cách hỗ trợ kéo dài pha mọc (anagen) của nang tóc và cải thiện tín hiệu nuôi dưỡng tại nang — <strong>minoxidil không phải chất chặn DHT</strong>. Kết quả chỉ duy trì khi còn dùng thuốc liên tục.</p>
+					<p class="fmx-answer__text"><strong>Minoxidil là thuốc bôi điều trị rụng tóc nội tiết tố androgen do di truyền</strong> (hói kiểu nam — nữ). Thuốc hoạt động bằng cách hỗ trợ kéo dài pha mọc (anagen) của nang tóc và cải thiện tín hiệu nuôi dưỡng tại nang — <strong>minoxidil không phải chất chặn DHT</strong>. Kết quả chỉ duy trì khi còn dùng thuốc liên tục.</p>
 				</div>
 			</div>
 		</section>
@@ -288,12 +288,12 @@ $fmx_faq = array(
 					<li class="fmx-step">
 						<span class="fmx-step__num" aria-hidden="true">03</span>
 						<h3>Hỗ trợ kéo dài pha mọc (anagen)</h3>
-						<p>Mỗi nang tóc đi qua chu kỳ mọc — chuyển tiếp — nghỉ. Trong rụng tóc androgenetic, pha mọc ngắn dần và nang teo nhỏ. Minoxidil hỗ trợ nang ở lại pha anagen lâu hơn và đưa nang quay lại chu kỳ mọc — đó là toàn bộ «phép màu» của thuốc, và nó chỉ tồn tại khi còn thuốc.</p>
+						<p>Mỗi nang tóc đi qua chu kỳ mọc — chuyển tiếp — nghỉ. Trong rụng tóc do nội tiết tố androgen và di truyền, pha mọc ngắn dần và nang teo nhỏ. Minoxidil hỗ trợ nang ở lại pha anagen lâu hơn và đưa nang quay lại chu kỳ mọc — đó là toàn bộ «phép màu» của thuốc, và nó chỉ tồn tại khi còn thuốc.</p>
 					</li>
 				</ol>
 				<aside class="fmx-note" aria-label="Điểm khác biệt với trục DHT">
 					<p class="fmx-note__label">Điểm khác biệt cơ bản</p>
-					<p><strong>Minoxidil không chạm vào trục DHT.</strong> Thuốc không ức chế enzyme 5α-reductase, không giảm dihydrotestosterone — vì vậy gọi minoxidil là «DHT blocker» là sai về cơ chế. Con đường cắt DHT thuộc về nhóm thuốc kê đơn như finasteride, một cơ chế hoàn toàn khác và là quyết định của bác sĩ.</p>
+					<p><strong>Minoxidil không chạm vào trục DHT.</strong> Thuốc không ức chế enzyme 5α-reductase, không giảm dihydrotestosterone — vì vậy gọi minoxidil là «chất ức chế DHT» là sai về cơ chế. Con đường cắt DHT thuộc về nhóm thuốc kê đơn như finasteride, một cơ chế hoàn toàn khác và là quyết định của bác sĩ.</p>
 				</aside>
 			</div>
 		</section>

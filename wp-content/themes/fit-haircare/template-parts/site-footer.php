@@ -7,7 +7,7 @@ $fit_policies = fit_policy_links();
 <footer class="fit-site-footer">
 	<div class="fit-container fit-site-footer__main fit-site-footer__main--mock">
 		<div class="fit-site-footer__brand">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="fit-brand fit-brand--footer">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="fit-brand fit-brand--footer" aria-label="FIT Haircare – Trang chủ">
 				<img class="fit-brand__image" src="<?php echo esc_url( fit_asset_url( 'images/logo.jpg' ) ); ?>" width="54" height="54" alt="" loading="lazy" decoding="async">
 				<span class="fit-brand__name">FIT <span>Haircare</span></span>
 			</a>
@@ -29,8 +29,8 @@ $fit_policies = fit_policy_links();
 			<ul>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'serum' ) ); ?>">FIT Phyto Boost</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'keep-thick' ) ); ?>">FIT Keep-Thick</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Active Shampoo Ginger</a></li>
-				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Active Shampoo Oudwood</a></li>
+				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Dầu gội Active · Gừng</a></li>
+				<li><a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Dầu gội Active · Trầm Hương</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'duo' ) ); ?>">Bộ đôi Gội + Xả</a></li>
 				<li><a href="<?php echo esc_url( fit_group_product_url( 'trio' ) ); ?>">Bộ ba chăm sóc tóc</a></li>
 			</ul>

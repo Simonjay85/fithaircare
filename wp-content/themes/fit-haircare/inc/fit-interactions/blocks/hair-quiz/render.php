@@ -32,7 +32,7 @@ $fitx_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pa
 		<div class="fitx-quiz__aside">
 			<div class="fitx-quiz__aside-copy">
 				<h2 class="fitx-quiz__title" id="<?php echo esc_attr( $fitx_uid ); ?>-title"><?php echo esc_html( $fitx_heading ); ?></h2>
-				<div class="fitx-quiz__progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="<?php esc_attr_e( 'Bước 1/3', 'fit-haircare' ); ?>" data-fit-quiz-progressbar aria-hidden="false">
+				<div class="fitx-quiz__progress" role="progressbar" aria-label="Tiến độ trắc nghiệm" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="<?php esc_attr_e( 'Bước 1/3', 'fit-haircare' ); ?>" data-fit-quiz-progressbar aria-hidden="false">
 					<span class="is-on"></span><span></span><span></span>
 				</div>
 				<p class="fitx-quiz__step-label" data-fit-quiz-step-label aria-live="polite"><?php esc_html_e( 'Bước 1/3', 'fit-haircare' ); ?></p>

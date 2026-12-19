@@ -106,7 +106,7 @@ $fia_total   = count( $fia_library );
 								?>
 								<tr class="fia-row <?php echo $fia_in_fit ? 'fia-row--fit' : 'fia-row--ref'; ?>" data-fia-entry="<?php echo esc_attr( $fia_slug ); ?>" data-fia-fit="<?php echo $fia_in_fit ? '1' : '0'; ?>" data-fia-roles="<?php echo esc_attr( $fia_role_keys ); ?>" data-fia-text="<?php echo esc_attr( $fia_search ); ?>">
 									<th scope="row" class="fia-cell fia-cell--name">
-										<?php if ( $fia_in_fit ) : ?>
+										<?php if ( $fia_in_fit && 'publish' === ( get_page_by_path( 'thanh-phan/' . $fia_slug )->post_status ?? '' ) ) : ?>
 											<a class="fia-link" href="<?php echo esc_url( fit_ingredient_url( $fia_slug ) ); ?>"><?php echo esc_html( $fia_ing['name'] ); ?></a>
 										<?php else : ?>
 											<span class="fia-name-plain"><?php echo esc_html( $fia_ing['name'] ); ?></span>
@@ -165,7 +165,7 @@ $fia_total   = count( $fia_library );
 						<li class="fia-card <?php echo $fia_in_fit ? 'fia-card--fit' : 'fia-card--ref'; ?>" data-fia-entry="<?php echo esc_attr( $fia_slug ); ?>" data-fia-fit="<?php echo $fia_in_fit ? '1' : '0'; ?>" data-fia-roles="<?php echo esc_attr( $fia_role_keys ); ?>" data-fia-text="<?php echo esc_attr( $fia_search ); ?>">
 							<header class="fia-card__head">
 								<h3 class="fia-card__name">
-									<?php if ( $fia_in_fit ) : ?>
+									<?php if ( $fia_in_fit && 'publish' === ( get_page_by_path( 'thanh-phan/' . $fia_slug )->post_status ?? '' ) ) : ?>
 										<a class="fia-link" href="<?php echo esc_url( fit_ingredient_url( $fia_slug ) ); ?>"><?php echo esc_html( $fia_ing['name'] ); ?></a>
 									<?php else : ?>
 										<?php echo esc_html( $fia_ing['name'] ); ?>
@@ -193,7 +193,7 @@ $fia_total   = count( $fia_library );
 								<?php endforeach; ?>
 							</div>
 							<p class="fia-card__summary"><?php echo esc_html( $fia_ing['summary'] ); ?></p>
-							<?php if ( $fia_in_fit ) : ?>
+							<?php if ( $fia_in_fit && 'publish' === ( get_page_by_path( 'thanh-phan/' . $fia_slug )->post_status ?? '' ) ) : ?>
 								<p class="fia-card__cta" aria-hidden="true">Xem trang chi tiết <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							<?php endif; ?>
 						</li>
@@ -278,15 +278,15 @@ $fia_total   = count( $fia_library );
 
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-scent-title">
 				<h2 id="fit-ingr-scent-title">Gừng và Trầm: khác hương, cùng quy trình</h2>
-				<p>Ginger và Oudwood là hai phiên bản hương của cùng một quy trình gội — xả — dưỡng. Tên hương cho biết mùi bạn sẽ ngửi thấy, không thay cho bảng INCI; hãy đọc thành phần trên đúng chai của từng phiên bản.</p>
+				<p>Gừng và Trầm Hương là hai phiên bản hương của cùng một quy trình gội — xả — dưỡng. Tên hương cho biết mùi bạn sẽ ngửi thấy, không thay cho bảng INCI; hãy đọc thành phần trên đúng chai của từng phiên bản.</p>
 				<div class="fit-ingr-scents">
 					<figure>
 						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-ginger.webp' ) ); ?>" alt="Dầu gội FIT hương Gừng cùng củ gừng tươi" loading="lazy" decoding="async">
-						<figcaption><strong>Ginger — Gừng</strong><span>Cay ấm, tươi mới</span></figcaption>
+						<figcaption><strong>Hương Gừng</strong><span>Cay ấm, tươi mới</span></figcaption>
 					</figure>
 					<figure>
 						<img src="<?php echo esc_url( fit_asset_url( 'images/aroma-oudwood.webp' ) ); ?>" alt="Bộ gội xả FIT hương Trầm và gỗ trầm" loading="lazy" decoding="async">
-						<figcaption><strong>Oudwood — Trầm</strong><span>Gỗ trầm lắng, thư thái</span></figcaption>
+						<figcaption><strong>Trầm Hương</strong><span>Gỗ trầm lắng, thư thái</span></figcaption>
 					</figure>
 				</div>
 				<p><a class="fit-text-link" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh Gừng và Trầm <?php echo fit_icon( 'arrow' ); ?></a></p>

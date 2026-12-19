@@ -335,6 +335,18 @@ function fit_product_thumb( $product ) {
 	if ( ! $product ) {
 		return '';
 	}
+	$sku = $product->get_sku();
+	$plates = array(
+		'FIT-AS-G' => 'shampoo', 'FIT-AS-O' => 'shampoo-oud',
+		'FIT-AC-G' => 'conditioner', 'FIT-AC-O' => 'conditioner-oud',
+		'FIT-KT-250' => 'phyto', 'FIT-KT' => 'keep',
+	);
+	if ( isset( $plates[ $sku ] ) ) {
+		return sprintf( '<img class="fit-cart-photo" src="%s" width="96" height="96" alt="%s">', esc_url( fit_asset_url( 'images/campaign/' . $plates[ $sku ] . '.webp' ) ), esc_attr( fit_vn_cart_label( $product ) ) );
+	}
+	if ( $product->get_image_id() ) {
+		return $product->get_image( 'woocommerce_thumbnail', array( 'decoding' => 'async' ) );
+	}
 	$key = fit_product_group_key( $product );
 	if ( $key ) {
 		return fit_plate( $key );

@@ -178,3 +178,16 @@
   font-size: inherit;
   line-height: inherit;
 }
+
+/* Keep text legible on the dark policy and science sections. */
+.fit-editorial-v2 .fit-gp-hero h1,
+.fit-editorial-v2 .fit-gp-science :is(h2,h3,.fit-gp__title) {
+  color: #f5f5f2;
+}
+.fit-editorial-v2 .fit-gp-hero .fit-breadcrumbs :is(a,[aria-current]) {
+  color: #e2ebe5;
+}
+.fit-editorial-v2 .fite-hero .fite-lead { color: #e2ebe5; }
+.fit-editorial-v2 .fite-section--dark :is(h2,h3,.fite-eyebrow) {
+  color: #f5f5f2;
+}

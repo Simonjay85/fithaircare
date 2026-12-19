@@ -130,8 +130,8 @@ if ( ! function_exists( 'fit_shop_variation_script_data' ) ) {
 				'FIT_SHOP_PRODUCT',
 				array(
 					'labels'       => array(
-						'ginger'  => 'Gừng · Ginger',
-						'oudwood' => 'Trầm · Oudwood',
+						'ginger'  => 'Hương Gừng',
+						'oudwood' => 'Trầm Hương',
 					),
 					'soldOut'      => 'Tạm hết hàng',
 					'chooseScent'  => 'Vui lòng chọn hương trước khi thêm vào giỏ.',

@@ -31,7 +31,7 @@ $fit_contact = fit_contact_details();
 					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-goi', fit_shop_url() ) ); ?>">Dầu gội</a>
 					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-xa', fit_shop_url() ) ); ?>">Dầu xả</a>
 					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'serum', fit_shop_url() ) ); ?>">Serum</a>
-					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Combo</a>
+					<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Bộ sản phẩm</a>
 				</div>
 			</div>
 		</details>
@@ -56,12 +56,12 @@ $fit_contact = fit_contact_details();
 							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-goi', fit_shop_url() ) ); ?>">Dầu gội</a>
 							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'dau-xa', fit_shop_url() ) ); ?>">Dầu xả</a>
 							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'serum', fit_shop_url() ) ); ?>">Serum</a>
-							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Combo</a>
+							<a href="<?php echo esc_url( add_query_arg( 'danh-muc', 'combo', fit_shop_url() ) ); ?>">Bộ sản phẩm</a>
 						</div>
 						<div class="fit-mega__col">
 							<p class="fit-mega__title">Theo hương</p>
-							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Gừng · Ginger</a>
-							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Trầm · Oudwood</a>
+							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'ginger' ) ); ?>">Hương Gừng</a>
+							<a href="<?php echo esc_url( fit_group_product_url( 'shampoo', 'oudwood' ) ); ?>">Trầm Hương</a>
 							<a href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh hai phiên bản</a>
 						</div>
 						<div class="fit-mega__col">

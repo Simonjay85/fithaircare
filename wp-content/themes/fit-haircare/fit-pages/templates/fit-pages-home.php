@@ -22,7 +22,7 @@ if ( false !== $fp_cover ) {
 		<div class="fit-container fp-hero__inner">
 			<div>
 				<?php fit_breadcrumbs( array( array( 'Kiến thức', null ) ) ); ?>
-				<p class="fit-eyebrow">FIT Journal</p>
+				<p class="fit-eyebrow">Kiến thức FIT</p>
 				<h1>Kiến thức <em>chăm sóc tóc</em></h1>
 				<p class="fp-hero__lead">Hướng dẫn chọn sản phẩm, đọc nhãn và dùng bộ FIT Haircare đúng từng bước.</p>
 			</div>
@@ -32,7 +32,7 @@ if ( false !== $fp_cover ) {
 		</div>
 	</section>
 	<?php if ( have_posts() ) : ?>
-		<section class="fit-section fj fj--listing" aria-label="FIT Journal">
+		<section class="fit-section fj fj--listing" aria-label="Kiến thức FIT">
 			<div class="fit-container">
 				<div class="fj-grid">
 					<?php
