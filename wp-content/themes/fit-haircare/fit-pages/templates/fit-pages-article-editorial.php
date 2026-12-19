@@ -146,19 +146,16 @@ while ( have_posts() ) :
 					foreach ( $fite_related_posts as $fite_related_post ) :
 						$post = $fite_related_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 						setup_postdata( $post );
-						$fite_rel_cats = get_the_category();
 						?>
-						<article class="fite-card">
-							<figure class="fite-media">
-								<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-							</figure>
-							<div class="fite-card__copy">
-								<?php if ( $fite_rel_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_rel_cats[0] ) ); ?>"><?php echo esc_html( $fite_rel_cats[0]->name ); ?></a><?php endif; ?>
-								<h3><a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a></h3>
-								<p class="fite-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 22 ) ); ?></p>
-								<p class="fite-meta"><span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span></p>
-							</div>
-						</article>
+						<a class="fit-read" href="<?php echo esc_url( get_permalink() ); ?>">
+							<span class="fit-read__photo" aria-hidden="true"><?php echo fit_journal_photo( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<h3><?php echo esc_html( get_the_title() ); ?></h3>
+							<span class="fit-read__time">
+								<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+								<?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút đọc
+								<?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</span>
+						</a>
 					<?php endforeach; ?>
 					<?php wp_reset_postdata(); ?>
 				</div>
