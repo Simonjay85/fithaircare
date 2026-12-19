@@ -22,14 +22,16 @@ $edition_descriptions = array(
 	'duo' => 'Gồm dầu gội và dầu xả cùng hương.',
 	'trio' => 'Gồm dầu gội, dầu xả và serum Phyto Boost.',
 );
-// The homepage uses the manufacturer's lifestyle shot only for the exact SKU.
+// The storefront uses the manufacturer's lifestyle shot only for the exact SKU.
 $edition_shelf = null;
-if ( 'featured' === ( $args['context'] ?? '' ) ) {
+if ( in_array( $args['context'] ?? '', array( 'featured', 'catalog' ), true ) ) {
 	$edition_shelf = array(
 		'FIT-KT-250' => array( 'phyto', 'Serum da đầu', 'Phyto Boost', 'Chăm sóc da đầu với glycogen thực vật và collagen.' ),
 		'FIT-KT'     => array( 'keep', 'Serum da đầu', 'Keep-Thick', 'Dành cho tóc thưa, với chiết xuất rong biển và bạch quả.' ),
 		'FIT-AS-G'   => array( 'shampoo', 'Hương Gừng', 'Dầu gội Active', 'Làm sạch tóc và da đầu, lưu lại hương gừng ấm dịu.' ),
 		'FIT-AC-G'   => array( 'conditioner', 'Hương Gừng', 'Dầu xả Active', 'Dưỡng tóc mềm mượt, dễ chải hơn sau khi gội.' ),
+		'FIT-AS-O' => array( 'shampoo-oud', 'Trầm Hương', 'Dầu gội Active', 'Làm sạch tóc và da đầu với hương gỗ trầm ấm.' ),
+		'FIT-AC-O' => array( 'conditioner-oud', 'Trầm Hương', 'Dầu xả Active', 'Làm mềm thân và ngọn tóc sau bước gội.' ),
 	)[ $edition['sku'] ] ?? null;
 	if ( $edition_shelf ) {
 		$edition['image'] = get_template_directory_uri() . '/assets/images/campaign/shelf-' . $edition_shelf[0] . '.webp';

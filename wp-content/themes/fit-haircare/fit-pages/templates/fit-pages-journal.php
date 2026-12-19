@@ -67,7 +67,6 @@ $fite_covers = array(
 	'dau-goi-it-bot-sach-sau-fit' => array( 'product-gallery/lather', 'Dầu gội ít bọt có làm sạch tóc?', 'Vì sao lượng bọt và cảm giác sạch sau khi gội có thể rất khác nhau.' ),
 	'vi-sao-toc-rit-khi-goi-nhung-lai-muot-khi-kho-giai-ma-cung-dau-goi-fit-active-shampoo' => array( 'campaign/fine', 'Vì sao tóc rít khi gội nhưng lại mượt khi khô?', 'Tìm hiểu cảm giác trên sợi tóc khi gội, xả và để tóc khô tự nhiên.' ),
 	'so-sanh-dau-goi-fit-oudwood-va-ginger-dau-la-lua-chon-phu-hop-cho-ban' => array( 'journal-scent', 'Chọn dầu gội FIT hương Gừng hay Trầm Hương?', 'So sánh hai phiên bản Active Shampoo qua mùi hương và thói quen sử dụng.' ),
-	'toc-rung-chan-trang-hieu-biet-khoa-hoc-va-giai-phap-hieu-qua-tu-fit-hair-care' => array( 'campaign/hairline', 'Chân tóc rụng có đốm trắng nói lên điều gì?', 'Cách quan sát sợi tóc rụng và những điều cần lưu ý khi theo dõi mái tóc.' ),
 	'review-ve-serum-keepthick-co-that-su-moc-toc-nhu-quang-cao' => array( 'campaign/shelf-keep', 'Đánh giá serum FIT Keep-Thick', 'Xem lại thành phần, cách dùng và những câu hỏi thường gặp về serum Keep-Thick.' ),
 	'bo-san-pham-tri-rung-toc-cua-fit-co-tot-khong' => array( 'campaign/ritual-man', 'Tìm hiểu bộ chăm sóc tóc FIT', 'Các bước trong bộ sản phẩm FIT và những điểm cần cân nhắc trước khi lựa chọn.' ),
 	'review-dau-goi-fit-active-shampoo-co-tot-khong-thanh-phan-cong-dung-va-cach-dung' => array( 'campaign/scalp', 'Đánh giá dầu gội FIT Active Shampoo', 'Đọc nhãn, tìm hiểu thành phần và cách sử dụng dầu gội Active.' ),

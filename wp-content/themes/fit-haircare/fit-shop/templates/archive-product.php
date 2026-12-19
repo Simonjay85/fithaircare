@@ -67,7 +67,7 @@ $edition_filter_url = static function ( $category, $scent ) {
 	if ( isset( $_GET['orderby'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$args['orderby'] = sanitize_text_field( wp_unslash( $_GET['orderby'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
-	return add_query_arg( $args, fit_shop_url() );
+	return add_query_arg( $args, fit_shop_url() ) . '#fit-edition-catalog';
 };
 ?>
 <main id="main-content" class="fit-edition-shop fhs-shop">
@@ -81,12 +81,19 @@ $edition_filter_url = static function ( $category, $scent ) {
 			<?php fit_shop_breadcrumbs( array( array( 'Cửa hàng', null ) ) ); ?>
 			<p class="fit-edition-shop__eyebrow">Cửa hàng FIT Haircare</p>
 			<h1><?php echo esc_html( is_shop() ? 'Sản phẩm FIT' : woocommerce_page_title( false ) ); ?></h1>
-			<p>Chọn sản phẩm chăm sóc tóc và da đầu theo từng bước trong liệu trình của bạn.</p>
-			<a class="fit-edition-shop__hero-link" href="#fit-edition-catalog">Khám phá sản phẩm <span aria-hidden="true">→</span></a>
+			<p>Từ dầu gội đến serum da đầu. Chọn riêng từng bước hoặc kết hợp thành bộ chăm sóc tóc.</p>
+			<a class="fit-edition-shop__hero-link" href="#fit-edition-catalog">Chọn sản phẩm <span aria-hidden="true">→</span></a>
 		</div>
 	</header>
 	<div class="fit-edition-shop__content" id="fit-edition-catalog">
 		<?php woocommerce_output_all_notices(); ?>
+		<?php if ( $edition_bundles && $edition_singles ) : ?>
+			<nav class="catalog-jump" aria-label="Xem nhanh">
+				<a href="#fit-edition-singles">Sản phẩm lẻ <span>↓</span></a>
+				<a href="#fit-edition-bundles">Bộ chăm sóc <span>↓</span></a>
+				<a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Tìm liệu trình phù hợp <span>→</span></a>
+			</nav>
+		<?php endif; ?>
 		<nav class="fit-edition-shop__filters" aria-label="Loại sản phẩm">
 			<?php foreach ( $edition_filters as $edition_key => $edition_label ) : ?>
 				<a href="<?php echo esc_url( $edition_filter_url( $edition_key, $edition_scent ) ); ?>"<?php echo $edition_filter === $edition_key ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $edition_label ); ?></a>
@@ -102,13 +109,13 @@ $edition_filter_url = static function ( $category, $scent ) {
 			<?php woocommerce_catalog_ordering(); ?>
 		</div>
 		<?php if ( $edition_singles || $edition_bundles ) : ?>
-			<?php foreach ( array( 'singles' => array( 'Từng sản phẩm', $edition_singles ), 'bundles' => array( 'Bộ sản phẩm', $edition_bundles ) ) as $edition_section => $edition_section_data ) : ?>
+			<?php foreach ( array( 'singles' => array( 'Sản phẩm lẻ', $edition_singles ), 'bundles' => array( 'Bộ sản phẩm', $edition_bundles ) ) as $edition_section => $edition_section_data ) : ?>
 				<?php if ( ! $edition_section_data[1] ) { continue; } ?>
 				<section class="fit-edition-shop__section" aria-labelledby="fit-edition-<?php echo esc_attr( $edition_section ); ?>">
-					<h2 id="fit-edition-<?php echo esc_attr( $edition_section ); ?>"><?php echo esc_html( $edition_section_data[0] ); ?></h2>
+					<h2 id="fit-edition-<?php echo esc_attr( $edition_section ); ?>"><?php echo esc_html( $edition_section_data[0] ); ?><small><?php echo count( $edition_section_data[1] ); ?> lựa chọn</small></h2>
 					<div class="fit-edition-shop__grid<?php echo 'bundles' === $edition_section ? ' fit-edition-shop__grid--bundles' : ''; ?>">
 						<?php foreach ( $edition_section_data[1] as $edition_product ) : ?>
-							<?php $args = array( 'product' => $edition_product ); include FIT_SHOP_DIR . 'template-parts/product-card.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited ?>
+							<?php $args = array( 'product' => $edition_product, 'context' => 'catalog' ); include FIT_SHOP_DIR . 'template-parts/product-card.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited ?>
 						<?php endforeach; ?>
 					</div>
 				</section>

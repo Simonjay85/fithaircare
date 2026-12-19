@@ -293,3 +293,41 @@
  .home .fit-ed-shelf .fit-edition-card__description {font-size:17px;margin-bottom:8px}
  .home .fit-ed-shelf .fit-edition-card__price {font-size:21px}
 }
+
+/* Catalog navigation and product shelves */
+.fit-edition-shop .fit-edition-shop__content {width:var(--fit-banner-width);scroll-margin-top:95px}
+.fit-edition-shop .catalog-jump {display:flex;gap:12px 28px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.catalog-jump a {display:flex;align-items:center;gap:10px;color:#094939;font-weight:600;min-height:44px;text-decoration:none}
+.catalog-jump a:last-child {margin-left:auto;border-bottom:1px solid #ac956c}
+.catalog-jump a:hover {text-decoration:underline}
+.fit-edition-shop .fit-edition-shop__filters {border:0;padding:0;gap:8px}
+.fit-edition-shop .fit-edition-shop__filters a,.fit-edition-shop .fit-edition-shop__scents a {
+ display:inline-flex;align-items:center;min-height:44px;font-size:16px;border:1px solid #bfcac4;border-radius:6px
+}
+.fit-edition-shop .fit-edition-shop__filters a[aria-current]{background:#082b25;color:white;border-color:#082b25}
+.fit-edition-shop .fit-edition-shop__tools {border-bottom:1px solid #c7d1cb;margin-bottom:28px}
+.fit-edition-shop .fit-edition-shop__section h2 {display:flex;align-items:center;justify-content:space-between;gap:12px;scroll-margin-top:105px}
+.fit-edition-shop__section h2 small {font:500 15px/1.5 var(--fit-reading);color:#465c53;letter-spacing:0}
+.fit-edition-shop .fit-edition-card__image {aspect-ratio:1;border-radius:10px}
+.fit-edition-shop .fit-edition-card__image:not(.fit-edition-card__image--bundle) img {object-fit:cover}
+.fit-edition-shop .fit-edition-card__body {padding-top:18px}
+.fit-edition-shop .fit-edition-card__title {font-size:clamp(22px,1.8vw,28px);line-height:1.28;letter-spacing:-.025em}
+.fit-edition-shop .fit-edition-card__description {line-height:1.55;color:#40554d;margin-bottom:12px}
+.fit-edition-shop .fit-edition-card__price {margin-top:auto;padding:12px 0;font:700 22px/1.4 Manrope,sans-serif}
+.fit-edition-shop .fit-edition-card__actions a {border-radius:6px}
+.fit-edition-shop .fit-edition-card__actions .fit-edition-card__buy {background:#082b25;color:white!important}
+.fit-edition-shop .fit-edition-card__actions .fit-edition-card__buy:hover {background:#22604e}
+@media(min-width:761px){
+ .fit-edition-shop .fit-edition-shop__hero {min-height:clamp(390px,32vw,490px)}
+}
+@media(max-width:1150px){
+ .fit-edition-shop .fit-edition-shop__grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .fit-edition-shop .fit-edition-shop__grid {grid-template-columns:1fr;gap:36px}
+ .fit-edition-shop .catalog-jump {gap:4px 18px;font-size:15px;margin-bottom:20px}
+ .catalog-jump a:last-child {margin:0}
+ .fit-edition-shop .fit-edition-shop__filters a,.fit-edition-shop .fit-edition-shop__scents a {font-size:15px;padding:8px 10px}
+ .fit-edition-shop .fit-edition-card__actions {flex-direction:row}
+ .fit-edition-shop .fit-edition-card__actions a {flex:1 1 110px}
+}
