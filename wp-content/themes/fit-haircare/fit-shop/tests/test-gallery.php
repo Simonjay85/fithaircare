@@ -11,6 +11,14 @@ foreach ( array( 'FIT-KT-250', 'FIT-KT', 'FIT-AS-G', 'FIT-AS-O', 'FIT-AC-G', 'FI
 	if ( count( array_unique( array_column( $set, 'src' ) ) ) !== 10 ) {
 		throw new RuntimeException( 'Incomplete gallery ' . $sku );
 	}
+	if ( 'FIT-KT-250' === $sku ) {
+		foreach ( array( 'full', 'thumb' ) as $size ) {
+			list( $width, $height ) = getimagesize( $set[9][ $size ] );
+			if ( $width !== $height || ! str_ends_with( $set[9][ $size ], '/massage-square.webp' ) ) {
+				throw new RuntimeException( 'Phyto Boost slide 10 must use the full square portrait.' );
+			}
+		}
+	}
 	foreach ( array_slice( $set, 1 ) as $item ) {
 		if ( ! getimagesize( $item['full'] ) || ! getimagesize( $item['thumb'] ) || $item['full'] === $item['thumb'] || ! $item['alt'] ) {
 			throw new RuntimeException( 'Invalid thumbnail or metadata for ' . $sku );

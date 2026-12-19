@@ -458,12 +458,12 @@ while ( have_posts() ) :
 								<div>
 									<?php
 									$step_photos = array(
-										'serum' => array( 'pump', 'massage', 'ritual-man' ),
-										'keep-thick' => array( 'pump', 'massage', 'ritual-man' ),
+										'serum' => array( 'pump', 'massage-square', 'ritual-man' ),
+										'keep-thick' => array( 'pump', 'massage-square', 'ritual-man' ),
 										'shampoo' => array( 'fine', 'scalp', 'dry' ),
-										'conditioner' => array( 'pump', 'massage', 'fine' ),
+										'conditioner' => array( 'pump', 'massage-square', 'fine' ),
 										'duo' => array( 'scalp', 'fine' ),
-										'trio' => array( 'scalp', 'fine', 'massage' ),
+										'trio' => array( 'scalp', 'fine', 'massage-square' ),
 									);
 									$photo = $step_photos[ $fit_shop_key ][ $fit_shop_step_i ] ?? 'ritual-man';
 									?>
