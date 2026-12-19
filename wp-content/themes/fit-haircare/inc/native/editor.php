@@ -102,6 +102,10 @@ add_action( 'enqueue_block_editor_assets', static function () {
 	foreach ( $contexts['single-product'] ?? array() as $item ) {
 		$choices[] = $item;
 	}
+	$owners = array();
+	foreach ( array( 'fit-cart' => 'cart', 'fit-checkout' => 'checkout', 'fit-account' => 'myaccount' ) as $slug => $wc_page ) {
+		if ( function_exists( 'wc_get_page_id' ) ) { $owners[ $slug ] = wc_get_page_id( $wc_page ); }
+	}
 	$styles = array();
 	foreach ( array( 'theme','components','home','homepage-mockup','pages-home-shop','pages-editorial','pages-guide-policy','journal-index','brand-story','research','banners','edition','edition-editorial','edition-shop','edition-product','edition-commerce' ) as $name ) {
 		$styles[] = FIT_HAIRCARE_URI . 'assets/css/' . $name . '.css';
@@ -110,7 +114,7 @@ add_action( 'enqueue_block_editor_assets', static function () {
 		array_unshift( $styles, FIT_HAIRCARE_URI . $file );
 	}
 	wp_localize_script( 'fit-native-editor', 'fitStudio', array(
-		'products' => $choices, 'urls' => $urls, 'contexts' => $contexts, 'styles' => $styles, 'nonce' => wp_create_nonce( 'fit-layout' ),
+		'owners' => $owners, 'products' => $choices, 'urls' => $urls, 'contexts' => $contexts, 'styles' => $styles, 'nonce' => wp_create_nonce( 'fit-layout' ),
 		'editor' => admin_url( 'post.php' ), 'site' => home_url( '/' ),
 	) );
 } );
@@ -154,3 +158,14 @@ function fit_native_dashboard() {
 	</div>
 	<?php
 }
+
+// Add a direct route to the correct template from the front-end admin toolbar.
+add_action( 'admin_bar_menu', static function ( $bar ) {
+	$route = $GLOBALS['fit_native_route'] ?? '';
+	if ( ! $route || ! current_user_can( 'edit_theme_options' ) || is_admin() ) { return; }
+	$bar->add_node( array(
+		'id' => 'fit-edit-layout',
+		'title' => 'Chỉnh bố cục FIT',
+		'href' => fit_native_editor_link( $route ),
+	) );
+}, 95 );

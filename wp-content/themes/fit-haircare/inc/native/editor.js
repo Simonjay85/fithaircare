@@ -81,8 +81,9 @@
 		},[enabled,url,id,JSON.stringify(changes)]);
 		const entry=preview?.sections[id];
 		const fields=Object.entries(entry?.fields||{});
+		const owner=entry?.focus||config.owners?.[route];
 		const dynamic=['transaction','reviews','content','primary'].includes(area);
-		const msg=dynamic?'Nội dung đến từ trang, bài viết hoặc WooCommerce. Sửa trong trình biên tập tương ứng.':
+		const msg=route==='fit-checkout' && !entry ? 'Để xem bản thanh toán, thêm một sản phẩm vào giỏ ở tab khác rồi tải lại trình chỉnh sửa. Không cần đặt đơn.' : dynamic?'Nội dung đến từ trang, bài viết hoặc WooCommerce. Sửa trong trình biên tập tương ứng.':
 			'Phần này hiển thị theo dữ liệu và điều kiện của trang. Có thể thêm khối Gutenberg phía trước hoặc sau.';
 		const change=(key,value)=>{
 			const next={...changes};
@@ -104,7 +105,7 @@
 			contexts.length>1 && el(SelectControl,{label:'Xem theo trang',options:contexts,value:url,onChange:value=>{show(null);pick(value);}}),
 			!!entry?.focus && contexts.length>1 && el(ToggleControl,{label:'Chỉ sửa trang đang xem',checked:local,onChange:setLocal}),
 			dynamic && el('p',null,msg),
-			!!entry?.focus && el('a',{href:config.editor+'?post='+entry.focus+'&action=edit',target:'_blank',rel:'noopener'},'Mở nội dung gốc ↗'),
+			owner>0 && el('a',{href:config.editor+'?post='+owner+'&action=edit',target:'_blank',rel:'noopener'},'Mở nội dung gốc ↗'),
 			id==='front-page/products' && [0,1,2,3].map(index=>el(SelectControl,{
 				key:index,label:'Sản phẩm '+(index+1),value:String(changes.shelf?.[index]||''),
 				options:[{label:'Theo mặc định của FIT',value:''},...config.products.map(x=>({label:x.label,value:String(x.id)}))],
