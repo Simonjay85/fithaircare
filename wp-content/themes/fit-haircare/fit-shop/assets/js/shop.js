@@ -241,6 +241,11 @@
 				var thumbFull = thumb.getAttribute('data-fit-shop-full-src') || thumbSrc;
 				var active = selectedThumb ? thumb === selectedThumb : (thumbSrc === src || thumbFull === full);
 				thumb.setAttribute('aria-pressed', active ? 'true' : 'false');
+				if (active) {
+					document.querySelectorAll('[data-gallery-count]').forEach(function (el) {
+						el.textContent = (galleryThumbs.indexOf(thumb) + 1) + ' / ' + galleryThumbs.length;
+					});
+				}
 			});
 		}
 		// Per-variation WooCommerce image URLs rendered server-side from
@@ -363,7 +368,7 @@
 					full: thumb.getAttribute('data-fit-shop-full-src') || src,
 					srcset: thumb.getAttribute('data-fit-shop-srcset') || '',
 					sizes: thumb.getAttribute('data-fit-shop-sizes') || '',
-					alt: photoImg ? photoImg.alt : ''
+					alt: thumb.dataset.photoAlt || (photoImg ? photoImg.alt : '')
 				}, thumb);
 			});
 			var thumbImage = thumb.querySelector('img');
@@ -383,7 +388,8 @@
 			if (zoomDialog.open) {
 				refreshZoom();
 			} else {
-				next.scrollIntoView({block:'nearest', inline:'nearest'});
+				var rail = next.parentElement;
+				if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft = next.offsetLeft - rail.offsetLeft;
 			}
 		}
 		function refreshZoom() {
@@ -391,11 +397,17 @@
 			zoomDialog.dataset.campaignScent = zoomButton.dataset.campaignScent;
 			zoomImg.src = photoImg.getAttribute('data-fit-shop-full-src') || photoImg.currentSrc || photoImg.src;
 			zoomImg.alt = photoImg.alt;
+			var current = document.querySelector('.fs-gallery-nav [data-gallery-count]');
+			var counter = zoomDialog.querySelector('[data-gallery-count]');
+			if (current && counter) counter.textContent = current.textContent;
 		}
 		if (zoomDialog && zoomButton && zoomImg) {
 			zoomButton.addEventListener('click', function () {
 				refreshZoom();
 				if (typeof zoomDialog.showModal === 'function' && !zoomDialog.open) { zoomDialog.showModal(); }
+			});
+			document.querySelectorAll('[data-gallery-move]').forEach(function (button) {
+				button.addEventListener('click', function () { movePhoto(Number(button.dataset.galleryMove)); });
 			});
 			zoomDialog.querySelectorAll('[data-slide]').forEach(function (button) {
 				button.hidden = galleryThumbs.length < 2;

@@ -14,15 +14,17 @@ with sync_playwright() as playwright:
         page.goto(url, wait_until="domcontentloaded")
         stage = page.locator("[data-fit-shop-zoom]")
         thumbs = page.locator("[data-fit-shop-thumb]")
-        assert thumbs.count() >= 3, sku
+        assert thumbs.count() == 10, sku
+        assert len(set(thumbs.evaluate_all("els => els.map(e=>e.dataset.fitShopFullSrc)"))) == 10, sku
         assert sku in page.locator("[data-fit-shop-sku]").inner_text()
         for width in (390, 1440):
             page.set_viewport_size({"width": width, "height": 860})
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
-            for thumb in thumbs.all():
+            for index, thumb in enumerate(thumbs.all(), 1):
                 thumb.click()
                 page.locator(".fs-pdp__photo-img").evaluate("e => e.decode()")
                 assert thumb.get_attribute("aria-pressed") == "true"
+                assert page.locator(".fs-gallery-nav [data-gallery-count]").inner_text() == f"{index} / 10"
                 stage.click()
                 full = page.locator("[data-fit-shop-zoom-img]")
                 full.evaluate("e => e.decode()")
