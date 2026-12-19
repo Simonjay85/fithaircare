@@ -1,4 +1,18 @@
 (() => {
+	const hero = document.querySelector('.fite-hero--science');
+	if (hero) {
+		const toggle = document.createElement('button');
+		toggle.type = 'button';
+		toggle.className = 'orb-toggle';
+		toggle.setAttribute('aria-label', 'Tạm dừng chuyển động');
+		toggle.addEventListener('click', () => {
+			const paused = hero.classList.toggle('orb-paused');
+			toggle.setAttribute('aria-label', paused ? 'Tiếp tục chuyển động' : 'Tạm dừng chuyển động');
+		});
+		hero.append(toggle);
+		hero.classList.add('orb-ready');
+	}
+
 	const list = document.querySelector('.fite-science .research-tabs');
 	if (!list) return;
 	const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
