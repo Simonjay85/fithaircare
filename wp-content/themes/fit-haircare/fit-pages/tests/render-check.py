@@ -121,6 +121,16 @@ def audit_page(page, route, width):
     small = [t for t in targets if (t["h"] < 24 or t["w"] < 24) and not t.get("inline")]
     tiny_text = [t for t in targets if t["h"] < 44 and t["tag"] in ("button", "input", "summary")]
     check(not small, f"tap targets <24px {label}", str(small[:4]))
+    if route == "article":
+        hero = page.evaluate("""() => {
+          const hero = document.querySelector('.fite-article-hero');
+          const cover = document.querySelector('.fite-article-head .fite-article-cover');
+          const tracks = hero ? getComputedStyle(hero).gridTemplateColumns.trim().split(/\\s+/).length : 0;
+          return { tracks, coverInsideHero: !!hero && !!cover && cover.parentElement === hero };
+        }""")
+        expected_tracks = 1 if width <= 820 else 2
+        check(hero["tracks"] == expected_tracks, f"article hero columns {label}", str(hero))
+        check(hero["coverInsideHero"], f"article cover shares hero {label}", str(hero))
     results["routes"].setdefault(route, {})[str(width)] = {
         "overflow_ok": info["scrollW"] <= info["inner"] + 1,
         "offenders": info["offenders"],
@@ -226,7 +236,9 @@ with sync_playwright() as pw:
         related: document.querySelectorAll('.fite-related .fite-card').length,
         excerpts: document.querySelectorAll('.fite-related .fite-card__excerpt').length,
         twoCardLayout: !!grid?.classList.contains('fite-grid--two'),
-        leadBackground: lead ? getComputedStyle(lead).backgroundColor : '',
+        leadBackground: lead ? getComputedStyle(lead).backgroundImage : '',
+        heroColumns: document.querySelector('.fite-article-hero') ? getComputedStyle(document.querySelector('.fite-article-hero')).gridTemplateColumns.trim().split(/\\s+/).length : 0,
+        coverInsideHero: !!document.querySelector('.fite-article-hero > .fite-article-cover'),
         commentForm: !!document.querySelector('.comment-form textarea'),
       };
     }""")
@@ -235,7 +247,8 @@ with sync_playwright() as pw:
     check(toc["links"] >= 2, "editorial article TOC built from headings", str(toc))
     check(toc["related"] >= 2 and toc["twoCardLayout"], "editorial related posts fill available grid", str(toc))
     check(toc["excerpts"] == toc["related"], "editorial related cards have preview copy", str(toc))
-    check(toc["leadBackground"] == "rgb(255, 255, 255)", "editorial article summary lead is highlighted", str(toc))
+    check("linear-gradient" in toc["leadBackground"], "editorial article summary lead is highlighted", str(toc))
+    check(toc["heroColumns"] == 2 and toc["coverInsideHero"], "editorial article desktop hero is split", str(toc))
     check(toc["commentForm"], "article comment form preserved", str(toc))
     check("Đọc trong" in toc["minutes"], "article reading time preserved", toc["minutes"])
     if kb_errs:

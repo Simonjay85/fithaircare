@@ -35,30 +35,29 @@ while ( have_posts() ) :
 <main id="main-content" class="fit-main fit-editorial-v2 fite fite-article">
 	<article <?php post_class(); ?>>
 		<header class="fite-article-head">
-			<div class="fite-wrap">
-				<?php
-				$fite_crumbs = array( array( 'Kiến thức', $fite_journal ) );
-				if ( $fite_categories ) {
-					$fite_crumbs[] = array( $fite_categories[0]->name, get_category_link( $fite_categories[0] ) );
-				}
-				$fite_crumbs[] = array( get_the_title(), null );
-				fit_breadcrumbs( $fite_crumbs );
-				?>
-				<?php if ( $fite_categories ) : ?>
-					<p class="fite-eyebrow"><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_categories[0] ) ); ?>" style="color:inherit;text-decoration:none"><?php echo esc_html( $fite_categories[0]->name ); ?></a></p>
-				<?php endif; ?>
-				<h1><?php the_title(); ?></h1>
-				<p class="fite-meta">
-					<span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span>
-					<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>">Cập nhật: <?php echo esc_html( get_the_modified_date( 'd.m.Y' ) ); ?></time>
-				</p>
-				<?php if ( has_excerpt() ) : ?><p class="fite-lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+			<div class="fite-wrap fite-article-hero">
+				<div class="fite-article-copy">
+					<?php
+					$fite_crumbs = array( array( 'Kiến thức', $fite_journal ) );
+					if ( $fite_categories ) {
+						$fite_crumbs[] = array( $fite_categories[0]->name, get_category_link( $fite_categories[0] ) );
+					}
+					$fite_crumbs[] = array( get_the_title(), null );
+					fit_breadcrumbs( $fite_crumbs );
+					?>
+					<?php if ( $fite_categories ) : ?>
+						<p class="fite-eyebrow"><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_categories[0] ) ); ?>"><?php echo esc_html( $fite_categories[0]->name ); ?></a></p>
+					<?php endif; ?>
+					<h1><?php the_title(); ?></h1>
+					<p class="fite-meta">
+						<span>Đọc trong <?php echo esc_html( fit_editorial_reading_minutes( get_post() ) ); ?> phút</span>
+						<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>">Cập nhật: <?php echo esc_html( get_the_modified_date( 'd.m.Y' ) ); ?></time>
+					</p>
+					<?php if ( has_excerpt() ) : ?><p class="fite-lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+				</div>
+				<figure class="fite-article-cover"><?php echo fit_journal_photo( get_post(), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
 			</div>
 		</header>
-
-		<div class="fite-wrap">
-			<figure class="fite-article-cover"><?php echo fit_journal_photo( get_post(), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
-		</div>
 
 		<div class="fite-wrap fite-article-layout<?php echo count( $fite_toc ) >= 2 ? '' : ' fite-article-layout--no-toc'; ?>">
 			<?php if ( count( $fite_toc ) >= 2 ) : ?>
