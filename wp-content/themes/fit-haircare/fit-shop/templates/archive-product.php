@@ -28,14 +28,14 @@ if ( woocommerce_product_loop() ) {
 	rewind_posts();
 }
 // Phyto Boost (serum) first among singles, then shampoo, conditioner, others.
-$fit_shop_single_order = array( 'serum' => 0, 'shampoo' => 1, 'conditioner' => 2 );
+$fit_shop_single_order = array( 'serum' => 0, 'keep-thick' => 1, 'shampoo' => 2, 'conditioner' => 3 );
 usort(
 	$fit_shop_singles,
 	static function ( $a, $b ) use ( $fit_shop_single_order ) {
 		$ka = fit_shop_product_group_key( $a );
 		$kb = fit_shop_product_group_key( $b );
-		$oa = isset( $fit_shop_single_order[ $ka ] ) ? $fit_shop_single_order[ $ka ] : 3;
-		$ob = isset( $fit_shop_single_order[ $kb ] ) ? $fit_shop_single_order[ $kb ] : 3;
+		$oa = isset( $fit_shop_single_order[ $ka ] ) ? $fit_shop_single_order[ $ka ] : 4;
+		$ob = isset( $fit_shop_single_order[ $kb ] ) ? $fit_shop_single_order[ $kb ] : 4;
 		if ( $oa === $ob ) {
 			return (int) $a->get_menu_order() <=> (int) $b->get_menu_order();
 		}

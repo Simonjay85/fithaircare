@@ -35,6 +35,13 @@ function fit_contract_catalog() {
 			'filter' => 'serum',
 			'image'  => 'product-serum.webp',
 		),
+		'keep-thick' => array(
+			'skus'   => array( 'FIT-KT' ),
+			'slug'   => 'fit-keep-thick-250ml-serum-chuyen-sau-cho-toc-thua-rung-kich-thich-moc-toc-moi',
+			'label'  => 'Serum',
+			'filter' => 'serum',
+			'image'  => 'product-serum.webp',
+		),
 		'duo' => array(
 			'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
 			'slug'   => 'duo',
@@ -185,6 +192,7 @@ function fit_plate_src( $key, $lifestyle = false ) {
         'shampoo' => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
         'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
         'serum' => array( 'product-serum.webp', 'ritual-serum.webp', 'Phyto Boost' ),
+        'keep-thick' => array( 'product-serum.webp', 'ritual-serum.webp', 'Keep-Thick' ),
         'duo' => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),
         'trio' => array( '17.webp', '17.webp', 'Bộ ba FIT' ),
         'ice' => array( 'ice.webp', 'ice.webp', 'Bộ ba chăm sóc tóc FIT' ),

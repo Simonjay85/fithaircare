@@ -14,8 +14,8 @@
  */
 
 
-$fit_hs_img      = esc_url( get_theme_file_uri( 'assets/images/follicle.webp' ) );
-$fit_hs_know_url = function_exists( 'fit_page_url' ) ? esc_url( fit_page_url( 'kien-thuc' ) ) : '/kien-thuc/';
+$fit_hs_img      = esc_url( get_theme_file_uri( 'assets/images/follicle-science.webp' ) );
+$fit_hs_know_url = function_exists( 'fit_page_url' ) ? esc_url( fit_page_url( 'khoa-hoc' ) ) : '/khoa-hoc/';
 
 return sprintf(
 	<<<'HTML'
@@ -25,13 +25,13 @@ return sprintf(
 <div class="wp-block-columns fhs-science__columns">
 <!-- wp:column --><div class="wp-block-column">
 <!-- wp:paragraph {"className":"fhs-eyebrow"} --><p class="fhs-eyebrow">Khoa học của FIT</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":2,"className":"fhs-title"} --><h2 class="wp-block-heading fhs-title">Hiểu tóc từ nền tảng khoa học</h2><!-- /wp:heading -->
+<!-- wp:heading {"level":2,"className":"fhs-title"} --><h2 class="wp-block-heading fhs-title">Hiệu quả dựa trên nền tảng khoa học</h2><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fhs-lead"} --><p class="fhs-lead">Tìm hiểu chu kỳ phát triển của tóc, vai trò của da đầu và cách xây dựng thói quen chăm sóc đều đặn dựa trên thông tin sản phẩm đã công bố.</p><!-- /wp:paragraph -->
 <!-- wp:columns {"className":"fhs-science__points"} -->
 <div class="wp-block-columns fhs-science__points">
 <!-- wp:column --><div class="wp-block-column"><!-- wp:group {"className":"fhs-science__point","layout":{"type":"default"}} --><div class="wp-block-group fhs-science__point">
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PhytoSpherix® từ ngô ngọt</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Thành phần glycogen trong serum Phyto Boost. Nghiên cứu về thành phần ở nồng độ 0,5%% ghi nhận mật độ tóc tăng 3%% sau 45 ngày và 6%% sau 90 ngày; kết quả nghiên cứu thành phần, không phải cam kết cho từng người.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Thành phần glycogen trong serum Phyto Boost. Nghiên cứu về thành phần ở nồng độ 0,5% ghi nhận mật độ tóc tăng 3% sau 45 ngày và 6% sau 90 ngày; kết quả nghiên cứu thành phần, không phải cam kết cho từng người.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group --></div><!-- /wp:column -->
 <!-- wp:column --><div class="wp-block-column"><!-- wp:group {"className":"fhs-science__point","layout":{"type":"default"}} --><div class="wp-block-group fhs-science__point">
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Seveov™ từ maca</h3><!-- /wp:heading -->
