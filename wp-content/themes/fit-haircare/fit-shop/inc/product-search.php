@@ -37,16 +37,18 @@ function fit_search_catalog() {
 		'duo'        => 'bo doi bo 2 combo duo goi xa',
 		'trio'       => 'bo ba bo 3 combo trio goi xa duong',
 	);
-	$ids = get_posts( array(
-		'post_type' => 'product', 'post_status' => 'publish', 'has_password' => false,
-		'fields' => 'ids', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC',
-	) );
-	foreach ( $ids as $id ) {
-		$parent = wc_get_product( $id );
-		if ( ! $parent || ! in_array( $parent->get_catalog_visibility(), array( 'visible', 'search' ), true ) ) {
-			continue;
-		}
-		foreach ( fit_edition_card_products( $parent ) as $item ) {
+	// WooCommerce also contains legacy skincare items outside the FIT hair catalog.
+	foreach ( fit_shop_contract_catalog() as $group ) {
+		foreach ( $group['skus'] as $sku ) {
+			$item = fit_shop_exact_product_for_sku( $sku );
+			if ( ! $item || 'publish' !== $item->get_status() || ! $item->is_visible() ) {
+				continue;
+			}
+			$parent = fit_shop_product_parent_for_sku( $sku );
+			if ( ! $parent || 'publish' !== $parent->get_status() || get_post_field( 'post_password', $parent->get_id() ) ||
+				! in_array( $parent->get_catalog_visibility(), array( 'visible', 'search' ), true ) ) {
+				continue;
+			}
 			$data = fit_edition_card_data( $item );
 			$terms = array( $data['name'], $data['sku'], '250 ml 250ml', $data['identity'], $aliases[ $data['group'] ] ?? $item->get_name() );
 			if ( $data['identity'] ) {
