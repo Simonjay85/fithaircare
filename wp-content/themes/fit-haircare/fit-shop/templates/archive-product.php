@@ -163,7 +163,7 @@ $edition_filter_url = static function ( $category, $scent, $set = 'all' ) {
 			<a class="fit-edition-shop__hero-link" href="<?php echo esc_url( 'serum' === $edition_filter ? home_url( '/#lieu-trinh' ) : fit_page_url( 'so-sanh' ) ); ?>"><?php echo 'serum' === $edition_filter ? 'Tìm liệu trình' : 'So sánh hai hương'; ?> →</a>
 		</div>
 	<?php elseif ( function_exists( 'is_shop' ) && is_shop() ) : ?>
-		<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/shop-routine-band"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
+		<?php require FIT_SHOP_DIR . 'template-parts/kit-selector.php'; ?>
 		<?php echo do_blocks( '<!-- wp:pattern {"slug":"fit-haircare/shop-faq"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- registered pattern markup. ?>
 	<?php endif; ?>
 </main>
