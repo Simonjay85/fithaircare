@@ -31,7 +31,7 @@ return sprintf(
 <div class="wp-block-columns fhs-science__points">
 <!-- wp:column --><div class="wp-block-column"><!-- wp:group {"className":"fhs-science__point","layout":{"type":"default"}} --><div class="wp-block-group fhs-science__point">
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PhytoSpherix® từ ngô ngọt</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Thành phần glycogen trong serum Phyto Boost. Nghiên cứu về thành phần ở nồng độ 0,5% ghi nhận mật độ tóc tăng 3% sau 45 ngày và 6% sau 90 ngày; kết quả nghiên cứu thành phần, không phải cam kết cho từng người.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Thành phần glycogen trong serum Phyto Boost. Nghiên cứu về thành phần ở nồng độ 0,5%% ghi nhận mật độ tóc tăng 3%% sau 45 ngày và 6%% sau 90 ngày; kết quả nghiên cứu thành phần, không phải cam kết cho từng người.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group --></div><!-- /wp:column -->
 <!-- wp:column --><div class="wp-block-column"><!-- wp:group {"className":"fhs-science__point","layout":{"type":"default"}} --><div class="wp-block-group fhs-science__point">
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Seveov™ từ maca</h3><!-- /wp:heading -->
