@@ -28,3 +28,16 @@ if ( 'Nội dung' !== fit_vn_public_copy( '[section visibility=&#8221;hidden&#82
 	! str_contains( fit_vn_public_copy( '[button text=&#8221;SHOP NGAY&#8221; link=&#8221;https://fithaircare.vn/cua-hang/&#8221;]' ), '>Mua ngay</a>' ) ) {
 	throw new RuntimeException( 'WordPress quotation marks in imported sections' );
 }
+
+function wc_get_product( $id ) {
+	return new class( $id ) {
+		private $id;
+		public function __construct( $id ) { $this->id = $id; }
+		public function get_sku() { return 1 === $this->id ? 'FIT-KT' : 'unknown'; }
+	};
+}
+if ( '“Serum Keep-Thick · 250 ml”' !== fit_vn_added_item_label( 'Long title', 1 )
+	|| 'Original' !== fit_vn_added_item_label( 'Original', 2 ) ) {
+	throw new RuntimeException( 'Cart notice labels must match the cart and preserve unknown products.' );
+}
+echo "PASS cart notice labels\n";

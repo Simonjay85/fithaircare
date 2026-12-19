@@ -110,3 +110,10 @@ add_filter( 'woocommerce_privacy_policy_page_id', static function ( $page_id ) {
 	$page = get_page_by_path( 'chinh-sach-bao-mat' );
 	return $page && 'publish' === $page->post_status ? (int) $page->ID : 0;
 } );
+
+/** Match the cart's short SKU label while WooCommerce keeps quantities and links. */
+function fit_vn_added_item_label( $title, $product_id ) {
+	$label = fit_vn_cart_label( wc_get_product( $product_id ) );
+	return $label ? '“' . $label . '”' : $title;
+}
+add_filter( 'woocommerce_add_to_cart_item_name_in_quotes', 'fit_vn_added_item_label', 10, 2 );

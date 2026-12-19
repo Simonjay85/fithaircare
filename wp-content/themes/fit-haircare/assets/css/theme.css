@@ -2057,3 +2057,27 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
 @media (max-width:360px){
  .fit-site-footer .fit-site-footer__brand :is(.fh-zalo-btn,a[href^="tel:"]) {font-size:14px;gap:4px}
 }
+/* WooCommerce emits the confirmation as a text node alongside the cart link. */
+body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward) {
+ display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;
+ gap:12px 16px;padding:16px 20px;margin:12px 0 24px;
+ background:#eef5f0;color:#082b25;border:1px solid #c2d8cc;border-radius:6px;
+ font:500 16px/1.55 "Be Vietnam Pro",sans-serif;overflow-wrap:anywhere;
+}
+body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward)::before {
+ position:static;grid-area:1/1;margin:0;width:22px;height:22px;background-color:#17614d
+}
+body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward)::after {display:none}
+body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-forward {
+ grid-area:1/3;display:inline-flex;align-items:center;justify-content:center;float:none;
+ margin:0;padding:11px 22px;min-height:46px;background:#082b25;border:1px solid #082b25;
+ border-radius:4px;color:#fff!important;white-space:nowrap;text-decoration:none;font:600 16px/1.4 "Be Vietnam Pro",sans-serif
+}
+body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-forward:hover {background:#235548}
+@media(max-width:700px) {
+ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward) {
+   grid-template-columns:22px minmax(0,1fr);padding:14px;gap:12px 10px
+ }
+ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message:has(a.wc-forward)::before {align-self:start;margin-top:2px}
+ body.woocommerce .woocommerce-notices-wrapper .woocommerce-message a.button.wc-forward {grid-area:2/1/3/-1;width:100%}
+}
