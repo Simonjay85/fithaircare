@@ -566,3 +566,25 @@
 .fit-editorial-v2.fite-article .fite-article-body .fit-prose > :is(h2,h3):first-child {margin-top:0}
 .fit-editorial-v2.fite-article .fite-article-body .fit-prose :is(h2,h3) + p {margin-top:0}
 .fite-article .fite-article-body .fit-prose :is(h2,h3):empty { display: none; }
+
+/* Imported articles can contain old inline typography and uncaptioned photos. */
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose h4 {
+  margin: clamp(24px, 2.4vw, 34px) 0 12px;
+  color: #104738;
+  font: 750 clamp(1.2rem, 1rem + .52vw, 1.5rem)/1.38 Manrope, "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.fite-article .fite-article-body .fit-prose h4 :is(span,strong,b) {
+  font: inherit !important;
+  color: inherit !important;
+}
+.fit-editorial-v2.fite-article .fit-prose h4 + p {margin-top:0}
+.fit-editorial-v2.fite-article .fit-prose > p:has(> .fit-photo-frame:only-child) {
+  margin-block:clamp(24px, 2.5vw, 36px);
+}
+.fite-article .fit-prose .fit-photo-frame:not(.fit-press-strip) img {border-radius:10px}
+.fite-article .fit-prose .fit-photo-frame:has(.wp-image-7823) {
+  max-width: min(100%, 510px);
+  margin-inline:auto;
+}
