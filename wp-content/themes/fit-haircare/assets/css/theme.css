@@ -2009,3 +2009,51 @@ a.fit-contact-row:hover .fit-contact-row__arrow svg,
  .fit-site-header .fit-nav__mega-trigger {min-height:44px}
  .fit-site-header .fit-nav__mega-trigger::after {bottom:0}
 }
+
+/* Compact footer: keep contact actions visible and the link groups expandable. */
+@media (max-width:960px) {
+ body .fit-site-footer .fit-site-footer__main--mock {
+   grid-template-columns:minmax(0,1fr);gap:0;padding-block:20px 0
+ }
+ .fit-site-footer .fit-site-footer__brand {
+   display:grid;grid-template-columns:1fr 1fr;align-items:center;
+   gap:12px 10px;padding-bottom:18px
+ }
+ .fit-site-footer .fit-brand--footer {grid-area:1/1;margin:0;justify-self:start}
+ .fit-site-footer .fit-social {grid-area:1/2;margin:0;gap:6px;justify-self:end}
+ .fit-site-footer .fit-social a {width:40px;height:40px}
+ .fit-site-footer .fit-site-footer__brand>p {display:none}
+ .fit-site-footer .fit-site-footer__mini,.fit-site-footer .fit-site-footer__mini li {display:contents}
+ .fit-site-footer .fit-site-footer__mini li>span {grid-area:3/1/4/-1;font-size:14px;line-height:1.55;align-items:start}
+ .fit-site-footer .fit-site-footer__mini li>span svg {margin-top:3px}
+ .fit-site-footer .fit-site-footer__brand :is(.fh-zalo-btn,a[href^="tel:"]) {
+   display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 3px;margin:0;
+   border:1px solid #ffffff66;border-radius:4px;min-height:46px;font-size:15px;font-weight:500;line-height:1.3
+ }
+ .fit-site-footer .fit-site-footer__brand .fh-zalo-btn {grid-area:2/1;background:#e3d3b4;color:#082b25;border-color:transparent}
+ .fit-site-footer .fh-zalo-btn svg:last-child {display:none}
+ .fit-site-footer .fit-site-footer__mini li>a {grid-area:2/2}
+ .fit-site-footer .fit-site-footer__mini a svg {margin:0}
+ .fit-site-footer .fit-site-footer__col {border-top:1px solid #ffffff38}
+ .fit-site-footer .fit-site-footer__col h2 {margin:0;font:600 17px/1.4 "Be Vietnam Pro",sans-serif;letter-spacing:0;text-transform:none}
+ .fit-site-footer .fit-footer-toggle {
+   background:none;border:0;width:100%;min-height:50px;padding:0 4px 0 0;
+   display:flex;justify-content:space-between;align-items:center;
+   font:inherit;color:white;text-align:left;cursor:pointer;letter-spacing:0;text-transform:none
+ }
+ .fit-site-footer .fit-footer-toggle::after {
+   content:"";width:16px;height:16px;background:linear-gradient(#decba8,#decba8) center/100% 2px no-repeat,
+   linear-gradient(#decba8,#decba8) center/2px 100% no-repeat
+ }
+ .fit-site-footer .fit-footer-toggle[aria-expanded="true"]::after {background-size:100% 2px,0 0}
+ .fit-site-footer .fit-site-footer__col ul[hidden] {display:none}
+ .fit-site-footer .fit-site-footer__col ul {gap:0;padding-bottom:10px}
+ .fit-site-footer .fit-site-footer__col ul a {display:flex;align-items:center;min-height:44px;padding:5px 8px;font-size:16px}
+ body .fit-site-footer .fit-site-footer__bottom {padding:10px 0 14px;gap:0 20px;align-items:center}
+ body .fit-site-footer .fit-site-footer__bottom p {font-size:14px;line-height:1.6;gap:18px}
+ .fit-site-footer .fit-site-footer__bottom a {display:inline-flex;min-height:40px;align-items:center}
+ .fit-site-footer :focus-visible {outline:2px solid #e3d3b4;outline-offset:2px}
+}
+@media (max-width:360px){
+ .fit-site-footer .fit-site-footer__brand :is(.fh-zalo-btn,a[href^="tel:"]) {font-size:14px;gap:4px}
+}

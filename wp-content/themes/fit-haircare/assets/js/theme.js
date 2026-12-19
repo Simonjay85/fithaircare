@@ -628,7 +628,42 @@
 		} );
 	}
 
+	// Preserve the original link lists on desktop and without JavaScript.
+	function initFooter() {
+		var columns = document.querySelectorAll('.fit-site-footer__col');
+		var compact = window.matchMedia('(max-width: 960px)');
+		columns.forEach(function (column, index) {
+			var title = column.querySelector('h2');
+			var links = column.querySelector('ul');
+			if (!title || !links) return;
+			var label = title.textContent;
+			var toggle = document.createElement('button');
+			toggle.type = 'button';
+			toggle.textContent = label;
+			toggle.className = 'fit-footer-toggle';
+			if (!links.id) links.id = 'fit-footer-links-' + index;
+			toggle.setAttribute('aria-controls', links.id);
+			function setOpen(open) {
+				toggle.setAttribute('aria-expanded', String(open));
+				links.hidden = !open;
+			}
+			function layout() {
+				if (compact.matches) {
+					title.replaceChildren(toggle);
+					setOpen(links.contains(document.activeElement));
+				} else {
+					title.textContent = label;
+					setOpen(true);
+				}
+			}
+			toggle.addEventListener('click', function () { setOpen(links.hidden); });
+			compact.addEventListener('change', layout);
+			layout();
+		});
+	}
+
 	function init() {
+		initFooter();
 		initHeader();
 		initHero();
 		initFilters();
