@@ -625,7 +625,6 @@ function fit_haircare_editorial_assets() {
 	);
 	if ( 'science' === fit_editorial_template_key() ) {
 		wp_enqueue_style( 'fit-research', FIT_HAIRCARE_URI . 'assets/css/research.css', array( 'fit-haircare-pages-editorial' ), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/css/research.css' ) );
-		wp_enqueue_script( 'fit-research', FIT_HAIRCARE_URI . 'assets/js/research.js', array(), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/js/research.js' ), true );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'fit_haircare_editorial_assets', 30 );
@@ -787,6 +786,10 @@ add_action( "wp_enqueue_scripts", static function () {
 
 /** Shared storefront edition. The contact experience has its own layout. */
 add_action( 'wp_enqueue_scripts', static function () {
+	wp_enqueue_style( 'fit-banners', FIT_HAIRCARE_URI . 'assets/css/banners.css', array(), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/css/banners.css' ) );
+	if ( is_front_page() || 'science' === fit_editorial_template_key() ) {
+		wp_enqueue_script( 'fit-research', FIT_HAIRCARE_URI . 'assets/js/research.js', array(), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/js/research.js' ), true );
+	}
 	if ( is_page( array( 'contact', 'lien-he' ) ) || is_page_template( array( 'template-contact.php', 'fit-pages/templates/fit-pages-contact.php' ) ) ) {
 		return;
 	}

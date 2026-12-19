@@ -1,0 +1,89 @@
+.orb-toggle { display: none; }
+@keyframes fit-orb-float {
+	0%, 100% { transform: translate(0, .65%) scale(1.02); }
+	50% { transform: translate(.65%, -.8%) scale(1.034); }
+}
+@keyframes fit-orb-rise {
+	0% { transform: translate(0, 0); opacity: 0; }
+	20%, 65% { opacity: .78; }
+	100% { transform: translate(16px, -24vh); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.fhm-science.orb-ready::before, .orb-ready .fite-hero__bg img { animation: fit-orb-float 10s ease-in-out infinite; }
+	.orb-ready :is(.fite-hero__bg,.orb-sparks)::before,
+	.orb-ready :is(.fite-hero__bg,.orb-sparks)::after {
+		content: ""; position: absolute; z-index: 1; left: 65%; bottom: 25%;
+		width: 14px; aspect-ratio: 1; border-radius: 50%;
+		background: radial-gradient(circle at 30% 22%, white, transparent 20%),
+			radial-gradient(circle at 43% 41%, transparent 44%, #bbf2ff88 62%, #fff 68%, transparent 72%);
+		animation: fit-orb-rise 6s ease-in infinite;
+	}
+	.orb-ready :is(.fite-hero__bg,.orb-sparks)::after { left: 74%; bottom: 17%; width: 9px; animation-delay: -3s; }
+	.fhm-science.orb-paused::before, .orb-paused .fite-hero__bg img,
+	.orb-paused :is(.fite-hero__bg,.orb-sparks)::before,
+	.orb-paused :is(.fite-hero__bg,.orb-sparks)::after { animation-play-state: paused; }
+	.orb-toggle {
+		position: absolute; bottom: 18px; right: 4%; display: grid; place-items: center;
+		width: 44px; height: 44px; padding: 0; border-radius: 50%;
+		background: #082b25cc; border: 1px solid #ffffff91; color: white; cursor: pointer;
+	}
+	.orb-toggle::before { content: ""; width: 11px; height: 14px; box-sizing: border-box; border-inline: 3px solid; }
+	.orb-paused .orb-toggle::before { border: 7px solid transparent; border-left: 11px solid; width: 0; margin-left: 10px; }
+}
+.fhm-science .orb-sparks { position:absolute; inset:0; pointer-events:none; z-index:-1; }
+@media (max-width:680px) {
+	.fhm-science .orb-sparks { height:48cqw; }
+	.fhm-science .orb-toggle { bottom:auto; top:12px; right:5%; }
+}
+
+/* Match the header on wide screens, with a reading gutter on phones. */
+body { --fit-banner-width:min(92%,1440px); }
+@media (max-width:700px) {
+	body { --fit-banner-width:90%; }
+}
+body.home .fhm :is(.fhm-hero,.fhm-science,.fhm-quiz-banner) .fhm-wrap,
+body .fit-story .story-hero .story-wrap,
+body .fit-journal-index .journal-head .journal-width,
+body .fit-edition-shop .fit-edition-shop__hero-inner,
+body .fit-contact-page .fpc-hero .fpc-hero__inner,
+body .fit-editorial-v2 :is(.fp-hero__inner,.fit-gp-hero__grid) {
+	width:var(--fit-banner-width);
+	max-width:none;
+	margin-inline:auto;
+}
+body .fit-editorial-v2 :is(.fp-hero__inner,.fit-gp-hero__grid),
+body .fit-contact-page .fpc-hero .fpc-hero__copy {
+	padding-block:clamp(30px,3.6vw,60px);
+}
+@media (min-width: 981px) {
+	body .fit-story .story-hero { min-height:clamp(480px,35vw,620px); padding-block:46px; }
+	body.home .fhm .fhm-hero { min-height:46cqw; }
+	body .fit-contact-page .fpc-hero__media img { max-height:clamp(440px,34vw,560px); object-fit:contain; }
+}
+body .fit-editorial-page > article.fit-container:has(> .fit-page-hero + .fe-story) {
+	width:100%;
+	max-width:none;
+}
+body .fit-editorial-page > article.fit-container:has(> .fit-page-hero + .fe-story) > :not(.fit-page-hero) {
+	width:min(90%,1320px); margin-inline:auto;
+}
+body .fit-editorial-page > article > .fit-page-hero {
+	padding-inline:max(4%, (100% - 1440px)/2);
+	border-radius:0;
+	background:#082b25;
+}
+body .fit-editorial-page > article > .fit-page-hero h1 { color:#f5f5f2; max-width:32ch; }
+@media (max-width:700px) {
+	body .fit-editorial-page > article > .fit-page-hero { padding-inline:5%; }
+}
+
+/* Contact uses its own layout, but shares the site's masthead. */
+body:has(.fit-contact-page) .fit-site-header { background:#082b25; color:white; }
+body:has(.fit-contact-page) .fit-site-header__inner {
+	width:var(--fit-banner-width); min-height:clamp(66px,5.3vw,84px);
+}
+body:has(.fit-contact-page) .fit-site-header :is(.fit-brand__image,.fit-brand__name span) { display:none; }
+body:has(.fit-contact-page) .fit-site-header .fit-brand__name {
+	display:block; color:white; font:800 clamp(32px,3.3vw,50px)/1 Manrope,sans-serif; letter-spacing:-.04em;
+}
+body:has(.fit-contact-page) .fit-desktop-nav .fit-nav__list>li>:is(a,button) { font-size:clamp(15px,1.15vw,18px); font-weight:500; }

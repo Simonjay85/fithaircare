@@ -1,5 +1,5 @@
 (() => {
-	const hero = document.querySelector('.fite-hero--science');
+	const hero = document.querySelector('.fite-hero--science, .fhm-science');
 	if (hero) {
 		const toggle = document.createElement('button');
 		toggle.type = 'button';
@@ -9,6 +9,12 @@
 			const paused = hero.classList.toggle('orb-paused');
 			toggle.setAttribute('aria-label', paused ? 'Tiếp tục chuyển động' : 'Tạm dừng chuyển động');
 		});
+		if (hero.classList.contains('fhm-science')) {
+			const sparks = document.createElement('span');
+			sparks.className = 'orb-sparks';
+			sparks.setAttribute('aria-hidden', 'true');
+			hero.append(sparks);
+		}
 		hero.append(toggle);
 		hero.classList.add('orb-ready');
 	}
