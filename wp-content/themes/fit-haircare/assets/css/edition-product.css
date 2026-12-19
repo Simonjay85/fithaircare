@@ -391,3 +391,12 @@
   .fit-feature-summary .fs-pdp-highlights__grid {grid-template-columns:1fr;gap:16px}
   .fit-feature-summary .fs-pdp-highlight p {font-size:16px}
 }
+.fs-pdp .fit-summary-more summary {
+  cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;
+  color:#154f41;font-size:16px;font-weight:600;list-style:none;
+}
+.fit-summary-more summary::-webkit-details-marker {display:none}
+.fit-summary-more summary::after {content:"+";font-size:20px}
+.fit-summary-more[open] summary::after {content:"−"}
+.fs-pdp .fit-summary-more ul {padding-left:22px;margin:0 0 12px}
+.fs-pdp .fit-summary-more li+li {margin-top:6px}

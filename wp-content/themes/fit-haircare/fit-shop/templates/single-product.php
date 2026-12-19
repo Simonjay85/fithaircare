@@ -318,7 +318,19 @@ while ( have_posts() ) :
 					<a class="fs-pdp__rating" href="#reviews"><?php echo esc_html( wc_format_decimal( $product->get_average_rating(), 1 ) . ' / 5 · ' . $product->get_review_count() . ' đánh giá' ); ?></a>
 				<?php endif; ?>
 				<?php if ( $fit_shop_short ) : ?>
-					<div class="fs-pdp__desc"><?php echo wp_kses_post( wpautop( $fit_shop_short ) ); ?></div>
+					<?php
+					$fit_summary_html = wpautop( $fit_shop_short );
+					// Keep imported long lists available without pushing the purchase row down.
+					if ( in_array( $fit_shop_key, array( 'shampoo', 'conditioner' ), true ) && substr_count( $fit_summary_html, '<li' ) >= 3 ) {
+						$fit_summary_html = preg_replace(
+							'~(<ul\b[^>]*>.*?</ul>)~is',
+							'<details class="fit-summary-more"><summary>Xem thêm thông tin</summary>$1</details>',
+							$fit_summary_html,
+							1
+						);
+					}
+					?>
+					<div class="fs-pdp__desc"><?php echo wp_kses_post( $fit_summary_html ); ?></div>
 				<?php endif; ?>
 
 				<ul class="fs-pdp__facts">
