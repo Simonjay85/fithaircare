@@ -9,6 +9,9 @@ if ( ! $edition_product ) {
 	return;
 }
 $edition = fit_edition_card_data( $edition_product );
+if ( function_exists( 'is_product' ) && is_product() && in_array( $edition['sku'], array( 'FIT-KT-250', 'FIT-KT', 'FIT-AS-G', 'FIT-AS-O', 'FIT-AC-G', 'FIT-AC-O' ), true ) && $edition['image'] ) {
+	$edition['image'] = str_replace( '/campaign/', '/campaign/shelf-', $edition['image'] );
+}
 $edition_can_buy = $edition_product->is_in_stock() && $edition_product->is_purchasable() && $edition['cart_url'];
 $edition_heading = isset( $args['heading'] ) && 'h2' === $args['heading'] ? 'h2' : 'h3';
 $edition_descriptions = array(
@@ -44,10 +47,10 @@ $edition_show_description = ! isset( $args['showDescription'] ) || $args['showDe
 				$plates[] = 'phyto';
 			}
 			foreach ( $plates as $plate ) : ?>
-				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/campaign/' . $plate . '.webp' ); ?>" alt="" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/campaign/' . $plate . '.webp' ); ?>" alt="" loading="<?php echo function_exists( 'is_product' ) && is_product() ? 'eager' : 'lazy'; ?>" decoding="async">
 			<?php endforeach; ?>
 		<?php elseif ( $edition['image'] ) : ?>
-			<img src="<?php echo esc_url( $edition['image'] ); ?>" alt="" loading="lazy" decoding="async">
+			<img src="<?php echo esc_url( $edition['image'] ); ?>" alt="" loading="<?php echo function_exists( 'is_product' ) && is_product() ? 'eager' : 'lazy'; ?>" decoding="async">
 		<?php else : ?>
 			<?php echo wp_kses_post( $edition_product->get_image( 'woocommerce_single' ) ); ?>
 		<?php endif; ?>

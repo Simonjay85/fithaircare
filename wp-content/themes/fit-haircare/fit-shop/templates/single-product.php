@@ -1,6 +1,6 @@
 <?php
 /**
- * Single product detail. Contract products (the nine FIT SKUs) get the
+ * Single product detail. Contract products (the FIT catalog) get the
  * FIT Shop layout; any other product falls back to WooCommerce's own
  * single-product template inside the shop container.
  * Price, stock, variations and add-to-cart always come from WooCommerce.
@@ -117,12 +117,35 @@ while ( have_posts() ) :
 			return $item['src'] !== $fit_shop_campaign_src;
 		} ) );
 		array_unshift( $fit_shop_gallery_media, $fit_shop_campaign_media );
-		// Context images complement the product's WooCommerce gallery.
-		foreach ( array( 'science', 'scalp' ) as $fit_shop_context_file ) {
-			$fit_shop_context_src = fit_shop_theme_asset_url_if_exists( 'assets/images/campaign/' . $fit_shop_context_file . '.webp' );
-			if ( $fit_shop_context_src ) {
-				$fit_shop_add_gallery_media( array( 'src' => $fit_shop_context_src, 'full' => $fit_shop_context_src, 'thumb' => $fit_shop_context_src, 'srcset' => '', 'sizes' => '' ) );
+		// Only show photography matching the actual scent and components.
+		// Preserve new uploads, excluding legacy packs that show the wrong SKU.
+		$fit_shop_gallery_media = array_values( array_filter( $fit_shop_gallery_media, static function ( $media ) use ( $fit_shop_key ) {
+			$file = basename( $media['full'] );
+			if ( 'conditioner' === $fit_shop_key && str_contains( $file, 'ActiveConditionerOud_ORANGE' ) ) {
+				return false;
 			}
+			if ( in_array( $fit_shop_key, array( 'duo', 'trio' ), true ) ) {
+				return ! preg_match( '/^(66caceccf179d3849075d6636f33b512|combo-goi-xa-serum|Keep_Thick|Active_Shampoo|Active_Conditioner)/i', $file );
+			}
+			return true;
+		} ) );
+		$suffix = $fit_shop_is_oud ? '-oud' : '';
+		$fit_shop_lifestyle = array( 'shelf-' . $fit_shop_campaign_file );
+		if ( in_array( $fit_shop_key, array( 'duo', 'trio' ), true ) ) {
+			$fit_shop_lifestyle[] = 'shelf-conditioner' . $suffix;
+			$fit_shop_lifestyle[] = 'trio' === $fit_shop_key ? 'shelf-phyto' : 'scalp';
+		} else {
+			$fit_shop_lifestyle[] = in_array( $fit_shop_key, array( 'serum', 'keep-thick' ), true ) ? 'massage' : ( 'conditioner' === $fit_shop_key ? 'dry' : 'scalp' );
+		}
+		$fit_shop_extra = array_splice( $fit_shop_gallery_media, 1 );
+		foreach ( $fit_shop_lifestyle as $file ) {
+			$url = fit_shop_theme_asset_url_if_exists( 'assets/images/campaign/' . $file . '.webp' );
+			if ( $url ) {
+				$fit_shop_add_gallery_media( array( 'src' => $url, 'full' => $url, 'thumb' => $url, 'srcset' => '', 'sizes' => '' ) );
+			}
+		}
+		foreach ( $fit_shop_extra as $media ) {
+			$fit_shop_add_gallery_media( $media );
 		}
 		$fit_shop_main_media = $fit_shop_campaign_media;
 		$fit_shop_main_url = $fit_shop_campaign_src;
@@ -263,15 +286,15 @@ while ( have_posts() ) :
 						<span class="fs-pdp__zoom" aria-hidden="true"><?php echo fit_shop_icon( 'zoom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					</button>
 					<?php if ( count( $fit_shop_gallery_media ) > 1 ) : ?>
-						<div class="fs-pdp__thumbs" aria-label="Thư viện ảnh sản phẩm">
+						<div class="fs-pdp__thumbs" role="group" aria-label="Thư viện ảnh sản phẩm">
 							<?php foreach ( $fit_shop_gallery_media as $fit_shop_i => $fit_shop_gallery_item ) : ?>
-								<button type="button" data-fit-shop-thumb="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-src="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-full-src="<?php echo esc_url( $fit_shop_gallery_item['full'] ); ?>" data-fit-shop-srcset="<?php echo esc_attr( $fit_shop_gallery_item['srcset'] ); ?>" data-fit-shop-sizes="<?php echo esc_attr( $fit_shop_gallery_item['sizes'] ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( $fit_shop_gallery_item['thumb'] ); ?>" alt="" loading="lazy" decoding="async"></button>
+								<button type="button"<?php if ( 0 === $fit_shop_i && $fit_shop_campaign_src ) : ?> class="is-campaign" data-campaign-group="<?php echo esc_attr( $fit_shop_key ); ?>" data-campaign-scent="<?php echo $fit_shop_is_oud ? 'oud' : 'ginger'; ?>"<?php endif; ?> data-fit-shop-thumb="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-src="<?php echo esc_url( $fit_shop_gallery_item['src'] ); ?>" data-fit-shop-full-src="<?php echo esc_url( $fit_shop_gallery_item['full'] ); ?>" data-fit-shop-srcset="<?php echo esc_attr( $fit_shop_gallery_item['srcset'] ); ?>" data-fit-shop-sizes="<?php echo esc_attr( $fit_shop_gallery_item['sizes'] ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( $fit_shop_gallery_item['thumb'] ); ?>" alt="" loading="eager" decoding="async"></button>
 							<?php endforeach; ?>
 						</div>
 					<?php elseif ( count( $fit_shop_slides ) > 1 ) : ?>
-						<div class="fs-pdp__thumbs" aria-label="Thư viện ảnh sản phẩm">
+						<div class="fs-pdp__thumbs" role="group" aria-label="Thư viện ảnh sản phẩm">
 							<?php foreach ( $fit_shop_slides as $fit_shop_i => $fit_shop_src ) : ?>
-								<button type="button" data-fit-shop-thumb="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" alt="" loading="lazy" decoding="async"></button>
+								<button type="button" data-fit-shop-thumb="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" aria-pressed="<?php echo $fit_shop_i ? 'false' : 'true'; ?>" aria-label="Xem ảnh <?php echo esc_attr( (string) ( $fit_shop_i + 1 ) ); ?>"><img class="fs-plate" src="<?php echo esc_url( fit_shop_asset_url( 'images/' . $fit_shop_src ) ); ?>" alt="" loading="eager" decoding="async"></button>
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
@@ -279,6 +302,8 @@ while ( have_posts() ) :
 				<dialog class="fs-pdp__zoom-dialog" data-fit-shop-zoom-dialog data-campaign-group="<?php echo esc_attr( $fit_shop_key ); ?>" data-campaign-scent="<?php echo $fit_shop_is_oud ? 'oud' : 'ginger'; ?>" aria-label="Ảnh phóng to">
 					<button type="button" data-fit-shop-zoom-close aria-label="Đóng"><?php echo fit_shop_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 					<img alt="" data-fit-shop-zoom-img>
+					<button type="button" data-slide="-1" aria-label="Ảnh trước">‹</button>
+					<button type="button" data-slide="1" aria-label="Ảnh tiếp theo">›</button>
 				</dialog>
 			</section>
 
