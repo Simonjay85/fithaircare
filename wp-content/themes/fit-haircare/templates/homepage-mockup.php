@@ -7,10 +7,10 @@ $img = static function ( $file ) {
 $keep_url = function_exists( 'fit_group_product_url' ) ? fit_group_product_url( 'keep-thick' ) : home_url( '/cua-hang/' );
 $shop_url = function_exists( 'fit_shop_url' ) ? fit_shop_url() : home_url( '/cua-hang/' );
 $cards = array(
-	array( 'serum', '', 'Phyto Boost', 'Serum sức khỏe tóc & da đầu, dùng sáng và tối.', 'fit-phyto-boost-serum.png' ),
-	array( 'keep-thick', '', 'Keep-Thick', 'Serum chuyên sâu cho tóc thưa, rụng.', 'serum-cutout.png' ),
-	array( 'shampoo', 'ginger', 'Active Shampoo', 'Dầu gội hoạt tính ngăn rụng, chiết xuất gừng già.', 'product-shampoo.webp' ),
-	array( 'conditioner', 'ginger', 'Active Conditioner', 'Dầu xả hoạt tính dày tóc, chiết xuất gừng già.', 'product-conditioner.webp' ),
+	array( 'serum', '', 'Phyto Boost', 'Serum sức khỏe tóc & da đầu, dùng sáng và tối.', 'campaign/phyto.webp' ),
+	array( 'keep-thick', '', 'Keep-Thick', 'Serum chuyên sâu cho tóc thưa, rụng.', 'campaign/keep.webp' ),
+	array( 'shampoo', 'ginger', 'Active Shampoo', 'Dầu gội hoạt tính ngăn rụng, chiết xuất gừng già.', 'campaign/shampoo.webp' ),
+	array( 'conditioner', 'ginger', 'Active Conditioner', 'Dầu xả hoạt tính dày tóc, chiết xuất gừng già.', 'campaign/conditioner.webp' ),
 );
 ?>
 <main class="fhm" id="main-content">
@@ -116,10 +116,15 @@ $cards = array(
 			<div class="fhm-articles">
 				<?php
 				$posts = get_posts( array( 'numberposts' => 3, 'post_status' => 'publish' ) );
-				$fallbacks = array( 'follicle-light.webp', 'journal-textures.webp', 'journal-pair.webp' );
-				foreach ( $posts as $i => $post ) :
-					$thumb = get_the_post_thumbnail_url( $post, 'large' );
-					if ( ! $thumb ) { $thumb = $img( $fallbacks[ $i % 3 ] ); }
+				$covers = array(
+					'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => 'duo',
+					'co-gi-trong-bo-ba-fit-haircare' => 'trio',
+					'gung-hay-tram-cho-lan-goi-dau-ngay' => 'ginger',
+				);
+				foreach ( $posts as $post ) :
+					$cover = $covers[ $post->post_name ] ?? '';
+					$thumb = $cover ? $img( 'campaign/' . $cover . '.webp' ) : get_the_post_thumbnail_url( $post, 'large' );
+					if ( ! $thumb ) { $thumb = $img( 'journal-pair.webp' ); }
 					$cats = get_the_category( $post->ID );
 					$words = str_word_count( wp_strip_all_tags( $post->post_content ) );
 					$mins = max( 1, (int) ceil( $words / 200 ) );
