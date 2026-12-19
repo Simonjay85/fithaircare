@@ -501,7 +501,6 @@
 .dht-products a:hover strong {text-decoration:underline}
 .dht-material {padding:16px 20px;border-radius:10px;background:#e4ecef;margin:14px 0 26px}
 .dht-material summary {cursor:pointer;font-weight:600;color:#092e28;line-height:1.5}
-.fite-article:has(.dht-cycle) .fit-prose h2 {margin-top:1.5em}
 @media(max-width:560px){
  .fite-article .fit-prose .dht-cycle {grid-template-columns:1fr}
  .fite-article .fit-prose .dht-cycle li {padding:16px 16px 16px 56px}
@@ -518,3 +517,52 @@
   height: auto;
   max-height: none;
 }
+
+/* Reading hierarchy for post copy, including imported headings with inline spans. */
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose :is(h2,h3) {
+  position: relative;
+  color: #082b25;
+  font-family: Manrope, "Be Vietnam Pro", sans-serif;
+  font-weight: 800;
+  letter-spacing: -.026em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  padding-block: 0;
+  margin-block: clamp(36px, 4vw, 52px) 16px;
+}
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose h2 {
+  font-size: clamp(1.625rem, 1.25rem + 1.1vw, 2.25rem);
+  line-height: 1.26;
+  padding-inline-start: .6em;
+}
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose h3 {
+  color: #104738;
+  font-size: clamp(1.375rem, 1.15rem + .7vw, 1.8125rem);
+  line-height: 1.32;
+  margin-block: clamp(28px, 3vw, 38px) 12px;
+  padding-inline-start: 1.28em;
+}
+.fite-article .fite-article-body .fit-prose :is(h2,h3) :is(span,strong,b) {
+  font: inherit;
+  color: inherit !important;
+  letter-spacing: inherit;
+}
+.fite-article .fite-article-body .fit-prose :is(h2,h3)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .15em;
+  width: .15em;
+  height: .98em;
+  border-radius: 3px;
+  background: #b49358;
+}
+.fite-article .fite-article-body .fit-prose h3::before {
+  top: .16em;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23226954' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 18.5C1 7.5 12 5 21 3c-.7 10.6-4.3 19-15.5 15.5Z'/%3E%3Cpath d='M3 21 15.5 9.5'/%3E%3C/svg%3E");
+}
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose > :is(h2,h3):first-child {margin-top:0}
+.fit-editorial-v2.fite-article .fite-article-body .fit-prose :is(h2,h3) + p {margin-top:0}
+.fite-article .fite-article-body .fit-prose :is(h2,h3):empty { display: none; }
