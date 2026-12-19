@@ -791,3 +791,11 @@ add_action( 'wp_enqueue_scripts', static function () {
 
 require_once FIT_HAIRCARE_DIR . 'inc/vietnamese-store.php';
 require_once FIT_HAIRCARE_DIR . 'inc/legacy-display.php';
+
+/** Let the browser discover the main CSS campaign image before parsing stylesheets. */
+add_action( 'wp_head', static function () {
+	$photo = is_front_page() ? 'hero' : ( function_exists( 'is_shop' ) && is_shop() ? 'forest' : '' );
+	if ( $photo ) {
+		printf( '<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="%s">' . "\n", esc_url( fit_asset_url( 'images/campaign/' . $photo . '.webp' ) ) );
+	}
+}, 2 );

@@ -49,7 +49,7 @@ function fit_seo_fallback_description() {
 	}
 	$description = trim( wp_strip_all_tags( (string) get_post_meta( $id, 'rank_math_description', true ) ) );
 	if ( '' === $description && is_singular( 'post' ) ) {
-		$description = wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', $id ) ), 26, '…' );
+		$description = wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( get_post_field( 'post_content', $id ) ) ), 26, '…' );
 	}
 	return $description;
 }

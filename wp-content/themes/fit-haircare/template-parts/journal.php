@@ -36,7 +36,7 @@ $sub = $listing ? 'h2' : 'h3';
 				$categories = get_the_category( $story->ID );
 				$tag        = $categories[0]->name ?? 'FIT Haircare';
 				$feature    = $listing && 0 === $index;
-				$excerpt    = has_excerpt( $story ) ? get_the_excerpt( $story ) : wp_trim_words( wp_strip_all_tags( $story->post_content ), 26 );
+				$excerpt    = has_excerpt( $story ) ? get_the_excerpt( $story ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $story->post_content ) ), 26 );
 				?>
 				<article class="fj-story<?php echo $feature ? ' fj-story--feature' : ''; ?>">
 					<a class="fj-frame" href="<?php echo esc_url( get_permalink( $story ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $story, $listing ? $index < 3 : false ); // phpcs:ignore ?></a>

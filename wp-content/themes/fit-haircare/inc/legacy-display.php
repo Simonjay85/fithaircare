@@ -6,10 +6,14 @@ function fit_vn_public_copy( $content ) {
 	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! is_string( $content ) ) {
 		return $content;
 	}
+	// WordPress typography can encode the builder's quotation marks.
+	$content = preg_replace_callback( '~\[(?:section|button|title|ux_video)\b[^\]]*\]~iu', static function ( $tag ) {
+		return str_replace( array( '&#8221;', '&#8220;', '&quot;', '&rdquo;', '&ldquo;' ), '"', $tag[0] );
+	}, $content );
 	// Old Flatsome sections explicitly marked hidden should stay hidden.
 	$content = preg_replace( '~\[section\b[^\]]*visibility=["“”]hidden["“”][^\]]*\].*?\[/section\]~isu', '', $content );
 	$content = preg_replace( '~\[/?(?:row(?:_inner)?|col(?:_inner)?|section|gap|ux_(?:text|image|slider|gallery|banner|products)|logo|divider|text_box|message_box|blog_posts|ez-toc)\b[^\]]*\]~iu', '', $content );
-	$content = preg_replace( '~\[contact-form-7\b[^\]]*\]~i', '<a class="fit-button" href="' . esc_url( home_url( '/lien-he/' ) ) . '">Mở biểu mẫu liên hệ FIT</a>', $content );
+	$content = preg_replace( '~\[contact-form-7\b[^\]]*\]~i', '<a class="fit-button fit-legacy-contact" href="' . esc_url( home_url( '/lien-he/' ) ) . '">Mở biểu mẫu liên hệ FIT</a>', $content );
 	$content = preg_replace_callback(
 		'~\[(button|title|ux_video)\b([^\]]*)\]~iu',
 		static function ( $m ) {
@@ -20,6 +24,8 @@ function fit_vn_public_copy( $content ) {
 			}
 			preg_match( '~\b(?:url|link)=["“”]([^"“”]+)~u', $m[2], $url );
 			$href = $url[1] ?? '';
+			if ( in_array( $href, array( "/tin-tuc", "/tin-tuc/" ), true ) ) { $href = home_url( "/kien-thuc/" ); }
+			$href = str_replace( array( '/cau-chuyen-thuong-hieu/', '/danh-muc/skincare/', '/danh-muc/body/' ), array( '/ve-fit/', '/danh-muc/cham-soc-da/', '/danh-muc/cham-soc-co-the/' ), $href );
 			if ( ! preg_match( '~^https://(?:fithaircare\.vn|youtu\.be|(?:www\.)?youtube\.com)/~i', $href ) ) {
 				$href = home_url( 'button' === $m[1] ? '/cua-hang/' : '/kien-thuc/' );
 			}
@@ -53,6 +59,7 @@ function fit_vn_legacy_content( $html ) {
 		$html = strtr( $html, array(
 			'>Features<' => '>Báo chí viết về FIT<',
 			'>Quotes<' => '>Trích dẫn báo chí (bản dịch tiếng Việt)<',
+			'Best Body Maintenance Product &#8211; Nominated' => 'Đề cử sản phẩm chăm sóc cơ thể tốt nhất',
 			'Best Body Maintenance Product – Nominated' => 'Đề cử sản phẩm chăm sóc cơ thể tốt nhất',
 			'Ensure(s) you will look your very best.' => 'Giúp bạn trông thật chỉn chu.',
 			'I love the idea of having a range of serums, it gives skincare a new edge. It’s definitely going in my pages!' => 'Tôi thích ý tưởng phát triển một dòng serum. Điều đó tạo nét mới cho việc chăm sóc da. Tôi nhất định sẽ viết về dòng sản phẩm này!',

@@ -40,7 +40,7 @@ if ( false !== $fp_cover ) {
 						$fp_categories = get_the_category( $fp_story->ID );
 						$fp_tag        = $fp_categories[0]->name ?? 'FIT Haircare';
 						$fp_feature    = 0 === $fp_index;
-						$fp_excerpt    = has_excerpt( $fp_story ) ? get_the_excerpt( $fp_story ) : wp_trim_words( wp_strip_all_tags( $fp_story->post_content ), 26 );
+						$fp_excerpt    = has_excerpt( $fp_story ) ? get_the_excerpt( $fp_story ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $fp_story->post_content ) ), 26 );
 						?>
 						<article class="fj-story<?php echo $fp_feature ? ' fj-story--feature' : ''; ?>">
 							<a class="fj-frame" href="<?php echo esc_url( get_permalink( $fp_story ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $fp_story, $fp_index < 3 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>

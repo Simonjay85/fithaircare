@@ -64,13 +64,13 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 		<div class="fite-wrap">
 			<?php
 			if ( $fite_category ) {
-				fit_breadcrumbs( array( array( 'Kiến thức', $fite_journal ), array( $fite_category->name, null ) ) );
+				fit_breadcrumbs( array( array( 'Kiến thức', $fite_journal ), array( ( 'Blog' === $fite_category->name ? 'Bài viết' : $fite_category->name ), null ) ) );
 			} else {
 				fit_breadcrumbs( array( array( 'Kiến thức', null ) ) );
 			}
 			?>
 			<p class="fite-eyebrow">FIT Haircare Việt Nam</p>
-			<h1><?php echo $fite_category ? esc_html( $fite_category->name ) : 'Kiến thức tóc và da đầu'; ?></h1>
+			<h1><?php echo $fite_category ? esc_html( ( 'Blog' === $fite_category->name ? 'Bài viết' : $fite_category->name ) ) : 'Kiến thức tóc và da đầu'; ?></h1>
 			<?php if ( $fite_category && $fite_category->description ) : ?>
 				<p class="fite-lead"><?php echo esc_html( wp_strip_all_tags( $fite_category->description ) ); ?></p>
 			<?php else : ?>
@@ -82,7 +82,7 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 	<?php if ( $fite_featured ) : ?>
 		<?php
 		$fite_cats    = get_the_category( $fite_featured->ID );
-		$fite_excerpt = has_excerpt( $fite_featured ) ? get_the_excerpt( $fite_featured ) : wp_trim_words( wp_strip_all_tags( $fite_featured->post_content ), 32 );
+		$fite_excerpt = has_excerpt( $fite_featured ) ? get_the_excerpt( $fite_featured ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $fite_featured->post_content ) ), 32 );
 		?>
 		<section class="fite-wrap" aria-label="Bài viết nổi bật">
 			<article class="fite-featured">
@@ -95,7 +95,7 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 					<?php if ( $fite_excerpt ) : ?><p class="fite-lead"><?php echo esc_html( $fite_excerpt ); ?></p><?php endif; ?>
 					<a class="fite-btn" href="<?php echo esc_url( get_permalink( $fite_featured ) ); ?>">Đọc bài viết <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					<p class="fite-meta">
-						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( $fite_cats[0]->name ); ?></a><?php endif; ?>
+						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( ( 'Blog' === $fite_cats[0]->name ? 'Bài viết' : $fite_cats[0]->name ) ); ?></a><?php endif; ?>
 						<time datetime="<?php echo esc_attr( get_the_date( 'c', $fite_featured ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $fite_featured ) ); ?></time>
 						<span><?php echo esc_html( fit_editorial_reading_minutes( $fite_featured ) ); ?> phút đọc</span>
 					</p>
@@ -112,7 +112,7 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 					<li><a class="<?php echo $fite_category ? '' : 'is-current'; ?>" href="<?php echo esc_url( $fite_journal ); ?>"<?php echo $fite_category ? '' : ' aria-current="page"'; ?>>Tất cả</a></li>
 					<?php foreach ( $fite_topics as $fite_topic ) : ?>
 						<?php $fite_current = $fite_category && (int) $fite_category->term_id === (int) $fite_topic->term_id; ?>
-						<li><a class="<?php echo $fite_current ? 'is-current' : ''; ?>" href="<?php echo esc_url( get_category_link( $fite_topic ) ); ?>"<?php echo $fite_current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $fite_topic->name ); ?></a></li>
+						<li><a class="<?php echo $fite_current ? 'is-current' : ''; ?>" href="<?php echo esc_url( get_category_link( $fite_topic ) ); ?>"<?php echo $fite_current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( ( 'Blog' === $fite_topic->name ? 'Bài viết' : $fite_topic->name ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
@@ -125,13 +125,13 @@ $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_acti
 				<?php
 				foreach ( $fite_posts as $fite_post ) :
 					$fite_cats    = get_the_category( $fite_post->ID );
-					$fite_excerpt = has_excerpt( $fite_post ) ? get_the_excerpt( $fite_post ) : wp_trim_words( wp_strip_all_tags( $fite_post->post_content ), 24 );
+					$fite_excerpt = has_excerpt( $fite_post ) ? get_the_excerpt( $fite_post ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $fite_post->post_content ) ), 24 );
 					?>
 					<article class="fite-card">
 						<figure class="fite-media">
 							<a href="<?php echo esc_url( get_permalink( $fite_post ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $fite_post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 						</figure>
-						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( $fite_cats[0]->name ); ?></a><?php endif; ?>
+						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( ( 'Blog' === $fite_cats[0]->name ? 'Bài viết' : $fite_cats[0]->name ) ); ?></a><?php endif; ?>
 						<h3><a href="<?php echo esc_url( get_permalink( $fite_post ) ); ?>"><?php echo esc_html( get_the_title( $fite_post ) ); ?></a></h3>
 						<?php if ( $fite_excerpt ) : ?><p><?php echo esc_html( $fite_excerpt ); ?></p><?php endif; ?>
 						<p class="fite-meta">

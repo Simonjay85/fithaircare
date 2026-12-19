@@ -23,3 +23,8 @@ if ( '<h2>Gội</h2><a href="https://fithaircare.vn/">FIT</a>[other]' !== fit_vn
 	throw new RuntimeException( 'Imported copy' );
 }
 echo "PASS privacy, placeholders, custom notices, legacy layout and links\n";
+
+if ( 'Nội dung' !== fit_vn_public_copy( '[section visibility=&#8221;hidden&#8221;]Hidden[/section]Nội dung' ) ||
+	! str_contains( fit_vn_public_copy( '[button text=&#8221;SHOP NGAY&#8221; link=&#8221;https://fithaircare.vn/cua-hang/&#8221;]' ), '>Mua ngay</a>' ) ) {
+	throw new RuntimeException( 'WordPress quotation marks in imported sections' );
+}
