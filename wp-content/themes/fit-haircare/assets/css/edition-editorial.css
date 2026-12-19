@@ -588,3 +588,31 @@
   max-width: min(100%, 510px);
   margin-inline:auto;
 }
+
+/* End of the reading column, before the journal recommendations. */
+.fit-editorial-v2.fite-article:has(.fit-next) .fite-article-layout {padding-bottom:clamp(28px,3.4vw,48px)}
+.fit-editorial-v2.fite-article .fit-next {
+  display:grid; grid-template-columns:1.1fr 1fr; overflow:hidden;
+  background:#082b25; color:#f5f5f2; border-radius:10px;
+  margin:0 auto clamp(32px,3.8vw,56px);
+}
+.fit-next-copy {padding:clamp(28px,3.2vw,50px)}
+.fit-next-copy .fit-next-label {font:600 14px/1.5 "Be Vietnam Pro",sans-serif;color:#e4cea5;text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px}
+.fit-next-copy #fit-next-title {font:750 clamp(28px,2.65vw,40px)/1.18 Manrope,sans-serif;color:#fff;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.fit-next-copy h2+p {font:400 17px/1.62 "Be Vietnam Pro",sans-serif;color:#e4eee9;margin:14px 0 22px;max-width:51ch}
+.fit-next-actions {display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.fit-next-actions a {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;color:white;font:600 16px/1.4 "Be Vietnam Pro",sans-serif;text-underline-offset:4px}
+.fit-next-actions a:first-child {padding:12px 18px;background:#dfcba5;color:#082b25;text-decoration:none;border-radius:6px}
+.fit-next-actions a:first-child:hover {background:#efe0c4}
+.fit-next-actions svg {fill:none;stroke:currentColor;stroke-width:1.6;width:20px;height:20px}
+.fit-next-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+@media(max-width:850px){
+  .fit-editorial-v2.fite-article .fit-next {grid-template-columns:1fr}
+  .fit-next-photo {grid-row:1;aspect-ratio:2.1}
+  .fit-next-copy {padding:24px}
+}
+@media(max-width:560px){
+  .fit-next-copy {padding:22px 18px 14px}
+  .fit-next-actions {gap:4px}
+  .fit-next-actions a {width:100%}
+}

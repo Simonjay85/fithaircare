@@ -128,6 +128,11 @@ while ( have_posts() ) :
 		</div>
 <?php fit_native_cut( '-post' ); ?>
 	</article>
+	<?php
+	fit_native_cut( 'next-step' );
+	get_template_part( 'template-parts/article-next' );
+	?>
+
 
 	<?php
 	$fite_related_args = array(
