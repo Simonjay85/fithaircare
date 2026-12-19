@@ -39,13 +39,14 @@ while ( have_posts() ) :
 				<div class="fite-article-copy">
 					<?php
 					$fite_crumbs = array( array( 'Kiến thức', $fite_journal ) );
-					if ( $fite_categories ) {
+					$fite_show_category = $fite_categories && ! in_array( $fite_categories[0]->name, array( 'Kiến thức', 'Kiến Thức' ), true );
+					if ( $fite_show_category ) {
 						$fite_crumbs[] = array( $fite_categories[0]->name, get_category_link( $fite_categories[0] ) );
 					}
 					$fite_crumbs[] = array( get_the_title(), null );
 					fit_breadcrumbs( $fite_crumbs );
 					?>
-					<?php if ( $fite_categories ) : ?>
+					<?php if ( $fite_show_category ) : ?>
 						<p class="fite-eyebrow"><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_categories[0] ) ); ?>"><?php echo esc_html( $fite_categories[0]->name ); ?></a></p>
 					<?php endif; ?>
 					<h1><?php the_title(); ?></h1>
