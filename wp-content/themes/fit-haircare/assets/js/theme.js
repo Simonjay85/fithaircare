@@ -403,52 +403,99 @@
 			document.body.classList.remove( 'fit-dialog-open' );
 		} );
 
-		function updateCartItem( button ) {
-			if ( ! window.FIT_THEME || ! window.FIT_THEME.ajaxUrl ) {
-				return;
+		// Serialize cart writes. Keep the controls in place until the last tap
+		// has been confirmed so an earlier response cannot undo a newer one.
+		const pending = new Map();
+		const targets = new Map();
+		let running = false;
+		let backup;
+		let refreshPage = false;
+		function syncPage() {
+			if (document.body.matches('.woocommerce-checkout') && window.jQuery && dialog.querySelector('.fit-cart-item')) {
+				window.jQuery(document.body).trigger('update_checkout');
+				refreshPage = false;
+			} else {
+				location.reload();
 			}
-			var status = dialog.querySelector( '[data-fit-cart-status]' );
-			button.disabled = true;
-			if ( status ) {
-				status.hidden = true;
-				status.textContent = '';
-			}
-			var body = new URLSearchParams();
-			body.set( 'action', 'fit_update_cart_item' );
-			body.set( 'nonce', window.FIT_THEME.cartNonce || '' );
-			body.set( 'cart_key', button.dataset.cartKey || '' );
-			body.set( 'quantity', button.dataset.quantity || '0' );
-			window.fetch( window.FIT_THEME.ajaxUrl, {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'Accept': 'application/json' },
-				body: body.toString(),
-			} ).then( function ( response ) {
-				return response.json().then( function (payload) {
-					if ( ! response.ok || ! payload.success ) {
-						throw new Error( payload.data && payload.data.message ? payload.data.message : 'Không thể cập nhật giỏ hàng. Vui lòng thử lại.' );
-					}
-					return payload.data;
-				} );
-			} ).then( function ( payload ) {
-				var content = dialog.querySelector( '#fit-cart-content' );
-				var count = document.querySelector( '.fit-cart-count' );
-				if ( content && payload.markup ) {
-					content.outerHTML = payload.markup;
-				}
-				if ( count && payload.count ) {
-					count.outerHTML = payload.count;
-				}
-				document.dispatchEvent( new CustomEvent( 'fit:cart-updated', { detail: payload } ) );
-			} ).catch( function ( error ) {
-				if ( status ) {
-					status.textContent = error.message;
-					status.hidden = false;
-				}
-			} ).finally( function () {
-				button.disabled = false;
-			} );
 		}
+		const status = dialog.querySelector('[data-fit-cart-status]');
+		const panel = dialog.querySelector('.fit-drawer__body');
+		function updateCartItem(button) {
+			if (!window.FIT_THEME?.ajaxUrl) return;
+			const key = button.dataset.cartKey;
+			// Old WooCommerce fragments may predate the step attribute.
+			const step = Number(button.dataset.step || 0);
+			const initial = Number(button.dataset.quantity) - step;
+			const next = step ? Math.max(0, (targets.get(key) ?? initial) + step) : initial;
+			if (!Number.isSafeInteger(next) || next < 0) return;
+			if (!running) backup = dialog.querySelector('#fit-cart-content').cloneNode(true);
+			targets.set(key, next);
+			pending.set(key, next);
+			const item = button.closest('.fit-cart-item');
+			item.classList.add('is-updating');
+			item.querySelector('.fit-cart-item__quantity span').textContent = next;
+			if (!next) item.querySelectorAll('button').forEach(el => { el.disabled = true; });
+			if (!running) flushCart();
+		}
+
+		async function flushCart() {
+			running = true;
+			const original = dialog.querySelector('#fit-cart-content');
+			const scroll = original.querySelector('.fit-cart-items')?.scrollTop || 0;
+			panel.setAttribute('aria-busy', 'true');
+			status.hidden = true;
+			status.textContent = '';
+			let confirmed;
+			try {
+				while (pending.size) {
+					const [key, quantity] = pending.entries().next().value;
+					pending.delete(key);
+					const body = new URLSearchParams({
+						action:'fit_update_cart_item', nonce:window.FIT_THEME.cartNonce || '',
+						cart_key:key, quantity:String(quantity)
+					});
+					const response = await fetch(window.FIT_THEME.ajaxUrl, {method:'POST',credentials:'same-origin',body});
+					const payload = await response.json();
+					if (!response.ok || !payload.success || !payload.data?.markup) {
+						status.textContent = payload.data?.message || 'Không thể cập nhật giỏ hàng. Vui lòng thử lại.';
+						break;
+					}
+					confirmed = payload.data;
+				}
+			} catch {
+				status.textContent = 'Chưa xác nhận được thay đổi. Hãy tải lại trang để kiểm tra giỏ hàng.';
+			} finally {
+				const focus = document.activeElement?.dataset;
+				const area = dialog.querySelector('#fit-cart-content');
+				if (confirmed) {
+					area.outerHTML = confirmed.markup;
+					document.querySelectorAll('.fit-cart-count').forEach(el => { el.outerHTML = confirmed.count; });
+					refreshPage = document.body.matches('.woocommerce-cart,.woocommerce-checkout');
+					document.dispatchEvent(new CustomEvent('fit:cart-updated',{detail:confirmed}));
+				} else {
+					area.replaceWith(backup);
+				}
+				const list = dialog.querySelector('.fit-cart-items');
+				if (list) list.scrollTop = scroll;
+				if (focus?.cartKey && dialog.open) {
+					const match = [...dialog.querySelectorAll('[data-fit-cart-change]')].find(el => el.dataset.cartKey === focus.cartKey && el.dataset.step === focus.step);
+					(match || dialog.querySelector('[data-fit-close-dialog]')).focus({preventScroll:true});
+				}
+				pending.clear();
+				targets.clear();
+				running = false;
+				panel.removeAttribute('aria-busy');
+				status.hidden = !status.textContent;
+				backup = null;
+				if (!dialog.open && refreshPage) syncPage();
+			}
+		}
+		dialog.addEventListener('close', () => {
+			if (refreshPage && !running) syncPage();
+		});
+		dialog.addEventListener('click', event => {
+			if (running && event.target.closest('a')) event.preventDefault();
+		}, true);
 
 		if ( window.jQuery ) {
 			window.jQuery( document.body ).on( 'added_to_cart.fitHaircare', function () {

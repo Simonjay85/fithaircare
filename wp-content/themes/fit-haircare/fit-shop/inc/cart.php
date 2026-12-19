@@ -15,6 +15,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once __DIR__ . '/drawer-stock.php';
 
 if ( ! function_exists( 'fit_shop_cart_count_markup' ) ) {
 	function fit_shop_cart_count_markup() {
@@ -82,16 +83,7 @@ if ( ! function_exists( 'fit_ajax_update_cart_item' ) && ! function_exists( 'fit
 			$product = $items[ $cart_key ]['data'];
 			$maximum = $product->get_max_purchase_quantity();
 			$valid   = ( $maximum < 0 || $quantity <= $maximum ) && $product->is_in_stock() && $product->has_enough_stock( $quantity );
-			if ( $valid && function_exists( 'fit_commerce_validate_component_lines' ) ) {
-				$lines = array();
-				foreach ( $items as $key => $item ) {
-					$lines[] = array(
-						'sku' => $item['data']->get_sku(),
-						'qty' => $key === $cart_key ? $quantity : (int) $item['quantity'],
-					);
-				}
-				$valid = fit_commerce_validate_component_lines( $lines, false );
-			}
+			$valid = $valid && fit_drawer_components_available( $items, $cart_key, $quantity );
 			if ( ! $valid || ! apply_filters( 'woocommerce_update_cart_validation', true, $cart_key, $items[ $cart_key ], $quantity ) ) {
 				wp_send_json_error( array( 'message' => 'Vui lòng kiểm tra lại số lượng còn hàng của từng sản phẩm.' ), 409 );
 			}
