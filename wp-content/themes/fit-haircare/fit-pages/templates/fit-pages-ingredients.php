@@ -6,11 +6,23 @@
  * usage warnings and FAQ. No concentrations or results are stated beyond
  * that page. The editor body, when present, renders below as before.
  *
+ * The Ingredient Atlas (bảng tra thành phần) sits directly after the hero:
+ * a server-rendered evidence ledger built from inc/fit-ingredients-data.php
+ * with live search/filter as progressive enhancement (assets/js/fit-atlas.js).
+ * Reference entries (in_fit = false) never link out and are always labelled
+ * as not present in FIT products.
+ *
  * @package Fit_Haircare
  * @subpackage Fit_Pages
  */
 
 get_header();
+
+$fia_ready   = function_exists( 'fit_ingredients_library' ) && function_exists( 'fit_ingredient_evidence_levels' ) && function_exists( 'fit_ingredient_roles' );
+$fia_library = $fia_ready ? fit_ingredients_library() : array();
+$fia_levels  = $fia_ready ? fit_ingredient_evidence_levels() : array();
+$fia_roles   = $fia_ready ? fit_ingredient_roles() : array();
+$fia_total   = count( $fia_library );
 ?>
 <main id="main-content" class="fit-main fit-edition fit-ingredients-page fit-pages">
 	<?php while ( have_posts() ) : the_post(); ?>
@@ -20,7 +32,7 @@ get_header();
 					<?php fit_breadcrumbs( array( array( get_the_title(), null ) ) ); ?>
 					<p class="fit-eyebrow">Thành phần &amp; nhãn sản phẩm</p>
 					<h1><?php the_title(); ?></h1>
-					<p class="fp-hero__lead">Mỗi chai FIT đều có danh sách thành phần riêng trên nhãn. Trang này giúp anh/chị đọc đúng nhãn, tìm đúng thành phần đang quan tâm và đối chiếu trước khi chọn mua — thay vì suy ra công thức từ tên hương hay hình ảnh quảng cáo.</p>
+					<p class="fp-hero__lead">Mỗi chai FIT đều có danh sách thành phần riêng trên nhãn. Bảng tra thành phần ngay dưới đây giúp anh/chị tìm đúng chất đang quan tâm — kèm mức bằng chứng trung thực — rồi đọc đúng nhãn và đối chiếu trước khi chọn mua, thay vì suy ra công thức từ tên hương hay hình ảnh quảng cáo.</p>
 				</div>
 				<figure class="fp-hero__media">
 					<img src="<?php echo esc_url( fit_asset_url( 'images/journal-textures.webp' ) ); ?>" alt="Kết cấu gel dầu gội, kem xả và serum FIT trên nền đá" fetchpriority="high" decoding="async">
@@ -30,6 +42,191 @@ get_header();
 		<article <?php post_class( 'fit-container' ); ?>>
 
 			<p class="fit-ingr-hero-caption" style="color:var(--fp-muted);font-size:var(--fit-fs-sm);max-width:68ch;margin:var(--fit-space-5) 0 0">Ba kết cấu trong một quy trình: dầu gội Active Shampoo, dầu xả Active Conditioner và serum Phyto Boost — mỗi chai đọc nhãn riêng.</p>
+
+			<?php if ( $fia_total ) : ?>
+			<section class="fia-atlas" aria-labelledby="fia-atlas-title" data-fia-atlas>
+				<header class="fia-head">
+					<p class="fia-eyebrow">Thư viện bằng chứng</p>
+					<h2 id="fia-atlas-title">Bảng tra thành phần</h2>
+					<p class="fia-lead">Mỗi chất được xếp một mức bằng chứng từ A (nghiên cứu lâm sàng trên người) đến E (sử dụng truyền thống) — và trang này ghi rõ cả những gì bằng chứng <em>chưa</em> chứng minh được. Các chất ghi “Tham khảo” là chất ngoài công thức FIT, đưa vào để anh/chị đối chiếu khi đọc về rụng tóc và DHT.</p>
+				</header>
+
+				<div class="fia-toolbar" data-fia-toolbar>
+					<div class="fia-search">
+						<label for="fia-search-input">Tìm thành phần</label>
+						<div class="fia-search__row">
+							<?php echo fit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<input type="search" id="fia-search-input" placeholder="Tìm caffeine, panthenol…" autocomplete="off" data-fia-search>
+						</div>
+					</div>
+					<div class="fia-filters">
+						<div class="fia-chipgroup" role="group" aria-label="Lọc theo nhóm chất">
+							<p class="fia-chipgroup__label">Nhóm chất</p>
+							<div class="fia-chipgroup__chips">
+								<button type="button" class="fia-chip" data-fia-group="all" aria-pressed="true">Tất cả</button>
+								<button type="button" class="fia-chip" data-fia-group="fit" aria-pressed="false">Trong sản phẩm FIT</button>
+								<button type="button" class="fia-chip" data-fia-group="ref" aria-pressed="false">Chất tham khảo</button>
+							</div>
+						</div>
+						<div class="fia-chipgroup" role="group" aria-label="Lọc theo vai trò">
+							<p class="fia-chipgroup__label">Vai trò</p>
+							<div class="fia-chipgroup__chips">
+								<?php foreach ( $fia_roles as $fia_role_slug => $fia_role_label ) : ?>
+									<button type="button" class="fia-chip" data-fia-role="<?php echo esc_attr( $fia_role_slug ); ?>" aria-pressed="false"><?php echo esc_html( $fia_role_label ); ?></button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+						<p class="fia-filter-note">Khi chọn nhiều vai trò, bảng chỉ giữ lại các chất có đủ tất cả vai trò đã chọn.</p>
+					</div>
+				</div>
+
+				<p class="fia-count" data-fia-count aria-live="polite"><?php echo esc_html( sprintf( 'Hiển thị %1$d trong %2$d chất', $fia_total, $fia_total ) ); ?></p>
+
+				<div class="fia-table-wrap">
+					<table class="fia-table">
+						<caption class="fia-sr-only">Bảng tra thành phần: tên chất, vai trò, mức bằng chứng, nhóm và tóm tắt</caption>
+						<thead>
+							<tr>
+								<th scope="col" class="fia-col-name">Thành phần</th>
+								<th scope="col" class="fia-col-roles">Vai trò</th>
+								<th scope="col" class="fia-col-ev">Bằng chứng</th>
+								<th scope="col" class="fia-col-fit">Nhóm</th>
+								<th scope="col" class="fia-col-summary">Tóm tắt</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( $fia_library as $fia_slug => $fia_ing ) : ?>
+								<?php
+								$fia_in_fit     = ! empty( $fia_ing['in_fit'] );
+								$fia_level      = isset( $fia_ing['evidence_level'] ) ? (string) $fia_ing['evidence_level'] : 'E';
+								$fia_level_data = isset( $fia_levels[ $fia_level ] ) ? $fia_levels[ $fia_level ] : null;
+								$fia_ing_roles  = array_intersect_key( array_flip( (array) $fia_ing['roles'] ), $fia_roles );
+								$fia_role_keys  = implode( ' ', array_keys( $fia_ing_roles ) );
+								$fia_search     = $fia_ing['name'] . ' ' . $fia_ing['inci'] . ' ' . $fia_ing['summary'];
+								?>
+								<tr class="fia-row <?php echo $fia_in_fit ? 'fia-row--fit' : 'fia-row--ref'; ?>" data-fia-entry="<?php echo esc_attr( $fia_slug ); ?>" data-fia-fit="<?php echo $fia_in_fit ? '1' : '0'; ?>" data-fia-roles="<?php echo esc_attr( $fia_role_keys ); ?>" data-fia-text="<?php echo esc_attr( $fia_search ); ?>">
+									<th scope="row" class="fia-cell fia-cell--name">
+										<?php if ( $fia_in_fit ) : ?>
+											<a class="fia-link" href="<?php echo esc_url( fit_ingredient_url( $fia_slug ) ); ?>"><?php echo esc_html( $fia_ing['name'] ); ?></a>
+										<?php else : ?>
+											<span class="fia-name-plain"><?php echo esc_html( $fia_ing['name'] ); ?></span>
+										<?php endif; ?>
+										<?php if ( $fia_ing['inci'] !== $fia_ing['name'] ) : ?>
+											<span class="fia-inci"><?php echo esc_html( $fia_ing['inci'] ); ?></span>
+										<?php endif; ?>
+										<span class="fia-kind"><?php echo esc_html( $fia_ing['kind_label'] ); ?></span>
+										<?php if ( ! $fia_in_fit ) : ?>
+											<span class="fia-refnote">Không có trong sản phẩm FIT</span>
+										<?php endif; ?>
+									</th>
+									<td class="fia-cell fia-cell--roles">
+										<?php if ( $fia_ing_roles ) : ?>
+											<span class="fia-badges">
+												<?php foreach ( array_keys( $fia_ing_roles ) as $fia_role_slug ) : ?>
+													<span class="fia-role"><?php echo esc_html( $fia_roles[ $fia_role_slug ] ); ?></span>
+												<?php endforeach; ?>
+											</span>
+										<?php endif; ?>
+									</td>
+									<td class="fia-cell fia-cell--ev">
+										<?php if ( $fia_level_data ) : ?>
+											<span class="fia-ev fia-ev--<?php echo esc_attr( strtolower( $fia_level ) ); ?>">
+												<span class="fia-ev__letter"><?php echo esc_html( $fia_level ); ?></span>
+												<span class="fia-ev__label"><?php echo esc_html( $fia_level_data['short'] ); ?></span>
+											</span>
+										<?php endif; ?>
+									</td>
+									<td class="fia-cell fia-cell--fit">
+										<?php if ( $fia_in_fit ) : ?>
+											<span class="fia-fitbadge fia-fitbadge--in">Trong FIT</span>
+										<?php else : ?>
+											<span class="fia-fitbadge fia-fitbadge--ref">Tham khảo</span>
+										<?php endif; ?>
+									</td>
+									<td class="fia-cell fia-cell--summary">
+										<p class="fia-summary"><?php echo esc_html( $fia_ing['summary'] ); ?></p>
+									</td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+
+				<ul class="fia-cards">
+					<?php foreach ( $fia_library as $fia_slug => $fia_ing ) : ?>
+						<?php
+						$fia_in_fit     = ! empty( $fia_ing['in_fit'] );
+						$fia_level      = isset( $fia_ing['evidence_level'] ) ? (string) $fia_ing['evidence_level'] : 'E';
+						$fia_level_data = isset( $fia_levels[ $fia_level ] ) ? $fia_levels[ $fia_level ] : null;
+						$fia_ing_roles  = array_intersect_key( array_flip( (array) $fia_ing['roles'] ), $fia_roles );
+						$fia_role_keys  = implode( ' ', array_keys( $fia_ing_roles ) );
+						$fia_search     = $fia_ing['name'] . ' ' . $fia_ing['inci'] . ' ' . $fia_ing['summary'];
+						?>
+						<li class="fia-card <?php echo $fia_in_fit ? 'fia-card--fit' : 'fia-card--ref'; ?>" data-fia-entry="<?php echo esc_attr( $fia_slug ); ?>" data-fia-fit="<?php echo $fia_in_fit ? '1' : '0'; ?>" data-fia-roles="<?php echo esc_attr( $fia_role_keys ); ?>" data-fia-text="<?php echo esc_attr( $fia_search ); ?>">
+							<header class="fia-card__head">
+								<h3 class="fia-card__name">
+									<?php if ( $fia_in_fit ) : ?>
+										<a class="fia-link" href="<?php echo esc_url( fit_ingredient_url( $fia_slug ) ); ?>"><?php echo esc_html( $fia_ing['name'] ); ?></a>
+									<?php else : ?>
+										<?php echo esc_html( $fia_ing['name'] ); ?>
+									<?php endif; ?>
+								</h3>
+								<?php if ( $fia_level_data ) : ?>
+									<span class="fia-ev fia-ev--<?php echo esc_attr( strtolower( $fia_level ) ); ?>">
+										<span class="fia-ev__letter"><?php echo esc_html( $fia_level ); ?></span>
+										<span class="fia-ev__label"><?php echo esc_html( $fia_level_data['short'] ); ?></span>
+									</span>
+								<?php endif; ?>
+							</header>
+							<p class="fia-card__inci"><?php echo esc_html( $fia_ing['inci'] !== $fia_ing['name'] ? $fia_ing['inci'] . ' · ' . $fia_ing['kind_label'] : $fia_ing['kind_label'] ); ?></p>
+							<?php if ( ! $fia_in_fit ) : ?>
+								<p class="fia-refnote">Chất tham khảo — không có trong sản phẩm FIT</p>
+							<?php endif; ?>
+							<div class="fia-card__meta">
+								<?php if ( $fia_in_fit ) : ?>
+									<span class="fia-fitbadge fia-fitbadge--in">Trong FIT</span>
+								<?php else : ?>
+									<span class="fia-fitbadge fia-fitbadge--ref">Tham khảo</span>
+								<?php endif; ?>
+								<?php foreach ( array_keys( $fia_ing_roles ) as $fia_role_slug ) : ?>
+									<span class="fia-role"><?php echo esc_html( $fia_roles[ $fia_role_slug ] ); ?></span>
+								<?php endforeach; ?>
+							</div>
+							<p class="fia-card__summary"><?php echo esc_html( $fia_ing['summary'] ); ?></p>
+							<?php if ( $fia_in_fit ) : ?>
+								<p class="fia-card__cta" aria-hidden="true">Xem trang chi tiết <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+
+				<div class="fia-empty" data-fia-empty hidden>
+					<p class="fia-empty__title">Không có chất nào khớp bộ lọc hiện tại.</p>
+					<p class="fia-empty__hint">Thử từ khóa ngắn hơn, bỏ bớt vai trò đã chọn, hoặc quay lại toàn bộ bảng tra.</p>
+					<button type="button" class="fia-reset" data-fia-reset>Xóa bộ lọc và tìm kiếm</button>
+				</div>
+
+				<aside class="fia-ladder" aria-labelledby="fia-ladder-title">
+					<div class="fia-ladder__head">
+						<h3 id="fia-ladder-title">Thang bằng chứng A–E</h3>
+						<p class="fia-ladder__scale"><span>Mạnh nhất</span><span>Khiêm tốn dần</span></p>
+					</div>
+					<ol class="fia-ladder__steps">
+						<?php foreach ( $fia_levels as $fia_lv => $fia_lv_data ) : ?>
+							<li class="fia-ladder__step fia-ladder__step--<?php echo esc_attr( strtolower( $fia_lv ) ); ?>">
+								<span class="fia-ev fia-ev--<?php echo esc_attr( strtolower( $fia_lv ) ); ?>">
+									<span class="fia-ev__letter"><?php echo esc_html( $fia_lv ); ?></span>
+									<span class="fia-ev__label"><?php echo esc_html( $fia_lv_data['short'] ); ?></span>
+								</span>
+								<span class="fia-ladder__name"><?php echo esc_html( $fia_lv_data['label'] ); ?></span>
+								<span class="fia-ladder__note"><?php echo esc_html( $fia_lv_data['note'] ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+					<p class="fia-ladder__honest">“Có nghiên cứu” không đồng nghĩa với “đã chứng minh hiệu quả” — mức bằng chứng cho biết chất đã được nghiên cứu <em>ở đâu và tới đâu</em>, không phải lời hứa về kết quả khi gội trên đầu. Đó là lý do FIT in rõ cả giới hạn của từng nghiên cứu.</p>
+				</aside>
+			</section>
+			<?php endif; ?>
 
 			<section class="fit-ingr-section" aria-labelledby="fit-ingr-steps-title">
 				<h2 id="fit-ingr-steps-title">Đọc nhãn theo ba bước</h2>

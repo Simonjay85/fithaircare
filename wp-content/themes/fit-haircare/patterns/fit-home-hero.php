@@ -1,93 +1,51 @@
 <?php
 /**
- * Title: FIT — Hero slider trang chủ
+ * Title: FIT — Hero trang chủ
  * Slug: fit-haircare/home-hero
- * Description: Hero slider 3 slide theo hương — serum Phyto Boost, dầu gội gừng, dầu gội trầm — trên sân khấu đá ẩm nâu trầm.
+ * Description: Hero toàn chiều rộng cho trang chủ — ảnh chiến dịch, chai serum trên đá ướt, tiêu đề và CTA tới liệu trình.
  * Categories: fit-home
  * Block Types: core/post-content
  *
  * @package Fit_Haircare
  */
 
-$fit_hero_slide_1 = esc_url( get_theme_file_uri( 'assets/images/hero-slide-serum.webp' ) );
-$fit_hero_slide_2 = esc_url( get_theme_file_uri( 'assets/images/hero-slide-ginger.webp' ) );
-$fit_hero_slide_3 = esc_url( get_theme_file_uri( 'assets/images/hero-slide-oudwood.webp' ) );
+$fit_home_hero_bg   = esc_url( get_theme_file_uri( 'assets/images/hero-campaign.webp' ) );
+$fit_home_hero_pack = esc_url( get_theme_file_uri( 'assets/images/fit-phyto-boost-serum.png' ) );
 
 return sprintf(
 	<<<'HTML'
-<!-- wp:group {"align":"full","className":"fit-hero-slider","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull fit-hero-slider" aria-roledescription="carousel" aria-label="Giới thiệu FIT Haircare">
-<!-- wp:cover {"url":"%1$s","dimRatio":0,"isDark":true,"className":"fit-hero-slide fit-hero-slide--serum is-active"} -->
-<div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--serum is-active" aria-roledescription="slide" aria-label="1 trên 3"><img class="wp-block-cover__image-background" src="%1$s" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
-<!-- wp:group {"className":"fit-hero-slide__copy","layout":{"type":"constrained"}} -->
-<div class="wp-block-group fit-hero-slide__copy">
+<!-- wp:cover {"url":"%1$s","dimRatio":20,"overlayColor":"fit-deep-green","isDark":true,"align":"full","className":"fit-home-hero","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-dark fit-home-hero"><img class="wp-block-cover__image-background" src="%1$s" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-fit-deep-green-background-color has-background-dim-20 has-background-dim"></span><div class="wp-block-cover__inner-container">
+<!-- wp:columns {"className":"fit-home-hero__columns"} -->
+<div class="wp-block-columns fit-home-hero__columns">
+<!-- wp:column {"width":"50%%","className":"fit-home-hero__copy"} -->
+<div class="wp-block-column fit-home-hero__copy" style="flex-basis:50%%">
 <!-- wp:paragraph {"className":"fh-eyebrow"} -->
 <p class="fh-eyebrow">FIT Haircare</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":1,"className":"fit-hero-slide__title"} -->
-<h1 class="wp-block-heading fit-hero-slide__title">Chăm sóc tóc thưa ở nam giới</h1>
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Chăm sóc tóc thưa ở nam giới</h1>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
+<!-- wp:paragraph {"className":"fit-home-hero__lead","fontSize":"fit-lg"} -->
+<p class="wp-block-paragraph fit-home-hero__lead has-fit-lg-font-size">Khám phá serum FIT Phyto Boost và quy trình chăm sóc ba bước.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"fit-gold","textColor":"fit-ink","className":"fit-home-hero__cta"} -->
+<div class="wp-block-button fit-home-hero__cta has-text-color has-background has-fit-ink-color has-fit-gold-background-color"><a class="wp-block-button__link has-fit-ink-color has-fit-gold-background-color has-text-color has-background wp-element-button" href="#lieu-trinh">Tìm liệu trình →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
-<!-- /wp:group -->
-</div></div>
-<!-- /wp:cover -->
-<!-- wp:cover {"url":"%2$s","dimRatio":0,"isDark":true,"className":"fit-hero-slide fit-hero-slide--ginger"} -->
-<div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--ginger" aria-roledescription="slide" aria-label="2 trên 3"><img class="wp-block-cover__image-background" src="%2$s" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
-<!-- wp:group {"className":"fit-hero-slide__copy","layout":{"type":"constrained"}} -->
-<div class="wp-block-group fit-hero-slide__copy">
-<!-- wp:paragraph {"className":"fh-eyebrow"} -->
-<p class="fh-eyebrow">Dầu gội Active</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"fit-hero-slide__title"} -->
-<h2 class="wp-block-heading fit-hero-slide__title">Buổi sáng tươi ấm hương gừng</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gừng — cay nhẹ và tươi sáng cho lần gội đầu ngày.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương gừng →</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
+<!-- /wp:column -->
 </div>
-<!-- /wp:group -->
-</div></div>
-<!-- /wp:cover -->
-<!-- wp:cover {"url":"%3$s","dimRatio":0,"isDark":true,"className":"fit-hero-slide fit-hero-slide--oudwood"} -->
-<div class="wp-block-cover is-dark fit-hero-slide fit-hero-slide--oudwood" aria-roledescription="slide" aria-label="3 trên 3"><img class="wp-block-cover__image-background" src="%3$s" alt="" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
-<!-- wp:group {"className":"fit-hero-slide__copy","layout":{"type":"constrained"}} -->
-<div class="wp-block-group fit-hero-slide__copy">
-<!-- wp:paragraph {"className":"fh-eyebrow"} -->
-<p class="fh-eyebrow">Dầu gội Active</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"fit-hero-slide__title"} -->
-<h2 class="wp-block-heading fit-hero-slide__title">Buổi tối lắng sâu hương trầm</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"className":"fit-hero-slide__lead","fontSize":"fit-lg"} -->
-<p class="wp-block-paragraph fit-hero-slide__lead has-fit-lg-font-size">Dầu gội Active hương gỗ trầm — ấm và lắng cho lần gội cuối ngày.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"fit-hero-slide__cta"} -->
-<div class="wp-block-button fit-hero-slide__cta"><a class="wp-block-button__link wp-element-button" href="#san-pham">Chọn hương trầm →</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
+<!-- /wp:columns -->
+<!-- wp:image {"className":"fit-home-hero__pack"} -->
+<figure class="wp-block-image fit-home-hero__pack"><img src="%2$s" alt="Chai serum FIT Phyto Boost 250 ml với vòi bơm"/></figure>
+<!-- /wp:image -->
 </div>
-<!-- /wp:group -->
-</div></div>
-<!-- /wp:cover -->
 </div>
-<!-- /wp:group -->
+<!-- /wp:cover -->
 HTML
 	,
-	$fit_hero_slide_1,
-	$fit_hero_slide_2,
-	$fit_hero_slide_3
+	$fit_home_hero_bg,
+	$fit_home_hero_pack
 );

@@ -37,6 +37,10 @@ if ( ! defined( 'FIT_PAGES_VERSION' ) ) {
 	define( 'FIT_PAGES_VERSION', '1.0.0' );
 }
 
+if ( file_exists( FIT_PAGES_DIR . 'inc/fit-ingredients-data.php' ) ) {
+	require_once FIT_PAGES_DIR . 'inc/fit-ingredients-data.php';
+}
+
 /**
  * Whether the fit-pages templates are active.
  */
@@ -147,6 +151,21 @@ function fit_pages_template_key() {
 		if ( 'lieu-trinh' === $slug || 'fit-pages/templates/fit-pages-ritual.php' === $template ) {
 			return 'ritual';
 		}
+		if ( in_array( $slug, array( 'dht-blocker-la-gi', 'dht-la-gi' ), true ) || 'fit-pages/templates/fit-pages-dht.php' === $template ) {
+			return 'dht';
+		}
+		if ( 'minoxidil-la-gi' === $slug || 'fit-pages/templates/fit-pages-minoxidil.php' === $template ) {
+			return 'minoxidil';
+		}
+		if ( 'minoxidil-va-cham-soc-nang-toc' === $slug || 'fit-pages/templates/fit-pages-minoxidil-compare.php' === $template ) {
+			return 'minoxidil-compare';
+		}
+		// Ingredient detail pages are child pages of /thanh-phan/ — one
+		// data-driven template renders whichever ingredient the slug names.
+		$fp_parent_id = (int) get_post_field( 'post_parent', get_queried_object_id() );
+		if ( $fp_parent_id > 0 && 'thanh-phan' === (string) get_post_field( 'post_name', $fp_parent_id ) ) {
+			return 'ingredient';
+		}
 		if ( 'fit-pages/templates/fit-pages-page.php' === $template || in_array( $slug, fit_pages_generic_slugs(), true ) ) {
 			return 'page';
 		}
@@ -179,6 +198,10 @@ function fit_pages_template_path( $key ) {
 		'contact'     => 'fit-pages-contact.php',
 		'ingredients' => 'fit-pages-ingredients.php',
 		'ritual'      => 'fit-pages-ritual.php',
+		'dht'         => 'fit-pages-dht.php',
+		'minoxidil'   => 'fit-pages-minoxidil.php',
+		'minoxidil-compare' => 'fit-pages-minoxidil-compare.php',
+		'ingredient'  => 'fit-pages-ingredient.php',
 	);
 	if ( ! isset( $map[ $key ] ) ) {
 		return '';
@@ -209,6 +232,8 @@ function fit_pages_page_templates( $templates ) {
 	$templates['fit-pages/templates/fit-pages-contact.php']     = 'FIT Pages — Liên hệ';
 	$templates['fit-pages/templates/fit-pages-ingredients.php'] = 'FIT Pages — Thành phần';
 	$templates['fit-pages/templates/fit-pages-ritual.php']      = 'FIT Pages — Liệu trình';
+	$templates['fit-pages/templates/fit-pages-dht.php']         = 'FIT Pages — DHT blocker';
+	$templates['fit-pages/templates/fit-pages-minoxidil.php']   = 'FIT Pages — Minoxidil';
 	return $templates;
 }
 add_filter( 'theme_page_templates', 'fit_pages_page_templates' );
@@ -239,6 +264,29 @@ function fit_pages_assets() {
 	$deps_css = function_exists( 'wp_style_is' ) ? array( 'fit-haircare-theme' ) : array();
 	wp_enqueue_style( 'fit-pages', FIT_PAGES_URI . 'assets/css/fit-pages.css', $deps_css, $css_ver );
 	wp_enqueue_script( 'fit-pages', FIT_PAGES_URI . 'assets/js/fit-pages.js', array( 'fit-haircare-theme' ), $js_ver, true );
+
+	// Science/ingredient contexts carry their own scoped assets. Each file
+	// is enqueued only when it exists, so partial deploys degrade cleanly.
+	$fp_extra = array(
+		'ingredients'       => array( 'fit-atlas' ),
+		'ingredient'        => array( 'fit-ingredient' ),
+		'dht'               => array( 'fit-science' ),
+		'minoxidil'         => array( 'fit-minoxidil' ),
+		'minoxidil-compare' => array( 'fit-minoxidil' ),
+	);
+	$fp_key   = fit_pages_template_key();
+	if ( isset( $fp_extra[ $fp_key ] ) ) {
+		foreach ( $fp_extra[ $fp_key ] as $fp_handle ) {
+			$fp_css = FIT_PAGES_DIR . 'assets/css/' . $fp_handle . '.css';
+			$fp_js  = FIT_PAGES_DIR . 'assets/js/' . $fp_handle . '.js';
+			if ( file_exists( $fp_css ) ) {
+				wp_enqueue_style( $fp_handle, FIT_PAGES_URI . 'assets/css/' . $fp_handle . '.css', array( 'fit-pages' ), (string) filemtime( $fp_css ) );
+			}
+			if ( file_exists( $fp_js ) ) {
+				wp_enqueue_script( $fp_handle, FIT_PAGES_URI . 'assets/js/' . $fp_handle . '.js', array( 'fit-pages' ), (string) filemtime( $fp_js ), true );
+			}
+		}
+	}
 }
 add_action( 'wp_enqueue_scripts', 'fit_pages_assets', 20 );
 

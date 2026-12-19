@@ -13,10 +13,7 @@ Ownership boundaries (read before integrating):
   `template-parts/site-header.php` / `site-footer.php`, shop templates
   (`archive-product.php`, `single-product.php`, cart/checkout/account via
   `page.php`), global files (`functions.php`, `assets/css/theme.css`,
-  `assets/js/*`). The journal-hub refresh makes one rollback-safe exception:
-  `fit_journal_photo()` in `functions.php` emits intrinsic image dimensions
-  and priority metadata, while the legacy `template-parts/journal.php`
-  fallback eager-loads only its first listing image.
+  `assets/js/*`).
 - `fit/hair-quiz`, `fit/ritual`, `fit/faq`, `fit/faq-item` are owned and
   registered by the interactive module
   (`inc/fit-interactions/bootstrap.php`, commit `48b81d7`). FIT Pages
@@ -68,7 +65,7 @@ header module).
 | Route (URL) | Was | Now (fit-pages/) | Blocks / forms preserved |
 |---|---|---|---|
 | `/` front page | `front-page.php` | **Excluded** (home module) | — |
-| `/kien-thuc/` journal listing, incl. kiến thức nang tóc entry | `home.php` + `template-parts/journal.php` | `templates/fit-pages-home.php` (compact editorial hub: native journal search, category links, featured story, card grid, guided next steps; same excerpt/date/meta logic) | Pagination “Bài trước / Bài tiếp theo” |
+| `/kien-thuc/` journal listing, incl. kiến thức nang tóc entry | `home.php` + `template-parts/journal.php` | `templates/fit-pages-home.php` (follicle hero, featured story, same excerpt/date/meta logic) | Pagination “Bài trước / Bài tiếp theo” |
 | Article `/<slug>/` | `single.php` | `templates/fit-pages-article.php` | Breadcrumbs, category/date/read-time, excerpt, `fit_journal_photo()` cover, TOC aside + copy-link (`collection.js` contract kept), comments form, related query (3 posts), help band |
 | Category/tag/date archives | `archive.php` | `templates/fit-pages-archive.php` | Archive title/description, `post-card` loop, pagination, empty state |
 | Search posts `?s=` | `search.php` | `templates/fit-pages-search.php` | GET form `s`, journal grid |
@@ -121,9 +118,9 @@ From the supplied reference (deep-green photographic hero, gold CTA, ice-blue
 science band, square editorial cards) — principles only, the mockup PNG is
 not used as an asset:
 
-- `--fp-green #082B25` (heroes, primary buttons), `--fp-cyan #D7C49E`
+- `--fp-green #002D23` (heroes, primary buttons), `--fp-cyan #00BFC5`
   (rules, focus on dark, progress — never body text on white),
-  `--fp-ice #E2EBF0` (science/related bands), `--fp-gold #D7C49E` (hero CTA,
+  `--fp-ice #E2F4FF` (science/related bands), `--fp-gold #C9A45C` (hero CTA,
   text `#241A05`).
 - Vietnamese sans throughout: self-hosted Be Vietnam Pro (existing theme
   fonts, `font-display: swap`).

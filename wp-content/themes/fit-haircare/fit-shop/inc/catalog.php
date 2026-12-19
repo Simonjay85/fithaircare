@@ -28,7 +28,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '250 ml',
 			),
 			'shampoo' => array(
-				'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
+				'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250', 'FIT-AS-G', 'FIT-AS-O' ),
 				'label'  => 'Dầu gội',
 				'filter' => 'dau-goi',
 				'image'  => 'product-shampoo.webp',
@@ -36,7 +36,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '250 ml',
 			),
 			'conditioner' => array(
-				'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
+				'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250', 'FIT-AC-G', 'FIT-AC-O' ),
 				'label'  => 'Dầu xả',
 				'filter' => 'dau-xa',
 				'image'  => 'product-conditioner.webp',
@@ -44,7 +44,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '250 ml',
 			),
 			'duo' => array(
-				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
+				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD', 'FIT-CH2-G', 'FIT-CH2-O' ),
 				'label'  => 'Combo',
 				'filter' => 'combo',
 				'image'  => 'combo-duo.webp',
@@ -52,7 +52,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '2 × 250 ml',
 			),
 			'trio' => array(
-				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
+				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD', 'FIT-CH3-G', 'FIT-CH3-O' ),
 				'label'  => 'Combo',
 				'filter' => 'combo',
 				'image'  => '17.webp',
@@ -160,6 +160,14 @@ if ( ! function_exists( 'fit_shop_product_group_key' ) ) {
 			}
 			if ( $product->is_type( 'variation' ) && $group_product && (int) $product->get_parent_id() === (int) $group_product->get_id() ) {
 				return $key;
+			}
+		}
+		$sku = method_exists( $product, 'get_sku' ) ? (string) $product->get_sku() : '';
+		if ( '' !== $sku ) {
+			foreach ( fit_shop_contract_catalog() as $key => $group ) {
+				if ( in_array( $sku, (array) ( $group['skus'] ?? array() ), true ) ) {
+					return $key;
+				}
 			}
 		}
 		return '';

@@ -1,0 +1,182 @@
+/* FIT Haircare · storefront layer, loaded after collection.css
+   Uses the local type family, existing document/focus hooks and Woo controls. */
+.fit-site-header .fit-site-actions { gap: clamp(.15rem, .7vw, .75rem); }
+.fit-site-header :is(.fit-search-toggle summary, .fit-mobile-menu summary, .fit-cart-trigger) {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fit-site-header .fit-nav__list a {
+  text-underline-offset: .5em;
+  text-decoration-thickness: .09em;
+}
+.fit-site-header .fit-nav__list :is(.current-menu-item, .current-menu-ancestor) > a { text-decoration: underline; }
+:is(.fit-site-header,.fit-site-footer,.fit-main--home,.fit-shop-archive,.fit-edition) :is(a,button,input,summary,select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.fit-site-footer .fit-site-footer__brand p { max-inline-size: 35ch; text-wrap: pretty; }
+.fit-site-footer :is(.fit-site-footer__links,.fit-footer-nav) a { display: inline-flex; align-items: center; min-block-size: 32px; line-height: 1.5; }
+.fit-site-footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.fit-site-footer a.fit-brand:hover { text-decoration: none; }
+.fit-main--home section[id], .fit-edition #fit-routine { scroll-margin-top: 104px; }
+.fit-main--home .fit-hero__content h1 {
+  font-size: clamp(3rem, 5.85vw, 6.25rem);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.fit-main--home .fit-hero__description {
+  font-size: clamp(.96rem, 1.19vw, 1.15rem);
+  max-width: min(42ch, 48%);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.fit-main--home .fit-hero__jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 44px;
+  margin-inline-start: clamp(12px, 2.1vw, 36px);
+  color: #fff;
+  font-size: .93rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  vertical-align: middle;
+}
+.fit-main--home .fit-hero__jump svg { width: 17px; height: 17px; }
+.fit-main--home .fit-hero__chapter { min-block-size: 44px; }
+.fit-main--home .fit-section-heading h2, .fit-main--home .fit-shop-heading h2, .fit-main--home .fit-faq h2 {
+  letter-spacing: -.043em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+.fit-main--home .fit-section-heading > p:not(.fit-eyebrow) {
+  margin-inline: auto;
+  max-width: 55ch;
+  text-wrap: balance;
+  line-height: 1.7;
+}
+.fit-main--home .fit-ritual { background: var(--fit-paper); }
+.fit-main--home .fit-ritual-card { min-width: 0; }
+.fit-main--home .fit-ritual-card__tip {
+  margin: 12px 0 0;
+  padding-block: 14px 0;
+  border-top: 1px solid var(--fit-line);
+  font-size: clamp(.92rem, 1.05vw, 1rem);
+  color: var(--fit-ink-soft);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.fit-main--home .fit-faq p { max-width: 72ch; line-height: 1.78; }
+.fit-main--home .fit-faq p a { text-decoration: underline; text-underline-offset: .25em; }
+.fit-main--home .fit-faq summary { min-height: 56px; gap: 1.5rem; line-height: 1.45; }
+.fit-main--home .fit-faq summary svg { flex-shrink: 0; }
+.fit-shop-archive .fit-range-intro {
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  background-color: #eef3f6;
+  padding: 0;
+  margin-block: clamp(1.25rem, 3vw, 3rem) clamp(1.75rem, 3.2vw, 3.5rem);
+  max-width: none;
+  overflow: hidden;
+}
+.fit-shop-archive .fit-range-intro__text { padding: clamp(1.5rem, 3.6vw, 4rem); align-self: center; }
+.fit-shop-archive .fit-range-intro__text h1 {
+  margin-block: .35em;
+  font-size: clamp(2.25rem, 4.25vw, 4.9rem);
+  letter-spacing: -.052em;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+.fit-shop-archive .fit-range-intro__text p:not(.fit-eyebrow) {
+  max-width: 45ch;
+  line-height: 1.7;
+  font-size: 1rem;
+  color: var(--fit-ink-soft);
+  margin: .7rem 0 1rem;
+  text-wrap: pretty;
+}
+.fit-shop-archive .fit-range-intro__scene { width: 100%; height: 100%; min-height: 240px; object-fit: cover; object-position: 75% center; }
+.fit-shop-archive .fit-shop-toolbar { align-items: center; flex-wrap: wrap; gap: 1rem; }
+.fit-shop-archive .fit-shop-toolbar select { min-height: 44px; max-width: 100%; font-size: 1rem; }
+:is(.fit-shop-archive,.fit-main--home) .fit-catalog-filters { gap: .5rem; flex-wrap: wrap; overflow: visible; }
+:is(.fit-shop-archive,.fit-main--home) .fit-catalog-filters button {
+  border: 1px solid var(--fit-line);
+  padding: .65rem 1.1rem;
+  min-height: 44px;
+  border-radius: 24px;
+  text-decoration: none;
+  line-height: 1.25;
+  font-size: .92rem;
+  color: var(--fit-ink);
+}
+:is(.fit-shop-archive,.fit-main--home) .fit-catalog-filters button[aria-pressed=true] {
+  background-color: var(--fit-ink); border-color: var(--fit-ink); color: var(--fit-paper);
+}
+:is(.fit-shop-archive,.fit-main--home) .fit-catalog-filters button::after { display: none; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-grid { align-items: stretch; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card:not([hidden]) { display: flex; flex-direction: column; min-width: 0; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__copy { flex: 1; display: flex; flex-direction: column; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__copy h3 { text-wrap: balance; line-height: 1.3; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__description { line-height: 1.65; color: var(--fit-ink-soft); text-wrap: pretty; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__price { margin-block-start: auto; padding-top: .8rem; font-variant-numeric: tabular-nums; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__meta { flex-wrap: wrap; gap: .32rem .75rem; }
+:is(.fit-shop-archive,.fit-main--home) .fit-product-card__actions .fit-button { min-height: 46px; }
+.fit-edition .fe-path { font-size: .86rem; line-height: 1.6; overflow-wrap: anywhere; }
+.fit-edition .fe-buy { gap: clamp(1.75rem, 5vw, 5.6rem); align-items: start; }
+.fit-edition .fe-buy > * { min-width: 0; }
+.fit-edition .fe-info h1 {
+  margin-block: .42em .28em;
+  text-wrap: balance;
+  font-size: clamp(2.2rem, 3.55vw, 4.25rem);
+  line-height: 1.15;
+  letter-spacing: -.047em;
+}
+.fit-edition .fe-info .fe-desc { line-height: 1.75; max-width: 60ch; text-wrap: pretty; color: var(--fit-ink-soft); }
+.fit-edition .fe-info .fe-price { font-variant-numeric: tabular-nums; }
+.fit-edition .fe-info .fe-choices > div:first-child { gap: .6rem; flex-wrap: wrap; }
+.fit-edition .fe-choices .fe-options button { min-block-size: 46px; }
+.fit-edition .fe-info details > summary { line-height: 1.5; min-height: 52px; }
+.fit-edition .fe-info details[open] > summary { color: var(--fit-blue); }
+.fit-edition .fe-info details > p { text-wrap: pretty; line-height: 1.7; }
+.fit-edition .fe-strip { margin-block-start: 14px; gap: .65rem; }
+.fit-edition .fe-strip button { border: 1px solid var(--fit-line); }
+.fit-edition .fe-strip button[aria-pressed=true] { border: 2px solid var(--fit-blue); }
+.fit-edition .fe-current-label { display: inline-block; vertical-align: middle; margin-inline-start: .42em; font-size: .76rem; letter-spacing: 0; font-weight: 500; color: var(--fit-blue); }
+@media (min-width: 980px) {
+  .fit-site-header .fit-site-header__inner { max-width: 1480px; margin-inline: auto; }
+  .fit-main--home .fit-ritual-grid { gap: clamp(1.25rem, 2.6vw, 3.1rem); }
+  .fit-main--home .fit-ritual-card__caption { padding-block-start: 1.4rem; }
+}
+@media (max-width: 760px) {
+  .fit-site-header .fit-site-actions { gap: 0; }
+  .fit-main--home .fit-hero__content h1 { font-size: clamp(2.2rem, 9.65vw, 3.8rem); }
+  .fit-main--home .fit-hero__description { max-width: min(36ch,100%); font-size: .94rem; }
+  .fit-main--home .fit-hero__jump { margin-inline-start: 12px; font-size: .84rem; gap: .32em; }
+  .fit-main--home .fit-hero__content .fit-button { padding-inline: 16px; font-size: .87rem; width: auto; }
+  .fit-shop-archive .fit-range-intro { grid-template-columns: minmax(0, 1fr); }
+  .fit-shop-archive .fit-range-intro__scene { min-height: 0; aspect-ratio: 2.25; height: auto; }
+  .fit-shop-archive .fit-shop-toolbar > * { margin: 0; min-width: 0; max-width: 100%; }
+  :is(.fit-shop-archive,.fit-main--home) .fit-catalog-filters button { padding-inline: .9rem; font-size: .87rem; }
+  :is(.fit-shop-archive,.fit-main--home) .fit-product-card__actions .fit-button { font-size: .85rem; padding-inline: .7rem; }
+  .fit-edition .fe-info h1 { font-size: clamp(2.1rem, 8.3vw, 3.4rem); }
+  .fit-edition .fe-strip { gap: 6px; }
+  .fit-site-footer .fit-site-footer__bottom { flex-wrap: wrap; gap: .85rem; }
+}
+@media (max-width: 460px) {
+  :is(.fit-shop-archive,.fit-main--home) .fit-product-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .fit-site-header .fit-site-header__inner { padding-inline: .9rem; }
+  .fit-main--home .fit-hero__jump { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .fit-main--home .fit-hero__jump svg { transition: transform .22s ease-out; }
+  .fit-main--home .fit-hero__jump:hover svg { transform: translateY(3px); }
+  .fit-site-header .fit-nav__list a:hover { text-decoration: underline; }
+}
+

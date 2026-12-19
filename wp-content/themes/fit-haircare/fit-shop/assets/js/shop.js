@@ -381,7 +381,9 @@
 		if (buybar && cartArea && 'IntersectionObserver' in window) {
 			var observer = new IntersectionObserver(function (entries) {
 				entries.forEach(function (entry) {
-					buybar.hidden = entry.isIntersecting;
+					// Show only once the cart area has been scrolled past (above the
+					// viewport top); keep hidden while it is visible or still below.
+					buybar.hidden = entry.isIntersecting || entry.boundingClientRect.top > 80;
 				});
 			}, { rootMargin: '-80px 0px 0px 0px' });
 			observer.observe(cartArea);

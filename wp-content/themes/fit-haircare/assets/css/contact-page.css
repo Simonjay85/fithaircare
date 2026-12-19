@@ -1,0 +1,60 @@
+/* Only /lien-he/ loads this sheet. Inherits the FIT Be Vietnam Pro stack. */
+.fit-contact-v3 { color:var(--fit-ink); }
+.fit-contact-v3 .fcv-container { padding-bottom:clamp(56px,8vw,114px); }
+.fit-contact-v3 .fcv-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); overflow:hidden; border:1px solid #24456a; border-radius:clamp(20px,3vw,34px); background:linear-gradient(135deg,#0a1c33,#173a63); color:#fff; }
+.fit-contact-v3 .fcv-intro { padding:clamp(28px,5vw,74px); padding-right:clamp(24px,3.5vw,54px); }
+.fit-contact-v3 .fcv-kicker { margin:0 0 .6rem; color:#354f70; font-size:.76rem; font-weight:600; text-transform:uppercase; letter-spacing:.12em; }
+.fit-contact-v3 .fcv-hero .fcv-kicker { color:#cbd8e8; }
+.fit-contact-v3 h1 { margin:0 0 14px; color:#fff; font-size:clamp(2.15rem,4.25vw,4rem); line-height:1.12; letter-spacing:-.045em; font-weight:600; }
+.fit-contact-v3 .fcv-lead { color:#e2eaf4; font-size:clamp(.95rem,1.4vw,1.1rem); line-height:1.7; max-width:48ch; margin:0; }
+.fit-contact-v3 .fcv-hotline { margin-top:26px; display:grid; gap:4px; }
+.fit-contact-v3 .fcv-hotline span { font-size:.82rem; color:#d5e0ee; }
+.fit-contact-v3 .fcv-hotline a { color:#fff; font-size:clamp(1.43rem,3vw,2rem); font-weight:600; font-variant-numeric:tabular-nums; width:fit-content; }
+.fit-contact-v3 .fcv-actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; }
+.fit-contact-v3 .fcv-btn { display:inline-flex; min-height:48px; min-width:48px; max-width:100%; align-items:center; justify-content:center; gap:9px; padding:11px 16px; border:1px solid transparent; border-radius:10px; text-decoration:none; font-size:.91rem; font-weight:600; }
+.fit-contact-v3 .fcv-btn svg,.fit-contact-v3 .fcv-icon svg,.fit-contact-v3 .fcv-card-link svg { display:block; width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round; }
+.fit-contact-v3 .fcv-btn--primary { background:#faf8f3; border-color:#faf8f3; color:#0a1c33; }
+.fit-contact-v3 .fcv-btn--primary:hover { background:#eceff5; color:#0a1c33; }
+.fit-contact-v3 .fcv-btn--alternate { color:#fff; border-color:#a4b6cb; }
+.fit-contact-v3 .fcv-btn--alternate:hover { background:#294e77; color:#fff; }
+.fit-contact-v3 .fcv-tip { color:#d5e0ee; font-size:.8rem; margin:14px 0 0; }
+.fit-contact-v3 .fcv-photo { position:relative; margin:0; min-height:100%; background:#294357; }
+.fit-contact-v3 .fcv-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 54%; }
+.fit-contact-v3 .fcv-order { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:center; border:1px solid #d2deeb; border-radius:18px; background:#edf3f9; padding:clamp(16px,2.5vw,30px); margin-top:18px; }
+.fit-contact-v3 .fcv-order h2 { font-size:clamp(1rem,2vw,1.3rem); margin:0 0 4px; }
+.fit-contact-v3 .fcv-order p,.fit-contact-v3 .fcv-section-heading p:last-child { margin:0; color:var(--fit-muted); }
+.fit-contact-v3 .fcv-btn--quiet { background:#173a63; color:#fff; }
+.fit-contact-v3 .fcv-btn--quiet:hover { background:#0e2b4c; color:#fff; }
+.fit-contact-v3 .fcv-icon { display:grid; width:44px; height:44px; place-items:center; background:#e6edf5; color:#173a63; border-radius:12px; }
+.fit-contact-v3 .fcv-channels,.fit-contact-v3 .fcv-guide { margin-top:clamp(38px,6vw,82px); }
+.fit-contact-v3 .fcv-section-heading h2 { margin:0 0 .55rem; font-size:clamp(1.5rem,2.65vw,2.45rem); line-height:1.22; }
+.fit-contact-v3 .fcv-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.fit-contact-v3 .fcv-card { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:clamp(16px,2.5vw,29px); border:1px solid var(--fit-line); border-radius:17px; background:#fff; color:var(--fit-ink); text-decoration:none; overflow-wrap:anywhere; }
+.fit-contact-v3 a.fcv-card:hover { border-color:#173a63; background:#f8fafd; color:var(--fit-ink); }
+.fit-contact-v3 .fcv-card h3 { font-size:1.08rem; margin:4px 0 0; }
+.fit-contact-v3 .fcv-card p,.fit-contact-v3 address { color:var(--fit-muted); font-style:normal; margin:0; font-size:.91rem; line-height:1.6; }
+.fit-contact-v3 .fcv-card .fcv-card-label { font-weight:600; color:var(--fit-ink); }
+.fit-contact-v3 .fcv-card-link { margin-top:auto; padding-top:7px; display:inline-flex; align-items:center; gap:6px; font-weight:600; font-size:.85rem; }
+.fit-contact-v3 .fcv-guide { border:1px solid #e9e1d4; border-radius:20px; padding:clamp(20px,4vw,52px); background:var(--fit-ivory,#faf8f3); }
+.fit-contact-v3 .fcv-guide-body { max-width:76ch; margin-top:24px; }
+.fit-contact-v3 .fcv-guide-body h2 { font-size:clamp(1.08rem,2vw,1.35rem); margin:1.7em 0 .65em; }
+.fit-contact-v3 .fcv-guide-body blockquote { margin-inline:0; }
+.fit-contact-v3 a:focus-visible { outline:3px solid #1c588c; outline-offset:4px; }
+.fit-contact-v3 .fcv-hero a:focus-visible { outline-color:#fff; }
+@media(max-width:860px) {
+ .fit-contact-v3 .fcv-hero { grid-template-columns:minmax(0,1fr); }
+ .fit-contact-v3 .fcv-photo { min-height:0; aspect-ratio:16 / 7; }
+ .fit-contact-v3 .fcv-photo img { object-position:center 58%; }
+ .fit-contact-v3 .fcv-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .fit-contact-v3 .fcv-card:last-child { grid-column:1 / -1; }
+}
+@media(max-width:560px) {
+ .fit-contact-v3 .fcv-intro { padding:23px 19px 21px; }
+ .fit-contact-v3 .fcv-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .fit-contact-v3 .fcv-btn { padding-inline:8px; font-size:.83rem; }
+ .fit-contact-v3 .fcv-photo { aspect-ratio:2 / 1; }
+ .fit-contact-v3 .fcv-order { grid-template-columns:auto minmax(0,1fr); }
+ .fit-contact-v3 .fcv-order .fcv-btn { grid-column:1 / -1; }
+ .fit-contact-v3 .fcv-card-grid { grid-template-columns:minmax(0,1fr); }
+}
+

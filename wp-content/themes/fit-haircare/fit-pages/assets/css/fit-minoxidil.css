@@ -1,0 +1,1982 @@
+/* ==========================================================================
+   FIT Minoxidil science pages — /minoxidil-la-gi/ + /minoxidil-va-cham-soc-nang-toc/
+   Scoped to .fit-minoxidil-page / .fit-minoxidil-compare-page only.
+   Scientific Luxury editorial: ivory/white, ice blue, platinum,
+   deep emerald structure, botanical accents and champagne reserved
+   for the true closing CTA. Manrope display type, quiet natural-case
+   labels, generous whitespace. Every interactive state keyboard- and
+   reduced-motion-safe.
+   ========================================================================== */
+
+.fit-minoxidil-page,
+.fit-minoxidil-compare-page {
+	--fmx-ink: var(--fit-black, #101416);
+	--fmx-text: var(--fit-text, #101416);
+	--fmx-muted: var(--fit-muted, #626B70);
+	--fmx-subtle: var(--fit-muted, #626B70);
+	--fmx-oud: var(--fit-primary, #082B25);
+	--fmx-oud-deep: var(--fit-green-deep, #051B17);
+	--fmx-accent: var(--fit-botanical, #276A5B);
+	--fmx-amber: var(--fit-gold, #D7C49E);
+	--fmx-amber-light: var(--fit-gold-hover, #C5A06A);
+	--fmx-soft: var(--fit-science-bg, #E2EBF0);
+	--fmx-paper: var(--fit-paper, #FFFFFF);
+	--fmx-line: var(--fit-line, #DFE3E2);
+	--fmx-line-strong: var(--fit-silver, #BFC6CB);
+	--fmx-sapphire: var(--fit-keep-primary, #47738F);
+	--fmx-sapphire-ink: var(--fit-keep-deep, #203B53);
+	--fmx-shadow: 0 1px 2px rgba(16, 20, 22, .04), 0 14px 38px rgba(16, 20, 22, .05);
+	--fmx-shadow-hover: 0 2px 4px rgba(16, 20, 22, .04), 0 22px 56px rgba(16, 20, 22, .08);
+	background: var(--fit-ivory, #F5F5F2);
+	color: var(--fmx-text);
+	overflow-x: clip;
+}
+
+.fit-minoxidil-page :focus-visible,
+.fit-minoxidil-compare-page :focus-visible {
+	outline: 3px solid var(--fmx-accent);
+	outline-offset: 2px;
+}
+.fit-minoxidil-compare-page .fmx-guide__tab[aria-selected="true"]:focus-visible,
+.fit-minoxidil-page .fmx-cta :focus-visible,
+.fit-minoxidil-compare-page .fmx-cta :focus-visible {
+	outline-color: var(--fmx-amber);
+}
+.fit-minoxidil-page h1,
+.fit-minoxidil-page h2,
+.fit-minoxidil-page h3,
+.fit-minoxidil-compare-page h1,
+.fit-minoxidil-compare-page h2,
+.fit-minoxidil-compare-page h3 {
+	font-family: var(--fit-display, "Manrope", "Be Vietnam Pro", system-ui, sans-serif);
+}
+
+/* Screen-reader-only text + live regions. */
+.fit-minoxidil-page .fmx-sr-only,
+.fit-minoxidil-compare-page .fmx-sr-only,
+.fit-minoxidil-page .fmx-live,
+.fit-minoxidil-compare-page .fmx-live {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------------------------------------------------------------- eyebrow */
+.fit-minoxidil-page .fmx-eyebrow,
+.fit-minoxidil-compare-page .fmx-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	letter-spacing: .05em;
+	text-transform: none;
+}
+.fit-minoxidil-page .fmx-eyebrow::before,
+.fit-minoxidil-compare-page .fmx-eyebrow::before {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+	opacity: .55;
+	flex: none;
+}
+.fit-minoxidil-page .fmx-eyebrow--dark,
+.fit-minoxidil-compare-page .fmx-eyebrow--dark { color: var(--fit-silver, #BFC6CB); }
+
+/* ------------------------------------------------------------------- hero */
+.fit-minoxidil-page .fmx-hero,
+.fit-minoxidil-compare-page .fmx-hero {
+	position: relative;
+	padding-block: clamp(36px, 5vw, 72px) clamp(30px, 4vw, 54px);
+	border-bottom: 1px solid var(--fmx-line);
+	overflow: clip;
+}
+.fit-minoxidil-page .fmx-hero::after,
+.fit-minoxidil-compare-page .fmx-hero::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	bottom: -1px;
+	height: 1px;
+	background: linear-gradient(90deg, rgba(71, 115, 143, .42), transparent 42%);
+	pointer-events: none;
+}
+.fit-minoxidil-page .fmx-hero__grid,
+.fit-minoxidil-compare-page .fmx-hero__grid {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+	gap: clamp(32px, 5vw, 84px);
+	align-items: center;
+}
+.fit-minoxidil-page .fmx-hero .fit-breadcrumbs ol,
+.fit-minoxidil-compare-page .fmx-hero .fit-breadcrumbs ol {
+	margin-bottom: clamp(20px, 2.2vw, 28px);
+	color: var(--fmx-subtle);
+}
+.fit-minoxidil-page .fmx-hero .fit-breadcrumbs a,
+.fit-minoxidil-compare-page .fmx-hero .fit-breadcrumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-block: -12px;
+	padding-inline: 2px;
+	color: var(--fmx-muted);
+}
+.fit-minoxidil-page .fmx-hero .fit-breadcrumbs a:hover,
+.fit-minoxidil-compare-page .fmx-hero .fit-breadcrumbs a:hover { color: var(--fmx-accent); }
+.fit-minoxidil-page .fmx-hero h1,
+.fit-minoxidil-compare-page .fmx-hero h1 {
+	max-width: 15ch;
+	margin: 0;
+	color: var(--fmx-ink);
+	font-size: clamp(2.4rem, 1.85rem + 2.2vw, 3.9rem);
+	font-weight: 500;
+	line-height: 1.13;
+	letter-spacing: -.024em;
+}
+.fit-minoxidil-page .fmx-hero__lead,
+.fit-minoxidil-compare-page .fmx-hero__lead {
+	max-width: 56ch;
+	margin: clamp(18px, 2.2vw, 26px) 0 0;
+	color: var(--fmx-muted);
+	font-size: clamp(1rem, .95rem + .28vw, 1.14rem);
+	line-height: 1.82;
+}
+.fit-minoxidil-page .fmx-hero__chips,
+.fit-minoxidil-compare-page .fmx-hero__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: clamp(20px, 2.4vw, 28px) 0 0;
+	padding: 0;
+	list-style: none;
+}
+.fit-minoxidil-page .fmx-hero__chips li,
+.fit-minoxidil-compare-page .fmx-hero__chips li {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 1px solid var(--fmx-line);
+	border-radius: 4px;
+	background: rgba(255, 255, 255, .72);
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 500;
+	letter-spacing: .02em;
+}
+.fit-minoxidil-page .fmx-hero__media,
+.fit-minoxidil-compare-page .fmx-hero__media {
+	margin: 0;
+}
+.fit-minoxidil-page .fmx-hero__media img,
+.fit-minoxidil-compare-page .fmx-hero__media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 1px solid var(--fmx-line);
+	box-shadow: var(--fmx-shadow-hover);
+	background: var(--fmx-soft);
+	filter: saturate(.68) contrast(1.03);
+}
+.fit-minoxidil-page .fmx-hero__media figcaption,
+.fit-minoxidil-compare-page .fmx-hero__media figcaption {
+	margin-top: 10px;
+	padding-inline: 4px;
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.55;
+}
+
+/* Quick answer — featured-snippet target. */
+.fit-minoxidil-page .fmx-answer,
+.fit-minoxidil-compare-page .fmx-answer {
+	position: relative;
+	margin-top: clamp(26px, 3.4vw, 44px);
+	padding: clamp(20px, 2.6vw, 30px) clamp(22px, 3vw, 36px);
+	background: linear-gradient(135deg, rgba(226, 235, 240, .74), rgba(255, 255, 255, .94));
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-page .fmx-answer::before,
+.fit-minoxidil-compare-page .fmx-answer::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block: 22px;
+	width: 3px;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--fmx-accent), rgba(39, 106, 91, .2));
+}
+.fit-minoxidil-page .fmx-answer__label,
+.fit-minoxidil-compare-page .fmx-answer__label {
+	margin: 0 0 8px;
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	letter-spacing: .04em;
+}
+.fit-minoxidil-page .fmx-answer__text,
+.fit-minoxidil-compare-page .fmx-answer__text {
+	margin: 0;
+	max-width: 88ch;
+	color: var(--fmx-text);
+	font-size: clamp(1rem, .96rem + .2vw, 1.1rem);
+	line-height: 1.8;
+}
+.fit-minoxidil-page .fmx-answer__text strong,
+.fit-minoxidil-compare-page .fmx-answer__text strong { color: var(--fmx-ink); font-weight: 600; }
+
+/* --------------------------------------------------------------- sections */
+.fit-minoxidil-page .fmx-section,
+.fit-minoxidil-compare-page .fmx-section {
+	padding-block: clamp(46px, 5.6vw, 88px);
+}
+.fit-minoxidil-page .fmx-section--tight,
+.fit-minoxidil-compare-page .fmx-section--tight {
+	padding-block: clamp(30px, 4vw, 56px);
+}
+.fit-minoxidil-page .fmx-section--soft,
+.fit-minoxidil-compare-page .fmx-section--soft {
+	background: rgba(226, 235, 240, .46);
+	border-block: 1px solid var(--fmx-line);
+}
+
+/* Section heading pattern. */
+.fit-minoxidil-page .fmx-head,
+.fit-minoxidil-compare-page .fmx-head {
+	max-width: 780px;
+	margin: 0 auto clamp(28px, 3.6vw, 48px);
+	text-align: center;
+}
+.fit-minoxidil-page .fmx-head--left,
+.fit-minoxidil-compare-page .fmx-head--left {
+	margin-inline: 0;
+	text-align: start;
+}
+.fit-minoxidil-page .fmx-head .fmx-eyebrow,
+.fit-minoxidil-compare-page .fmx-head .fmx-eyebrow {
+	justify-content: center;
+}
+.fit-minoxidil-page .fmx-head--left .fmx-eyebrow,
+.fit-minoxidil-compare-page .fmx-head--left .fmx-eyebrow {
+	justify-content: flex-start;
+}
+.fit-minoxidil-page .fmx-head h2,
+.fit-minoxidil-compare-page .fmx-head h2 {
+	margin: 0;
+	color: var(--fmx-ink);
+	font-size: clamp(1.62rem, 1.36rem + 1vw, 2.3rem);
+	font-weight: 500;
+	line-height: 1.22;
+	letter-spacing: -.021em;
+}
+.fit-minoxidil-page .fmx-head__sub,
+.fit-minoxidil-compare-page .fmx-head__sub {
+	margin: 16px auto 0;
+	max-width: 62ch;
+	color: var(--fmx-muted);
+	font-size: clamp(.98rem, .94rem + .18vw, 1.08rem);
+	line-height: 1.78;
+}
+.fit-minoxidil-page .fmx-head--left .fmx-head__sub,
+.fit-minoxidil-compare-page .fmx-head--left .fmx-head__sub {
+	margin-inline: 0;
+}
+
+/* ------------------------------------------------------- mechanism steps */
+.fit-minoxidil-page .fmx-steps,
+.fit-minoxidil-compare-page .fmx-steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(16px, 2vw, 26px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: fmx-step;
+}
+.fit-minoxidil-page .fmx-step,
+.fit-minoxidil-compare-page .fmx-step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: clamp(22px, 2.6vw, 30px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+	transition: transform .22s var(--fit-ease, ease), border-color .22s var(--fit-ease, ease), box-shadow .22s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-step:hover,
+.fit-minoxidil-compare-page .fmx-step:hover {
+	transform: translateY(-3px);
+	border-color: rgba(39, 106, 91, .26);
+	box-shadow: var(--fmx-shadow-hover);
+}
+.fit-minoxidil-page .fmx-step__num,
+.fit-minoxidil-compare-page .fmx-step__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 18px;
+	border-radius: 4px;
+	background: var(--fmx-soft);
+	border: 1px solid rgba(39, 106, 91, .28);
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.fit-minoxidil-page .fmx-step h3,
+.fit-minoxidil-compare-page .fmx-step h3 {
+	margin: 0 0 10px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.05rem, 1rem + .2vw, 1.16rem);
+	font-weight: 500;
+	line-height: 1.42;
+	letter-spacing: -.01em;
+}
+.fit-minoxidil-page .fmx-step p,
+.fit-minoxidil-compare-page .fmx-step p {
+	margin: 0;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.78;
+}
+.fit-minoxidil-page .fmx-step p strong,
+.fit-minoxidil-compare-page .fmx-step p strong { color: var(--fmx-text); font-weight: 600; }
+
+/* Honest note under the mechanism. */
+.fit-minoxidil-page .fmx-note,
+.fit-minoxidil-compare-page .fmx-note {
+	max-width: 860px;
+	margin: clamp(22px, 2.8vw, 34px) auto 0;
+	padding: clamp(20px, 2.4vw, 28px) clamp(22px, 2.8vw, 32px);
+	background: rgba(71, 115, 143, .045);
+	border: 1px solid rgba(71, 115, 143, .14);
+	border-radius: 8px;
+}
+.fit-minoxidil-page .fmx-note__label,
+.fit-minoxidil-compare-page .fmx-note__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+	color: var(--fmx-sapphire-ink);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .06em;
+}
+.fit-minoxidil-page .fmx-note__label::after,
+.fit-minoxidil-compare-page .fmx-note__label::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: rgba(71, 115, 143, .16);
+}
+.fit-minoxidil-page .fmx-note p:not(.fmx-note__label),
+.fit-minoxidil-compare-page .fmx-note p:not(.fmx-note__label) {
+	margin: 0;
+	color: var(--fmx-text);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.8;
+}
+
+/* --------------------------------------------------------------- shedding */
+.fit-minoxidil-page .fmx-shed,
+.fit-minoxidil-compare-page .fmx-shed {
+	display: grid;
+	grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+	gap: clamp(28px, 4vw, 72px);
+	align-items: start;
+}
+.fit-minoxidil-page .fmx-shed__copy h2,
+.fit-minoxidil-compare-page .fmx-shed__copy h2 {
+	margin: 0 0 18px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.55rem, 1.32rem + .85vw, 2.12rem);
+	font-weight: 500;
+	line-height: 1.24;
+	letter-spacing: -.02em;
+}
+.fit-minoxidil-page .fmx-shed__copy p,
+.fit-minoxidil-compare-page .fmx-shed__copy p {
+	margin: 0 0 16px;
+	max-width: 62ch;
+	color: var(--fmx-muted);
+	font-size: clamp(.98rem, .94rem + .16vw, 1.06rem);
+	line-height: 1.84;
+}
+.fit-minoxidil-page .fmx-shed__copy p:last-child,
+.fit-minoxidil-compare-page .fmx-shed__copy p:last-child { margin-bottom: 0; }
+.fit-minoxidil-page .fmx-shed__copy strong,
+.fit-minoxidil-compare-page .fmx-shed__copy strong { color: var(--fmx-text); font-weight: 600; }
+.fit-minoxidil-page .fmx-shed__aside,
+.fit-minoxidil-compare-page .fmx-shed__aside {
+	padding: clamp(22px, 2.6vw, 30px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+	position: sticky;
+	top: 96px;
+}
+.fit-minoxidil-page .fmx-checklist,
+.fit-minoxidil-compare-page .fmx-checklist {
+	margin: 4px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+.fit-minoxidil-page .fmx-checklist li,
+.fit-minoxidil-compare-page .fmx-checklist li {
+	position: relative;
+	padding: 9px 0 9px 30px;
+	color: var(--fmx-text);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.6;
+	border-bottom: 1px solid var(--fmx-line);
+}
+.fit-minoxidil-page .fmx-checklist li:last-child,
+.fit-minoxidil-compare-page .fmx-checklist li:last-child { border-bottom: 0; }
+.fit-minoxidil-page .fmx-checklist li::before,
+.fit-minoxidil-compare-page .fmx-checklist li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 4px;
+	top: 16px;
+	width: 10px;
+	height: 10px;
+	border-radius: 4px;
+	border: 2px solid var(--fmx-accent);
+	background: transparent;
+}
+.fit-minoxidil-page .fmx-shed__aside-line,
+.fit-minoxidil-compare-page .fmx-shed__aside-line {
+	margin: 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--fmx-line);
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.7;
+}
+
+/* --------------------------------------------------------------- timeline */
+.fit-minoxidil-page .fmx-tl,
+.fit-minoxidil-compare-page .fmx-tl {
+	max-width: 1020px;
+	margin-inline: auto;
+}
+
+/* Stepper track: connecting hairline behind numbered nodes. */
+.fit-minoxidil-page .fmx-tl__track,
+.fit-minoxidil-compare-page .fmx-tl__track {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: clamp(6px, 1vw, 14px);
+	margin-bottom: clamp(24px, 3vw, 38px);
+}
+.fit-minoxidil-page .fmx-tl__track::before,
+.fit-minoxidil-compare-page .fmx-tl__track::before {
+	content: "";
+	position: absolute;
+	inset-inline: 8%;
+	top: 24px;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(16, 20, 22, .2) 8%, rgba(16, 20, 22, .2) 92%, transparent);
+	z-index: 0;
+}
+.fit-minoxidil-page .fmx-tl__tab,
+.fit-minoxidil-compare-page .fmx-tl__tab {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 4px 6px 10px;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	color: var(--fmx-muted);
+	cursor: pointer;
+	text-align: center;
+	border-radius: 4px;
+}
+.fit-minoxidil-page .fmx-tl__dot,
+.fit-minoxidil-compare-page .fmx-tl__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 4px;
+	border: 1.5px solid var(--fmx-line-strong);
+	background: var(--fmx-paper);
+	color: var(--fmx-accent);
+	font-size: .95rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	transition: background .2s var(--fit-ease, ease), border-color .2s var(--fit-ease, ease), color .2s var(--fit-ease, ease), box-shadow .2s var(--fit-ease, ease), transform .2s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-tl__tab:hover .fmx-tl__dot,
+.fit-minoxidil-compare-page .fmx-tl__tab:hover .fmx-tl__dot {
+	border-color: var(--fmx-accent);
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(16, 20, 22, .08);
+}
+.fit-minoxidil-page .fmx-tl__tab[aria-selected="true"] .fmx-tl__dot,
+.fit-minoxidil-compare-page .fmx-tl__tab[aria-selected="true"] .fmx-tl__dot {
+	background: var(--fmx-oud);
+	border-color: var(--fmx-oud);
+	color: #fff;
+	box-shadow: 0 8px 20px rgba(16, 20, 22, .16);
+}
+.fit-minoxidil-page .fmx-tl__tab-text,
+.fit-minoxidil-compare-page .fmx-tl__tab-text {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.fit-minoxidil-page .fmx-tl__tab-label,
+.fit-minoxidil-compare-page .fmx-tl__tab-label {
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--fmx-text);
+}
+.fit-minoxidil-page .fmx-tl__tab[aria-selected="true"] .fmx-tl__tab-label,
+.fit-minoxidil-compare-page .fmx-tl__tab[aria-selected="true"] .fmx-tl__tab-label {
+	color: var(--fmx-ink);
+	font-weight: 600;
+}
+.fit-minoxidil-page .fmx-tl__tab-time,
+.fit-minoxidil-compare-page .fmx-tl__tab-time {
+	font-size: var(--fit-fs-xs, .75rem);
+	color: var(--fmx-subtle);
+	line-height: 1.4;
+}
+
+/* Status line: counter + prev/next. */
+.fit-minoxidil-page .fmx-tl__statusline,
+.fit-minoxidil-compare-page .fmx-tl__statusline {
+	display: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+.fit-minoxidil-page .fmx-tl.is-enhanced .fmx-tl__statusline,
+.fit-minoxidil-compare-page .fmx-tl.is-enhanced .fmx-tl__statusline {
+	display: flex;
+}
+.fit-minoxidil-page .fmx-tl__count,
+.fit-minoxidil-compare-page .fmx-tl__count {
+	margin: 0;
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.fit-minoxidil-page .fmx-tl__arrows,
+.fit-minoxidil-compare-page .fmx-tl__arrows {
+	display: flex;
+	gap: 8px;
+}
+.fit-minoxidil-page .fmx-tl__arrow,
+.fit-minoxidil-compare-page .fmx-tl__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 4px;
+	border: 1px solid var(--fmx-line-strong);
+	background: var(--fmx-paper);
+	color: var(--fmx-oud);
+	cursor: pointer;
+	transition: border-color .18s var(--fit-ease, ease), background .18s var(--fit-ease, ease), color .18s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-tl__arrow:hover,
+.fit-minoxidil-compare-page .fmx-tl__arrow:hover {
+	border-color: var(--fmx-accent);
+	color: var(--fmx-accent);
+}
+.fit-minoxidil-page .fmx-tl__arrow svg,
+.fit-minoxidil-compare-page .fmx-tl__arrow svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Panels. */
+.fit-minoxidil-page .fmx-tl__panels,
+.fit-minoxidil-compare-page .fmx-tl__panels {
+	display: grid;
+	gap: 18px;
+}
+.fit-minoxidil-page .fmx-tl__panel,
+.fit-minoxidil-compare-page .fmx-tl__panel {
+	display: grid;
+	grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+	gap: clamp(20px, 3vw, 44px);
+	align-items: center;
+	padding: clamp(22px, 3vw, 40px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-page .fmx-tl.is-enhanced .fmx-tl__panel,
+.fit-minoxidil-compare-page .fmx-tl.is-enhanced .fmx-tl__panel {
+	display: none;
+}
+.fit-minoxidil-page .fmx-tl.is-enhanced .fmx-tl__panel.is-active,
+.fit-minoxidil-compare-page .fmx-tl.is-enhanced .fmx-tl__panel.is-active {
+	display: grid;
+	animation: fmx-panel-in .38s var(--fit-ease, ease);
+}
+@keyframes fmx-panel-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
+}
+.fit-minoxidil-page .fmx-tl__visual,
+.fit-minoxidil-compare-page .fmx-tl__visual {
+	margin: 0;
+}
+.fit-minoxidil-page .fmx-tl__visual svg,
+.fit-minoxidil-compare-page .fmx-tl__visual svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--fmx-line);
+}
+.fit-minoxidil-page .fmx-tl__visual figcaption,
+.fit-minoxidil-compare-page .fmx-tl__visual figcaption {
+	margin-top: 10px;
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* Timeline follicle illustrations are emitted with presentation attributes;
+   these scoped paint overrides retone them without touching template markup. */
+.fit-minoxidil-page .fmx-tl__visual svg > path:nth-of-type(1),
+.fit-minoxidil-compare-page .fmx-tl__visual svg > path:nth-of-type(1) {
+	fill: var(--fmx-soft);
+	stroke: none;
+}
+.fit-minoxidil-page .fmx-tl__visual svg > path:nth-of-type(2),
+.fit-minoxidil-compare-page .fmx-tl__visual svg > path:nth-of-type(2) {
+	fill: rgba(255, 255, 255, .78);
+	stroke: none;
+}
+.fit-minoxidil-page .fmx-tl__visual svg > path[stroke="none"]:not(:nth-of-type(1)):not(:nth-of-type(2)),
+.fit-minoxidil-compare-page .fmx-tl__visual svg > path[stroke="none"]:not(:nth-of-type(1)):not(:nth-of-type(2)),
+.fit-minoxidil-page .fmx-tl__visual svg > ellipse[stroke="none"],
+.fit-minoxidil-compare-page .fmx-tl__visual svg > ellipse[stroke="none"] {
+	fill: var(--fmx-ink);
+	stroke: none;
+}
+.fit-minoxidil-page .fmx-tl__visual svg > path[stroke-width="1.1"],
+.fit-minoxidil-compare-page .fmx-tl__visual svg > path[stroke-width="1.1"] {
+	stroke: rgba(16, 20, 22, .5);
+}
+.fit-minoxidil-page .fmx-tl__visual svg > path[stroke-width="1"],
+.fit-minoxidil-compare-page .fmx-tl__visual svg > path[stroke-width="1"] {
+	stroke: rgba(16, 20, 22, .22);
+}
+.fit-minoxidil-page .fmx-tl__stage-time,
+.fit-minoxidil-compare-page .fmx-tl__stage-time {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 5px 13px;
+	border-radius: 4px;
+	background: var(--fmx-soft);
+	border: 1px solid rgba(39, 106, 91, .24);
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .03em;
+}
+.fit-minoxidil-page .fmx-tl__body h3,
+.fit-minoxidil-compare-page .fmx-tl__body h3 {
+	margin: 0 0 12px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.22rem, 1.1rem + .55vw, 1.62rem);
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -.016em;
+}
+.fit-minoxidil-page .fmx-tl__body p:not(.fmx-tl__stage-time),
+.fit-minoxidil-compare-page .fmx-tl__body p:not(.fmx-tl__stage-time) {
+	margin: 0;
+	color: var(--fmx-muted);
+	font-size: clamp(.97rem, .93rem + .16vw, 1.05rem);
+	line-height: 1.84;
+}
+.fit-minoxidil-page .fmx-tl__foot,
+.fit-minoxidil-compare-page .fmx-tl__foot {
+	max-width: 860px;
+	margin: clamp(20px, 2.6vw, 30px) auto 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--fmx-line);
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.72;
+	text-align: center;
+}
+
+/* ------------------------------------------------------------- dependence */
+.fit-minoxidil-page .fmx-contrast,
+.fit-minoxidil-compare-page .fmx-contrast {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(16px, 2.2vw, 28px);
+}
+.fit-minoxidil-page .fmx-contrast__card,
+.fit-minoxidil-compare-page .fmx-contrast__card {
+	padding: clamp(22px, 2.8vw, 34px);
+	border-radius: 8px;
+	border: 1px solid var(--fmx-line);
+	background: var(--fmx-paper);
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-page .fmx-contrast__card--no,
+.fit-minoxidil-compare-page .fmx-contrast__card--no {
+	background: rgba(226, 235, 240, .48);
+	border-color: rgba(71, 115, 143, .16);
+}
+.fit-minoxidil-page .fmx-contrast__card--yes,
+.fit-minoxidil-compare-page .fmx-contrast__card--yes {
+	background: rgba(39, 106, 91, .065);
+	border-color: rgba(39, 106, 91, .26);
+}
+.fit-minoxidil-page .fmx-contrast__tag,
+.fit-minoxidil-compare-page .fmx-contrast__tag {
+	margin: 0 0 14px;
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .05em;
+	color: var(--fmx-sapphire-ink);
+}
+.fit-minoxidil-page .fmx-contrast__card--yes .fmx-contrast__tag,
+.fit-minoxidil-compare-page .fmx-contrast__card--yes .fmx-contrast__tag {
+	color: var(--fmx-accent);
+}
+.fit-minoxidil-page .fmx-contrast__tag span,
+.fit-minoxidil-compare-page .fmx-contrast__tag span {
+	font-weight: 500;
+	color: var(--fmx-subtle);
+}
+.fit-minoxidil-page .fmx-contrast__card h3,
+.fit-minoxidil-compare-page .fmx-contrast__card h3 {
+	margin: 0 0 12px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.18rem, 1.06rem + .45vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.32;
+	letter-spacing: -.014em;
+}
+.fit-minoxidil-page .fmx-contrast__card p:not(.fmx-contrast__tag),
+.fit-minoxidil-compare-page .fmx-contrast__card p:not(.fmx-contrast__tag) {
+	margin: 0;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.82;
+}
+.fit-minoxidil-page .fmx-quote,
+.fit-minoxidil-compare-page .fmx-quote {
+	max-width: 760px;
+	margin: clamp(28px, 3.6vw, 44px) auto 0;
+	padding: clamp(8px, 1vw, 12px) clamp(20px, 3vw, 40px);
+	border: 0;
+	text-align: center;
+}
+.fit-minoxidil-page .fmx-quote p,
+.fit-minoxidil-compare-page .fmx-quote p {
+	margin: 0;
+	color: var(--fmx-oud);
+	font-size: clamp(1.14rem, 1rem + .7vw, 1.52rem);
+	font-weight: 500;
+	line-height: 1.62;
+	letter-spacing: -.012em;
+}
+.fit-minoxidil-page .fmx-dep__closing,
+.fit-minoxidil-compare-page .fmx-dep__closing {
+	max-width: 68ch;
+	margin: clamp(20px, 2.4vw, 30px) auto 0;
+	color: var(--fmx-muted);
+	font-size: clamp(.98rem, .94rem + .16vw, 1.06rem);
+	line-height: 1.82;
+	text-align: center;
+}
+
+/* ---------------------------------------------------------------- doctor */
+.fit-minoxidil-page .fmx-doc,
+.fit-minoxidil-compare-page .fmx-doc {
+	display: grid;
+	grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+	gap: clamp(28px, 4vw, 72px);
+	align-items: start;
+}
+.fit-minoxidil-page .fmx-doc__intro,
+.fit-minoxidil-compare-page .fmx-doc__intro {
+	align-self: center;
+}
+.fit-minoxidil-page .fmx-doc__intro h2,
+.fit-minoxidil-compare-page .fmx-doc__intro h2 {
+	margin: 0 0 16px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.55rem, 1.32rem + .85vw, 2.12rem);
+	font-weight: 500;
+	line-height: 1.24;
+	letter-spacing: -.02em;
+}
+.fit-minoxidil-page .fmx-doc__intro p:not(.fmx-eyebrow),
+.fit-minoxidil-compare-page .fmx-doc__intro p:not(.fmx-eyebrow) {
+	margin: 0;
+	max-width: 46ch;
+	color: var(--fmx-muted);
+	font-size: clamp(.98rem, .94rem + .16vw, 1.06rem);
+	line-height: 1.82;
+}
+.fit-minoxidil-page .fmx-doc__list,
+.fit-minoxidil-compare-page .fmx-doc__list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.fit-minoxidil-page .fmx-doc__list li,
+.fit-minoxidil-compare-page .fmx-doc__list li {
+	position: relative;
+	padding: clamp(16px, 1.8vw, 20px) clamp(18px, 2.2vw, 24px) clamp(16px, 1.8vw, 20px) clamp(46px, 4.6vw, 58px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-page .fmx-doc__list li::before,
+.fit-minoxidil-compare-page .fmx-doc__list li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: clamp(16px, 1.8vw, 22px);
+	top: clamp(20px, 2vw, 24px);
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+	background: radial-gradient(circle, var(--fmx-accent) 0 45%, rgba(39, 106, 91, .18) 50% 100%);
+}
+.fit-minoxidil-page .fmx-doc__list strong,
+.fit-minoxidil-compare-page .fmx-doc__list strong {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--fmx-ink);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+.fit-minoxidil-page .fmx-doc__list span,
+.fit-minoxidil-compare-page .fmx-doc__list span {
+	display: block;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.75;
+}
+.fit-minoxidil-page .fmx-doc__closing,
+.fit-minoxidil-compare-page .fmx-doc__closing {
+	grid-column: 1 / -1;
+	margin: 6px 0 0;
+	padding: clamp(18px, 2.2vw, 24px) clamp(20px, 2.6vw, 30px);
+	background: rgba(226, 235, 240, .5);
+	border: 1px solid rgba(39, 106, 91, .2);
+	border-radius: 8px;
+	color: var(--fmx-text);
+	font-size: clamp(.98rem, .94rem + .16vw, 1.06rem);
+	line-height: 1.75;
+}
+.fit-minoxidil-page .fmx-doc__closing strong,
+.fit-minoxidil-compare-page .fmx-doc__closing strong { color: var(--fmx-oud); font-weight: 600; }
+
+/* ------------------------------------------------------------------- FAQ */
+.fit-minoxidil-page .fmx-faq,
+.fit-minoxidil-compare-page .fmx-faq {
+	max-width: 860px;
+}
+.fit-minoxidil-page .fmx-accordion,
+.fit-minoxidil-compare-page .fmx-accordion {
+	display: grid;
+	gap: 12px;
+}
+.fit-minoxidil-page .fmx-details,
+.fit-minoxidil-compare-page .fmx-details {
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+	overflow: clip;
+	transition: border-color .2s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-details[open],
+.fit-minoxidil-compare-page .fmx-details[open] {
+	border-color: rgba(39, 106, 91, .3);
+}
+.fit-minoxidil-page .fmx-details summary,
+.fit-minoxidil-compare-page .fmx-details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 44px;
+	padding: 17px clamp(18px, 2.4vw, 26px);
+	cursor: pointer;
+	color: var(--fmx-ink);
+	font-size: clamp(1rem, .97rem + .12vw, 1.08rem);
+	font-weight: 500;
+	line-height: 1.5;
+	list-style: none;
+	transition: color .18s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-details summary::-webkit-details-marker,
+.fit-minoxidil-compare-page .fmx-details summary::-webkit-details-marker { display: none; }
+.fit-minoxidil-page .fmx-details summary:hover,
+.fit-minoxidil-compare-page .fmx-details summary:hover { color: var(--fmx-accent); }
+.fit-minoxidil-page .fmx-details__icon,
+.fit-minoxidil-compare-page .fmx-details__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 4px;
+	border: 1px solid var(--fmx-line-strong);
+	color: var(--fmx-accent);
+	transition: transform .24s var(--fit-ease, ease), background .2s var(--fit-ease, ease), color .2s var(--fit-ease, ease), border-color .2s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-details__icon svg,
+.fit-minoxidil-compare-page .fmx-details__icon svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+.fit-minoxidil-page .fmx-details[open] .fmx-details__icon,
+.fit-minoxidil-compare-page .fmx-details[open] .fmx-details__icon {
+	transform: rotate(45deg);
+	background: var(--fmx-oud);
+	border-color: var(--fmx-oud);
+	color: #fff;
+}
+.fit-minoxidil-page .fmx-details__body,
+.fit-minoxidil-compare-page .fmx-details__body {
+	padding: 0 clamp(18px, 2.4vw, 26px) 20px;
+}
+.fit-minoxidil-page .fmx-details__body p,
+.fit-minoxidil-compare-page .fmx-details__body p {
+	margin: 0;
+	max-width: 72ch;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.84;
+}
+
+/* --------------------------------------------------------------- sources */
+.fit-minoxidil-page .fmx-sources,
+.fit-minoxidil-compare-page .fmx-sources {
+	max-width: 860px;
+	margin-inline: auto;
+	padding: clamp(26px, 3.4vw, 44px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-page .fmx-sources h2,
+.fit-minoxidil-compare-page .fmx-sources h2 {
+	margin: 0 0 10px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.3rem, 1.15rem + .6vw, 1.72rem);
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -.016em;
+}
+.fit-minoxidil-page .fmx-sources__note,
+.fit-minoxidil-compare-page .fmx-sources__note {
+	margin: 0 0 22px;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.75;
+}
+.fit-minoxidil-page .fmx-sources__list,
+.fit-minoxidil-compare-page .fmx-sources__list {
+	display: grid;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: fmx-src;
+}
+.fit-minoxidil-page .fmx-sources__list li,
+.fit-minoxidil-compare-page .fmx-sources__list li {
+	position: relative;
+	padding: 16px 0 16px 46px;
+	border-top: 1px solid var(--fmx-line);
+	counter-increment: fmx-src;
+}
+.fit-minoxidil-page .fmx-sources__list li::before,
+.fit-minoxidil-compare-page .fmx-sources__list li::before {
+	content: counter(fmx-src, decimal-leading-zero);
+	position: absolute;
+	inset-inline-start: 2px;
+	top: 18px;
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.fit-minoxidil-page .fmx-sources__meta,
+.fit-minoxidil-compare-page .fmx-sources__meta {
+	display: block;
+	margin-bottom: 5px;
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .04em;
+}
+.fit-minoxidil-page .fmx-sources__list p,
+.fit-minoxidil-compare-page .fmx-sources__list p {
+	margin: 0 0 8px;
+	color: var(--fmx-text);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.72;
+}
+.fit-minoxidil-page .fmx-sources__list a,
+.fit-minoxidil-compare-page .fmx-sources__list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 44px;
+	margin-block: -6px;
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	text-decoration: none;
+}
+.fit-minoxidil-page .fmx-sources__list a:hover,
+.fit-minoxidil-compare-page .fmx-sources__list a:hover {
+	color: var(--fmx-oud);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.fit-minoxidil-page .fmx-sources__list a svg,
+.fit-minoxidil-compare-page .fmx-sources__list a svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.fit-minoxidil-page .fmx-sources__disclaimer,
+.fit-minoxidil-compare-page .fmx-sources__disclaimer {
+	margin: 20px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--fmx-line);
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	line-height: 1.7;
+}
+
+/* ------------------------------------------------------------ cross links */
+.fit-minoxidil-page .fmx-next,
+.fit-minoxidil-compare-page .fmx-next {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(14px, 2vw, 24px);
+}
+.fit-minoxidil-page .fmx-next__card,
+.fit-minoxidil-compare-page .fmx-next__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: clamp(22px, 2.6vw, 30px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+	color: var(--fmx-text);
+	text-decoration: none;
+	transition: transform .22s var(--fit-ease, ease), border-color .22s var(--fit-ease, ease), box-shadow .22s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-next__card:hover,
+.fit-minoxidil-compare-page .fmx-next__card:hover {
+	transform: translateY(-3px);
+	border-color: rgba(39, 106, 91, .3);
+	box-shadow: var(--fmx-shadow-hover);
+}
+.fit-minoxidil-page .fmx-next__label,
+.fit-minoxidil-compare-page .fmx-next__label {
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .05em;
+}
+.fit-minoxidil-page .fmx-next__title,
+.fit-minoxidil-compare-page .fmx-next__title {
+	color: var(--fmx-ink);
+	font-size: clamp(1.05rem, 1rem + .25vw, 1.24rem);
+	font-weight: 500;
+	line-height: 1.42;
+	letter-spacing: -.01em;
+}
+.fit-minoxidil-page .fmx-next__cta,
+.fit-minoxidil-compare-page .fmx-next__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin-top: auto;
+	padding-top: 6px;
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+}
+.fit-minoxidil-page .fmx-next__cta svg,
+.fit-minoxidil-compare-page .fmx-next__cta svg {
+	width: 17px;
+	height: 17px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform .2s var(--fit-ease, ease);
+}
+.fit-minoxidil-page .fmx-next__card:hover .fmx-next__cta svg,
+.fit-minoxidil-compare-page .fmx-next__card:hover .fmx-next__cta svg {
+	transform: translateX(3px);
+}
+
+/* ------------------------------------------------------------ editor body */
+.fit-minoxidil-page .fmx-editor,
+.fit-minoxidil-compare-page .fmx-editor {
+	padding-block: clamp(24px, 3vw, 44px) clamp(40px, 5vw, 72px);
+}
+
+/* ==========================================================================
+   Comparison page specifics
+   ========================================================================== */
+
+/* 3-lane mechanism comparison. */
+.fit-minoxidil-compare-page .fmx-lanes {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(14px, 2vw, 24px);
+}
+.fit-minoxidil-compare-page .fmx-lane {
+	display: flex;
+	flex-direction: column;
+	padding: clamp(20px, 2.4vw, 28px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+	transition: transform .22s var(--fit-ease, ease), border-color .22s var(--fit-ease, ease), box-shadow .22s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-lane:hover {
+	transform: translateY(-3px);
+	border-color: rgba(39, 106, 91, .26);
+	box-shadow: var(--fmx-shadow-hover);
+}
+.fit-minoxidil-compare-page .fmx-lane__head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.fit-minoxidil-compare-page .fmx-lane__index {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	border-radius: 4px;
+	background: var(--fmx-oud);
+	color: #fff;
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 600;
+}
+.fit-minoxidil-compare-page .fmx-lane__head h3 {
+	margin: 0;
+	padding-top: 4px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.02rem, .98rem + .18vw, 1.14rem);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: -.01em;
+}
+.fit-minoxidil-compare-page .fmx-lane__diagram svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 14px;
+	border-radius: 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--fmx-line);
+}
+
+/* Small mechanism diagrams: carbon/emerald structure, sapphire motion accents. */
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > circle {
+	fill: none;
+	stroke: rgba(16, 20, 22, .48);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > path:nth-of-type(1) {
+	fill: none;
+	stroke: var(--fmx-sapphire);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > polygon {
+	fill: var(--fmx-sapphire);
+	stroke: none;
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > path:nth-of-type(2),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > path:nth-of-type(3),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(2) .fmx-lane__diagram svg > ellipse {
+	fill: var(--fmx-ink);
+	stroke: none;
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > circle {
+	fill: #FFFFFF;
+	stroke: var(--fmx-line-strong);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > circle:nth-of-type(1),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > circle:nth-of-type(2) {
+	fill: var(--fmx-soft);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > circle:nth-of-type(3) {
+	stroke: var(--fmx-accent);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(1),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(4) {
+	fill: none;
+	stroke: var(--fmx-accent);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(2),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(3),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(6),
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(7) {
+	fill: none;
+	stroke: rgba(16, 20, 22, .48);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(5) {
+	fill: none;
+	stroke: var(--fmx-ink);
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > path:nth-of-type(8) {
+	fill: var(--fmx-ink);
+	stroke: none;
+}
+.fit-minoxidil-compare-page .fmx-lane:nth-child(3) .fmx-lane__diagram svg > ellipse {
+	fill: none;
+	stroke: var(--fmx-accent);
+}
+.fit-minoxidil-compare-page .fmx-pathway {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	margin-bottom: 14px;
+	padding: 16px;
+	border-radius: 8px;
+	background: #FFFFFF;
+	border: 1px solid var(--fmx-line);
+}
+.fit-minoxidil-compare-page .fmx-pathway__node {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 38px;
+	padding: 6px 14px;
+	border-radius: 4px;
+	background: #FFFFFF;
+	border: 1px solid rgba(16, 20, 22, .18);
+	color: var(--fmx-oud);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 600;
+	text-align: center;
+}
+.fit-minoxidil-compare-page .fmx-pathway__node--hot {
+	background: var(--fmx-soft);
+	border-color: rgba(71, 115, 143, .48);
+	color: var(--fmx-sapphire-ink);
+}
+.fit-minoxidil-compare-page .fmx-pathway__edge {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 30px;
+}
+.fit-minoxidil-compare-page .fmx-pathway__edge::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 50%;
+	top: 0;
+	bottom: 0;
+	width: 1.5px;
+	background: rgba(16, 20, 22, .45);
+}
+.fit-minoxidil-compare-page .fmx-pathway__edge::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: calc(50% - 3.5px);
+	bottom: -1px;
+	border-inline: 4px solid transparent;
+	border-top: 6px solid rgba(16, 20, 22, .45);
+}
+.fit-minoxidil-compare-page .fmx-pathway__edge i {
+	position: relative;
+	z-index: 1;
+	padding: 2px 10px;
+	border-radius: 4px;
+	background: #FFFFFF;
+	border: 1px solid var(--fmx-line);
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-style: normal;
+}
+.fit-minoxidil-compare-page .fmx-lane p {
+	margin: 0 0 12px;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.78;
+}
+.fit-minoxidil-compare-page .fmx-lane p strong { color: var(--fmx-text); font-weight: 600; }
+.fit-minoxidil-compare-page .fmx-lane__tag {
+	margin: auto 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--fmx-line);
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .03em;
+	line-height: 1.6;
+}
+
+/* Comparison table. */
+.fit-minoxidil-compare-page .fmx-tablewrap {
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	background: var(--fmx-paper);
+	box-shadow: var(--fmx-shadow);
+	overflow: clip;
+}
+.fit-minoxidil-compare-page .fmx-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--fit-fs-sm, .875rem);
+}
+.fit-minoxidil-compare-page .fmx-table thead th {
+	padding: clamp(16px, 2vw, 22px) clamp(16px, 2vw, 24px);
+	background: var(--fmx-oud);
+	color: #fff;
+	text-align: start;
+	font-size: .95rem;
+	font-weight: 500;
+	letter-spacing: .01em;
+	vertical-align: bottom;
+}
+.fit-minoxidil-compare-page .fmx-table thead th small {
+	display: block;
+	margin-top: 4px;
+	color: #BFC6CB;
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 400;
+}
+.fit-minoxidil-compare-page .fmx-table tbody th,
+.fit-minoxidil-compare-page .fmx-table tbody td {
+	padding: clamp(15px, 1.8vw, 20px) clamp(16px, 2vw, 24px);
+	border-top: 1px solid var(--fmx-line);
+	vertical-align: top;
+	line-height: 1.72;
+}
+.fit-minoxidil-compare-page .fmx-table tbody tr:first-child th,
+.fit-minoxidil-compare-page .fmx-table tbody tr:first-child td { border-top: 0; }
+.fit-minoxidil-compare-page .fmx-table tbody tr:nth-child(even) { background: rgba(226, 235, 240, .42); }
+.fit-minoxidil-compare-page .fmx-table tbody th {
+	width: 17%;
+	color: var(--fmx-oud);
+	font-weight: 600;
+	text-align: start;
+}
+.fit-minoxidil-compare-page .fmx-table tbody td {
+	width: 41.5%;
+	color: var(--fmx-muted);
+}
+.fit-minoxidil-compare-page .fmx-table__foot {
+	max-width: 78ch;
+	margin: clamp(18px, 2.4vw, 26px) auto 0;
+	color: var(--fmx-muted);
+	font-size: clamp(.95rem, .92rem + .14vw, 1.02rem);
+	line-height: 1.78;
+	text-align: center;
+}
+.fit-minoxidil-compare-page .fmx-table__foot strong { color: var(--fmx-ink); font-weight: 600; }
+
+/* Decision guide. */
+.fit-minoxidil-compare-page .fmx-guide {
+	max-width: 1020px;
+	margin-inline: auto;
+}
+.fit-minoxidil-compare-page .fmx-guide__picker {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: clamp(18px, 2.4vw, 26px);
+}
+.fit-minoxidil-compare-page .fmx-guide__tab {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	min-height: 44px;
+	padding: 16px;
+	border: 1px solid var(--fmx-line);
+	border-radius: 4px;
+	background: var(--fmx-paper);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	color: var(--fmx-text);
+	transition: border-color .2s var(--fit-ease, ease), background .2s var(--fit-ease, ease), box-shadow .2s var(--fit-ease, ease), transform .2s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-guide__tab:hover {
+	border-color: rgba(39, 106, 91, .32);
+	transform: translateY(-2px);
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-compare-page .fmx-guide__tab[aria-selected="true"] {
+	background: var(--fmx-oud);
+	border-color: var(--fmx-oud);
+	color: #fff;
+	box-shadow: 0 14px 34px rgba(16, 20, 22, .15);
+}
+.fit-minoxidil-compare-page .fmx-guide__tab-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 4px;
+	background: var(--fmx-soft);
+	border: 1px solid rgba(39, 106, 91, .26);
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.fit-minoxidil-compare-page .fmx-guide__tab[aria-selected="true"] .fmx-guide__tab-num {
+	background: rgba(255, 255, 255, .12);
+	border-color: rgba(191, 198, 203, .5);
+	color: #FFFFFF;
+}
+.fit-minoxidil-compare-page .fmx-guide__tab-label {
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	line-height: 1.45;
+}
+.fit-minoxidil-compare-page .fmx-guide__tab-hint {
+	font-size: var(--fit-fs-xs, .75rem);
+	color: var(--fmx-subtle);
+	line-height: 1.4;
+}
+.fit-minoxidil-compare-page .fmx-guide__tab[aria-selected="true"] .fmx-guide__tab-hint {
+	color: #BFC6CB;
+}
+.fit-minoxidil-compare-page .fmx-guide__panels {
+	display: grid;
+	gap: 16px;
+}
+.fit-minoxidil-compare-page .fmx-guide__panel {
+	padding: clamp(22px, 2.8vw, 36px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-inline-start: 4px solid var(--fmx-sapphire);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-compare-page .fmx-guide.is-enhanced .fmx-guide__panel {
+	display: none;
+}
+.fit-minoxidil-compare-page .fmx-guide.is-enhanced .fmx-guide__panel.is-active {
+	display: block;
+	animation: fmx-panel-in .38s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-guide__panel-kicker {
+	display: inline-flex;
+	align-items: center;
+	margin: 0 0 12px;
+	padding: 5px 13px;
+	border-radius: 4px;
+	background: var(--fmx-soft);
+	border: 1px solid rgba(39, 106, 91, .24);
+	color: var(--fmx-accent);
+	font-size: var(--fit-fs-xs, .75rem);
+	font-weight: 600;
+	letter-spacing: .03em;
+}
+.fit-minoxidil-compare-page .fmx-guide__panel h3 {
+	margin: 0 0 12px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.18rem, 1.05rem + .55vw, 1.58rem);
+	font-weight: 500;
+	line-height: 1.32;
+	letter-spacing: -.015em;
+}
+.fit-minoxidil-compare-page .fmx-guide__panel p:not(.fmx-guide__panel-kicker) {
+	margin: 0;
+	max-width: 80ch;
+	color: var(--fmx-muted);
+	font-size: clamp(.97rem, .93rem + .16vw, 1.05rem);
+	line-height: 1.86;
+}
+.fit-minoxidil-compare-page .fmx-guide__foot {
+	max-width: 860px;
+	margin: clamp(18px, 2.4vw, 26px) auto 0;
+	color: var(--fmx-subtle);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.72;
+	text-align: center;
+}
+
+/* FIT philosophy. */
+.fit-minoxidil-compare-page .fmx-philosophy {
+	display: grid;
+	grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+	gap: clamp(26px, 4vw, 64px);
+	align-items: start;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__intro {
+	align-self: center;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__intro h2 {
+	margin: 0 0 16px;
+	color: var(--fmx-ink);
+	font-size: clamp(1.55rem, 1.32rem + .85vw, 2.12rem);
+	font-weight: 500;
+	line-height: 1.24;
+	letter-spacing: -.02em;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__intro p:not(.fmx-eyebrow) {
+	margin: 0;
+	color: var(--fmx-muted);
+	font-size: clamp(.98rem, .94rem + .16vw, 1.06rem);
+	line-height: 1.84;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__intro strong { color: var(--fmx-text); font-weight: 600; }
+.fit-minoxidil-compare-page .fmx-philosophy__list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__list li {
+	padding: clamp(16px, 1.8vw, 20px) clamp(18px, 2.2vw, 24px);
+	background: var(--fmx-paper);
+	border: 1px solid var(--fmx-line);
+	border-radius: 8px;
+	box-shadow: var(--fmx-shadow);
+}
+.fit-minoxidil-compare-page .fmx-philosophy__list strong {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--fmx-ink);
+	font-size: 1rem;
+	font-weight: 600;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__list span {
+	display: block;
+	color: var(--fmx-muted);
+	font-size: var(--fit-fs-sm, .875rem);
+	line-height: 1.75;
+}
+.fit-minoxidil-compare-page .fmx-philosophy__links {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: clamp(6px, 1vw, 12px);
+}
+.fit-minoxidil-compare-page .fmx-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 44px;
+	padding: 10px 20px;
+	border-radius: 4px;
+	border: 1px solid var(--fmx-line-strong);
+	background: var(--fmx-paper);
+	color: var(--fmx-oud);
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	text-decoration: none;
+	transition: border-color .18s var(--fit-ease, ease), background .18s var(--fit-ease, ease), transform .18s var(--fit-ease, ease), color .18s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-pill:hover {
+	border-color: var(--fmx-accent);
+	color: var(--fmx-accent);
+	transform: translateY(-1px);
+	background: #fff;
+}
+.fit-minoxidil-compare-page .fmx-pill svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* CTA band. */
+.fit-minoxidil-compare-page .fmx-cta {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+	gap: clamp(26px, 4vw, 64px);
+	align-items: center;
+	padding: clamp(30px, 4.4vw, 60px);
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: 12px;
+	background: linear-gradient(128deg, var(--fmx-oud-deep) 0%, var(--fmx-oud) 78%);
+	box-shadow: 0 24px 70px rgba(16, 20, 22, .16);
+	overflow: clip;
+}
+.fit-minoxidil-compare-page .fmx-cta h2 {
+	max-width: 19ch;
+	margin: 0;
+	color: #fff;
+	font-size: clamp(1.6rem, 1.35rem + 1.1vw, 2.4rem);
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -.02em;
+}
+.fit-minoxidil-compare-page .fmx-cta__copy > p:not(.fmx-eyebrow) {
+	max-width: 50ch;
+	margin: 16px 0 0;
+	color: #BFC6CB;
+	font-size: clamp(.97rem, .93rem + .16vw, 1.05rem);
+	line-height: 1.78;
+}
+.fit-minoxidil-compare-page .fmx-cta__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+}
+.fit-minoxidil-compare-page .fmx-cta__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 52px;
+	padding: 13px 26px;
+	border-radius: 4px;
+	border: 1px solid var(--fmx-amber);
+	background: var(--fmx-amber);
+	color: #101416;
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	text-align: center;
+	transition: background .18s var(--fit-ease, ease), transform .18s var(--fit-ease, ease), box-shadow .18s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-cta__btn:hover {
+	background: var(--fmx-amber-light);
+	border-color: var(--fmx-amber-light);
+	transform: translateY(-1px);
+	box-shadow: 0 10px 26px rgba(16, 20, 22, .18);
+}
+.fit-minoxidil-compare-page .fmx-cta__btn svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.9;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.fit-minoxidil-compare-page .fmx-cta__ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 11px 22px;
+	border-radius: 4px;
+	border: 1.5px solid rgba(255, 255, 255, .34);
+	color: #fff;
+	font-size: var(--fit-fs-sm, .875rem);
+	font-weight: 500;
+	text-decoration: none;
+	text-align: center;
+	transition: border-color .18s var(--fit-ease, ease), background .18s var(--fit-ease, ease);
+}
+.fit-minoxidil-compare-page .fmx-cta__ghost:hover {
+	border-color: rgba(255, 255, 255, .7);
+	background: rgba(255, 255, 255, .08);
+}
+.fit-minoxidil-compare-page .fmx-cta :focus-visible {
+	outline-color: var(--fmx-amber-light);
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1080px) {
+	.fit-minoxidil-compare-page .fmx-guide__picker {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.fit-minoxidil-compare-page .fmx-lanes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 980px) {
+	.fit-minoxidil-page .fmx-hero__grid,
+	.fit-minoxidil-compare-page .fmx-hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+	.fit-minoxidil-page .fmx-hero__media,
+	.fit-minoxidil-compare-page .fmx-hero__media {
+		max-width: 640px;
+	}
+	.fit-minoxidil-page .fmx-steps,
+	.fit-minoxidil-compare-page .fmx-steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-page .fmx-shed,
+	.fit-minoxidil-compare-page .fmx-shed {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-page .fmx-shed__aside,
+	.fit-minoxidil-compare-page .fmx-shed__aside {
+		position: static;
+	}
+	.fit-minoxidil-page .fmx-doc,
+	.fit-minoxidil-compare-page .fmx-doc {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-compare-page .fmx-philosophy {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-compare-page .fmx-cta {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-compare-page .fmx-cta__actions {
+		max-width: 440px;
+	}
+}
+
+@media (max-width: 860px) {
+	/* Timeline track becomes a snap-scrolling strip. */
+	.fit-minoxidil-page .fmx-tl__track,
+	.fit-minoxidil-compare-page .fmx-tl__track {
+		display: flex;
+		gap: 10px;
+		margin-inline: calc(-1 * var(--fit-gutter, 20px));
+		padding: 4px var(--fit-gutter, 20px) 12px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+	.fit-minoxidil-page .fmx-tl__track::before,
+	.fit-minoxidil-compare-page .fmx-tl__track::before {
+		content: none;
+	}
+	.fit-minoxidil-page .fmx-tl__tab,
+	.fit-minoxidil-compare-page .fmx-tl__tab {
+		flex: 0 0 auto;
+		width: 118px;
+		scroll-snap-align: start;
+	}
+	.fit-minoxidil-page .fmx-tl__panel,
+	.fit-minoxidil-compare-page .fmx-tl__panel {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+	.fit-minoxidil-compare-page .fmx-lanes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-compare-page .fmx-guide__picker {
+		display: flex;
+		gap: 10px;
+		margin-inline: calc(-1 * var(--fit-gutter, 20px));
+		padding: 4px var(--fit-gutter, 20px) 10px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+	.fit-minoxidil-compare-page .fmx-guide__tab {
+		flex: 0 0 auto;
+		width: min(240px, 72vw);
+		scroll-snap-align: start;
+	}
+	.fit-minoxidil-page .fmx-next,
+	.fit-minoxidil-compare-page .fmx-next {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Responsive table: stacked cards with data labels. */
+@media (max-width: 760px) {
+	.fit-minoxidil-compare-page .fmx-tablewrap {
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		border-radius: 0;
+		overflow: visible;
+	}
+	.fit-minoxidil-compare-page .fmx-table,
+	.fit-minoxidil-compare-page .fmx-table tbody {
+		display: block;
+	}
+	.fit-minoxidil-compare-page .fmx-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.fit-minoxidil-compare-page .fmx-table tbody tr {
+		display: block;
+		margin-bottom: 14px;
+		background: var(--fmx-paper);
+		border: 1px solid var(--fmx-line);
+		border-radius: 8px;
+		box-shadow: var(--fmx-shadow);
+		overflow: clip;
+	}
+	.fit-minoxidil-compare-page .fmx-table tbody th {
+		display: block;
+		width: auto;
+		padding: 13px 18px;
+		border-top: 0;
+		background: var(--fmx-oud);
+		color: #fff;
+		font-size: .95rem;
+	}
+	.fit-minoxidil-compare-page .fmx-table tbody td {
+		display: block;
+		width: auto;
+		border-top: 1px solid var(--fmx-line);
+		padding: 13px 18px 15px;
+	}
+	.fit-minoxidil-compare-page .fmx-table tbody td::before {
+		content: attr(data-th);
+		display: block;
+		margin-bottom: 6px;
+		color: var(--fmx-accent);
+		font-size: var(--fit-fs-xs, .75rem);
+		font-weight: 600;
+		letter-spacing: .04em;
+	}
+	.fit-minoxidil-compare-page .fmx-table tbody tr:nth-child(even) { background: var(--fmx-paper); }
+}
+
+@media (max-width: 640px) {
+	.fit-minoxidil-page .fmx-hero,
+	.fit-minoxidil-compare-page .fmx-hero {
+		padding-block: 26px 26px;
+	}
+	.fit-minoxidil-page .fmx-hero h1,
+	.fit-minoxidil-compare-page .fmx-hero h1 {
+		font-size: clamp(2rem, 8.6vw, 2.5rem);
+		line-height: 1.15;
+	}
+	.fit-minoxidil-page .fmx-hero__media img,
+	.fit-minoxidil-compare-page .fmx-hero__media img {
+		border-radius: 8px;
+	}
+	.fit-minoxidil-page .fmx-contrast,
+	.fit-minoxidil-compare-page .fmx-contrast {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fit-minoxidil-page .fmx-section,
+	.fit-minoxidil-compare-page .fmx-section {
+		padding-block: clamp(36px, 9vw, 52px);
+	}
+	.fit-minoxidil-page .fmx-tl__panel,
+	.fit-minoxidil-compare-page .fmx-tl__panel {
+		padding: 18px;
+		border-radius: 8px;
+	}
+	.fit-minoxidil-compare-page .fmx-cta {
+		padding: 24px;
+		border-radius: 8px;
+	}
+	.fit-minoxidil-page .fmx-sources,
+	.fit-minoxidil-compare-page .fmx-sources {
+		padding: 22px;
+		border-radius: 8px;
+	}
+}
+
+/* -------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	.fit-minoxidil-page *,
+	.fit-minoxidil-compare-page * {
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+	}
+	.fit-minoxidil-page .fmx-tl.is-enhanced .fmx-tl__panel.is-active,
+	.fit-minoxidil-compare-page .fmx-tl.is-enhanced .fmx-tl__panel.is-active,
+	.fit-minoxidil-compare-page .fmx-guide.is-enhanced .fmx-guide__panel.is-active {
+		animation: none;
+	}
+	.fit-minoxidil-page .fmx-step:hover,
+	.fit-minoxidil-compare-page .fmx-step:hover,
+	.fit-minoxidil-page .fmx-next__card:hover,
+	.fit-minoxidil-compare-page .fmx-next__card:hover,
+	.fit-minoxidil-compare-page .fmx-lane:hover,
+	.fit-minoxidil-compare-page .fmx-guide__tab:hover {
+		transform: none;
+	}
+}

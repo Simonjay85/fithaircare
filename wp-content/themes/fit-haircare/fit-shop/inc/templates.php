@@ -53,3 +53,19 @@ if ( ! function_exists( 'fit_shop_template_include' ) ) {
 // fit-shop/template-parts/product-card.php exists it includes that file and
 // returns, leaving the legacy card below untouched as fallback. This module
 // intentionally registers NO get_template_part callbacks.
+
+// WooCommerce registers a virtual single-product block template. When it
+// resolves, WP includes it directly in template-loader.php and the
+// template_include filter above never fires, so the fit-shop PHP template
+// can never win. Take over single-product rendering at template_redirect
+// (which fires before template-loader) when our template exists.
+add_action( 'template_redirect', static function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+	$candidate = FIT_SHOP_DIR . 'templates/single-product.php';
+	if ( file_exists( $candidate ) ) {
+		include $candidate;
+		exit;
+	}
+}, 0 );

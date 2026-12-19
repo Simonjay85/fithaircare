@@ -33,8 +33,8 @@ shop page, names to the published defaults, and prices are never invented
 
 ## Design tokens
 
-Deep green `#082B25`, cyan `#D7C49E`, ice blue `#E2EBF0`, warm gold
-`#D7C49E` (dark text on gold), Be Vietnam Pro inherited from the theme,
+Deep green `#002D23`, cyan `#00BFC5`, ice blue `#E2F4FF`, warm gold
+`#C9A45C` (dark text on gold), Be Vietnam Pro inherited from the theme,
 square edges, full-bleed photo panels. Motion respects
 `prefers-reduced-motion`; no-JS fallbacks show every step/panel/answer.
 

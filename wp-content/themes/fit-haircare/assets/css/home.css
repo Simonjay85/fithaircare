@@ -15,22 +15,23 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 	grid-template-columns: auto 1fr auto;
 	align-items: center;
 	gap: var(--fit-space-6, 32px);
-	min-height: var(--fit-header-h, 76px);
+	min-height: 64px;
 	width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1320px));
 	margin-inline: auto;
 }
 
 .fit-home-brand { display: flex; align-items: center; gap: 12px; }
-.fit-home-brand .fit-brand__image { margin: 0; }
-.fit-home-brand .fit-brand__name { margin: 0; font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; }
-.fit-home-brand .fit-brand__name a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.fit-home-brand .fit-brand__name span { color: #D7C49E; font-weight: 500; }
-.fit-home-brand img { display: block; width: 40px; height: 40px; border-radius: 2px; }
+/* Compact square FIT logo only in the header (reference); the wordmark
+   text stays in markup for the footer brand and for editor clarity. */
+.fit-home-header .fit-brand__name { display: none; }
+.fit-home-brand img { display: block; width: 40px; height: 40px; }
 
+.fit-home-header .fit-home-nav { justify-self: center; }
+.fit-home-nav .wp-block-navigation__container { justify-content: center; }
 .fit-home-header .fit-home-nav a,
-.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #EDE0CC; text-decoration: none !important; }
-.fit-home-nav .wp-block-navigation-item__content { color: #EDE0CC; text-decoration: none; padding: 10px 2px; margin-inline: 9px; display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 500; letter-spacing: .01em; border-bottom: 2px solid transparent; transition: color .2s ease, border-color .2s ease; }
-.fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; border-bottom-color: var(--fit-gold, #D7C49E); }
+.fit-home-header .fit-home-nav .wp-block-navigation-item__content { color: #EDE0CC; text-decoration: none; }
+.fit-home-nav .wp-block-navigation-item__content { color: #EDE0CC; text-decoration: none; padding: 10px 4px; display: inline-flex; align-items: center; min-height: 44px; }
+.fit-home-nav .wp-block-navigation-item__content:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--fit-gold, #c9a45c); text-decoration-thickness: 2px; }
 .fit-home-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { color: #fff; }
 
 .fit-home-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
@@ -44,36 +45,37 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-header .wp-block-woocommerce-mini-cart { display: none !important; }
 .fit-home-header__inner > * { min-width: 0; }
 .fit-home-header .wp-block-navigation { min-width: 0; }
-/* Core search (button-only + icon) expands/collapses itself via the
-   Interactivity API (.wp-block-search__searchfield-hidden). Theme CSS only
+/* Icon-only search (reference): core search (button-only + icon) starts
+   collapsed via the Interactivity API (.wp-block-search__searchfield-hidden)
+   and expands on toggle. Theme CSS dresses the collapsed icon button and
    sizes the visible input; core handles the hidden state and keyboard. */
 .fit-home-actions .fit-home-search { flex: none; }
+.fit-home-search .wp-block-search__button {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 44px; min-height: 44px; padding: 8px;
+	background: transparent; border: 0; border-radius: 0; color: #EDE0CC; cursor: pointer;
+}
+.fit-home-search .wp-block-search__button:hover { color: #fff; }
 .fit-home-search .wp-block-search__button svg { width: 20px; height: 20px; }
-.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 108px; }
+.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 180px; }
 .fit-home-actions .wp-block-search__inside-wrapper { display: flex; align-items: stretch; gap: 0; }
 .fit-home-actions .wp-block-search__input { flex: 1 1 auto; min-width: 0; }
 .fit-home-actions .wp-block-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.fit-home-actions .wp-block-search__inside-wrapper { border-radius: 999px; overflow: hidden; border: 1px solid rgba(245, 245, 242, .18); background: rgba(245, 245, 242, .07); transition: border-color .25s ease, background .25s ease; }
-.fit-home-actions .wp-block-search__inside-wrapper:focus-within { border-color: rgba(215, 196, 158, .65); background: rgba(245, 245, 242, .1); }
 .fit-home-actions .wp-block-search__input {
-	background: transparent;
-	border: 0;
+	background: rgba(255, 255, 255, .08);
+	border: 1px solid rgba(255, 255, 255, .35);
+	border-radius: 0;
 	color: #fff;
-	min-height: 40px;
-	padding: 6px 4px 6px 14px;
+	min-height: 44px;
+	padding: 8px 12px;
 }
-.fit-home-actions .wp-block-search__input:focus { outline: none; }
-.fit-home-actions .wp-block-search__input::placeholder { color: #9B907B; }
-.fit-home-actions .wp-block-search__button {
-	background: transparent;
-	border: 0;
-	color: #EDE0CC;
-	min-height: 40px;
-	min-width: 40px;
-	padding: 6px 10px;
-	transition: color .2s ease;
+.fit-home-actions .wp-block-search__input::placeholder { color: #bcd8cf; }
+.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__button {
+	background: rgba(255, 255, 255, .12);
+	border: 1px solid rgba(255, 255, 255, .35);
+	color: #fff;
+	padding: 8px 12px;
 }
-.fit-home-actions .wp-block-search__button:hover { color: #D7C49E; }
 .fit-home-account, .fit-home-cart { margin: 0; }
 .fit-home-account a, .fit-home-cart a {
 	display: inline-flex; align-items: center; justify-content: center; position: relative;
@@ -84,156 +86,101 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-account svg, .fit-home-cart svg { flex: none; display: block; }
 .fit-cart-count {
 	position: absolute; top: 1px; right: 1px; min-width: 18px; height: 18px; padding: 0 4px;
-	border-radius: 9px; background: #D7C49E; color: #082B25; font-size: 11px; font-weight: 700; line-height: 1;
+	border-radius: 9px; background: #00bfc5; color: #002d23; font-size: 11px; font-weight: 700; line-height: 1;
 	display: inline-flex; align-items: center; justify-content: center;
 }
 .fit-cart-count[hidden] { display: none; }
 
-/* Hero slider — 3 slides theo hương trên sân khấu đá ẩm nâu trầm.
-   Các slide xếp chồng tuyệt đối, JS (hero-slider.js) crossfade + điều khiển;
-   không JS thì slide đầu hiển thị tĩnh, không có nút chết. */
-.fit-hero-slider {
-	position: relative;
-	overflow: hidden;
-	background: #082B25;
-	min-height: clamp(520px, 82vh, 720px);
-	margin: 0;
+/* Hero pattern — cinematic full-bleed cover; the clean current pack stands
+   on the wet rock as a real image overlay (never clipped, single bottle,
+   grounded with a contact shadow). The background photo carries the man
+   and the rock only. Lighter left gradient (canonical): copy zone stays
+   dark, the man and bottle keep full clarity on the right. */
+/* Core cover padding plus Gutenberg's has-global-padding on the inner
+   container otherwise stack on the theme gutter (52px in real WP). */
+.wp-block-cover.fit-home-hero { border-radius: 0; min-height: clamp(520px, 82vh, 720px); position: relative; padding: 0 !important; }
+.fit-home-hero .wp-block-cover__background {
+	background-color: transparent !important;
+	background-image: linear-gradient(90deg, rgba(8, 43, 37, .88) 0%, rgba(8, 43, 37, .70) 24%, rgba(8, 43, 37, .30) 36%, rgba(8, 43, 37, .08) 46%, rgba(8, 43, 37, 0) 60%, rgba(8, 43, 37, 0) 100%);
+	opacity: 1 !important;
 }
-.fit-hero-slider .fit-hero-slide {
-	position: absolute;
-	inset: 0;
-	border-radius: 0;
-	min-height: 0;
-	padding: 0;
-	opacity: 0;
-	visibility: hidden;
-	transition: opacity .9s var(--fit-ease, ease), visibility 0s linear .9s;
-}
-.fit-hero-slider .fit-hero-slide.is-active {
-	opacity: 1;
-	visibility: visible;
-	transition: opacity .9s var(--fit-ease, ease);
-	z-index: 1;
-}
-/* Scrim: copy zone tối bên trái, sản phẩm/nhân vật bên phải giữ độ rõ */
-.fit-hero-slide .wp-block-cover__background {
-	background-color: transparent;
-	background-image: linear-gradient(90deg, rgba(8, 43, 37, .92) 0%, rgba(8, 43, 37, .74) 24%, rgba(8, 43, 37, .34) 38%, rgba(8, 43, 37, .08) 50%, rgba(8, 43, 37, 0) 64%, rgba(8, 43, 37, 0) 100%);
-	opacity: 1;
-}
-/* Liền mạch với header: mép trên slide đậm dần về nâu trầm của header */
-.fit-hero-slide::before {
-	content: "";
-	position: absolute;
-	inset: 0 0 auto;
-	height: 88px;
-	background: linear-gradient(180deg, #082B25 0%, rgba(8, 43, 37, 0) 100%);
-	z-index: 1;
-	pointer-events: none;
-}
-.fit-hero-slide .wp-block-cover__inner-container {
-	margin-inline: auto;
-	width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1320px));
-	height: 100%;
-	display: flex;
-	align-items: center;
-	padding-block: clamp(56px, 9vh, 110px);
-	position: relative;
-	z-index: 2;
-}
-.fit-hero-slide__copy { max-width: 540px; }
-.fit-hero-slide .fh-eyebrow { color: #EDE0CC; margin-bottom: var(--fit-space-4, 16px); }
-.fit-hero-slide .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #D7C49E); border-radius: 0; height: 3px; width: 38px; }
-.fit-hero-slide__title,
-.fit-hero-slide h1, .fit-hero-slide h2 {
+.fit-home-hero .wp-block-cover__inner-container { padding-inline: 0; width: min(100% - 2 * var(--fit-gutter, 20px), var(--fit-max, 1320px)) !important; }
+.fit-home-hero__columns { padding-block: clamp(56px, 9vh, 110px); align-items: center; }
+.fit-home-hero__copy { max-width: 520px; }
+.fit-home-hero .fh-eyebrow { color: #cfe8e2; }
+.fit-home-hero .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #D7C49E); border-radius: 0; height: 3px; width: 38px; }
+.fit-home-hero h1 {
 	color: #fff;
-	font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem);
+	font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4rem);
 	font-weight: 700;
-	line-height: 1.08;
+	line-height: 1.06;
 	letter-spacing: -.01em;
-	max-width: 15ch;
+	max-width: 14ch;
 	margin-bottom: 20px;
 }
-.fit-hero-slide__lead { color: #F5F5F2; max-width: 36ch; line-height: 1.6; margin-bottom: 28px; }
-.fit-hero-slide .wp-block-button__link {
+.fit-home-hero__lead { color: #e8f3ef; max-width: 36ch; line-height: 1.6; margin-bottom: 28px; }
+/* Pale champagne CTA (reference), square edges. WP preset utilities are
+   generated with !important, so the scoped hero override needs it too. */
+.fit-home-hero .wp-block-button__link {
 	border-radius: 0;
 	min-height: 54px;
 	padding: 14px 28px;
 	display: inline-flex; align-items: center;
 	font-weight: 600;
-	background-color: var(--wp--preset--color--fit-gold, #D7C49E);
-	color: #101416;
+	background-color: #D7C49E !important;
+	color: #241a05 !important;
 }
-.fit-hero-slide .wp-block-button__link:hover { background-color: var(--fit-gold-hover, #C5A06A); color: #101416; }
-.fit-hero-slide .wp-block-cover__image-background { object-position: 62% center; }
-.fit-hero-slide--ginger .wp-block-cover__image-background { object-position: 68% center; }
-.fit-hero-slide--oudwood .wp-block-cover__image-background { object-position: 68% center; }
-
-/* Copy fade-up khi slide active (tắt ở reduced-motion bên dưới) */
-.fit-hero-slider.is-enhanced .fit-hero-slide__copy > * {
-	opacity: 0;
-	transform: translateY(10px);
-	transition: opacity .5s var(--fit-ease, ease) .1s, transform .5s var(--fit-ease, ease) .1s;
-}
-.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > * { opacity: 1; transform: none; }
-.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(2) { transition-delay: .16s; }
-.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(3) { transition-delay: .22s; }
-.fit-hero-slider.is-enhanced .fit-hero-slide.is-active .fit-hero-slide__copy > *:nth-child(4) { transition-delay: .28s; }
-
-/* Điều khiển slider — JS chèn, mặc định không hiển thị khi chưa enhance */
-.fit-hero-slider__arrow {
+.fit-home-hero .wp-block-button__link:hover { background-color: #dcc48e !important; }
+.fit-home-hero .wp-block-cover__image-background { object-position: 68% 38%; }
+/* Original product photo, clipped to the package silhouette and kept at the
+   same visual size and base position as the prior transparent cutout. */
+.fit-home-hero__pack {
+	--fit-pack-height: clamp(300px, 52vh, 430px);
 	position: absolute;
-	z-index: 3;
-	bottom: clamp(14px, 3vh, 28px);
-	width: 46px;
-	height: 46px;
-	border: 1px solid rgba(245, 245, 242, .28);
-	border-radius: 999px;
-	background: rgba(20, 12, 5, .46);
-	color: #F5F5F2;
-	display: none;
-	align-items: center;
-	justify-content: center;
-	padding: 0;
-	backdrop-filter: blur(6px);
-	transition: background .25s ease, border-color .25s ease, color .25s ease;
+	z-index: 2;
+	left: 47%;
+	bottom: 12%;
+	transform: translateX(-50%);
+	height: var(--fit-pack-height);
+	width: auto;
+	aspect-ratio: 243 / 990;
+	margin: 0;
+	pointer-events: none;
 }
-.fit-hero-slider.is-enhanced .fit-hero-slider__arrow { display: inline-flex; }
-.fit-hero-slider__arrow:hover { background: rgba(215, 196, 158, .92); border-color: transparent; color: #101416; }
-.fit-hero-slider__arrow svg { width: 20px; height: 20px; }
-.fit-hero-slider__arrow--next { right: clamp(16px, 3vw, 40px); }
-.fit-hero-slider__arrow--prev { right: calc(clamp(16px, 3vw, 40px) + 56px); }
-.fit-hero-slider__dots {
+.fit-home-hero .fit-home-hero__pack img {
 	position: absolute;
-	z-index: 3;
-	bottom: clamp(26px, 4.5vh, 42px);
-	left: clamp(20px, 4vw, 40px);
-	display: none;
-	gap: 10px;
-	padding: 6px;
+	left: -197.12%;
+	top: -10.51%;
+	display: block;
+	width: 493.83%;
+	height: auto;
+	max-width: none;
+	/* Coordinates follow the original 1200px image; the package/label pixels
+	   stay untouched while the white square canvas is clipped away. */
+	clip-path: polygon(
+		46% 8.67%, 45.25% 8.83%, 45.08% 9.5%, 45.83% 11.33%,
+		45.92% 14.42%, 44.25% 15.58%, 44.42% 27.08%, 40.92% 30.75%,
+		39.92% 33.58%, 39.92% 88.42%, 41.58% 89.92%, 44.08% 90.67%,
+		54.25% 90.92%, 58.33% 90%, 60.08% 88.58%, 60.08% 33.08%,
+		58.83% 30.42%, 55.58% 27.08%, 55.58% 15.25%, 54% 14.33%,
+		53.5% 12.17%, 52.5% 10.83%, 48.42% 8.92%
+	);
+	filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45));
 }
-.fit-hero-slider.is-enhanced .fit-hero-slider__dots { display: inline-flex; }
-.fit-hero-slider__dot {
-	width: 34px;
-	height: 34px;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-}
-.fit-hero-slider__dot::before {
+/* Soft contact shadow directly under the bottle base */
+.fit-home-hero__pack::after {
 	content: "";
-	width: 22px;
-	height: 3px;
-	background: rgba(245, 245, 242, .38);
-	transition: background .3s ease;
+	position: absolute;
+	left: 50%;
+	bottom: -2%;
+	transform: translateX(-50%);
+	width: 170%;
+	height: 5.5%;
+	border-radius: 50%;
+	background: radial-gradient(ellipse at center, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, 0) 70%);
 }
-.fit-hero-slider__dot[aria-selected="true"]::before { background: var(--wp--preset--color--fit-gold, #D7C49E); }
 
-/* Follicle pattern — full-bleed split: science image flush left, ice copy right */
+/* Follicle pattern — full-bleed split: light science image flush left, ice copy right */
 .fit-home-follicle { border-radius: 0; }
 .fit-home-follicle__columns { gap: 0; align-items: stretch; margin: 0; }
 .fit-home-follicle__media-col { margin: 0; }
@@ -241,19 +188,19 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-follicle__media img { border-radius: 0; display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; object-position: center center; }
 .fit-home-follicle__copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 64px); }
 .fit-home-follicle .fh-eyebrow::before { background: var(--wp--preset--color--fit-cyan, #D7C49E); border-radius: 0; height: 3px; width: 38px; }
-.fit-home-follicle__copy h2 { color: #082B25; margin-bottom: 14px; }
-.fit-home-follicle__text { color: #3D4A5A; max-width: 42ch; margin-bottom: 18px; }
+.fit-home-follicle__copy h2 { color: #002d23; margin-bottom: 14px; }
+.fit-home-follicle__text { color: #33504a; max-width: 42ch; margin-bottom: 18px; }
 .fit-home-follicle__link { margin-bottom: 0; }
 .fit-home-follicle__link a {
-	color: #276A5B;
+	color: #00684f;
 	font-weight: 600;
 	text-decoration: underline;
 	text-underline-offset: 4px;
 	display: inline-flex; align-items: center;
 	min-height: 44px;
 }
-.fit-home-follicle__link a:hover { color: #082B25; }
-.fit-home-note { color: #6B7A88; font-size: var(--fit-fs-sm, .875rem); margin-top: 20px; margin-bottom: 0; }
+.fit-home-follicle__link a:hover { color: #002d23; }
+.fit-home-note { color: #5b7268; font-size: var(--fit-fs-sm, .875rem); margin-top: 20px; margin-bottom: 0; }
 
 /* Shells around the fit/* dynamic blocks (anchors for hero/nav links) */
 .fit-home-section { scroll-margin-top: calc(var(--fit-header-h, 76px) + 16px); }
@@ -262,93 +209,139 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 .fit-home-section--products,
 .fit-home-section--faq { background: #fff; }
 
-/* Footer part */
+/* Footer part — slim dark band (reference): compact brand block, short
+   link columns, social icon circles in the bottom bar. */
 .fit-home-footer__grid {
 	display: grid !important;
 	grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
-	gap: var(--fit-space-6, 32px) var(--fit-space-7, 48px);
-	padding-block: clamp(36px, 5vw, 60px) 36px;
+	gap: 28px var(--fit-space-7, 48px);
+	padding-block: clamp(28px, 4vw, 44px) 22px;
 }
-.fit-home-footer__brand .fit-brand__name { margin: 8px 0 0; font-weight: 700; font-size: 1.05rem; }
+.fit-home-footer__brand .fit-brand__image img { width: 44px; height: 44px; }
+.fit-home-footer__brand .fit-brand__name { display: block; margin: 10px 0 0; font-weight: 700; font-size: .82rem; letter-spacing: .22em; text-transform: uppercase; }
 .fit-home-footer__brand .fit-brand__name a { color: #fff; text-decoration: none; }
-.fit-home-footer__brand .fit-brand__name span { color: #9B907B; font-weight: 500; }
-.fit-home-footer__brand p { color: var(--fit-on-dark-muted, #BFC6CB); max-width: 34ch; line-height: 1.6; }
+.fit-home-footer__brand .fit-brand__name span { color: #93b3a9; font-weight: 500; }
+.fit-home-footer__brand p { color: var(--fit-on-dark-muted, #c9d2de); max-width: 32ch; line-height: 1.55; font-size: .92rem; margin: 10px 0 18px; }
 .fit-home-footer__brand .wp-block-button__link { border-radius: 0; min-height: 44px; display: inline-flex; align-items: center; }
-.fit-home-footer .fit-home-footer-phone__btn .wp-block-button__link {
-	background: transparent; border: 0; color: var(--fit-on-dark, #F5F5F2);
-	padding: 6px 2px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 400; border-radius: 0;
+/* Zalo: single square thin-outline link, word intact on one line. The
+   theme .fh-zalo-btn wrapper styles (border/padding/radius) and the gold
+   preset utilities (!important) must not double or fill it in real WP. */
+.fit-home-footer div.fh-zalo-btn { margin-top: 0; border: 0 !important; border-radius: 0 !important; padding: 0 !important; background: transparent !important; }
+.fit-home-footer .fh-zalo-btn .wp-block-button__link,
+.fit-home-footer a.fh-zalo-btn {
+	background-color: transparent !important;
+	color: #f6f3ec !important;
+	border: 1px solid rgba(255, 255, 255, .45) !important;
+	border-radius: 0;
+	padding: 10px 18px;
+	font-size: .95rem;
+	font-weight: 600;
+	white-space: nowrap;
 }
-.fit-home-footer .fit-home-footer-phone__btn .wp-block-button__link:hover { color: #fff; }
-.fit-home-social { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin-top: 12px; padding: 0; }
+/* Social icon circles in the bottom bar; link text stays in the DOM for
+   assistive tech and is visually replaced by the platform glyph. */
+.fit-home-footer .fit-home-social { display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 0 0 auto; padding: 0; }
 .fit-home-social li { margin: 0; }
-.fit-home-footer .fit-home-social a { display: inline-flex; align-items: center; min-height: 44px; }
-.fit-home-footer__col h2 { font-size: var(--fit-fs-sm, .875rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 var(--fit-space-4, 16px); }
-.fit-home-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.fit-home-footer a { color: var(--fit-on-dark, #F5F5F2); text-decoration: none; }
+.fit-home-footer .fit-home-social .wp-block-navigation-item__content,
+.fit-home-footer .fit-home-social a {
+	display: inline-flex; align-items: center; justify-content: center; position: relative;
+	width: 44px; height: 44px; min-height: 44px;
+	border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%;
+	font-size: 0; line-height: 1; color: #fff; text-decoration: none;
+}
+.fit-home-footer .fit-home-social a::before {
+	content: "";
+	width: 19px; height: 19px; flex: none;
+	background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+.fit-home-footer .fit-home-social li:nth-child(1) a::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z'/%3E%3C/svg%3E");
+}
+.fit-home-footer .fit-home-social li:nth-child(2) a::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.2' cy='6.8' r='1' fill='%23ffffff' stroke='none'/%3E%3C/svg%3E");
+}
+.fit-home-footer .fit-home-social a:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.fit-home-footer__col h2 { font-size: 1rem; font-weight: 600; letter-spacing: normal; text-transform: none; color: #fff; margin: 0 0 12px; }
+.fit-home-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.fit-home-footer__col a {
+	display: inline-flex; align-items: center; min-height: 36px; padding-block: 2px;
+	font-size: .92rem; line-height: 1.45;
+}
+.fit-home-footer a { color: var(--fit-on-dark, #f6f3ec); text-decoration: none; }
 .fit-home-footer a:hover { color: #fff; text-decoration: underline; }
+.fit-home-footer__brand a:hover, .fit-home-footer__bottom a:hover { text-decoration: underline; }
 .fit-home-footer__bottom {
-	display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
-	border-top: 1px solid rgba(255, 255, 255, .12); padding-block: 18px;
-	color: var(--fit-on-dark-muted, #BFC6CB); font-size: var(--fit-fs-sm, .875rem);
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
+	border-top: 1px solid rgba(255, 255, 255, .12); padding-block: 14px;
+	color: var(--fit-on-dark-muted, #c9d2de); font-size: var(--fit-fs-sm, .875rem);
 }
 .fit-home-footer__bottom p { margin: 0; }
+.fit-home-footer__bottom p:last-child a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 2px; }
 
 @media (max-width: 1100px) {
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 108px; }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 150px; }
 }
 
 @media (max-width: 1000px) {
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 88px; }
-	.fit-hero-slider { min-height: clamp(480px, 72vh, 640px); }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 130px; }
+	.wp-block-cover.fit-home-hero { min-height: clamp(480px, 72vh, 640px); }
+	.fit-home-hero .wp-block-cover__image-background { object-position: 78% 42%; }
+	.fit-home-hero__pack {
+		--fit-pack-height: clamp(215px, 27vh, 275px);
+		left: 60%;
+		bottom: 13%;
+	}
+	/* Keep the two-line title clear of the pack at tablet widths */
+	.fit-home-hero h1 { font-size: clamp(2.3rem, 1.7rem + 2.2vw, 3rem); max-width: 13ch; }
 }
 
 @media (max-width: 960px) {
+	.fit-home-header .fit-home-nav { justify-self: start; }
 	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.fit-home-footer__brand { grid-column: 1 / -1; }
-	.fit-home-brand .fit-brand__name { display: none; }
 }
 
 @media (max-width: 700px) {
 	.fit-home-header .fit-home-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; width: calc(100% - 24px); }
-	.fit-home-brand .fit-brand__name { display: none; }
+	.fit-home-header .fit-home-nav { justify-self: start; }
 	.fit-home-actions { gap: 2px; }
-	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 52px; min-width: 0; }
-	.fit-home-actions .wp-block-search__input { padding-left: 12px; font-size: .875rem; }
-	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
+	/* Expanded search becomes a slim panel under the header on mobile so
+	   the brand, menu toggle, account and cart keep their targets. */
+	.fit-home-header { position: relative; }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) { position: absolute; top: calc(100% + 8px); right: 12px; z-index: 80; background: #002d23; padding: 8px; box-shadow: 0 12px 28px rgba(0, 16, 11, .45); }
+	.fit-home-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { width: 170px; }
 	.fit-home-account a, .fit-home-cart a { padding: 8px 4px; font-size: .875rem; }
-	/* Mobile slider: copy nằm trên nền nâu trầm đặc, ảnh chiếm dải dưới
-	   để sản phẩm không bị crop ở 390px. */
-	.fit-hero-slider { min-height: min(660px, 100svh); }
-	.fit-hero-slide .wp-block-cover__image-background { top: auto; bottom: 0; height: 52%; object-position: 62% center; }
-	.fit-hero-slide--ginger .wp-block-cover__image-background,
-	.fit-hero-slide--oudwood .wp-block-cover__image-background { object-position: 50% center; }
-	.fit-hero-slide .wp-block-cover__background { background-image: linear-gradient(180deg, #082B25 0%, #082B25 46%, rgba(8, 43, 37, .55) 56%, rgba(8, 43, 37, 0) 72%); }
-	.fit-hero-slide::before { height: 56px; }
-	.fit-hero-slide .wp-block-cover__inner-container { align-items: flex-start; padding-block: 40px 0; }
-	.fit-hero-slide__copy { max-width: 100%; }
-	.fit-hero-slider__arrow { display: none !important; }
+	/* Mobile hero: copy over solid deep green on top, man + rock strip in
+	   the bottom band with the pack standing on the rock in-frame. */
+	.wp-block-cover.fit-home-hero { background-color: #002d23; min-height: 0; }
+	.fit-home-hero .wp-block-cover__image-background { top: auto; bottom: 0; height: 62%; object-position: 70% center; }
+	.fit-home-hero .wp-block-cover__background { background-color: transparent !important; background-image: linear-gradient(180deg, #002d23 0%, #002d23 30%, rgba(8, 43, 37, .72) 44%, rgba(8, 43, 37, .28) 58%, rgba(8, 43, 37, 0) 74%); opacity: 1 !important; }
+	.fit-home-hero__columns { padding-block: 44px 230px; }
+	.fit-home-hero__copy { max-width: 100%; }
+	.fit-home-hero__pack {
+		--fit-pack-height: clamp(145px, 29vh, 185px);
+		left: 56%;
+		bottom: 8%;
+	}
 	.fit-home-follicle__media img { min-height: 240px; }
 	.fit-home-follicle__copy { padding: 36px 20px 44px; }
-	.fit-hero-slide__title,
-	.fit-hero-slide h1, .fit-hero-slide h2 { max-width: 16ch; font-size: clamp(1.9rem, 1.5rem + 2.6vw, 2.5rem); }
-}
-
-@media (max-width: 520px) {
-	.fit-home-footer__grid { grid-template-columns: 1fr; gap: var(--fit-space-6, 32px); }
-	.fit-home-actions .wp-block-search__input::placeholder { color: transparent; }
+	.fit-home-hero h1 { max-width: 15ch; }
+	/* Compact two-column footer on mobile (brand spans, links pair up) */
+	.fit-home-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; padding-block: 30px 18px; }
+	.fit-home-footer__brand p { margin-bottom: 14px; }
 }
 
 /* Visible keyboard focus on lead-owned homepage regions */
 .fit-home-header a:focus-visible,
 .fit-home-header button:focus-visible,
 .fit-home-header input:focus-visible,
-.fit-hero-slider a:focus-visible,
-.fit-hero-slider button:focus-visible,
+.fit-home-hero a:focus-visible,
+.fit-home-hero button:focus-visible,
 .fit-home-follicle a:focus-visible,
 .fit-home-follicle button:focus-visible,
 .fit-home-footer a:focus-visible,
 .fit-home-footer button:focus-visible {
-	outline: 3px solid #D7C49E;
+	outline: 3px solid #00bfc5;
 	outline-offset: 2px;
 }
 
@@ -357,11 +350,9 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.fit-hero-slide { transition: none; }
-	.fit-hero-slide__copy > * { opacity: 1; transform: none; transition: none; }
 	html { scroll-behavior: auto; }
 	.fit-home-header *,
-	.fit-hero-slider *,
+	.fit-home-hero *,
 	.fit-home-follicle *,
 	.fit-home-footer * {
 		animation: none !important;
@@ -369,9 +360,35 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 	}
 }
 
-/* Home block nav: keep items on one row at desktop widths (core container
-   gap otherwise wraps the last item). */
+/* FIT header sync overrides — align the block home header with the theme
+   site header used on every other page: same height token and the FIT
+   wordmark visible next to the logo. */
+.fit-home-header .fit-home-header__inner { min-height: var(--fit-header-h, 76px); }
+.fit-home-header .fit-brand__name { display: block; margin: 0; font-weight: 700; font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; }
+.fit-home-header .fit-brand__name a { color: #fff; text-decoration: none; }
+.fit-dna-site.home .fit-home-header .fit-brand__name span { color: #9B907B; font-weight: 500; }
+@media (max-width: 900px) { .fit-home-header .fit-brand__name { display: none; } }
+
+/* Footer sync with the theme site footer: same column-heading treatment,
+   brand row, pill contact button and section spacing as classic pages. */
+.fit-home-footer__grid { padding-top: clamp(48px, 6vw, 80px); }
+.fit-home-footer__col h2 { font-size: .875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 16px; }
+.fit-home-footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.fit-home-footer__brand .fit-brand__image { margin: 0; }
+.fit-home-footer__brand .fit-brand__name { margin: 0; font-size: .875rem; letter-spacing: .16em; }
+.fit-home-footer__brand > p:not(.fit-brand__name) { flex: 1 1 100%; }
+.fit-home-footer__brand > div { flex: 1 1 100%; }
+.fit-home-footer__bottom { padding-block: 24px; border-top: 1px solid rgba(255, 255, 255, .12); }
+
+/* Home block nav: keep the four items on one row at desktop widths
+   (core container gap otherwise wraps the last item). */
 @media (min-width: 901px) {
 	.fit-home-nav .wp-block-navigation__container { flex-wrap: nowrap; gap: 4px; }
 	.fit-home-nav .wp-block-navigation-item__content { margin-inline: 4px; }
+}
+
+/* Manrope headings run wider than the previous fallback: nudge the hero
+   pack right at desktop widths so it clears the headline lines. */
+@media (min-width: 1101px) {
+	.fit-home-hero__pack { left: 50%; }
 }

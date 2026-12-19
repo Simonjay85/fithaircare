@@ -14,9 +14,9 @@ plugin `fit-commerce`. Ảnh trên lưới và trang chi tiết là ảnh WooCom
 fallback khi WooCommerce chưa có ảnh cho sản phẩm/biến thể — module không gán
 hay đổi attachment nào.
 
-Thiết kế: xanh đậm `#082B25`, cyan `#D7C49E`, ice blue `#E2EBF0`, CTA vàng ấm,
+Thiết kế: xanh đậm `#002D23`, cyan `#00BFC5`, ice blue `#E2F4FF`, CTA vàng ấm,
 Be Vietnam Pro (OFL, kèm giấy phép), viền vuông (`border-radius: 0`), ảnh thật
-full-bleed. Thứ tự mặc định: **Serum Phyto Boost đứng đầu**, rồi dầu gội, dầu xả,
+full-bleed. Thứ tự mặc định: **Serum Keep-Thick đứng đầu**, rồi dầu gội, dầu xả,
 các bộ combo.
 
 ## Cấu trúc
@@ -88,8 +88,8 @@ Coordination với header chung (header/footer thuộc lead, giữ nguyên):
   không đăng ký callback `get_template_part` nào.
 
 Block `fit/products` trong Gutenberg: chèn block “Sản phẩm FIT”, sửa trong
-Inspector — tiêu đề, nguồn (Nổi bật Phyto Boost đầu tiên / Toàn bộ danh mục /
-Theo danh mục / Chọn thủ công), slug danh mục, thứ tự (Phyto Boost đầu tiên,
+Inspector — tiêu đề, nguồn (Nổi bật Keep-Thick đầu tiên / Toàn bộ danh mục /
+Theo danh mục / Chọn thủ công), slug danh mục, thứ tự (Keep-Thick đầu tiên,
 giá tăng/giảm, tên A–Z), số cột, số sản phẩm, hiện mô tả/nhãn/liên kết. Block
 là dynamic (server-render + ServerSideRender trong editor) nên luôn hiện giá,
 tồn kho và ảnh WooCommerce thật.
@@ -112,7 +112,7 @@ tồn kho và ảnh WooCommerce thật.
 - `php wp-content/themes/fit-haircare/fit-shop/tests/test-shop-order.php` —
   45 kiểm tra: vị trí module trong theme active, phân giải URI, chọn template
   từng route thương mại + giữ nguyên route generic, product-card part trỏ về
-  module, thứ tự Phyto Boost đầu tiên, resolve block, ảnh Woo của từng biến thể
+  module, thứ tự Keep-Thick đầu tiên, resolve block, ảnh Woo của từng biến thể
   (distinct) + fallback plate khi biến thể không có ảnh, AJAX giỏ (đổi số
   lượng, vượt tồn → 409, sai nonce → 403, xóa khi = 0).
 - Bản kết hợp disposable (lead `e847920` + shop + pages `d7c33eb`, không merge

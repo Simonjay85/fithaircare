@@ -39,7 +39,7 @@ $sub = $listing ? 'h2' : 'h3';
 				$excerpt    = has_excerpt( $story ) ? get_the_excerpt( $story ) : wp_trim_words( wp_strip_all_tags( $story->post_content ), 26 );
 				?>
 				<article class="fj-story<?php echo $feature ? ' fj-story--feature' : ''; ?>">
-					<a class="fj-frame" href="<?php echo esc_url( get_permalink( $story ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $story, $listing && 0 === $index ); // phpcs:ignore ?></a>
+					<a class="fj-frame" href="<?php echo esc_url( get_permalink( $story ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $story, $listing ? $index < 3 : false ); // phpcs:ignore ?></a>
 					<div class="fj-copy">
 						<p class="fj-meta"><span><?php echo esc_html( $tag ); ?></span><time datetime="<?php echo esc_attr( get_the_date( 'c', $story ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $story ) ); ?></time></p>
 						<<?php echo $sub; // phpcs:ignore ?> class="fj-title"><a href="<?php echo esc_url( get_permalink( $story ) ); ?>"><?php echo esc_html( get_the_title( $story ) ); ?></a></<?php echo $sub; // phpcs:ignore ?>>
