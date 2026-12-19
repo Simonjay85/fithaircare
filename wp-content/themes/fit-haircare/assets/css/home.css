@@ -368,3 +368,10 @@ body .wp-site-blocks > * + * { margin-top: 0; }
 		transition: none !important;
 	}
 }
+
+/* Home block nav: keep items on one row at desktop widths (core container
+   gap otherwise wraps the last item). */
+@media (min-width: 901px) {
+	.fit-home-nav .wp-block-navigation__container { flex-wrap: nowrap; gap: 4px; }
+	.fit-home-nav .wp-block-navigation-item__content { margin-inline: 4px; }
+}

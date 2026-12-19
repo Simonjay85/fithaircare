@@ -13,7 +13,7 @@
  */
 
 $fit_e_img1 = esc_url( get_theme_file_uri( 'assets/images/ritual-shampoo.webp' ) );
-$fit_e_img2 = esc_url( get_theme_file_uri( 'assets/images/follicle-science.webp' ) );
+$fit_e_img2 = esc_url( get_theme_file_uri( 'assets/images/follicle.webp' ) );
 $fit_e_img3 = esc_url( get_theme_file_uri( 'assets/images/journal-pair.webp' ) );
 
 return sprintf(

@@ -13,13 +13,13 @@
  * @package Fit_Haircare
  */
 
-$fit_c_hero_img  = esc_url( get_theme_file_uri( 'assets/images/hero-campaign-product.webp' ) );
+$fit_c_hero_img  = esc_url( get_theme_file_uri( 'assets/images/hero-campaign.webp' ) );
 $fit_c_shop_url  = function_exists( 'fit_shop_url' ) ? esc_url( fit_shop_url() ) : '/cua-hang/';
 
 return sprintf(
 	<<<'HTML'
-<!-- wp:group {"align":"full","className":"fit-c-section fit-c-hero fit-theme-phyto","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull fit-c-section fit-c-hero fit-theme-phyto">
+<!-- wp:group {"align":"full","className":"fit-c-section fit-c-section--dark fit-c-hero fit-theme-phyto","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull fit-c-section fit-c-section--dark fit-c-hero fit-theme-phyto">
 <!-- wp:columns {"className":"fit-c-hero__columns"} -->
 <div class="wp-block-columns fit-c-hero__columns">
 <!-- wp:column -->
@@ -27,8 +27,8 @@ return sprintf(
 <!-- wp:paragraph {"className":"fit-c-eyebrow"} -->
 <p class="fit-c-eyebrow">Phyto Boost — Botanical Emerald</p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":2,"className":"fit-c-title"} -->
-<h2 class="wp-block-heading fit-c-title">Chăm sóc tóc từ gốc</h2>
+<!-- wp:heading {"level":1,"className":"fit-c-title"} -->
+<h1 class="wp-block-heading fit-c-title">Chăm sóc tóc từ gốc</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"fit-c-lead"} -->
 <p class="fit-c-lead">Khám phá liệu trình chăm sóc tóc và da đầu FIT theo từng bước rõ ràng: làm sạch, dưỡng thân tóc và chăm sóc da đầu.</p>

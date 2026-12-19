@@ -13,7 +13,7 @@
  * @package Fit_Haircare
  */
 
-$fit_c_science_img    = esc_url( get_theme_file_uri( 'assets/images/follicle-science.webp' ) );
+$fit_c_science_img    = esc_url( get_theme_file_uri( 'assets/images/follicle.webp' ) );
 $fit_c_knowledge_url  = function_exists( 'fit_page_url' ) ? esc_url( fit_page_url( 'kien-thuc' ) ) : '/kien-thuc/';
 
 return sprintf(
