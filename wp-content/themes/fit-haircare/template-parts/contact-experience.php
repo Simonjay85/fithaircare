@@ -32,6 +32,10 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 				<p class="fpc-eyebrow">FIT Haircare Vietnam</p>
 				<h1 id="fpc-hero-title">Liên hệ với FIT</h1>
 				<p class="fpc-hero__lead">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn trong hành trình chăm sóc tóc và da đầu khoa học.</p>
+				<div class="fpc-hero__actions" aria-label="Liên hệ nhanh với FIT">
+					<a class="fpc-btn-gold" href="<?php echo esc_url( $fp_contact['phone_href'] ); ?>" aria-label="Gọi FIT qua số <?php echo esc_attr( $fp_contact['phone'] ); ?>"><?php echo fit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> Gọi FIT</a>
+					<a class="fpc-btn-outline" href="<?php echo esc_url( $fp_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn Zalo <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				</div>
 			</div>
 			<figure class="fpc-hero__media" aria-hidden="true">
 				<img src="<?php echo esc_url( fit_asset_url( 'images/product-shampoo.webp' ) ); ?>" alt="" width="720" height="720" fetchpriority="high" decoding="async">
@@ -50,8 +54,8 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 					<li class="fpc-method">
 						<span class="fpc-method__icon"><?php echo fit_icon( 'chat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						<div>
-							<h3>Trò chuyện trực tuyến</h3>
-							<p>Nhắn tin trực tiếp với đội ngũ chăm sóc khách hàng của FIT trên website.</p>
+							<h3>Điện thoại &amp; Zalo</h3>
+							<p>Gọi trực tiếp hoặc nhắn Zalo để được tư vấn sản phẩm, cách dùng và hỗ trợ đơn hàng.</p>
 							<p class="fpc-method__links">
 								<a href="<?php echo esc_url( $fp_contact['zalo'] ); ?>" target="_blank" rel="noopener">Nhắn Zalo</a>
 								<span aria-hidden="true">·</span>
@@ -66,9 +70,9 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
 						</span>
 						<div>
-							<h3>Email hỗ trợ</h3>
-							<p>Gửi yêu cầu, thắc mắc hoặc phản hồi qua email, chúng tôi sẽ sớm phản hồi.</p>
-							<p class="fpc-method__links"><a href="#gui-yeu-cau">Gửi yêu cầu qua biểu mẫu</a></p>
+							<h3>Gửi yêu cầu trực tuyến</h3>
+							<p>Dùng biểu mẫu để gửi câu hỏi hoặc góp ý; FIT sẽ liên hệ lại qua email bạn cung cấp.</p>
+							<p class="fpc-method__links"><a href="#gui-yeu-cau">Mở biểu mẫu liên hệ</a></p>
 						</div>
 					</li>
 					<li class="fpc-method">
@@ -81,7 +85,11 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 					</li>
 				</ul>
 
-				<p class="fpc-order-note">Đã có đơn hàng? <a href="<?php echo esc_url( fit_page_url( 'tra-cuu-don-hang' ) ); ?>">Tra cứu trạng thái đơn hàng</a> bằng mã đơn của bạn.</p>
+				<a class="fpc-order-card" href="<?php echo esc_url( fit_page_url( 'tra-cuu-don-hang' ) ); ?>">
+					<span class="fpc-order-card__icon" aria-hidden="true"><?php echo fit_icon( 'box' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="fpc-order-card__copy"><strong>Đã có đơn hàng?</strong><span>Tra cứu trạng thái xử lý và giao hàng bằng mã đơn của bạn.</span></span>
+					<span class="fpc-order-card__go">Tra cứu ngay <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				</a>
 			</div>
 
 			<div class="fpc-form-card" id="gui-yeu-cau">
@@ -126,6 +134,20 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 					<button class="fpc-submit" type="submit">Gửi yêu cầu</button>
 				</form>
 			</div>
+		</div>
+	</section>
+
+	<section class="fpc-message-section" aria-labelledby="fpc-message-title">
+		<div class="fpc-message-section__intro">
+			<p class="fpc-eyebrow">Nhắn cho FIT</p>
+			<h2 id="fpc-message-title">Mẫu tin nhắn</h2>
+			<p>Nêu tên sản phẩm và câu hỏi chính để đội ngũ FIT hiểu bạn cần hỗ trợ điều gì.</p>
+			<p class="fpc-message-note">Với đơn hàng, chỉ chia sẻ mã đơn và thông tin cần thiết qua kênh chính thức. Không gửi mật khẩu, mã OTP hay thông tin thẻ.</p>
+		</div>
+		<div class="fpc-message-templates">
+			<article class="fpc-message-template"><span>Tư vấn sản phẩm</span><p>“Mình đang xem [tên sản phẩm], [dung tích], bản [Gừng/Trầm]. Mình muốn hỏi [câu hỏi cụ thể].”</p></article>
+			<article class="fpc-message-template"><span>Hỏi cách sử dụng</span><p>“Mình đang dùng [tên sản phẩm]. Mình muốn hỏi về bước [gội/xả/dưỡng] và [điều còn phân vân].”</p></article>
+			<article class="fpc-message-template"><span>Hỗ trợ đơn hàng</span><p>“Mã đơn của mình là [mã đơn]. Mình cần hỗ trợ về [mô tả ngắn vấn đề].”</p></article>
 		</div>
 	</section>
 
@@ -200,6 +222,10 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 				<p>FIT cố gắng phản hồi sớm nhất có thể trong giờ làm việc. Nếu cần hỗ trợ gấp về đơn hàng, bạn gọi hoặc nhắn Zalo <?php echo esc_html( $fp_contact['phone'] ); ?> để được xử lý nhanh hơn.</p>
 			</details>
 			<details>
+				<summary>Tôi có thể theo dõi đơn hàng ở đâu?</summary>
+				<p>Dùng mã đơn để <a href="<?php echo esc_url( fit_page_url( 'tra-cuu-don-hang' ) ); ?>">tra cứu trạng thái xử lý và giao hàng</a> trực tuyến.</p>
+			</details>
+			<details>
 				<summary>Tôi có thể góp ý hoặc phản hồi về sản phẩm ở đâu?</summary>
 				<p>Bạn gửi góp ý qua biểu mẫu trên trang này (chọn chủ đề “Góp ý sản phẩm”), hoặc nhắn trực tiếp qua Zalo và Facebook của FIT. Mọi phản hồi đều được đội ngũ ghi nhận để cải thiện sản phẩm và dịch vụ.</p>
 			</details>
@@ -209,10 +235,14 @@ $fp_maps_url = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
 	<section class="fpc-band" aria-labelledby="fpc-band-title">
 		<div class="fit-container fpc-band__inner">
 			<div class="fpc-band__copy">
-				<p class="fpc-eyebrow">Chăm sóc khách hàng</p>
-				<h2 id="fpc-band-title">Đồng hành cùng bạn</h2>
-				<p>Đội ngũ FIT cam kết hỗ trợ tận tâm, minh bạch và chuyên nghiệp ở mọi điểm chạm, để bạn luôn an tâm trong hành trình chăm sóc tóc và da đầu.</p>
-				<a class="fpc-btn-gold" href="#gui-yeu-cau">Liên hệ ngay</a>
+				<p class="fpc-eyebrow">Khám phá FIT</p>
+				<h2 id="fpc-band-title">Đang cân nhắc sản phẩm?</h2>
+				<p>Xem các sản phẩm đang có hoặc đối chiếu hai phiên bản Gừng và Trầm trước khi chọn routine chăm sóc tóc.</p>
+				<div class="fpc-band__actions">
+					<a class="fpc-btn-gold" href="<?php echo esc_url( fit_shop_url() ); ?>">Xem sản phẩm <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="fpc-btn-outline" href="<?php echo esc_url( fit_page_url( 'so-sanh' ) ); ?>">So sánh Gừng &amp; Trầm <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<a class="fpc-band__contact" href="#gui-yeu-cau">Muốn được tư vấn? Gửi yêu cầu</a>
+				</div>
 			</div>
 			<figure class="fpc-band__media" aria-hidden="true">
 				<img src="<?php echo esc_url( fit_asset_url( 'images/hero-campaign.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
