@@ -623,6 +623,10 @@ function fit_haircare_editorial_assets() {
 		array( 'fit-haircare-theme' ),
 		(string) filemtime( $file )
 	);
+	if ( 'science' === fit_editorial_template_key() ) {
+		wp_enqueue_style( 'fit-research', FIT_HAIRCARE_URI . 'assets/css/research.css', array( 'fit-haircare-pages-editorial' ), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/css/research.css' ) );
+		wp_enqueue_script( 'fit-research', FIT_HAIRCARE_URI . 'assets/js/research.js', array(), (string) filemtime( FIT_HAIRCARE_DIR . 'assets/js/research.js' ), true );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'fit_haircare_editorial_assets', 30 );
 

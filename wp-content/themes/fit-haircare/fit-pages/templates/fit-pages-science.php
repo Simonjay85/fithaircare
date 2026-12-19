@@ -119,30 +119,68 @@ while ( have_posts() ) :
 			<p class="fite-eyebrow">Hoạt chất tiêu biểu</p>
 			<h2 class="fite-h2" id="fite-actives-title">Công nghệ và hoạt chất trong từng bước</h2>
 			<p class="fite-lead">Toàn bộ dòng sản phẩm dùng chung hệ thống OXY-FIT-10 và được sản xuất tại Anh. Thông tin dưới đây theo Danh mục sản phẩm FIT Haircare 2027 (bản tiếng Việt); hiệu quả thực tế có thể khác nhau tuỳ cơ địa và thói quen sử dụng, không phải cam kết điều trị.</p>
-			<div class="fite-actives">
-				<article class="fite-active">
-					<h3>Phyto Boost — serum da đầu</h3>
-					<p>PhytoSpherix™ glycogen thực vật từ ngô ngọt, collagen, vitamin B5, gừng, axit hyaluronic và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
-					<div class="fite-stats">
-						<div class="fite-stat"><strong>+3%</strong><span>mật độ tóc trung bình sau 45 ngày*</span></div>
-						<div class="fite-stat"><strong>+6%</strong><span>mật độ tóc trung bình sau 90 ngày*</span></div>
+			<div class="research">
+				<div class="research-tabs" role="tablist" aria-label="Chọn dòng sản phẩm" hidden>
+					<button type="button" role="tab" id="tab-phyto" aria-controls="study-phyto">Phyto Boost</button>
+					<button type="button" role="tab" id="tab-keep" aria-controls="study-keep">Keep-Thick</button>
+					<button type="button" role="tab" id="tab-active" aria-controls="study-active">Gội &amp; xả</button>
+				</div>
+				<div id="study-phyto" class="study">
+					<img class="study-photo" src="<?php echo esc_url( fit_asset_url( 'images/campaign/shelf-phyto.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
+					<div class="study-copy">
+						<h3>Phyto Boost — serum da đầu</h3>
+						<p>PhytoSpherix™ glycogen thực vật từ ngô ngọt, collagen, vitamin B5, gừng, axit hyaluronic và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
 					</div>
-					<p class="fite-source">*Theo nghiên cứu 90 ngày trên serum da đầu chứa 0,5% PhytoSpherix™ được trích trong Danh mục sản phẩm FIT Haircare 2027, so với thời điểm ban đầu của người tham gia. Kết quả cá nhân có thể khác nhau.</p>
-				</article>
-				<article class="fite-active">
-					<h3>Keep-Thick — serum da đầu</h3>
-					<p>Bioenergizer™ từ hai chiết xuất rong biển nâu Laminaria digitata và Pelvetia canaliculata, kết hợp acetyl tetrapeptide-3, collagen, caffeine, bạch quả (ginkgo) và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
-				</article>
-				<article class="fite-active">
-					<h3>Active Shampoo &amp; Conditioner</h3>
-					<p>Seveov™ chiết xuất rễ maca, caffeine và vitamin B5; dầu xả bổ sung keratin amino acids và protein lúa mì thuỷ phân. Hai dòng hương: Gừng và Trầm Hương.</p>
-					<div class="fite-stats">
-						<div class="fite-stat"><strong>+93%</strong><span>tóc mọc so với mẫu đối chứng†</span></div>
-						<div class="fite-stat"><strong>+169%</strong><span>tăng sinh tế bào ở củ tóc†</span></div>
-						<div class="fite-stat"><strong>+36%</strong><span>tăng sinh tế bào ở bao bảo vệ†</span></div>
+					<div class="study-data">
+						<h4>Mật độ tóc trung bình</h4>
+						<div class="study-metric" style="--extent:50.00%">
+							<span>Sau 45 ngày*</span><strong>+3%</strong>
+							<div class="study-track" aria-hidden="true"></div>
+						</div>
+						<div class="study-metric" style="--extent:100.00%">
+							<span>Sau 90 ngày*</span><strong>+6%</strong>
+							<div class="study-track" aria-hidden="true"></div>
+						</div>
+						<p class="fite-source">*Theo nghiên cứu 90 ngày trên serum da đầu chứa 0,5% PhytoSpherix™ được trích trong Danh mục sản phẩm FIT Haircare 2027, so với thời điểm ban đầu của người tham gia. Kết quả cá nhân có thể khác nhau.</p>
 					</div>
-					<p class="fite-source">†Số liệu phòng thí nghiệm trên Seveov™ (nghiên cứu thực nghiệm 8 ngày, so với mẫu không xử lý) theo Danh mục sản phẩm FIT Haircare 2027. Đây là kết quả trong điều kiện thí nghiệm, không phải cam kết hiệu quả trên từng người dùng.</p>
-				</article>
+				</div>
+				<div id="study-keep" class="study">
+					<img class="study-photo" src="<?php echo esc_url( fit_asset_url( 'images/campaign/shelf-keep.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
+					<div class="study-copy">
+						<h3>Keep-Thick — serum da đầu</h3>
+						<p>Bioenergizer™ từ hai chiết xuất rong biển nâu, kết hợp acetyl tetrapeptide-3, collagen, caffeine, bạch quả (ginkgo) và OXY-FIT-10. Xoa bóp nhẹ lên da đầu, dùng sáng và tối.</p>
+					</div>
+					<div class="study-data">
+						<h4>Hai loại rong biển nâu trong Bioenergizer™</h4>
+						<ul class="study-species">
+							<li><i>Laminaria digitata</i></li>
+							<li><i>Pelvetia canaliculata</i></li>
+						</ul>
+					</div>
+				</div>
+				<div id="study-active" class="study">
+					<img class="study-photo" src="<?php echo esc_url( fit_asset_url( 'images/campaign/duo.webp' ) ); ?>" alt="" loading="lazy" decoding="async">
+					<div class="study-copy">
+						<h3>Active Shampoo &amp; Conditioner</h3>
+						<p>Seveov™ chiết xuất rễ maca, caffeine và vitamin B5; dầu xả bổ sung keratin amino acids và protein lúa mì thuỷ phân. Hai dòng hương: Gừng và Trầm Hương.</p>
+					</div>
+					<div class="study-data">
+						<h4>Seveov™ trong thử nghiệm 8 ngày</h4>
+						<div class="study-metric" style="--extent:55.03%">
+							<span>tóc mọc so với mẫu đối chứng†</span><strong>+93%</strong>
+							<div class="study-track" aria-hidden="true"></div>
+						</div>
+						<div class="study-metric" style="--extent:100.00%">
+							<span>tăng sinh tế bào ở củ tóc†</span><strong>+169%</strong>
+							<div class="study-track" aria-hidden="true"></div>
+						</div>
+						<div class="study-metric" style="--extent:21.30%">
+							<span>tăng sinh tế bào ở bao bảo vệ†</span><strong>+36%</strong>
+							<div class="study-track" aria-hidden="true"></div>
+						</div>
+						<p class="fite-source">†Số liệu phòng thí nghiệm trên Seveov™ (nghiên cứu thực nghiệm 8 ngày, so với mẫu không xử lý) theo Danh mục sản phẩm FIT Haircare 2027. Đây là kết quả trong điều kiện thí nghiệm, không phải cam kết hiệu quả trên từng người dùng.</p>
+					</div>
+				</div>
 			</div>
 			<ul class="fite-standards">
 				<li>Sản xuất tại Anh</li>
