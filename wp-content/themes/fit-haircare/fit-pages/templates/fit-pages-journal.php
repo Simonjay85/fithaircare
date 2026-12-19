@@ -95,6 +95,11 @@ $fite_story = static function ( $story, $featured = false ) use ( $fite_covers, 
 			<div class="journal-date">
 				<time datetime="<?php echo esc_attr( get_the_date( 'c', $story ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $story ) ); ?></time>
 				<span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><?php echo (int) fit_editorial_reading_minutes( $story ); ?> phút đọc</span>
+				<?php if ( ! $featured ) : ?>
+					<a class="journal-read" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( 'Đọc bài ' . $title ); ?>">
+						Đọc bài <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</a>
+				<?php endif; ?>
 			</div>
 			<?php if ( $featured ) : ?><a class="journal-button" href="<?php echo esc_url( $url ); ?>">Đọc bài viết <span aria-hidden="true">→</span></a><?php endif; ?>
 		</div>
