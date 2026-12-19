@@ -282,6 +282,20 @@ with sync_playwright() as pw:
     check(any(h and "zalo.me/0769679184" in h for h in links), "contact zalo preserved", str(links))
     check("90/5 Yên Thế" in text and "0315755766" in text, "contact address/tax preserved")
     check("/tra-cuu-don-hang/" in text or any(h and "tra-cuu" in h for h in links), "contact order-tracking link preserved", str(links))
+    contact_ui = p.evaluate("""() => ({
+      heroActions: Array.from(document.querySelectorAll('.fpc-hero__actions a')).map(a => a.href),
+      messageTemplates: document.querySelectorAll('.fpc-message-template').length,
+      orderCard: !!document.querySelector('.fpc-order-card[href*="tra-cuu-don-hang"]'),
+      productLinks: Array.from(document.querySelectorAll('.fpc-band__actions a')).map(a => a.href),
+      orderFaq: !!Array.from(document.querySelectorAll('.fpc-faq summary')).find(s => s.textContent.includes('theo dõi đơn hàng'))
+    })""")
+    results["routes"]["forms"]["contact_experience"] = contact_ui
+    check(any(h.startswith("tel:+84769679184") for h in contact_ui["heroActions"]), "contact hero call CTA", str(contact_ui))
+    check(any("zalo.me/0769679184" in h for h in contact_ui["heroActions"]), "contact hero Zalo CTA", str(contact_ui))
+    check(contact_ui["messageTemplates"] == 3, "contact message examples render", str(contact_ui))
+    check(contact_ui["orderCard"] and contact_ui["orderFaq"], "contact order card + FAQ render", str(contact_ui))
+    check(any("cua-hang" in h for h in contact_ui["productLinks"]) and any("so-sanh" in h for h in contact_ui["productLinks"]),
+          "contact product + comparison CTAs", str(contact_ui))
     form_state = p.evaluate("""() => {
       const f = document.querySelector('form.fpc-form');
       return f ? { method: f.method, action: f.getAttribute('action'),
