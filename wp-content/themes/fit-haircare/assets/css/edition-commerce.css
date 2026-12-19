@@ -565,3 +565,8 @@
  .fit-basket .woocommerce .cart_totals table.shop_table tr {gap:4px}
  .fit-basket .woocommerce .cart_totals table.shop_table tr td {min-width:0}
 }
+
+/* Highlight only the final amount, including WooCommerce's currency symbol. */
+.fs-commerce-page .woocommerce :is(.cart_totals, #order_review) tr.order-total td strong :is(.amount, bdi, .woocommerce-Price-currencySymbol) {
+  color:#b71c1c;
+}
