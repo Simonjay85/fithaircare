@@ -80,8 +80,13 @@ while ( have_posts() ) :
 			</div>
 		</header>
 
-<?php fit_native_cut( 'content' ); ?>
-		<div class="fite-wrap fite-article-layout<?php echo count( $fite_toc ) >= 2 ? '' : ' fite-article-layout--no-toc'; ?>">
+<?php
+fit_native_cut( 'content' );
+ob_start();
+get_template_part( 'template-parts/article-shop' );
+$fite_shop = trim( ob_get_clean() );
+?>
+		<div class="fite-wrap fite-article-layout<?php echo $fite_shop ? ' fite-with-shop' : ''; ?><?php echo count( $fite_toc ) >= 2 ? '' : ' fite-article-layout--no-toc'; ?>">
 			<?php if ( count( $fite_toc ) >= 2 ) : ?>
 				<aside class="fite-toc">
 					<nav aria-label="Mục lục">
@@ -125,6 +130,7 @@ while ( have_posts() ) :
 				}
 				?>
 			</div>
+			<?php echo $fite_shop; // Escaped in template-parts/article-shop.php. ?>
 		</div>
 <?php fit_native_cut( '-post' ); ?>
 	</article>
