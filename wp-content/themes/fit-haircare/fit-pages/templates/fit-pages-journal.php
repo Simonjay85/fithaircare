@@ -2,27 +2,11 @@
 /**
  * Template Name: FIT Editorial — Kiến thức (Journal)
  *
- * Knowledge journal listing (/kien-thuc/ posts page, category archives, or a
- * page assigned this template) from the owner mockup: masthead, featured
- * article, topic tabs, article-card grid, pagination, newsletter band.
- *
- * Every article shown comes from the real WordPress main query — no sample
- * or placeholder articles are hardcoded. On page 1 the newest post is the
- * featured story and the rest fill the grid (7 posts per page, set by
- * fit_editorial_posts_per_page() in functions.php). Topic tabs are real
- * categories with published posts; they link to the category archives,
- * which render through this same template with the tab marked current.
- *
- * Newsletter: no email provider is configured in this repo, so no fake
- * signup is rendered. Provide one via the `fit_editorial_newsletter_action`
- * filter (form POST endpoint) or a [fit_newsletter] shortcode; until then
- * the band shows a contact CTA and an explanatory note for the owner.
- *
- * @package Fit_Haircare
- * @subpackage Fit_Pages
+ * Shared journal and category view. Published posts retain their own
+ * permalinks, dates, article contents and metadata.
  */
-
 defined( 'ABSPATH' ) || exit;
+wp_enqueue_style( 'fit-journal-index', fit_asset_url( 'css/journal-index.css' ), array(), filemtime( FIT_HAIRCARE_DIR . 'assets/css/journal-index.css' ) );
 get_header();
 
 global $wp_query;
@@ -51,144 +35,127 @@ $fite_featured = ( ! $fite_is_paged && $fite_posts ) ? array_shift( $fite_posts 
 $fite_topics   = get_categories(
 	array(
 		'hide_empty' => true,
-		'number'     => 6,
+		'number'     => 0,
 		'orderby'    => 'count',
 		'order'      => 'DESC',
 		'exclude'    => array( (int) get_option( 'default_category' ) ),
 	)
 );
 $fite_newsletter_action = (string) apply_filters( 'fit_editorial_newsletter_action', '' );
-?>
-<main id="main-content" class="fit-main fit-editorial-v2 fite fite-journal">
-	<header class="fite-journal-head">
-		<div class="fite-wrap">
-			<?php
-			if ( $fite_category ) {
-				fit_breadcrumbs( array( array( 'Kiến thức', $fite_journal ), array( ( 'Blog' === $fite_category->name ? 'Bài viết' : $fite_category->name ), null ) ) );
-			} else {
-				fit_breadcrumbs( array( array( 'Kiến thức', null ) ) );
-			}
-			?>
-			<p class="fite-eyebrow">FIT Haircare Việt Nam</p>
-			<h1><?php echo $fite_category ? esc_html( ( 'Blog' === $fite_category->name ? 'Bài viết' : $fite_category->name ) ) : 'Kiến thức tóc và da đầu'; ?></h1>
-			<?php if ( $fite_category && $fite_category->description ) : ?>
-				<p class="fite-lead"><?php echo esc_html( wp_strip_all_tags( $fite_category->description ) ); ?></p>
+$fite_title = static function ( $term ) {
+	$labels = array(
+		'blog'                        => 'Góc chia sẻ',
+		'kien-thuc-san-pham'           => 'Kiến thức sản phẩm',
+		'hoat-dong-thuong-hieu-fit'    => 'Thương hiệu FIT',
+	);
+	return $labels[ $term->slug ] ?? $term->name;
+};
+// Index-only cover selection. New articles use their own WordPress cover.
+$fite_covers = array(
+	'dht-va-dht-blocker-giai-phap-khoa-hoc-cho-toc-khoe-manh-tu-fit-hair-care' => array( 'journal-men', 'DHT và tình trạng tóc thưa ở nam giới', 'DHT là gì, vì sao một số nang tóc nhạy cảm với hormone này và nên hiểu thế nào về cụm từ “DHT Blocker” trên sản phẩm chăm sóc tóc?' ),
+	'cach-so-sanh-gia-mua-le-va-gia-bo-fit' => array( 'campaign/duo', 'Mua lẻ hay chọn bộ đôi, bộ ba FIT?', 'Đối chiếu giá từng chai với giá trọn bộ để chọn đúng những bước bạn cần.' ),
+	'co-gi-trong-bo-ba-fit-haircare' => array( 'campaign/trio', 'Có gì trong bộ ba FIT Haircare?', 'Tìm hiểu vai trò của dầu gội, dầu xả và serum trong một lần chăm sóc tóc.' ),
+	'gung-hay-tram-cho-lan-goi-dau-ngay' => array( 'campaign/ginger', 'Gừng hay Trầm cho lần gội đầu ngày?', 'Hai sắc hương, hai trải nghiệm. Bắt đầu từ mùi hương bạn muốn lưu lại trên tóc.' ),
+	'thuoc-tiem-giam-can-glp-1-va-tinh-trang-toc-thua-rung-toc-moi-lien-he-la-gi' => array( 'product-gallery/check', 'Tóc thưa khi dùng thuốc GLP-1 có liên quan đến giảm cân?', 'Những yếu tố cần xem xét khi tóc rụng nhiều hơn trong quá trình giảm cân.' ),
+	'da-dau-khoe-manh-nen-tang-cho-mai-toc-chac-khoe-nhung-dieu-ban-can-biet' => array( 'campaign/massage', 'Chăm sóc da đầu để tóc chắc khỏe', 'Nhận biết nhu cầu của da đầu qua những thay đổi bạn có thể quan sát hằng ngày.' ),
+	'he-vi-sinh-vat-da-dau-tim-hieu-he-sinh-thai-tu-nhien-cua-da-dau' => array( 'story/lab', 'Hệ vi sinh trên da đầu là gì?', 'Tìm hiểu những vi sinh vật sống trên da đầu và vai trò của chúng trong môi trường tự nhiên của tóc.' ),
+	'dau-goi-it-bot-sach-sau-fit' => array( 'product-gallery/lather', 'Dầu gội ít bọt có làm sạch tóc?', 'Vì sao lượng bọt và cảm giác sạch sau khi gội có thể rất khác nhau.' ),
+	'vi-sao-toc-rit-khi-goi-nhung-lai-muot-khi-kho-giai-ma-cung-dau-goi-fit-active-shampoo' => array( 'campaign/fine', 'Vì sao tóc rít khi gội nhưng lại mượt khi khô?', 'Tìm hiểu cảm giác trên sợi tóc khi gội, xả và để tóc khô tự nhiên.' ),
+	'so-sanh-dau-goi-fit-oudwood-va-ginger-dau-la-lua-chon-phu-hop-cho-ban' => array( 'journal-scent', 'Chọn dầu gội FIT hương Gừng hay Trầm Hương?', 'So sánh hai phiên bản Active Shampoo qua mùi hương và thói quen sử dụng.' ),
+	'toc-rung-chan-trang-hieu-biet-khoa-hoc-va-giai-phap-hieu-qua-tu-fit-hair-care' => array( 'campaign/hairline', 'Chân tóc rụng có đốm trắng nói lên điều gì?', 'Cách quan sát sợi tóc rụng và những điều cần lưu ý khi theo dõi mái tóc.' ),
+	'review-ve-serum-keepthick-co-that-su-moc-toc-nhu-quang-cao' => array( 'campaign/shelf-keep', 'Đánh giá serum FIT Keep-Thick', 'Xem lại thành phần, cách dùng và những câu hỏi thường gặp về serum Keep-Thick.' ),
+	'bo-san-pham-tri-rung-toc-cua-fit-co-tot-khong' => array( 'campaign/ritual-man', 'Tìm hiểu bộ chăm sóc tóc FIT', 'Các bước trong bộ sản phẩm FIT và những điểm cần cân nhắc trước khi lựa chọn.' ),
+	'review-dau-goi-fit-active-shampoo-co-tot-khong-thanh-phan-cong-dung-va-cach-dung' => array( 'campaign/scalp', 'Đánh giá dầu gội FIT Active Shampoo', 'Đọc nhãn, tìm hiểu thành phần và cách sử dụng dầu gội Active.' ),
+	'fit-skincare-la-gi-my-pham-fit-skincare-co-tot-khong' => array( 'product-gallery/cream', 'FIT Skincare là gì?', 'Tìm hiểu các dòng chăm sóc da và cách FIT tiếp cận việc chăm sóc cá nhân.' ),
+	'nhung-thuong-hieu-lon-noi-ve-fit-the-nao' => array( 'story/london', 'Báo chí viết gì về FIT?', 'Những chia sẻ về FIT trên các ấn phẩm thời trang và phong cách sống.' ),
+);
+$fite_story = static function ( $story, $featured = false ) use ( $fite_covers, $fite_title ) {
+	$cover = $fite_covers[ $story->post_name ] ?? array();
+	$url = get_permalink( $story );
+	$cats = get_the_category( $story->ID );
+	$title = $cover[1] ?? get_the_title( $story );
+	$intro = $cover[2] ?? wp_trim_words( wp_strip_all_tags( get_the_excerpt( $story ) ), 28, '…' );
+	?>
+	<article class="<?php echo $featured ? 'journal-feature' : 'journal-card'; ?>">
+		<a class="journal-image" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $title ); ?>" tabindex="-1">
+			<?php if ( $cover ) : ?>
+				<img src="<?php echo esc_url( fit_asset_url( 'images/' . $cover[0] . '.webp' ) ); ?>" alt="" loading="<?php echo $featured ? 'eager' : 'lazy'; ?>" decoding="async" <?php if ( $featured ) : ?>fetchpriority="high"<?php endif; ?>>
 			<?php else : ?>
-				<p class="fite-lead">Tạp chí chuyên sâu về chăm sóc tóc và da đầu cho nam giới hiện đại. Kiến thức khoa học, lời khuyên thực tế và những giải pháp giúp bạn có mái tóc khoẻ, gọn gàng và phong độ hơn mỗi ngày.</p>
+				<?php echo fit_journal_photo( $story, $featured ); ?>
 			<?php endif; ?>
+		</a>
+		<div class="journal-copy">
+			<?php if ( $featured ) : ?>
+				<p class="journal-label">Bài viết nổi bật</p>
+			<?php elseif ( $cats ) : ?>
+				<a class="journal-label" href="<?php echo esc_url( get_category_link( $cats[0] ) ); ?>"><?php echo esc_html( $fite_title( $cats[0] ) ); ?></a>
+			<?php endif; ?>
+			<h2><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a></h2>
+			<?php if ( $intro ) : ?><p class="journal-intro"><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+			<div class="journal-date">
+				<time datetime="<?php echo esc_attr( get_the_date( 'c', $story ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $story ) ); ?></time>
+				<span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><?php echo (int) fit_editorial_reading_minutes( $story ); ?> phút đọc</span>
+			</div>
+			<?php if ( $featured ) : ?><a class="journal-button" href="<?php echo esc_url( $url ); ?>">Đọc bài viết <span aria-hidden="true">→</span></a><?php endif; ?>
+		</div>
+	</article>
+	<?php
+};
+?>
+<main id="main-content" class="fit-journal-index">
+	<header class="journal-head">
+		<div class="journal-width">
+			<p class="journal-label">FIT Haircare Việt Nam</p>
+			<h1><?php echo $fite_category ? esc_html( $fite_title( $fite_category ) ) : 'Kiến thức tóc và da đầu'; ?></h1>
+			<p><?php echo $fite_category && $fite_category->description ? esc_html( wp_strip_all_tags( $fite_category->description ) ) : 'Từ cách gội đầu đến việc đọc bảng thành phần, tìm hiểu từng bước chăm sóc tóc phù hợp với bạn.'; ?></p>
 		</div>
 	</header>
-
-	<?php if ( $fite_featured ) : ?>
-		<?php
-		$fite_cats    = get_the_category( $fite_featured->ID );
-		$fite_excerpt = has_excerpt( $fite_featured ) ? get_the_excerpt( $fite_featured ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $fite_featured->post_content ) ), 32 );
-		?>
-		<section class="fite-wrap" aria-label="Bài viết nổi bật">
-			<article class="fite-featured">
-				<figure class="fite-media">
-					<a href="<?php echo esc_url( get_permalink( $fite_featured ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $fite_featured, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				</figure>
-				<div>
-					<p class="fite-eyebrow">Bài viết nổi bật</p>
-					<h2><a href="<?php echo esc_url( get_permalink( $fite_featured ) ); ?>"><?php echo esc_html( get_the_title( $fite_featured ) ); ?></a></h2>
-					<?php if ( $fite_excerpt ) : ?><p class="fite-lead"><?php echo esc_html( $fite_excerpt ); ?></p><?php endif; ?>
-					<a class="fite-btn" href="<?php echo esc_url( get_permalink( $fite_featured ) ); ?>">Đọc bài viết <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-					<p class="fite-meta">
-						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( ( 'Blog' === $fite_cats[0]->name ? 'Bài viết' : $fite_cats[0]->name ) ); ?></a><?php endif; ?>
-						<time datetime="<?php echo esc_attr( get_the_date( 'c', $fite_featured ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $fite_featured ) ); ?></time>
-						<span><?php echo esc_html( fit_editorial_reading_minutes( $fite_featured ) ); ?> phút đọc</span>
-					</p>
-				</div>
-			</article>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( $fite_topics ) : ?>
-		<nav class="fite-tabs" aria-label="Khám phá theo chủ đề">
-			<div class="fite-wrap">
-				<p class="fite-eyebrow">Khám phá theo chủ đề</p>
-				<ul>
-					<li><a class="<?php echo $fite_category ? '' : 'is-current'; ?>" href="<?php echo esc_url( $fite_journal ); ?>"<?php echo $fite_category ? '' : ' aria-current="page"'; ?>>Tất cả</a></li>
-					<?php foreach ( $fite_topics as $fite_topic ) : ?>
-						<?php $fite_current = $fite_category && (int) $fite_category->term_id === (int) $fite_topic->term_id; ?>
-						<li><a class="<?php echo $fite_current ? 'is-current' : ''; ?>" href="<?php echo esc_url( get_category_link( $fite_topic ) ); ?>"<?php echo $fite_current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( ( 'Blog' === $fite_topic->name ? 'Bài viết' : $fite_topic->name ) ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-		</nav>
-	<?php endif; ?>
-
-	<section class="fite-wrap" aria-label="Danh sách bài viết">
-		<?php if ( $fite_posts ) : ?>
-			<div class="fite-grid">
-				<?php
-				foreach ( $fite_posts as $fite_post ) :
-					$fite_cats    = get_the_category( $fite_post->ID );
-					$fite_excerpt = has_excerpt( $fite_post ) ? get_the_excerpt( $fite_post ) : wp_trim_words( wp_strip_all_tags( fit_vn_public_copy( $fite_post->post_content ) ), 24 );
-					?>
-					<article class="fite-card">
-						<figure class="fite-media">
-							<a href="<?php echo esc_url( get_permalink( $fite_post ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo fit_journal_photo( $fite_post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-						</figure>
-						<?php if ( $fite_cats ) : ?><a class="fite-cat" href="<?php echo esc_url( get_category_link( $fite_cats[0] ) ); ?>"><?php echo esc_html( ( 'Blog' === $fite_cats[0]->name ? 'Bài viết' : $fite_cats[0]->name ) ); ?></a><?php endif; ?>
-						<h3><a href="<?php echo esc_url( get_permalink( $fite_post ) ); ?>"><?php echo esc_html( get_the_title( $fite_post ) ); ?></a></h3>
-						<?php if ( $fite_excerpt ) : ?><p><?php echo esc_html( $fite_excerpt ); ?></p><?php endif; ?>
-						<p class="fite-meta">
-							<time datetime="<?php echo esc_attr( get_the_date( 'c', $fite_post ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $fite_post ) ); ?></time>
-							<span><?php echo esc_html( fit_editorial_reading_minutes( $fite_post ) ); ?> phút đọc</span>
-						</p>
-					</article>
+	<div class="journal-width">
+		<?php if ( $fite_featured ) { $fite_story( $fite_featured, true ); } ?>
+		<nav class="journal-topics" aria-label="Khám phá theo chủ đề" id="chu-de">
+			<p class="journal-label">Khám phá theo chủ đề</p>
+			<ul>
+				<li><a href="<?php echo esc_url( $fite_journal ); ?>"<?php if ( ! $fite_category ) : ?> aria-current="page"<?php endif; ?>>Tất cả</a></li>
+				<?php foreach ( $fite_topics as $topic ) : ?>
+					<li><a href="<?php echo esc_url( get_category_link( $topic ) ); ?>"<?php if ( $fite_category && $topic->term_id === $fite_category->term_id ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $fite_title( $topic ) ); ?></a></li>
 				<?php endforeach; ?>
+			</ul>
+		</nav>
+		<?php if ( $fite_posts ) : ?>
+			<div class="journal-grid">
+				<?php foreach ( $fite_posts as $story ) { $fite_story( $story ); } ?>
 			</div>
-			<nav class="fite-pagination" aria-label="Phân trang bài viết">
-				<?php
-				echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-generated pagination markup.
-					array(
-						'mid_size'  => 1,
-						'prev_text' => '‹',
-						'next_text' => '›',
-						'total'     => max( 1, $fite_total_pages ),
-						'current'   => max( 1, (int) get_query_var( 'paged' ) ),
-					)
-				);
-				?>
-			</nav>
 		<?php elseif ( ! $fite_featured ) : ?>
-			<p class="fite-empty"><?php esc_html_e( 'Chưa có bài viết để hiển thị. Bài viết mới sẽ xuất hiện tại đây khi được xuất bản.', 'fit-haircare' ); ?></p>
+			<p>Chưa có bài viết trong chủ đề này.</p>
 		<?php endif; ?>
-	</section>
-
-	<section class="fite-section fite-newsletter" aria-labelledby="fite-newsletter-title">
-		<div class="fite-wrap fite-split">
-			<div class="fite-split__copy fite-copy">
-				<p class="fite-eyebrow">Nhận cập nhật từ FIT</p>
-				<h2 class="fite-h2" id="fite-newsletter-title">Đăng ký nhận bản tin</h2>
-				<p>Cập nhật những bài viết mới nhất về chăm sóc tóc, da đầu, kiến thức khoa học và các gợi ý liệu trình dành riêng cho nam giới.</p>
-				<?php if ( shortcode_exists( 'fit_newsletter' ) ) : ?>
-					<?php echo do_shortcode( '[fit_newsletter]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- owner-configured newsletter shortcode. ?>
-				<?php elseif ( $fite_newsletter_action ) : ?>
-					<form class="fite-newsletter__form" action="<?php echo esc_url( $fite_newsletter_action ); ?>" method="post">
-						<label for="fite-newsletter-email">Địa chỉ email</label>
-						<input id="fite-newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Nhập email của bạn">
-						<button class="fite-btn" type="submit">Đăng ký <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-					</form>
-				<?php else : ?>
-					<p class="fite-newsletter__note">Bản tin đang được chuẩn bị. Trong lúc chờ, bạn có thể nhắn FIT để được tư vấn trực tiếp về tóc và da đầu.</p>
-					<a class="fite-btn" href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">Liên hệ FIT <?php echo fit_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				<?php endif; ?>
+		<?php if ( $fite_total_pages > 1 ) : ?>
+			<nav class="journal-pages" aria-label="Phân trang bài viết">
+				<?php echo paginate_links( array( 'mid_size' => 1, 'prev_text' => '← Trước', 'next_text' => 'Sau →', 'total' => $fite_total_pages, 'current' => max( 1, (int) get_query_var( 'paged' ) ) ) ); ?>
+			</nav>
+		<?php endif; ?>
+	</div>
+	<section class="journal-end">
+		<div class="journal-width">
+		<?php if ( shortcode_exists( 'fit_newsletter' ) || $fite_newsletter_action ) : ?>
+			<h2>Nhận bản tin từ FIT</h2>
+			<?php if ( shortcode_exists( 'fit_newsletter' ) ) : ?>
+				<?php echo do_shortcode( '[fit_newsletter]' ); ?>
+			<?php else : ?>
+				<form action="<?php echo esc_url( $fite_newsletter_action ); ?>" method="post">
+					<label>Địa chỉ email <input type="email" name="email" required autocomplete="email"></label>
+					<button class="journal-button" type="submit">Đăng ký</button>
+				</form>
+			<?php endif; ?>
+		<?php else : ?>
+			<p class="journal-label">Tư vấn từ FIT</p>
+			<h2>Bắt đầu từ mái tóc của bạn</h2>
+			<p>Trả lời ba câu hỏi về tóc và da đầu để nhận gợi ý chăm sóc hằng ngày.</p>
+			<div class="journal-actions">
+				<a class="journal-button" href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Làm trắc nghiệm <span aria-hidden="true">→</span></a>
+				<a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>">Liên hệ FIT</a>
 			</div>
-			<figure class="fite-media">
-				<img src="<?php echo esc_url( fit_asset_url( 'images/journal-textures.webp' ) ); ?>" alt="Ba kết cấu gel, kem và serum của FIT" width="900" height="900" loading="lazy" decoding="async">
-			</figure>
-		</div>
-		<div class="fite-wrap fite-values">
-			<div><div class="fite-principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></div><p>Kiến thức<br>khoa học, đáng tin cậy</p></div>
-			<div><div class="fite-principle__icon" aria-hidden="true"><?php echo fit_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div><p>Góc nhìn từ<br>chuyên gia</p></div>
-			<div><div class="fite-principle__icon" aria-hidden="true"><?php echo fit_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div><p>Giải pháp thực tế,<br>áp dụng dễ dàng</p></div>
-			<div><div class="fite-principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div><p>Cập nhật xu hướng<br>chăm sóc tóc hiện đại</p></div>
+		<?php endif; ?>
 		</div>
 	</section>
 </main>
-<?php
-get_footer();
+<?php get_footer(); ?>

@@ -638,9 +638,26 @@ function fit_editorial_posts_per_page( $query ) {
 	}
 	if ( $query->is_home() || $query->is_category() ) {
 		$query->set( 'posts_per_page', 7 );
+		// Pin within the SQL ordering, before LIMIT, instead of inserting a copy on page one.
+		if ( $query->is_home() ) {
+			$query->set( 'ignore_sticky_posts', true );
+			$query->set( 'fit_journal_sticky', array_filter( array_map( 'absint', (array) get_option( 'sticky_posts', array() ) ) ) );
+		}
 	}
 }
 add_action( 'pre_get_posts', 'fit_editorial_posts_per_page' );
+
+function fit_journal_pinned_order( $orderby, $query ) {
+	global $wpdb;
+	$ids = $query->get( 'fit_journal_sticky' );
+	if ( ! $ids || ! $query->is_main_query() || ! $query->is_home() ) {
+		return $orderby;
+	}
+	$ids = implode( ',', array_map( 'absint', $ids ) );
+	$tail = $orderby ? $orderby . ', ' : '';
+	return "CASE WHEN {$wpdb->posts}.ID IN ($ids) THEN 0 ELSE 1 END, " . $tail . "{$wpdb->posts}.ID DESC";
+}
+add_filter( 'posts_orderby', 'fit_journal_pinned_order', 10, 2 );
 
 /** Reading time in whole minutes (~220 words/min, mirrors single.php). */
 function fit_editorial_reading_minutes( $post ) {
