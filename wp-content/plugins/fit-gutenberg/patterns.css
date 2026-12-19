@@ -1,0 +1,35 @@
+.fit-g { --fg-ink:#262022; --fg-muted:#55474c; --fg-plum:#58253e; --fg-line:#ddcfd3; --fg-warm:#f8f1e9; --fg-wash:#f2e8ed; color:var(--fg-ink); width:min(100%,76rem); max-width:76rem; margin-inline:auto; margin-block:clamp(1.3rem,4vw,3rem); padding:clamp(1.25rem,4.5vw,4rem); border:1px solid var(--fg-line); border-radius:1.25rem; background:var(--fg-warm); box-sizing:border-box; }
+.fit-g :where(.wp-block-heading) { color:var(--fg-ink); font-family:"Playfair Display",Georgia,serif; margin:0 0 .65em; line-height:1.12; text-wrap:balance; }
+.fit-g h1.wp-block-heading { font-size:clamp(2.75rem,5.7vw,5.65rem); }
+.fit-g h2.wp-block-heading { font-size:clamp(1.9rem,4vw,3.3rem); }
+.fit-g p { color:var(--fg-muted); max-width:62ch; line-height:1.65; }
+.fit-g .wp-block-image { margin:0; min-width:0; }
+.fit-g .wp-block-image img { display:block; width:100%; height:auto; margin:0; border-radius:.9rem; aspect-ratio:4/3; object-fit:cover; }
+.fit-g-hero { display:grid; gap:clamp(1rem,3.75vw,3rem); grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); align-items:center; }
+.fit-g-hero .wp-block-image img { aspect-ratio: 5/4; }
+.fit-g-catalog,.fit-g-routine { background:var(--fg-wash); }
+.fit-g-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.85rem,3vw,2rem); margin-top:1.65rem; }
+.fit-g-choices .wp-block-image img { aspect-ratio:3/2; }
+.fit-g-choice { padding:clamp(.7rem,2vw,1.25rem); background:#fff; border:1px solid var(--fg-line); border-radius:1rem; }
+.fit-g .wp-block-details { border:1px solid var(--fg-line); border-radius:.8rem; background:#fff; padding:0 1rem; margin:.65rem 0; }
+.fit-g .wp-block-details[open] { border-color:var(--fg-plum); }
+.fit-g .wp-block-details summary { cursor:pointer; color:var(--fg-plum); font-weight:700; padding: .85rem .2rem; min-height:44px; box-sizing:border-box; }
+.fit-g .wp-block-details[open] > :last-child { margin-bottom:1rem; }
+.fit-g .wp-element-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65em 1.25em; border-radius:.65rem; background:var(--fg-plum); color:#fff; text-decoration:none; text-align:center; }
+.fit-g .wp-element-button:hover { background:#411a2e; color:#fff; }
+.fit-g :is(a,summary):focus-visible { outline:3px solid var(--fg-plum); outline-offset:4px; }
+@media (max-width: 47.99rem) { .fit-g-hero,.fit-g-choices { grid-template-columns:minmax(0,1fr); } .fit-g-hero .wp-block-image img { aspect-ratio: 16/10; } }
+.fit-g-journal .wp-block-latest-posts.is-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; padding:0; list-style:none; }
+.fit-g-journal .wp-block-latest-posts.is-grid li { width:auto; margin:0; padding:1rem; background:#fff; border-radius:.8rem; border:1px solid var(--fg-line); }
+.fit-g-journal .wp-block-latest-posts__featured-image img { width:100%; height:auto; object-fit:cover; aspect-ratio:3/2; border-radius:.5rem; }
+.fit-g-journal .wp-block-latest-posts__post-title { display:block; margin-block:.5rem; color:var(--fg-plum); font-size:1.05rem; font-weight:700; }
+@media (max-width: 47.99rem) { .fit-g-journal .wp-block-latest-posts.is-grid { grid-template-columns:minmax(0,1fr); } }
+/* Classic FIT wraps core/group children; block themes may render them directly. */
+.fit-g-hero:has(> .wp-block-group__inner-container),.fit-g-choices:has(> .wp-block-group__inner-container) { display:block; }
+.fit-g-hero > .wp-block-group__inner-container { display:grid; gap:clamp(1rem,3.75vw,3rem); grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); align-items:center; }
+.fit-g-choices > .wp-block-group__inner-container { display:grid; gap:clamp(.85rem,3vw,2rem); grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fit-g .wp-block-buttons { margin-block:.85rem .2rem; }
+.fit-g-hero > :is(.wp-block-group,.wp-block-image),.fit-g-hero > .wp-block-group__inner-container > :is(.wp-block-group,.wp-block-image),.fit-g-choices .fit-g-choice { margin-block:0; }
+@media (max-width: 47.99rem) { .fit-g-hero > .wp-block-group__inner-container,.fit-g-choices > .wp-block-group__inner-container { grid-template-columns:minmax(0,1fr); } }
+.fit-gutenberg-page { padding-block:clamp(4.5rem,8vw,7.25rem) clamp(2.5rem,7vw,6rem); }
+.fit-gutenberg-page > article > .fit-g:first-child { margin-block-start:0; }

@@ -7,6 +7,7 @@
 #   wp-content/themes/fit-haircare/...
 #   wp-content/plugins/fit-commerce/...
 #   wp-content/plugins/fit-motohub-connector/...
+#   wp-content/plugins/fit-gutenberg/...
 #   tools/sample-content.php                                  (staging seed only; never run on production)
 #
 # The script backs up the database and the three existing code directories
@@ -33,9 +34,10 @@ test -s wp-content/themes/fit-haircare/assets/js/theme.js
 test -s wp-content/themes/fit-haircare/fit-shop/templates/single-product.php
 test -s wp-content/themes/fit-haircare/fit-pages/inc/fit-ingredients-data.php
 test -s wp-content/plugins/fit-motohub-connector/includes/cli.php
+test -s wp-content/plugins/fit-gutenberg/fit-gutenberg.php
 avail_kb="$(df -P / | awk 'NR==2 {print $4}')"
 if [ "$avail_kb" -lt 524288 ]; then echo "Less than 512MB free on / — aborting release" >&2; exit 1; fi
-find wp-content/themes/fit-haircare wp-content/plugins/fit-commerce wp-content/plugins/fit-motohub-connector -name '*.php' -not -path '*/tests/*' -print0 | xargs -0 -n1 "$PHP" -l >/dev/null
+find wp-content/themes/fit-haircare wp-content/plugins/fit-commerce wp-content/plugins/fit-motohub-connector wp-content/plugins/fit-gutenberg -name '*.php' -not -path '*/tests/*' -print0 | xargs -0 -n1 "$PHP" -l >/dev/null
 b=/var/backups/fitvn/fullrelease-$(date -u +%Y%m%dT%H%M%SZ)
 mkdir -m700 "$b"; echo "$b"
 exclude_tables="$(wpcli db tables --all-tables | grep '^mqfit_' | paste -sd, - || true)"
@@ -47,12 +49,12 @@ fi
 wpcli theme list --status=active --field=name >"$b/theme"
 wpcli plugin list --status=active --field=name >"$b/plugins"
 wpcli plugin list --field=name,status,version >"$b/plugins-all.txt"
-for part in plugins/fit-commerce plugins/fit-motohub-connector themes/fit-haircare; do
+for part in plugins/fit-commerce plugins/fit-motohub-connector plugins/fit-gutenberg themes/fit-haircare; do
   name="${part##*/}"; dest="$d/wp-content/$part"
   if [ -e "$dest" ]; then cp -a "$dest" "$b/$name"; fi
   rsync -a --delete --exclude="tests/" --chown=svc_fitvn:svc_fitvn "wp-content/$part/" "$dest/"
 done
-wpcli plugin activate fit-commerce fit-motohub-connector
+wpcli plugin activate fit-commerce fit-motohub-connector fit-gutenberg
 wpcli theme activate fit-haircare
 wpcli rewrite flush
 wpcli cache flush || true

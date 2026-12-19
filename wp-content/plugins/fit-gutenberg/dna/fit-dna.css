@@ -1,0 +1,257 @@
+:root{--fd-deep:#031a16;--fd-green:#062820;--fd-ink:#122522;--fd-ice:#e8f5fa;--fd-teal:#087e77;--fd-light:#36c6c0;--fd-gold:#dec296;--fd-paper:#fafaf6;--fd-edge:#d2e2dd;--fd-font:"Be Vietnam Pro",system-ui,sans-serif}
+.fit-dna-main{background:var(--fd-paper);color:var(--fd-ink);font-family:var(--fd-font)}
+.fit-dna-home{line-height:1.58}
+.fit-dna-home p{margin:0 0 1rem}
+.fit-dna-home h1,.fit-dna-home h2,.fit-dna-home h3{font-family:var(--fd-font);line-height:1.12;letter-spacing:-.045em;font-weight:700;color:inherit;margin:0 0 1.05rem;text-wrap:balance}
+.fit-dna-home h1{font-size:clamp(2rem,6vw,5.25rem)}
+.fit-dna-home h2{font-size:clamp(1.65rem,4.2vw,3rem)}
+.fit-dna-home h3{font-size:clamp(1.12rem,2.25vw,1.8rem)}
+.fit-dna-rail{width:min(100% - 2rem,74rem);margin-inline:auto;padding-block:clamp(2.5rem,6vw,5.5rem);scroll-margin-top:6rem}
+.fit-dna-kicker{font-family:var(--fd-font);font-size:.72rem;font-weight:700;letter-spacing:.17em;line-height:1.4;text-transform:uppercase}
+.fit-dna-home .fit-dna-kicker{color:var(--fd-teal)}
+.fit-dna-home .fit-dna-kicker::before{content:"";display:inline-block;width:1.85rem;height:3px;background:currentColor;margin:0 .6em .24em 0}
+.fit-dna-home .wp-block-button__link,.fit-dna-quiz button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.15rem;background:var(--fd-green);color:#fff;border:1px solid transparent;border-radius:0;text-decoration:none;font-weight:700;font-size:.9rem;font-family:inherit;cursor:pointer}
+.fit-dna-home :is(a,button,input,summary):focus-visible{outline:3px solid var(--fd-teal);outline-offset:4px}
+.fit-dna-hero{background:var(--fd-green);color:#fff}
+.fit-dna-hero > .wp-block-group__inner-container{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;max-width:94rem;margin-inline:auto;min-height:29rem}
+.fit-dna-hero-copy{align-self:center;padding:clamp(2rem,5.7vw,6.8rem) clamp(1.15rem,5vw,5rem)}
+.fit-dna-hero-copy p:not(.fit-dna-kicker){max-width:40ch;color:#dce9e4}
+.fit-dna-hero .fit-dna-kicker,.fit-dna-follow .fit-dna-kicker{color:var(--fd-light)}
+.fit-dna-hero .wp-block-button__link{background:var(--fd-gold);color:var(--fd-deep)}
+.fit-dna-hero :is(a,button):focus-visible,.fit-dna-follow a:focus-visible{outline-color:var(--fd-light)}
+.fit-dna-hero-photo,.fit-dna-hero-photo>.wp-block-group__inner-container{display:grid;min-width:0}
+.fit-dna-product-plate{background:#dcecef;margin:0;position:relative;min-height:100%;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.fit-dna-product-plate img{display:block;width:100%;height:100%;min-height:22rem;object-fit:contain;max-height:39rem}
+.fit-dna-product-plate figcaption{position:absolute;bottom:1.25rem;left:1.4rem;color:var(--fd-ink);background:var(--fd-ice);padding:.65rem .9rem;border-left:3px solid var(--fd-teal)}
+.fit-dna-product-plate figcaption span,.fit-dna-product-plate figcaption strong{display:block;font-size:.85rem}
+.fit-dna-product-plate figcaption span{font-size:.65rem;letter-spacing:.14em}
+.fit-dna-assessment>.wp-block-group__inner-container,.fit-dna-faq>.wp-block-group__inner-container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.2rem,4vw,3.5rem)}
+.fit-dna-side{border-right:1px solid var(--fd-edge);padding-right:1.3rem}
+.fit-dna-quiz [hidden]{display:none!important}
+.fit-dna-quiz fieldset{border:0;padding:0;margin:0;min-width:0}
+.fit-dna-quiz legend{font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:700;margin:0 0 1rem}
+.fit-dna-step{color:var(--fd-teal);font-size:.87rem;font-weight:700}
+.fit-dna-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.fit-dna-options label{display:flex;align-items:center;gap:.55rem;min-height:58px;border:1px solid var(--fd-edge);background:white;padding:.7rem;cursor:pointer;overflow-wrap:anywhere;font-size:.88rem}
+.fit-dna-options label:has(input:checked){border-color:var(--fd-teal);background:var(--fd-ice)}
+.fit-dna-options input{accent-color:var(--fd-teal);flex:none}
+.fit-dna-quiz-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.fit-dna-quiz [data-quiz-error]{color:#9a241d;margin:.65rem 0}
+.fit-dna-quiz [data-quiz-result]{background:var(--fd-ice);padding:1rem}
+.fit-dna-quiz [data-quiz-result] a{display:inline-block;margin-right:.6rem;font-weight:700}
+.fit-dna-science{background:var(--fd-ice)}
+.fit-dna-science-grid>.wp-block-group__inner-container{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.3rem,5vw,5rem);align-items:center}
+.fit-dna-figure{background:#0e3940;color:#fff;padding:clamp(1.6rem,5vw,4rem)}
+.fit-dna-figure .fit-dna-kicker{color:var(--fd-light)}
+.fit-dna-figure-title{font-size:clamp(2.1rem,6vw,4.7rem);font-weight:700;line-height:1.05;letter-spacing:-.06em}
+.fit-dna-routine-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.fit-dna-routine-items details{border-top:2px solid var(--fd-edge);background:#fff}
+.fit-dna-routine-items details[open]{border-color:var(--fd-green);background:var(--fd-ice)}
+.fit-dna-home summary{cursor:pointer;min-height:48px;padding:.8rem .95rem;font-weight:700}
+.fit-dna-routine-items summary span{color:var(--fd-teal);margin-right:.45rem}
+.fit-dna-routine-body{padding:0 .95rem 1.2rem}
+.fit-dna-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.4rem);margin-bottom:1.25rem}
+.fit-dna-products .fit-product-card{min-width:0;margin:0}
+.fit-dna-products .fit-product-card__media{background:var(--fd-ice)}
+.fit-dna-answers details{border-bottom:1px solid var(--fd-edge);margin:0}
+.fit-dna-answers details p{padding-inline:1rem}
+.fit-dna-follow{background:var(--fd-green);color:white}
+.fit-dna-follow .wp-block-button__link{background:var(--fd-gold);color:var(--fd-deep)}
+.fit-dna-site :is(.fit-page-hero,.fit-shop-hero,.fit-article__hero){border-bottom-color:var(--fd-edge)}
+.fit-dna-site :is(.fit-page-hero,.fit-shop-hero,.fit-article__hero) .fit-eyebrow{color:var(--fd-teal)}
+.fit-dna-site :is(.fit-page-hero,.fit-shop-hero,.fit-article__hero) h1{font-family:var(--fd-font);letter-spacing:-.055em}
+.fit-dna-site .fit-product-card__media{background-color:var(--fd-ice)}
+@media(max-width:700px){
+ .fit-dna-hero>.wp-block-group__inner-container,.fit-dna-assessment>.wp-block-group__inner-container,.fit-dna-faq>.wp-block-group__inner-container,.fit-dna-science-grid>.wp-block-group__inner-container,.fit-dna-routine-items{grid-template-columns:minmax(0,1fr)}
+ .fit-dna-side{border:0;padding:0}
+ .fit-dna-hero-copy{padding:2.35rem 1.05rem 1.8rem}
+ .fit-dna-product-plate img{height:clamp(13.5rem,60vw,21rem);min-height:0}
+ .fit-dna-options{grid-template-columns:minmax(0,1fr)}
+ .fit-dna-options label{min-height:48px}
+ .fit-dna-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fit-dna-products h3{line-height:1.25}
+}
+@media(max-width:355px){.fit-dna-products{grid-template-columns:minmax(0,1fr)}}
+.fit-dna-site .fit-site-header{background:var(--fd-green);color:#fbfdfb;border-bottom:1px solid #235049}
+.fit-dna-site .fit-site-header__inner > .fit-brand,.fit-dna-site .fit-desktop-nav > ul > li > a,.fit-dna-site .fit-desktop-nav > div > ul > li > a,.fit-dna-site .fit-site-actions > :is(a,button,details>summary),.fit-dna-site .fit-site-actions > details > summary,.fit-dna-site .fit-mobile-menu > summary{color:#f5faf8}
+.fit-dna-site .fit-nav__list .sub-menu,.fit-dna-site .fit-search-toggle form,.fit-dna-site .fit-mobile-menu__panel{color:var(--fd-ink)}
+.fit-dna-site .fit-site-header :focus-visible{outline:3px solid var(--fd-light);outline-offset:3px}
+.fit-dna-site .fit-site-footer{background:var(--fd-deep);color:#edf7f1}
+.fit-dna-site .fit-site-footer a,.fit-dna-site .fit-site-footer :is(p,h2,h3){color:inherit}
+/* Add to the staging theme’s frontend + editor CSS; these wrappers are opt-in. */
+.fit-dna-inner {
+  --fit-inner-paper: var(--wp--preset--color--fit-paper, #FAFAF6);
+  --fit-inner-ice: var(--wp--preset--color--fit-ice, #E8F5FA);
+  --fit-inner-forest: var(--wp--preset--color--fit-forest, #062820);
+  --fit-inner-ink: var(--wp--preset--color--fit-ink, #122522);
+  --fit-inner-accent: var(--wp--preset--color--fit-teal, #087E77);
+  color: var(--fit-inner-ink);
+  margin-block: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.125rem, 3.5vw, 2.75rem);
+  border: 1px solid #C6DBDF;
+  border-radius: .45rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.fit-dna-inner--intro {
+  background: var(--fit-inner-ice);
+  border-inline-start: 4px solid var(--fit-inner-accent);
+}
+.fit-dna-inner--next { background: var(--fit-inner-paper); }
+.fit-dna-inner > :first-child { margin-block-start: 0; }
+.fit-dna-inner > :last-child { margin-block-end: 0; }
+.fit-dna-inner .fit-dna-kicker {
+  color: var(--fit-inner-forest);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  margin-block-end: .5rem;
+}
+.fit-dna-inner .fit-dna-inner__lead {
+  font-size: clamp(1.0625rem, 2.45vw, 1.25rem);
+  line-height: 1.58;
+  max-width: 60ch;
+}
+.fit-dna-inner .wp-block-buttons { gap: .625rem; flex-wrap: wrap; }
+.fit-dna-inner .wp-block-button__link {
+  box-sizing: border-box;
+  border: 2px solid var(--fit-inner-forest);
+  border-radius: .2rem;
+  background: var(--fit-inner-forest);
+  color: #FFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+  padding: .5rem .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.fit-dna-inner .is-style-outline .wp-block-button__link { background: transparent; color: var(--fit-inner-forest); }
+.fit-dna-inner .wp-block-button__link:focus-visible {
+  outline: 3px solid var(--fit-inner-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 380px) {
+  .fit-dna-inner .wp-block-button, .fit-dna-inner .wp-block-button__link { width:100%; }
+}
+/* Keep the catalogue cards stacked, even where the base mobile theme uses compact horizontal cards. */
+.fit-dna-products .fit-product-card{display:flex;flex-direction:column;overflow:hidden;border-radius:0}
+.fit-dna-products .fit-product-card__media{display:block;width:100%;height:auto;aspect-ratio:1/1;min-width:0}
+.fit-dna-products .fit-product-card__media img{width:100%;height:100%;object-fit:contain}
+.fit-dna-products .fit-product-card__copy{min-width:0;width:auto;padding:clamp(.7rem,1.5vw,1.25rem);flex:1}
+.fit-dna-products .fit-product-card__foot,.fit-dna-products .fit-product-card__actions{width:100%;min-width:0}
+.fit-dna-products .fit-product-card__actions .fit-button{min-height:44px;max-width:100%;white-space:normal}
+.fit-dna-products .fit-product-card__title,.fit-dna-products .fit-product-card__price{overflow-wrap:anywhere}
+.fit-dna-inner ~ .wp-block-table{max-width:100%;overflow-x:auto}
+@media(min-width:356px) and (max-width:700px){
+ .fit-dna-products .fit-product-card:first-child{grid-column:1/-1}
+ .fit-dna-products .fit-product-card:first-child .fit-product-card__media{aspect-ratio:16/9}
+}
+/* Approved FIT Men's Scalp Ritual art direction, homepage only. */
+.fit-dna-main .fit-dna-home{background:#fff;--fd-paper:#fff;--fit-rail:min(100% - 3.5rem,77.5rem)}
+.fit-dna-home .fit-dna-rail{width:var(--fit-rail);padding-block:clamp(2.2rem,4vw,4.5rem)}
+.fit-dna-main .fit-dna-home>.wp-block-group__inner-container>.fit-dna-hero{margin:0;background:#061f20;isolation:isolate;position:relative}
+.fit-dna-home .fit-dna-hero>.wp-block-group__inner-container{display:block;position:relative;max-width:none;min-height:clamp(34rem,49vw,51rem)}
+.fit-dna-home .fit-dna-hero-photo{display:block;position:absolute;inset:0;z-index:-1}
+.fit-dna-home .fit-dna-hero-photo>.wp-block-group__inner-container,.fit-dna-home .fit-dna-product-plate{display:block;width:100%;height:100%;background:transparent}
+.fit-dna-home .fit-dna-product-plate .fit-dna-campaign{position:absolute;inset:0;min-height:0;max-height:none;width:100%;height:100%;object-fit:cover;object-position:right 75%}
+.fit-dna-home .fit-dna-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,17,17,.47),transparent 55%);pointer-events:none}
+.fit-dna-home .fit-dna-product-plate .fit-dna-bottle{position:absolute;left:52%;bottom:11%;transform:translateX(-50%);width:clamp(18rem,32vw,34rem);height:auto;max-height:none;min-height:0;
+ clip-path:polygon(43% 6%,47% 5.8%,51% 6.4%,55.8% 8.7%,56% 14.5%,56.7% 14.5%,56.7% 26%,58.8% 28%,60.5% 30.7%,61.9% 35%,61.9% 90.7%,61% 92.3%,58% 93.4%,54% 94%,47% 94%,42% 93.4%,39% 92%,39% 35.2%,40.3% 30.3%,43% 27.4%,44.5% 26%,44.5% 14.5%,46% 14.3%,45.8% 9.3%,44.4% 8.5%)}
+.fit-dna-home .fit-dna-product-plate figcaption{background:#052322;color:#f2faf9;bottom:.5rem;right:.75rem;left:auto;padding:.2rem .4rem;font-size:.65rem;border:0}
+.fit-dna-home .fit-dna-hero-copy{position:relative;width:var(--fit-rail);margin-inline:auto;padding:clamp(3.5rem,8vw,8.5rem) 0 2rem;min-height:0;text-align:left}
+.fit-dna-home .fit-dna-hero-copy h1{max-width:58%;font-size:clamp(2.75rem,5.05vw,5rem);line-height:1.03;margin-bottom:1.05rem;text-wrap:initial}
+.fit-dna-home .fit-dna-hero-copy p:not(.fit-dna-kicker){color:white;max-width:31ch}
+.fit-dna-home .fit-dna-hero .wp-block-button__link{gap:.8rem;min-width:12rem}
+.fit-dna-home .fit-dna-assessment,.fit-dna-home .fit-dna-faq{display:block}
+.fit-dna-home :is(.fit-dna-assessment,.fit-dna-faq)>.wp-block-group__inner-container{grid-template-columns:minmax(10rem,1fr) minmax(0,2.25fr);gap:clamp(1rem,4vw,3rem)}
+.fit-dna-home .fit-dna-side h2{font-size:clamp(1.85rem,4vw,3rem);text-wrap:initial}
+.fit-dna-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:.26rem;max-width:11rem;margin-bottom:.45rem}
+.fit-dna-progress i{height:5px;background:#dce9e8;border-radius:8px}
+.fit-dna-progress i.is-filled{background:#00857b}
+.fit-dna-home .fit-dna-options label{border:0;border-inline-end:1px solid #deebe8;line-height:1.25}
+.fit-dna-home [data-quiz-step="0"] label{display:grid;grid-template-columns:auto 1fr;align-content:end;padding:.4rem .55rem .55rem;gap:.5rem}
+.fit-dna-home .fit-dna-quiz-art{grid-row:1;grid-column:1/-1;display:block;width:100%;aspect-ratio:1.35;background-image:url(media/quiz.webp);background-size:300% 100%;background-repeat:no-repeat;mix-blend-mode:multiply}
+.fit-dna-quiz-art--0{background-position:left center}.fit-dna-quiz-art--1{background-position:center}.fit-dna-quiz-art--2{background-position:right center}
+.fit-dna-home .fit-dna-quiz label:focus-within{outline:2px solid #087e77;outline-offset:1px}
+.fit-dna-home .fit-dna-science{margin:0;background:#dceff9}
+.fit-dna-home .fit-dna-science-grid{width:100%;padding:0}
+.fit-dna-home .fit-dna-science-grid>.wp-block-group__inner-container{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:0}
+.fit-dna-home .fit-dna-science-art{margin:0;align-self:stretch;position:relative;min-width:0;min-height:17rem}
+.fit-dna-home .fit-dna-science-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 52%}
+.fit-dna-home .fit-dna-science-art figcaption{position:absolute;bottom:.45rem;left:.6rem;background:#072622;color:#fff;padding:.18rem .38rem;font-size:.65rem}
+.fit-dna-home .fit-dna-science-copy{padding:clamp(1.4rem,4vw,4.5rem)}
+.fit-dna-home .fit-dna-science-copy .wp-block-button__link{background:none;color:#073128;padding-inline:0;text-decoration:underline;text-underline-offset:5px}
+.fit-dna-home .fit-dna-routine-items{display:block}
+.fit-dna-home .fit-dna-routine-items details{border:0}
+.fit-dna-home .fit-dna-routine-body{padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:linear-gradient(120deg,#f6fbfe,#cceafa)}
+.fit-dna-home .fit-dna-routine-art{display:block;width:100%;height:100%;object-fit:cover;max-height:420px}
+.fit-dna-home .fit-dna-routine-copy{padding:clamp(1.25rem,4.5vw,4.6rem);align-content:center}
+.fit-dna-home .fit-dna-routine-copy a{font-weight:700;color:#063c32;text-underline-offset:5px}
+.fit-dna-home .fit-dna-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #b1c8c3}
+.fit-dna-home .fit-dna-tabs button{min-height:47px;color:#38524b;background:transparent;border:0;border-bottom:3px solid transparent;font:inherit;cursor:pointer}
+.fit-dna-home .fit-dna-tabs [aria-selected="true"]{border-bottom-color:#073e31;color:#082f27;font-weight:750}
+.fit-dna-home .fit-dna-routine-items[data-fit-tabs="on"] summary,.fit-dna-home .fit-dna-routine-items [hidden]{display:none!important}
+.fit-dna-home .fit-dna-catalog{position:relative}
+.fit-dna-home .fit-dna-catalog .fit-product-card__media{background:#e2f3fa}
+.fit-dna-home .fit-dna-catalog .fit-product-card__media img{object-fit:cover}
+.fit-dna-home .fit-dna-catalog .fit-product-card .fit-button{background:#092c20;color:#fff;border-color:#092c20;border-radius:0;justify-content:center;width:100%}
+.fit-dna-home .fit-dna-catalog .fit-product-card__copy{padding-inline:0}
+.fit-dna-home .fit-dna-catalog .fit-product-card{border:none;box-shadow:none}
+.fit-dna-home .fit-dna-catalog .wp-block-buttons{position:absolute;right:0;top:clamp(2.2rem,4vw,4.5rem);max-width:48%}
+.fit-dna-home .fit-dna-catalog .wp-block-button__link{background:transparent;color:#092c20;padding-inline:0;text-underline-offset:4px;text-decoration:underline;text-align:right}
+.fit-dna-home .fit-dna-answers summary{list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.fit-dna-home .fit-dna-answers summary::-webkit-details-marker{display:none}
+.fit-dna-home .fit-dna-answers summary::after{content:"+";font-size:1.25rem;line-height:1.15}
+.fit-dna-home .fit-dna-answers details[open] summary::after{content:"−"}
+.fit-dna-site.home .fit-brand__name,.fit-dna-site.home .fit-brand__name *{color:#f5faf8}
+@media(max-width:760px){
+ .fit-dna-main .fit-dna-home{--fit-rail:calc(100% - 2rem)}
+ .fit-dna-home .fit-dna-hero>.wp-block-group__inner-container{min-height:clamp(33.5rem,113vw,43rem)}
+ .fit-dna-home .fit-dna-hero-copy{padding-top:2rem}
+ .fit-dna-home .fit-dna-hero-copy h1{max-width:100%;font-size:clamp(2rem,8.4vw,3.65rem);text-wrap:initial}
+ .fit-dna-home .fit-dna-hero-copy p:not(.fit-dna-kicker){font-size:.94rem;max-width:27ch}
+ .fit-dna-home .fit-dna-product-plate .fit-dna-campaign{object-position:right bottom;height:68%;top:auto}
+ .fit-dna-home .fit-dna-product-plate .fit-dna-bottle{width:clamp(13.5rem,59vw,22rem);left:26%;bottom:8%}
+ .fit-dna-home .fit-dna-hero-photo::after{background:linear-gradient(180deg,#061f20 27%,transparent 52%),linear-gradient(90deg,rgba(0,18,19,.18),transparent 62%)}
+ .fit-dna-home :is(.fit-dna-assessment,.fit-dna-faq)>.wp-block-group__inner-container,.fit-dna-home .fit-dna-science-grid>.wp-block-group__inner-container{grid-template-columns:minmax(0,1fr)}
+ .fit-dna-home .fit-dna-side{border:0;padding:0}
+ .fit-dna-home [data-quiz-step="0"] .fit-dna-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.1rem}
+ .fit-dna-home [data-quiz-step="0"] label{padding:.3rem .22rem;gap:.22rem;font-size:.8rem}
+ .fit-dna-home .fit-dna-science-art{min-height:clamp(12rem,55vw,19rem)}
+ .fit-dna-home .fit-dna-science-copy{padding:1.4rem 1rem 1.65rem}
+ .fit-dna-home .fit-dna-routine-body{grid-template-columns:1fr}
+ .fit-dna-home .fit-dna-routine-art{aspect-ratio:16/9;max-height:280px}
+ .fit-dna-home .fit-dna-catalog .wp-block-buttons{position:static;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.fit-dna-home{scroll-behavior:auto}}
+@media(min-width:761px){
+ .fit-dna-home .fit-dna-hero-copy h1{font-size:clamp(2.55rem,4.7vw,4.65rem);max-width:53%}
+ .fit-dna-home .fit-dna-product-plate .fit-dna-bottle{left:54%}
+}
+@media(max-width:760px){
+ .fit-dna-home .fit-dna-hero-photo::after{background:linear-gradient(180deg,#061f20 33%,transparent 55%),linear-gradient(90deg,rgba(0,18,19,.18),transparent 62%)}
+ .fit-dna-home .fit-dna-catalog .fit-product-card__media img{object-fit:contain}
+}
+/* A result that explains what to keep, what to consider, and where to go next. */
+.fit-dna-home .fit-dna-quiz .fit-dna-result{padding:0;background:#fff;border:1px solid #c1d9d4}
+.fit-dna-result-head{padding:clamp(1.05rem,2.7vw,2rem);background:#082d24;color:#fff}
+.fit-dna-result .fit-dna-result-tag{color:#82e2d3;letter-spacing:.12em;font-size:.7rem;font-weight:750;margin-bottom:.5rem}
+.fit-dna-result-head h3{color:white}
+.fit-dna-result-head p:last-child{margin:0;color:#e5f3ef;font-size:.93rem}
+.fit-dna-result-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:.75rem;margin:0}
+.fit-dna-result-cards li{margin:0;padding:.8rem;display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:#f4f9f8;border-top:3px solid #c2d9d3}
+.fit-dna-result-cards li[data-priority="true"]{border-color:#006f62;background:#e2f6f0}
+.fit-dna-result-step{font-weight:750;color:#07382e}
+.fit-dna-result-badge{color:#17594c;font-size:.74rem;margin:.2rem 0 .6rem}
+.fit-dna-result-cards h4{font-size:.96rem;line-height:1.28;margin:0 0 .4rem}
+.fit-dna-result-cards p{font-size:.84rem;line-height:1.45;margin:0 0 .55rem}
+.fit-dna-home .fit-dna-quiz .fit-dna-result-cards a{margin: auto 0 0;color:#075747;text-underline-offset:3px;min-height:40px;display:inline-flex;align-items:center}
+.fit-dna-result-actions{padding:.25rem .75rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.fit-dna-home .fit-dna-quiz .fit-dna-result-cta{color:white;background:#063328;margin:0;padding:.68rem .85rem;min-height:44px;text-decoration:none;font-size:.9rem}
+.fit-dna-home .fit-dna-result [data-quiz-reset]{background:white;color:#063328;border-color:#bbd5cf;min-height:44px}
+.fit-dna-result .fit-dna-result-note{padding:.55rem .75rem .85rem;margin:0;font-size:.79rem;color:#35544b}
+@media(max-width:660px){.fit-dna-result-cards{grid-template-columns:1fr}.fit-dna-result-cards li{padding:.7rem .85rem}.fit-dna-result-cards li[data-priority="true"]{border-inline-start:3px solid #006f62}.fit-dna-result-actions{align-items:stretch}}
