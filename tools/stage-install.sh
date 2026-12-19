@@ -50,7 +50,7 @@ wpcli plugin list --field=name,status,version >"$b/plugins-all.txt"
 for part in plugins/fit-commerce plugins/fit-motohub-connector themes/fit-haircare; do
   name="${part##*/}"; dest="$d/wp-content/$part"
   if [ -e "$dest" ]; then cp -a "$dest" "$b/$name"; fi
-  rsync -a --delete --chown=svc_fitvn:svc_fitvn "wp-content/$part/" "$dest/"
+  rsync -a --delete --exclude="tests/" --chown=svc_fitvn:svc_fitvn "wp-content/$part/" "$dest/"
 done
 wpcli plugin activate fit-commerce fit-motohub-connector
 wpcli theme activate fit-haircare
