@@ -73,9 +73,10 @@ $fit_contact = fit_contact_details();
 					</div>
 				</li>
 				<li><a href="<?php echo esc_url( home_url( '/#lieu-trinh' ) ); ?>">Liệu trình</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'khoa-hoc' ) ); ?>"<?php echo is_page( 'khoa-hoc' ) ? ' aria-current="page"' : ''; ?>>Khoa học</a></li>
 				<li><a href="<?php echo esc_url( fit_page_url( 'kien-thuc' ) ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>Kiến thức</a></li>
 				<li><a href="<?php echo esc_url( fit_page_url( 've-fit' ) ); ?>"<?php echo is_page( 've-fit' ) ? ' aria-current="page"' : ''; ?>>Về FIT</a></li>
-				<li><a href="<?php echo esc_url( fit_page_url( 'khoa-hoc' ) ); ?>"<?php echo is_page( 'khoa-hoc' ) ? ' aria-current="page"' : ''; ?>>Khoa học</a></li>
+				<li><a href="<?php echo esc_url( fit_page_url( 'lien-he' ) ); ?>"<?php echo is_page( 'lien-he' ) ? ' aria-current="page"' : ''; ?>>Liên hệ</a></li>
 			</ul>
 		</nav>
 

@@ -153,3 +153,27 @@ if ( ! function_exists( 'fit_shop_variation_script_data' ) ) {
 	}
 	add_action( 'wp_enqueue_scripts', 'fit_shop_variation_script_data', 120 );
 }
+
+if ( ! function_exists( 'fit_shop_hide_skincare_from_hair_shop' ) ) {
+	/**
+	 * Hair shop archive shows hair products only: skincare categories are
+	 * excluded from the main shop query (products stay published and their
+	 * own URLs keep working). Owner decision 2026-12-19 fix list P2; the
+	 * slug list is filterable once real category slugs are confirmed.
+	 */
+	function fit_shop_hide_skincare_from_hair_shop( $query ) {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( 'product' ) ) {
+			return;
+		}
+		$slugs = apply_filters( 'fit_shop_skincare_category_slugs', array( 'skincare', 'skin-care', 'cham-soc-da', 'da-mat', 'cham-soc-da-mat' ) );
+		$tax   = (array) $query->get( 'tax_query' );
+		$tax[] = array(
+			'taxonomy' => 'product_cat',
+			'field'    => 'slug',
+			'terms'    => $slugs,
+			'operator' => 'NOT IN',
+		);
+		$query->set( 'tax_query', $tax );
+	}
+	add_action( 'pre_get_posts', 'fit_shop_hide_skincare_from_hair_shop', 20 );
+}

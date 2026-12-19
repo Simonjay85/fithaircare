@@ -33,7 +33,7 @@ return sprintf(
 <!-- wp:group {"className":"fhs-concern__card","layout":{"type":"default"}} --><div class="wp-block-group fhs-concern__card">
 <!-- wp:image --><figure class="wp-block-image"><img src="%1$s" alt="Người đàn ông kiểm tra chân tóc trước gương" loading="lazy"/></figure><!-- /wp:image -->
 <!-- wp:group {"className":"fhs-concern__body","layout":{"type":"default"}} --><div class="wp-block-group fhs-concern__body">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Tóc thưa, mỏng dần</h3><!-- /wp:heading -->
+<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Tóc rụng, thưa dần</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Tìm hiểu quy trình chăm sóc da đầu đều đặn và bước dưỡng phù hợp với tình trạng tóc của bạn.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><a href="/#lieu-trinh">Làm trắc nghiệm gợi ý →</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->

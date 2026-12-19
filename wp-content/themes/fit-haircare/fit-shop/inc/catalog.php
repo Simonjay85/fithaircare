@@ -27,8 +27,16 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'alt'    => 'Serum Phyto Boost FIT',
 				'volume' => '250 ml',
 			),
+			'keep-thick' => array(
+				'skus'   => array( 'FIT-KT' ),
+				'label'  => 'Serum',
+				'filter' => 'serum',
+				'image'  => 'product-serum.webp',
+				'alt'    => 'Serum Keep-Thick FIT',
+				'volume' => '250 ml',
+			),
 			'shampoo' => array(
-				'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250', 'FIT-AS-G', 'FIT-AS-O' ),
+				'skus'   => array( 'FIT-SH-GIN-250', 'FIT-SH-OUD-250' ),
 				'label'  => 'Dầu gội',
 				'filter' => 'dau-goi',
 				'image'  => 'product-shampoo.webp',
@@ -36,7 +44,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '250 ml',
 			),
 			'conditioner' => array(
-				'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250', 'FIT-AC-G', 'FIT-AC-O' ),
+				'skus'   => array( 'FIT-CO-GIN-250', 'FIT-CO-OUD-250' ),
 				'label'  => 'Dầu xả',
 				'filter' => 'dau-xa',
 				'image'  => 'product-conditioner.webp',
@@ -44,7 +52,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '250 ml',
 			),
 			'duo' => array(
-				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD', 'FIT-CH2-G', 'FIT-CH2-O' ),
+				'skus'   => array( 'FIT-DUO-GIN', 'FIT-DUO-OUD' ),
 				'label'  => 'Combo',
 				'filter' => 'combo',
 				'image'  => 'combo-duo.webp',
@@ -52,7 +60,7 @@ if ( ! function_exists( 'fit_shop_contract_catalog' ) ) {
 				'volume' => '2 × 250 ml',
 			),
 			'trio' => array(
-				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD', 'FIT-CH3-G', 'FIT-CH3-O' ),
+				'skus'   => array( 'FIT-TRIO-GIN', 'FIT-TRIO-OUD' ),
 				'label'  => 'Combo',
 				'filter' => 'combo',
 				'image'  => '17.webp',
@@ -162,14 +170,6 @@ if ( ! function_exists( 'fit_shop_product_group_key' ) ) {
 				return $key;
 			}
 		}
-		$sku = method_exists( $product, 'get_sku' ) ? (string) $product->get_sku() : '';
-		if ( '' !== $sku ) {
-			foreach ( fit_shop_contract_catalog() as $key => $group ) {
-				if ( in_array( $sku, (array) ( $group['skus'] ?? array() ), true ) ) {
-					return $key;
-				}
-			}
-		}
 		return '';
 	}
 }
@@ -209,6 +209,7 @@ if ( ! function_exists( 'fit_shop_plate_src' ) ) {
 	function fit_shop_plate_src( $key, $lifestyle = false ) {
 		$frames = array(
 			'serum'       => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Phyto Boost FIT' ),
+			'keep-thick'  => array( 'product-serum.webp', 'ritual-serum.webp', 'Serum Keep-Thick FIT' ),
 			'shampoo'     => array( 'product-shampoo.webp', 'ritual-shampoo.webp', 'Active Shampoo' ),
 			'conditioner' => array( 'product-conditioner.webp', 'ritual-conditioner.webp', 'Active Conditioner' ),
 			'duo'         => array( 'combo-duo.webp', 'combo-duo.webp', 'Bộ gội và xả FIT' ),

@@ -25,7 +25,7 @@ return <<<'HTML'
 <!-- wp:post-template -->
 <!-- wp:post-featured-image {"isLink":true} /-->
 <!-- wp:post-title {"isLink":true,"level":3} /-->
-<!-- wp:post-date /-->
+<!-- wp:post-date {"format":"d.m.Y"} /-->
 <!-- wp:post-excerpt {"excerptLength":18} /-->
 <!-- /wp:post-template -->
 <!-- wp:query-no-results --><!-- wp:paragraph --><p>Chưa có bài viết nào được đăng.</p><!-- /wp:paragraph --><!-- /wp:query-no-results -->
