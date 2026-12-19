@@ -42,6 +42,25 @@ if ( ! function_exists( 'fit_shop_template_include' ) ) {
 	add_filter( 'template_include', 'fit_shop_template_include', 20 );
 }
 
+// WooCommerce renders its block template at template_redirect (priority 10)
+// before template_include fires, so the classic template above never loads
+// for products. Claim the product route earlier and render the FIT PDP.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		$candidate = FIT_SHOP_DIR . 'templates/single-product.php';
+		if ( ! file_exists( $candidate ) ) {
+			return;
+		}
+		include $candidate;
+		exit;
+	},
+	0
+);
+
 // NOTE — product-card part (verified against WP core, wp-includes/general-template.php):
 // get_template_part() fires do_action("get_template_part_{$slug}", ...) and
 // do_action('get_template_part', $slug, $name, $templates, $args), then loads
