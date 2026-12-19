@@ -1,0 +1,81 @@
+name: Deploy to live (main)
+
+# Auto-deploy: every push to main that touches the managed code paths is
+# shipped to https://fithaircare.vn over SSH as the unprivileged `fitdeploy`
+# user (write access via ACLs to the theme + three FIT plugins only; no
+# sudo). Each run backs up the database and the outgoing code directories
+# to /var/backups/fitvn-deploy/gh-<timestamp> on the server before rsync.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wp-content/themes/**"
+      - "wp-content/plugins/fit-commerce/**"
+      - "wp-content/plugins/fit-motohub-connector/**"
+      - "wp-content/plugins/fit-gutenberg/**"
+      - "tools/stage-install.sh"
+      - ".github/workflows/deploy-main.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fithaircare-deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SSH key for fitdeploy
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H 51.79.53.190 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Build bundle and upload
+        run: |
+          BUNDLE=/tmp/fit-bundle
+          mkdir -p "$BUNDLE/wp-content/themes" "$BUNDLE/wp-content/plugins" "$BUNDLE/tools"
+          rsync -a --exclude="tests/" --exclude=".DS_Store" wp-content/themes/fit-haircare/ "$BUNDLE/wp-content/themes/fit-haircare/"
+          for pl in fit-commerce fit-motohub-connector fit-gutenberg; do
+            rsync -a --exclude="tests/" --exclude=".DS_Store" "wp-content/plugins/$pl/" "$BUNDLE/wp-content/plugins/$pl/"
+          done
+          cp tools/stage-install.sh tools/sample-content.php "$BUNDLE/tools/"
+          rsync -az "$BUNDLE/" "fitdeploy@51.79.53.190:/tmp/fit-gh-${{ github.run_id }}/"
+          echo "bundle files: $(find "$BUNDLE/wp-content" -type f | wc -l)"
+
+      - name: Backup, verify and rsync on server
+        run: |
+          ssh fitdeploy@51.79.53.190 "RUN_ID=${{ github.run_id }} bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "/tmp/fit-gh-${RUN_ID}"
+          find wp-content -type f | sort | xargs sha256sum > manifest
+          sha256sum -c manifest --quiet
+          WPCLI="/www/server/php/85/bin/php /usr/local/bin/wp --path=/www/wwwroot/fithaircare.vn"
+          test -s wp-content/themes/fit-haircare/assets/css/theme.css
+          test -s wp-content/themes/fit-haircare/fit-shop/templates/single-product.php
+          test -s wp-content/plugins/fit-motohub-connector/includes/cli.php
+          test -s wp-content/plugins/fit-gutenberg/fit-gutenberg.php
+          find wp-content/themes/fit-haircare wp-content/plugins/fit-commerce wp-content/plugins/fit-motohub-connector wp-content/plugins/fit-gutenberg -name '*.php' -not -path '*/tests/*' -print0 | xargs -0 -n1 /www/server/php/85/bin/php -l >/dev/null
+          B=/var/backups/fitvn-deploy/gh-$(date -u +%Y%m%dT%H%M%SZ)
+          mkdir -p "$B"; echo "backup=$B"
+          $WPCLI db export "$B/before.sql" --add-drop-table >/dev/null
+          for part in plugins/fit-commerce plugins/fit-motohub-connector plugins/fit-gutenberg themes/fit-haircare; do
+            name="${part##*/}"; dest="/www/wwwroot/fithaircare.vn/wp-content/$part"
+            cp -a "$dest" "$B/$name"
+            rsync -a --delete --exclude="tests/" "wp-content/$part/" "$dest/"
+          done
+          $WPCLI rewrite flush >/dev/null
+          $WPCLI cache flush >/dev/null || true
+          $WPCLI eval 'echo get_stylesheet();'
+          echo
+          curl -sf https://fithaircare.vn/ >/dev/null
+          echo DEPLOY_OK
+          REMOTE
